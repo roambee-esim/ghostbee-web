@@ -177,8 +177,8 @@ importers:
         specifier: 22.20.5
         version: 22.20.5
       typescript:
-        specifier: 7.0.2
-        version: 7.0.2
+        specifier: 6.0.3
+        version: 6.0.3
 
   apps/ghost:
     dependencies:
@@ -272,7 +272,7 @@ importers:
         version: 'link:'
       i18next:
         specifier: 26.5.12
-        version: 26.5.12(typescript@7.0.2)
+        version: 26.5.12(typescript@6.0.3)
 
   packages/icons:
     dependencies:
@@ -3865,10 +3865,6 @@ snapshots:
   i18next@26.5.12(typescript@6.0.3):
     optionalDependencies:
       typescript: 6.0.3
-
-  i18next@26.5.12(typescript@7.0.2):
-    optionalDependencies:
-      typescript: 7.0.2
 
   iron-webcrypto@1.2.1: {}
 
