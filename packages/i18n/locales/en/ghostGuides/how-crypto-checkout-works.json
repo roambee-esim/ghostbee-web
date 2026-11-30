@@ -1,0 +1,281 @@
+{
+  "meta": {
+    "status": "published",
+    "level": "basic",
+    "factsChecked": "2026-11-29",
+    "related": [
+      "account",
+      "send-without-mistakes",
+      "choose-coin-and-network",
+      "screening-refunds-and-tax",
+      "credit-and-top-ups"
+    ]
+  },
+  "title": "How a GhostBee crypto payment works",
+  "summary": "From \"Create payment\" to \"eSIM ready\": the quote, the exact amount, the time limit, confirmations, and what happens if you send too little, too much or too late.",
+  "lede": "By the end, you can read the payment screen, you know why a payment takes time to count, and what to do if it goes wrong.",
+  "keywords": "crypto payment, checkout, pay with crypto, quote, exchange rate, deposit address, payment address, QR code, confirmations, underpaid, overpaid, late payment, expired, held payment, prepaid credit, Bitcoin, USDT, USDC, TRON, TON",
+  "sections": [
+    {
+      "id": "price-and-quote",
+      "h2": "The price is in EUR; the quote is in your coin",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Every GhostBee plan has a price in EUR. When you check out, you choose a coin and a network, and the app turns that price into an exact amount of that coin.",
+          "src": [
+            "ghostbee-pay"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "That amount is the <strong>quote</strong>. It uses the current market price of the coin and adds a crypto fee. The <a href=\"https://roambee.io/legal/terms#paying-with-crypto\">Terms of Use</a> give the current fee and how long a quote stays valid.",
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The quote is fixed for a limited time, so a price move during that time doesn't change what you owe. The payment screen shows how much time is left.",
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-checkout",
+          "caption": "The checkout screen: the plan, its price in EUR, and the list of coins and networks to pay with"
+        }
+      ]
+    },
+    {
+      "id": "the-payment-screen",
+      "h2": "The address, the amount and the time limit",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "After you select <strong>Create payment</strong>, the payment screen shows everything your wallet needs:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Coin and network</strong>: what to send, and on which blockchain. USDT on TRON and USDT on TON are different payments.",
+            "<strong>Amount</strong>: the exact amount to send, in that coin.",
+            "<strong>Address</strong>: where to send it. On most networks, every order gets its own address.",
+            "<strong>Comment (memo)</strong>, on TON only: all TON orders share one address, so the comment tells us which order a transfer belongs to.",
+            "<strong>Time left</strong>: how long the quote stays fixed."
+          ],
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Send only the coin shown, on the network shown, to the address shown. A different coin or network never reaches your order, and the funds may be lost. <a href=\"/guide/send-without-mistakes\">Sending crypto without losing it</a> explains the checks.",
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Your wallet pays the network fee on top of the amount. What arrives must still cover the quote. If you pay from an exchange, check whether it takes its withdrawal fee out of the amount you enter.",
+          "src": [
+            "terms-crypto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qr-or-copy",
+      "h2": "Paying from another device or from this phone",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A phone can't scan a QR code on its own screen. So how you pay depends on where your wallet is."
+        },
+        {
+          "type": "h3",
+          "text": "Wallet on another device"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Open the wallet on the other device and choose to send or scan.",
+            "Scan the QR code on the GhostBee payment screen. It holds the address, the amount and, on TON, the comment.",
+            "Before you confirm, compare the address, the amount and the network in the wallet with the GhostBee screen. Some wallets read only the address from a QR code."
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-pay-qr",
+          "caption": "The payment screen with its QR code, the amount, the network and the time left"
+        },
+        {
+          "type": "h3",
+          "text": "Wallet on this phone"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Select <strong>Open in wallet app</strong>. If a wallet app on the phone can handle the payment, it opens with the details filled in.",
+            "If no app opens, copy the address and paste it into your wallet. Then copy the amount and paste it too. On TON, also copy the comment.",
+            "Check the pasted address against the GhostBee screen, then send."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confirmations",
+      "h2": "Confirmations: why a payment isn't instant",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "When you send, your wallet hands the transaction to the network. It counts once it is in a block, and each block that follows adds one more <strong>confirmation</strong>. Every confirmation makes a reversal less likely.",
+          "src": [
+            "btc-confirm"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Speed differs by network. Bitcoin adds a block about every 10 minutes on average, but a single block can come much sooner or later. A low fee can also delay the first confirmation. On TON, a transfer is final after one block of its main chain, usually within a second.",
+          "src": [
+            "btc-confirm",
+            "ton-finality"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The payment screen shows how many confirmations your coin needs and how many it has. It checks by itself while it is open. If automatic checks stop, select <strong>Check now</strong>."
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Waiting for payment</strong>: nothing has arrived yet.",
+            "<strong>Payment seen</strong>: your transfer is on the network and collecting confirmations.",
+            "<strong>Paid</strong>: the payment is confirmed, and the eSIM is being prepared.",
+            "<strong>Delivered</strong>: the activation code is in the app."
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-pay-status",
+          "caption": "The payment status: payment seen, with the number of confirmations so far and the number needed"
+        }
+      ]
+    },
+    {
+      "id": "under-over-late",
+      "h2": "Too little, too much, or too late",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Amounts don't always match to the last digit. The Terms of Use allow a small difference below the quote, so rounding doesn't block an order. Beyond that:",
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Too little</strong> (\"Amount too low\"): nothing is lost. Send the rest to the same address, with the same coin on the same network, and the order completes by itself. Or write to us to complete the order for what arrived, or to get a refund.",
+            "<strong>Too much</strong>: the order goes through. You can ask us to return the surplus.",
+            "<strong>Too late</strong> (\"Expired\"): if nothing arrives in time, the order is canceled. Coins that arrive later are still detected, but not handled automatically. Write to us: we deliver the order if the payment covers it, or refund it."
+          ],
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Returning coins costs a network fee and our handling. The <a href=\"https://roambee.io/legal/refund#crypto-refunds\">Refund policy</a> explains the processing fee that is taken off a crypto refund.",
+          "src": [
+            "refund-crypto"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "To reach us, write to <a href=\"mailto:{{supportEmail}}\">{{supportEmail}}</a> with your order number. We never ask for your recovery phrase or your wallet's keys."
+        }
+      ]
+    },
+    {
+      "id": "held-payments",
+      "h2": "Held payments",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "We check the addresses a payment comes from against a local copy of the crypto addresses on the US sanctions list (the OFAC SDN list). The addresses are never sent to an outside service.",
+          "src": [
+            "ghostbee-pay",
+            "ofac-562"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "If a sending address matches, or if we can't read the sending addresses, the order is held. It shows <strong>Being checked</strong>, and no eSIM is issued until our staff have reviewed it. They then deliver the order or refund it."
+        },
+        {
+          "type": "p",
+          "text": "We offer only the coins whose sending addresses we can read. That is why some coins you may know from other shops are missing from the list."
+        }
+      ]
+    },
+    {
+      "id": "pay-from-credit",
+      "h2": "Paying from credit instead",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "You can also top up prepaid credit, then pay for plans from it. A plan paid from credit costs its EUR price and is paid at once: no quote, no address and no wait for confirmations.",
+          "src": [
+            "ghostbee-credit"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A top-up itself is a crypto payment like the one described above. The credit is added once that payment is confirmed. If your credit is short for a plan, the app shows the difference. You can't split one order between credit and crypto.",
+          "src": [
+            "ghostbee-credit"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghostbee-pay",
+      "title": "GhostBee account: paying with crypto",
+      "url": "https://ghostbee.io/guide/account#h-pay"
+    },
+    {
+      "id": "ghostbee-credit",
+      "title": "GhostBee account: prepaid credit",
+      "url": "https://ghostbee.io/guide/account#h-credit"
+    },
+    {
+      "id": "terms-crypto",
+      "title": "Terms of Use: paying with crypto",
+      "url": "https://roambee.io/legal/terms#paying-with-crypto"
+    },
+    {
+      "id": "refund-crypto",
+      "title": "Refund policy: crypto payments",
+      "url": "https://roambee.io/legal/refund#crypto-refunds"
+    },
+    {
+      "id": "btc-confirm",
+      "title": "Bitcoin.org FAQ: Why do I have to wait for confirmation?",
+      "url": "https://bitcoin.org/en/faq#why-do-i-have-to-wait-10-minutes"
+    },
+    {
+      "id": "ton-finality",
+      "title": "TON documentation: payment processing, transaction finality",
+      "url": "https://docs.ton.org/applications/payments/overview#transaction-finality"
+    },
+    {
+      "id": "ofac-562",
+      "title": "OFAC FAQ 562: digital currency addresses on the SDN List",
+      "url": "https://ofac.treasury.gov/faqs/562"
+    }
+  ]
+}

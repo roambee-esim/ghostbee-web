@@ -1,0 +1,201 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "সীমান্তে তল্লাশিতে ফোন: যা জানা দরকার",
+  "summary": "একটি ছোট, শান্ত গাইড: সীমান্তে ফোন তল্লাশির সরকারি নিয়ম কোথায় পড়বেন, আর ফোনে কম ডেটা নিয়ে কীভাবে ভ্রমণ করবেন। এটি আইনি পরামর্শ নয়।",
+  "lede": "শেষে আপনি জানবেন প্রতিটি দেশ ফোন তল্লাশির নিজের নিয়ম কোথায় প্রকাশ করে, রিস্টার্ট আপনার ডেটার জন্য কী বোঝায়, আর কেন কখনো তল্লাশিতে বাধা দেওয়া উচিত নয়।",
+  "keywords": "border, সীমান্ত, customs, কাস্টমস, তল্লাশি, phone search, ফোন তল্লাশি, device search, CBP, CBSA, Schedule 7, Schedule 3, ভ্রমণ, passcode, পাসকোড, গোপনীয়তা, আইন",
+  "sections": [
+    {
+      "id": "rules-not-tricks",
+      "h2": "কেন এটি নিয়মের বিষয়, কৌশলের নয়",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "অনেক দেশে সীমান্ত ও কাস্টমস কর্মকর্তারা ফোন আর অন্য ডিভাইস পরীক্ষা করতে পারেন। নিয়ম দেশভেদে আলাদা, আর সেগুলো বদলায়। শুধু সরকারি নথিই বলে আপনার ক্ষেত্রে কী প্রযোজ্য।"
+        },
+        {
+          "type": "p",
+          "text": "এই পেজ কোনো আইনের সারসংক্ষেপ দেয় না, আর এটি আইনি পরামর্শ নয়। এটি আপনাকে প্রতিটি কর্তৃপক্ষের নিজের পেজে নিয়ে যায়, আর আপনার ফোন সম্পর্কে কয়েকটি তথ্য ব্যাখ্যা করে।"
+        }
+      ]
+    },
+    {
+      "id": "united-states",
+      "h2": "যুক্তরাষ্ট্র: সরকারি পেজ",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "U.S. Customs and Border Protection (CBP) প্রবেশ বন্দরে ইলেকট্রনিক ডিভাইস তল্লাশি নিয়ে একটি পেজ প্রকাশ করে। এতে CBP Directive 3340-049B আর যাত্রীদের জন্য একটি তথ্যপত্রের লিংক আছে। লিংক যাচাই করা হয়েছে 29 নভেম্বর 2026।",
+          "src": [
+            "cbp-page",
+            "cbp-directive",
+            "cbp-tearsheet"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "united-kingdom",
+      "h2": "যুক্তরাজ্য: সরকারি পেজ",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "বন্দর ও সীমান্তে পরীক্ষার ক্ষমতা দুটি আইনে আছে। সেগুলো হলো Terrorism Act 2000-এর Schedule 7 আর Counter-Terrorism and Border Security Act 2019-এর Schedule 3। Home Office এই ক্ষমতা ব্যবহারকারী কর্মকর্তাদের জন্য আচরণবিধি (codes of practice) প্রকাশ করে। লিংক যাচাই করা হয়েছে 29 নভেম্বর 2026।",
+          "src": [
+            "uk-tact-sch7",
+            "uk-ctbsa-sch3",
+            "uk-codes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "canada",
+      "h2": "কানাডা: সরকারি পেজ",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Canada Border Services Agency (CBSA) ব্যাখ্যা করে কখন তাদের কর্মকর্তারা ব্যক্তিগত ডিজিটাল ডিভাইস পরীক্ষা করতে পারেন, আর যাত্রীরা কী আশা করতে পারেন। লিংক যাচাই করা হয়েছে 29 নভেম্বর 2026।",
+          "src": [
+            "cbsa-page"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "other-countries",
+      "h2": "শেনজেন, EU আর অন্য দেশ",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "EU ও শেনজেন দেশের জন্য, আর আপনার পথের অন্য যেকোনো দেশের জন্য, সেই দেশের সীমান্ত পুলিশ বা কাস্টমস কর্তৃপক্ষের সরকারি ওয়েবসাইট খুঁজুন। ভ্রমণের আগে পড়ুন সেখানে ডিভাইস নিয়ে কী বলা আছে।"
+        }
+      ]
+    },
+    {
+      "id": "travel-with-less",
+      "h2": "কম নিয়ে ভ্রমণ",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "যে ডেটা আপনি সঙ্গে নেন না, তা সীমান্তে সামনে আসতে পারে না। ভ্রমণের আগে ভাবুন, এই দিনগুলোর জন্য ফোনে আপনার কী দরকার।"
+        },
+        {
+          "type": "list",
+          "items": [
+            "এই ভ্রমণে যা দরকার নেই তা বাড়িতে রেখে যান, যেমন পুরোনো ছবির আর্কাইভ বা কাজের ফাইল যা আপনি ব্যবহার করবেন না।",
+            "ভ্রমণের সময় যে অ্যাকাউন্ট ব্যবহার করবেন না, সেগুলো থেকে সাইন আউট করুন। পরে আবার সাইন ইন করতে পারবেন।",
+            "আপনার রিকভারি ফ্রেজ বাড়িতে রাখুন, কাগজে বা ধাতুতে, লাগেজে নয়।"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "এগুলো বাড়িতে নেওয়া সিদ্ধান্ত, আপনি কী সঙ্গে নেবেন তা নিয়ে। সীমান্তে একজন কর্মকর্তা কী চাইতে পারেন, তা এগুলো বদলায় না।"
+        }
+      ]
+    },
+    {
+      "id": "before-first-unlock",
+      "h2": "রিস্টার্ট আপনার ডেটার জন্য কী বোঝায়",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS-এ প্রতিটি ইউজার প্রোফাইলের ডেটা এমন কী দিয়ে এনক্রিপ্ট করা থাকে, যা আনলক করার সময় আপনার PIN বা পাসফ্রেজ থেকে তৈরি হয়। রিস্টার্টের পর প্রথমবার আনলক না করা পর্যন্ত ডেটা এনক্রিপ্টেড থাকে। এই অবস্থাকে বলে Before First Unlock (BFU)।",
+          "src": [
+            "gos-faq-encryption",
+            "gos-features-auto-reboot"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "GrapheneOS নির্দিষ্ট সময় পর লক করা ফোন নিজে থেকেও রিস্টার্ট করে, ডিফল্টভাবে 18 ঘণ্টা পর, যাতে ডেটা আবার বিশ্রামে (at rest) ফেরে। দেখুন <a href=\"/guide/locked-phone-protections\">ফোন লক থাকা অবস্থায় সুরক্ষা</a>।",
+          "src": [
+            "gos-features-auto-reboot"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "এগুলো ফোন কীভাবে ডেটা রাখে সে সম্পর্কে তথ্য। এগুলো কোনো আইনসম্মত অনুরোধ প্রত্যাখ্যানের উপায় নয়।"
+        }
+      ]
+    },
+    {
+      "id": "what-not-to-do",
+      "h2": "যা করবেন না",
+      "blocks": [
+        {
+          "type": "warn",
+          "text": "তল্লাশির সময় ডেটা মুছবেন না বা নষ্ট করবেন না, কর্মকর্তাদের কাছে মিথ্যা বলবেন না, আর তাঁদের কাজে বাধা দেবেন না। কিছু দেশে এটি নিজেই একটি অপরাধ হতে পারে। ভ্রমণের আগে সরকারি নিয়ম পড়ুন, আর নিশ্চিত না হলে আইনি পরামর্শ নিন।"
+        }
+      ]
+    },
+    {
+      "id": "real-advice",
+      "h2": "আসল পরামর্শ কোথায় পাবেন",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "এমন একজন আইনজীবী, যিনি আপনার গন্তব্য দেশের আইন জানেন।",
+            "সেই দেশের জন্য আপনার নিজের সরকারের সরকারি ভ্রমণ পরামর্শ।",
+            "আপনার নিয়োগকর্তার সিকিউরিটি বা লিগ্যাল টিম, যদি আপনি কাজের ডেটা সঙ্গে নেন।"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "আপনার পরিস্থিতিতে ঝুঁকি বেশি হলে <a href=\"/guide/threat-models\">থ্রেট মডেল</a> দেখুন, যেখানে GhostBee আর GrapheneOS কোথায় সাহায্য করে না তা বলা আছে।"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "cbp-page",
+      "title": "U.S. Customs and Border Protection: প্রবেশ বন্দরে ইলেকট্রনিক ডিভাইস তল্লাশি",
+      "url": "https://www.cbp.gov/travel/cbp-search-authority/border-search-electronic-devices"
+    },
+    {
+      "id": "cbp-directive",
+      "title": "CBP Directive No. 3340-049B: সীমান্তে ইলেকট্রনিক ডিভাইস তল্লাশি",
+      "url": "https://www.cbp.gov/document/directives/cbp-directive-no-3340-049b-border-search-electronic-devices"
+    },
+    {
+      "id": "cbp-tearsheet",
+      "title": "CBP: সীমান্তে ইলেকট্রনিক ডিভাইস তল্লাশির তথ্যপত্র",
+      "url": "https://www.cbp.gov/document/guidance/border-search-electronic-devices-tear-sheet"
+    },
+    {
+      "id": "uk-tact-sch7",
+      "title": "legislation.gov.uk: Terrorism Act 2000, Schedule 7 (বন্দর ও সীমান্ত নিয়ন্ত্রণ)",
+      "url": "https://www.legislation.gov.uk/ukpga/2000/11/schedule/7"
+    },
+    {
+      "id": "uk-ctbsa-sch3",
+      "title": "legislation.gov.uk: Counter-Terrorism and Border Security Act 2019, Schedule 3 (সীমান্ত নিরাপত্তা)",
+      "url": "https://www.legislation.gov.uk/ukpga/2019/3/schedule/3"
+    },
+    {
+      "id": "uk-codes",
+      "title": "GOV.UK (Home Office): বন্দরে পরীক্ষার ক্ষমতা ব্যবহারকারী কর্মকর্তাদের আচরণবিধি",
+      "url": "https://www.gov.uk/government/publications/codes-of-practice-for-officers-using-examination-powers-at-ports"
+    },
+    {
+      "id": "cbsa-page",
+      "title": "Canada Border Services Agency: কানাডার সীমান্তে ব্যক্তিগত ডিজিটাল ডিভাইস পরীক্ষা",
+      "url": "https://www.cbsa-asfc.gc.ca/travel-voyage/edd-ean-eng.html"
+    },
+    {
+      "id": "gos-faq-encryption",
+      "title": "GrapheneOS FAQ: ডিস্ক এনক্রিপশন কীভাবে কাজ করে?",
+      "url": "https://grapheneos.org/faq#encryption"
+    },
+    {
+      "id": "gos-features-auto-reboot",
+      "title": "GrapheneOS ফিচার: Auto reboot",
+      "url": "https://grapheneos.org/features#auto-reboot"
+    }
+  ]
+}

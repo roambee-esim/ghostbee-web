@@ -1,0 +1,265 @@
+{
+  "meta": {
+    "status": "published",
+    "level": "basic",
+    "factsChecked": "2026-11-29",
+    "related": [
+      "send-without-mistakes",
+      "on-chain-privacy",
+      "screening-refunds-and-tax",
+      "store-your-recovery-phrase",
+      "account"
+    ]
+  },
+  "title": "Exchange or your own wallet?",
+  "summary": "What changes when you pay from an exchange account or from a wallet you control: who holds the keys, who keeps records, and where a refund can go.",
+  "lede": "By the end, you know who holds your coins in each case, what each side learns, and which refund address to give us.",
+  "keywords": "exchange, custodial, non-custodial, self-custody, own wallet, wallet app, hot wallet, cold wallet, private keys, seed phrase, recovery phrase, KYC, identity, tax reporting, CARF, refund address, withdrawal",
+  "sections": [
+    {
+      "id": "custody",
+      "h2": "Custody in one sentence",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Whoever holds the private keys controls the coins. On an exchange, the exchange holds them for you (custody). In your own wallet, you hold them yourself (self-custody).",
+          "src": [
+            "btc-self-custody",
+            "btc-keys"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "custody-diagram",
+          "kind": "diagram",
+          "caption": "Two paths to the same GhostBee address: from an exchange that holds the keys for you, and from a wallet where you hold the keys"
+        }
+      ]
+    },
+    {
+      "id": "from-an-exchange",
+      "h2": "Paying from an exchange",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Paying from an exchange is often the easiest way: you already have the coins there, and its app does the sending. You still choose the network and check the address yourself."
+        },
+        {
+          "type": "p",
+          "text": "The exchange knows who you are and records the withdrawal: the address, the amount and the time. In the UK, for example, you must give every crypto service you use your full name, date of birth, address and tax number. Those services report to HMRC, under rules that include an international agreement to share the data between countries.",
+          "src": [
+            "hmrc-carf"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "While coins sit on an exchange, you depend on that company. Exchanges can be hacked, fail or freeze withdrawals. The UK regulator, the FCA, warns that crypto has no protection if something goes wrong.",
+          "src": [
+            "btc-online",
+            "fca-crypto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "own-wallet",
+      "h2": "Paying from your own wallet",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "In your own wallet, no company stands between you and your coins: no exchange can lose them or hold up a withdrawal. In return, the mistakes are yours. A confirmed transaction can't be undone, and nobody can restore a lost key for you.",
+          "src": [
+            "btc-self-custody",
+            "btc-wrong-address"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Self-custody doesn't change the rules of a stablecoin. Tether and Circle can block an address, so that their tokens there (USDT or USDC) can't move, whoever holds the keys.",
+          "src": [
+            "tether-terms",
+            "circle-terms"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A wallet app on a phone is a \"hot\" wallet: its keys sit on a device that is online. Keep only small amounts there for spending, like cash in a pocket.",
+          "src": [
+            "btc-hot-cold",
+            "btc-everyday"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wallet-apps",
+      "h2": "Choosing a wallet app on GrapheneOS",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "We don't recommend wallet apps. These are the questions to ask about any of them:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Does it support the coin <em>and</em> the network you will pay on?",
+            "For TON payments: can it add a comment (memo) to a transfer?",
+            "Does it show the network fee before you confirm?",
+            "Do you get it from the developer's own release channel, and can you check that it is genuine?",
+            "Does it let you back up the wallet with a recovery phrase you write down?"
+          ],
+          "src": [
+            "ton-deposits",
+            "btc-fee",
+            "btc-backup"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seed-phrases",
+      "h2": "Your wallet's phrase is not your GhostBee phrase",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Most wallets give you a recovery phrase (seed phrase) when you create them. Anyone who has it can take the coins in that wallet.",
+          "src": [
+            "btc-recovery-phrase"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Your GhostBee recovery phrase is a different thing. It signs you in to your GhostBee account and holds no coins. Never use one in place of the other."
+        },
+        {
+          "type": "warn",
+          "text": "Write each phrase on paper or stamp it into metal, and keep it offline. Don't store it as a photo, in a cloud service or in a password manager. Nobody legitimate, including GhostBee support, will ever ask you for it.",
+          "src": [
+            "btc-backup",
+            "btc-recovery-phrase"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refund-addresses",
+      "h2": "Refund addresses and exchanges",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A refund for an order goes to an address you give in the app. It is paid in the same coin, on the same network you paid with. It doesn't have to be the address you paid from.",
+          "src": [
+            "ghostbee-pay",
+            "refund-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "If you give an exchange deposit address, check that the exchange accepts that coin on that network. Exchange deposit addresses can expire, and a deposit to an outdated one may be lost.",
+          "src": [
+            "kraken-recovery"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Unused credit is refunded only to the address the top-up came from. If you top up from an exchange, that is usually an exchange address, which may not credit the coins back to you. To keep that option open, top up from a wallet you control.",
+          "src": [
+            "ghostbee-credit"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "btc-self-custody",
+      "title": "Bitcoin.org FAQ: What is self-custody?",
+      "url": "https://bitcoin.org/en/faq#what-is-self-custody"
+    },
+    {
+      "id": "btc-keys",
+      "title": "Bitcoin.org FAQ: Why do people say \"not your keys, not your coins\"?",
+      "url": "https://bitcoin.org/en/faq#not-your-keys-not-your-coins"
+    },
+    {
+      "id": "btc-hot-cold",
+      "title": "Bitcoin.org FAQ: hot wallet and cold wallet",
+      "url": "https://bitcoin.org/en/faq#hot-wallet-vs-cold-wallet"
+    },
+    {
+      "id": "btc-wrong-address",
+      "title": "Bitcoin.org FAQ: What happens if I send bitcoins to the wrong address?",
+      "url": "https://bitcoin.org/en/faq#what-happens-if-i-send-bitcoins-to-the-wrong-address"
+    },
+    {
+      "id": "btc-recovery-phrase",
+      "title": "Bitcoin.org FAQ: What is a recovery phrase (seed phrase)?",
+      "url": "https://bitcoin.org/en/faq#what-is-a-recovery-phrase"
+    },
+    {
+      "id": "btc-backup",
+      "title": "Bitcoin.org FAQ: How do I back up my wallet?",
+      "url": "https://bitcoin.org/en/faq#how-do-i-back-up-my-wallet"
+    },
+    {
+      "id": "btc-fee",
+      "title": "Bitcoin.org FAQ: How much will the transaction fee be?",
+      "url": "https://bitcoin.org/en/faq#how-much-will-the-transaction-fee-be"
+    },
+    {
+      "id": "btc-online",
+      "title": "Bitcoin.org: Secure your wallet, be careful with online services",
+      "url": "https://bitcoin.org/en/secure-your-wallet#online"
+    },
+    {
+      "id": "btc-everyday",
+      "title": "Bitcoin.org: Secure your wallet, small amounts for everyday uses",
+      "url": "https://bitcoin.org/en/secure-your-wallet#everyday"
+    },
+    {
+      "id": "hmrc-carf",
+      "title": "GOV.UK (HMRC): Information you'll need to give to UK cryptoasset service providers",
+      "url": "https://www.gov.uk/guidance/information-youll-need-to-give-to-uk-cryptoasset-service-providers"
+    },
+    {
+      "id": "fca-crypto",
+      "title": "FCA InvestSmart: crypto basics",
+      "url": "https://www.fca.org.uk/investsmart/crypto-basics"
+    },
+    {
+      "id": "ton-deposits",
+      "title": "TON documentation: Gram payments processing",
+      "url": "https://docs.ton.org/applications/payments/gram"
+    },
+    {
+      "id": "kraken-recovery",
+      "title": "Kraken support: crypto assets deposit recovery",
+      "url": "https://support.kraken.com/articles/crypto-assets-deposit-recovery"
+    },
+    {
+      "id": "ghostbee-pay",
+      "title": "GhostBee account: paying with crypto",
+      "url": "https://ghostbee.io/guide/account#h-pay"
+    },
+    {
+      "id": "ghostbee-credit",
+      "title": "GhostBee account: prepaid credit",
+      "url": "https://ghostbee.io/guide/account#h-credit"
+    },
+    {
+      "id": "refund-crypto",
+      "title": "Refund policy: crypto payments",
+      "url": "https://roambee.io/legal/refund#crypto-refunds"
+    },
+    {
+      "id": "tether-terms",
+      "title": "Tether: terms of service",
+      "url": "https://tether.to/en/legal/"
+    },
+    {
+      "id": "circle-terms",
+      "title": "Circle: USDC terms",
+      "url": "https://www.circle.com/legal/usdc-terms"
+    }
+  ]
+}

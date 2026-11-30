@@ -1,0 +1,208 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "هواتف تُباع مع GrapheneOS، والعودة إلى النظام الأصلي",
+  "summary": "إن ثبّت شخص آخر GrapheneOS، فافحصه وأعد ضبط الهاتف. وإن بعت الهاتف أو أعدته، فاستعد النظام الأصلي بالطريقة الصحيحة.",
+  "lede": "في النهاية، ستتمكن من جعل هاتف عليه GrapheneOS مثبّت مسبقًا هاتفك أنت، عبر فحص التجزئة وإعادة الضبط وAuditor، ومن إعادة هاتف إلى نظامه الأصلي بشكل نظيف.",
+  "keywords": "مثبّت مسبقًا, اشتريته مع GrapheneOS, بائع, موزّع, إعادة الضبط على إعدادات المصنع, وضع الاسترداد, Recovery Mode, مسح البيانات, العودة إلى النظام الأصلي, Android الأصلي, stock, flash.android.com, إزالة المفتاح غير الأصلي, avb custom key, بيع الهاتف, إعادة الهاتف, حذف eSIM",
+  "sections": [
+    {
+      "id": "what-the-project-says",
+      "h2": "هل يمكنني شراؤه مثبّتًا مسبقًا؟ ما يقوله المشروع",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "تبيع بعض الشركات هواتف عليها GrapheneOS مثبّت مسبقًا. يسمح ترخيص GrapheneOS بذلك، بشرط أن يوضّح البائع أنه ليس GrapheneOS وأنه غير مرتبط رسميًا بالمشروع.",
+          "src": ["gos-faq-preinstalled"]
+        },
+        {
+          "type": "p",
+          "text": "المشروع غير مرتبط بأي من هؤلاء البائعين ولا يزكّي أيًّا منهم. نصيحته الرسمية هي شراء هاتف مدعوم وتثبيت GrapheneOS بنفسك، ويقول إن ذلك على الأرجح أقل تكلفة أيضًا.",
+          "src": ["gos-faq-preinstalled"]
+        },
+        {
+          "type": "p",
+          "text": "إن اشتريت واحدًا رغم ذلك، فتأكد أولًا أنه لم يبلغ نهاية دعمه ولا يقترب منها: يجب أن يكون الطراز في قائمة الأجهزة الموصى بها. ثم أجرِ الفحوص الثلاثة أدناه بالترتيب، قبل أن تضع أي شيء على الهاتف.",
+          "src": ["gos-faq-preinstalled", "gos-faq-recommended"]
+        },
+        {
+          "type": "note",
+          "text": "لا تبيع GhostBee هواتف، وهي غير مرتبطة بمشروع GrapheneOS ولا بأي بائع."
+        }
+      ]
+    },
+    {
+      "id": "check-hash",
+      "h2": "افحص تجزئة مفتاح الإقلاع قبل أي شيء",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "أعد تشغيل الهاتف واقرأ المعرّف في التنبيه الأصفر عند التشغيل. قارنه بتجزئة مفتاح الإقلاع المُتحقَّق منه الرسمية لطرازك بالضبط. إن لم يتطابقا، فالهاتف لا يعمل بنظام GrapheneOS أصلي: لا تستخدمه.",
+          "src": ["gos-faq-preinstalled", "gos-web-hash"]
+        },
+        {
+          "type": "p",
+          "text": "يشرح <a href=\"/guide/verify-your-install\">دليل التحقق</a> المقارنة خطوة بخطوة. نضع رابطًا إلى القائمة الرسمية بدل نسخها."
+        }
+      ]
+    },
+    {
+      "id": "factory-reset",
+      "h2": "إعادة الضبط على إعدادات المصنع من وضع الاسترداد",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "بعد أن تتطابق التجزئة، تقول الأسئلة الشائعة لـ GrapheneOS بإعادة ضبط الهاتف على إعدادات المصنع من وضع الاسترداد، للتأكد من أن أحدًا لم يعبث به. هذا يمسح كل ما على الهاتف، فافعله قبل أن تضيف أي بيانات.",
+          "src": ["gos-faq-preinstalled"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "أطفئ الهاتف. اضغط مع الاستمرار على زر خفض الصوت وزر التشغيل معًا حتى تظهر شاشة وضع fastboot.",
+            "اضغط على زرَّي الصوت حتى يظهر <strong>Recovery Mode</strong>، ثم اضغط على زر التشغيل لاختياره.",
+            "في وضع الاسترداد، استخدم زرَّي الصوت للانتقال إلى خيار إعادة الضبط على إعدادات المصنع، واضغط على زر التشغيل لاختياره. أكّد إعادة الضبط.",
+            "عند اكتمال المسح، اختر خيار إعادة تشغيل الهاتف، ثم أكمل الإعداد الأول."
+          ],
+          "src": ["google-fastboot-reset"]
+        },
+        {
+          "type": "shot",
+          "shot": "recovery-factory-reset",
+          "caption": "قائمة وضع الاسترداد على هاتف Pixel يعمل بنظام GrapheneOS، مع خيار إعادة الضبط على إعدادات المصنع"
+        },
+        {
+          "type": "note",
+          "text": "تتبع هذه الخطوات تعليمات Google لهواتف Pixel. قد تختلف التسميات في قائمة الاسترداد في GrapheneOS قليلًا؛ اختر الخيار الذي يمسح البيانات أو يعيد ضبط الهاتف على إعدادات المصنع.",
+          "src": ["google-fastboot-reset"]
+        }
+      ]
+    },
+    {
+      "id": "auditor",
+      "h2": "إعداد Auditor",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "بعد إعادة الضبط، توصي الأسئلة الشائعة بإعداد Auditor، مع هاتف ثانٍ أو مع خدمة الإثبات عن بُعد. يصبح الإقران الأول المرجع لكل فحص لاحق.",
+          "src": ["gos-faq-preinstalled", "gos-web-attestation"]
+        },
+        {
+          "type": "p",
+          "text": "يتحقق Auditor من العتاد والبرنامج الثابت ونظام التشغيل. ولا يفحص التطبيقات، لذا لا تثبّت تطبيقاتك إلا بعد إعادة الضبط، ومن مصادر تثق بها.",
+          "src": ["gos-web-attestation"]
+        }
+      ]
+    },
+    {
+      "id": "back-to-stock",
+      "h2": "العودة إلى النظام الأصلي: إزالة مفتاح الإقلاع المخصّص",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "يضيف تثبيت GrapheneOS مفتاح الإقلاع المُتحقَّق منه الخاص به إلى الهاتف. ولا يكفي تثبيت النظام الأصلي فوقه للوصول إلى حالة المصنع النظيفة: عليك أيضًا مسح هذا المفتاح الإضافي.",
+          "src": ["gos-web-stock"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "انسخ احتياطيًا كل ما تريد الاحتفاظ به. العودة إلى النظام الأصلي تمسح الهاتف.",
+            "شغّل الهاتف في وضع fastboot وتأكد أن محمّل الإقلاع غير مقفل. فتح القفل يمسح الهاتف؛ راجع <a href=\"/guide/web-installer-explained\">دليل المثبّت على الويب</a>.",
+            "في مثبّت GrapheneOS الرسمي على الويب، استخدم الزر الذي يزيل المفتاح غير الأصلي. وفي سطر الأوامر، يذكر الدليل الرسمي أمر fastboot المطلوب.",
+            "ثبّت النظام الأصلي باستخدام <a href=\"https://flash.android.com/back-to-public\">أداة Android Flash Tool من Google</a>، ثم اقفل محمّل الإقلاع."
+          ],
+          "src": ["gos-web-stock", "gos-cli-stock", "google-flash-tool"]
+        },
+        {
+          "type": "warn",
+          "text": "نفّذ هذه الخطوات بهذا الترتيب. أزل المفتاح المخصّص ومحمّل الإقلاع غير مقفل، وقبل أن تثبّت النظام الأصلي وتقفله."
+        }
+      ]
+    },
+    {
+      "id": "before-you-sell",
+      "h2": "قبل البيع: إزالة شرائح eSIM ومسح الهاتف",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "توجد ملفات تعريف eSIM على شريحة خاصة بها داخل الهاتف، منفصلة عن ملفاتك. احذف بنفسك كل eSIM لم تعد تحتاجها، قبل المسح. يوضح <a href=\"/guide/manage-esims\">دليل إدارة eSIM</a> مكان ذلك."
+        },
+        {
+          "type": "p",
+          "text": "ابقَ متصلًا بالإنترنت أثناء الحذف. بعد حذف شريحة eSIM يرسل الهاتف إشعارًا إلى خادم المزوّد، ويحتاج إلى اتصال لذلك. إن لم يتمكن، فقد يظل الخادم يعدّ الملف الشخصي نشطًا، وقد لا يعمل رمز QR نفسه مرة أخرى حتى يصدر المزوّد ملفًا جديدًا.",
+          "src": ["gsma-sgp22"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "إن كانت لديك eSIM من GhostBee، فتواصل معنا من التطبيق قبل حذفها، حتى نتمكن من المساعدة إن احتجت البيانات على هاتف آخر.",
+            "ثم عُد إلى النظام الأصلي كما في الأعلى، أو أعد ضبط الهاتف على إعدادات المصنع إن كان المشتري يريد GrapheneOS."
+          ]
+        },
+        {
+          "type": "note",
+          "text": "لا يحتوي GrapheneOS على Factory Reset Protection، لذا لا يبقى الهاتف الذي تعيد ضبطه على GrapheneOS مرتبطًا بك. بعد العودة إلى النظام الأصلي، أزل حسابك على Google قبل تسليم الهاتف، إن كنت قد أضفت حسابًا.",
+          "src": ["gos-faq-frp", "google-frp"]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-faq-preinstalled",
+      "title": "الأسئلة الشائعة لـ GrapheneOS: هل يمكنني شراء جهاز عليه GrapheneOS مثبّت مسبقًا؟",
+      "url": "https://grapheneos.org/faq#preinstalled-devices"
+    },
+    {
+      "id": "gos-faq-recommended",
+      "title": "الأسئلة الشائعة لـ GrapheneOS: ما الأجهزة الموصى بها؟",
+      "url": "https://grapheneos.org/faq#recommended-devices"
+    },
+    {
+      "id": "gos-web-hash",
+      "title": "مثبّت GrapheneOS على الويب: تجزئة مفتاح الإقلاع المُتحقَّق منه",
+      "url": "https://grapheneos.org/install/web#verified-boot-key-hash"
+    },
+    {
+      "id": "google-fastboot-reset",
+      "title": "مساعدة هاتف Pixel: إعادة ضبط هاتف Pixel يدويًا باستخدام وضع Fastboot",
+      "url": "https://support.google.com/pixelphone/answer/16493042"
+    },
+    {
+      "id": "gos-web-attestation",
+      "title": "مثبّت GrapheneOS على الويب: الإثبات المعتمد على العتاد",
+      "url": "https://grapheneos.org/install/web#hardware-based-attestation"
+    },
+    {
+      "id": "gos-web-stock",
+      "title": "مثبّت GrapheneOS على الويب: استبدال GrapheneOS بالنظام الأصلي",
+      "url": "https://grapheneos.org/install/web#replacing-grapheneos-with-the-stock-os"
+    },
+    {
+      "id": "gos-cli-stock",
+      "title": "تثبيت GrapheneOS عبر سطر الأوامر: استبدال GrapheneOS بالنظام الأصلي",
+      "url": "https://grapheneos.org/install/cli#replacing-grapheneos-with-the-stock-os"
+    },
+    {
+      "id": "google-flash-tool",
+      "title": "أداة Google Android Flash Tool: العودة إلى الإصدارات العامة (الأصلية)",
+      "url": "https://flash.android.com/back-to-public"
+    },
+    {
+      "id": "gsma-sgp22",
+      "title": "GSMA SGP.22, RSP Technical Specification, version 2.6 (PDF)",
+      "url": "https://www.gsma.com/solutions-and-impact/technologies/esim/wp-content/uploads/2024/09/SGP.22-v2.6.pdf"
+    },
+    {
+      "id": "gos-faq-frp",
+      "title": "الأسئلة الشائعة لـ GrapheneOS: هل يوفّر GrapheneOS ميزة Factory Reset Protection؟",
+      "url": "https://grapheneos.org/faq#anti-theft"
+    },
+    {
+      "id": "google-frp",
+      "title": "مساعدة هاتف Pixel: منع الآخرين من استخدام جهازك دون إذن",
+      "url": "https://support.google.com/pixelphone/answer/6172890"
+    }
+  ]
+}

@@ -1,0 +1,318 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Google Play в песочнице: когда и как",
+  "summary": "Если приложению нужен Google Play, установите Play как обычное приложение в выбранный профиль и знайте, что он там может, а что нет.",
+  "lede": "В конце вы знаете, нужен ли вам Google Play вообще, куда его ставить, какие настройки проверить и чего он по-прежнему не делает в GrapheneOS.",
+  "keywords": "Google Play, сервисы Play, Play Маркет, GMS, Play в песочнице, банковские приложения, Play Integrity, аттестация, push-уведомления, FCM, местоположение, профиль",
+  "sections": [
+    {
+      "id": "you-may-not-need-it",
+      "h2": "Возможно, он вам не нужен",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS поставляется без приложений и сервисов Google и никогда не будет их включать. Многие приложения отлично работают без Google Play, другие теряют лишь несколько функций.",
+          "src": [
+            "gos-faq-google"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Google Play не нужен ни для самой GrapheneOS, ни для eSIM, ни для GhostBee. Устанавливайте его, только если нужное вам приложение без него не работает.",
+          "src": [
+            "gos-usage-esim"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "what-sandboxed-means",
+      "h2": "Что здесь значит «в песочнице»",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "На большинстве телефонов Android сервисы Google Play — часть системы с широким привилегированным доступом. В GrapheneOS вы устанавливаете официальные приложения Google Play как обычные приложения. Слой совместимости учит их работать внутри обычной песочницы приложений, без особого доступа.",
+          "src": [
+            "gos-features-play"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Play не может читать данные других приложений. Как и любому приложению, ему нужно ваше согласие на каждое стандартное разрешение.",
+            "GrapheneOS не использует Play как основу для своих сервисов, даже если Play установлен.",
+            "Приложения в том же профиле могут выбрать Play. Приложения в других профилях — нет."
+          ],
+          "src": [
+            "gos-features-play",
+            "gos-usage-limitations"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Песочница не означает тишину. Сервисы Google Play и приложения, которые их используют, по-прежнему общаются с серверами Google, как и на других телефонах. Песочница ограничивает то, до чего Play может добраться на вашем телефоне, а не то, что вы через него отправляете в Google."
+        }
+      ]
+    },
+    {
+      "id": "which-profile",
+      "h2": "Куда устанавливать: профиль владельца или отдельный",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Play доступен только в том профиле, куда вы его установили. Отсюда два обычных варианта.",
+          "src": [
+            "gos-features-play"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Только профиль владельца.</strong> Самый простой вариант. Play там в песочнице, как любое другое приложение, но любое приложение этого профиля может выбрать его.",
+            "<strong>Отдельный профиль для приложений с Play.</strong> Вы держите большинство приложений вдали от Play, а те, которым он нужен, ставите в их собственный профиль. Переключаться приходится чаще, зато контроля больше."
+          ],
+          "src": [
+            "gos-usage-installation"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Руководство GrapheneOS советует как можно больше пользоваться без Play и считать приложения, которым он нужен, исключением. Как работают профили, описано в статье <a href=\"/guide/profiles-and-private-space\">Профили пользователей и Private Space</a>.",
+          "src": [
+            "gos-usage-installation"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "eSIM можно добавить только в профиле владельца. Это не зависит от Google Play: настройка eSIM работает без него."
+        }
+      ]
+    },
+    {
+      "id": "install",
+      "h2": "Установка из App Store GrapheneOS",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Переключитесь в профиль, где должен жить Play.",
+            "Откройте приложение <strong>App Store</strong>, которое входит в GrapheneOS.",
+            "Выберите <strong>Google Play services</strong> и установите. Вместе с ним установится и Google Play Маркет, потому что они зависят друг от друга.",
+            "Вход в аккаунт Google не обязателен. Он нужен, чтобы ставить приложения из Play Маркета или делать покупки в приложениях."
+          ],
+          "src": [
+            "gos-usage-installation",
+            "gos-features-repo"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-store-play",
+          "caption": "App Store GrapheneOS с Google Play services, готовым к установке"
+        },
+        {
+          "type": "p",
+          "text": "App Store также обновляет сервисы Google Play и Play Маркет. Приложения, установленные из Play Маркета, обновляет Play Маркет, с вашего согласия как источника приложений.",
+          "src": [
+            "gos-usage-installation",
+            "gos-features-play"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "h2": "Настройки, которые важны",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS добавляет меню слоя совместимости в <strong>Настройки › Приложения › Sandboxed Google Play</strong>.",
+          "src": [
+            "gos-usage-configuration"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Перенаправление местоположения.</strong> По умолчанию приложения, которые спрашивают местоположение у Play, получают его от службы местоположения GrapheneOS. Для этого не нужно давать Play никаких разрешений на местоположение.",
+            "<strong>Исключение из оптимизации батареи.</strong> Дайте его сервисам Google Play, если приложениям нужны push-уведомления в фоне. Приложению Play Маркет оно не нужно.",
+            "<strong>Другие разрешения.</strong> Давайте Play только то, что нужно функции, которой вы пользуетесь. Например, передача геоданных в Google Картах работает внутри сервисов Play и требует для них местоположение «Разрешить в любом режиме» и «Физическая активность»."
+          ],
+          "src": [
+            "gos-usage-configuration",
+            "gos-usage-installation",
+            "gos-usage-location-sharing"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "sandboxed-play-settings",
+          "caption": "Меню Sandboxed Google Play с включённым перенаправлением местоположения"
+        },
+        {
+          "type": "tip",
+          "text": "Можно выключить перенаправление и использовать сетевую службу местоположения Google. По словам руководства, это редко нужно, потому что в GrapheneOS есть своя необязательная функция сетевого местоположения."
+        }
+      ]
+    },
+    {
+      "id": "banking-and-attestation",
+      "h2": "Банковские и платёжные приложения и аттестация",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Многие банковские приложения зависят от сервисов Play, поэтому часто достаточно установить Play в тот же профиль. Некоторые к тому же проводят проверки, которые GrapheneOS сам пройти не может.",
+          "src": [
+            "gos-usage-banking"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Самая распространённая — Play Integrity API от Google. Она принимает операционные системы, сертифицированные Google, а GrapheneOS к ним не относится. GrapheneOS не пытается подделывать эти проверки.",
+          "src": [
+            "gos-usage-banking",
+            "gos-attestation"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "У разработчиков приложений есть другой путь. Аппаратная аттестация Android позволяет приложению принимать GrapheneOS по его официальным ключам подписи. GrapheneOS публикует руководство для разработчиков, которые хотят это сделать.",
+          "src": [
+            "gos-attestation"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Если банковское приложение отказывается работать, попросите банк поддержать GrapheneOS через аппаратную аттестацию и дайте ссылку на руководство GrapheneOS.",
+            "Если вы выключили <strong>Native code debugging</strong> в <strong>Настройки › Безопасность и конфиденциальность › Exploit protection</strong>, попробуйте включить снова. Некоторые банковские приложения без этого не работают."
+          ],
+          "src": [
+            "gos-usage-banking",
+            "gos-attestation"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Списки работающих банковских приложений ведут добровольцы. GrapheneOS говорит, что не может за них ручаться, поэтому считайте их подсказками и проверяйте приложение сами."
+        }
+      ]
+    },
+    {
+      "id": "notifications",
+      "h2": "Уведомления с Play и без него",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Уведомления в GrapheneOS работают. Меняется то, как приложение получает их, когда оно не открыто.",
+          "src": [
+            "gos-faq-notifications"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Некоторые приложения держат собственное соединение со своим сервером; это видно как тихое постоянное уведомление. Они работают без Play.",
+            "Некоторые приложения время от времени проверяют новости через стандартный планировщик Android. Они тоже работают без Play, с некоторой задержкой.",
+            "Многие приложения получают фоновые сообщения только через push-сервис Google, Firebase Cloud Messaging (FCM). Для этого им нужен Play в том же профиле."
+          ],
+          "src": [
+            "gos-faq-notifications"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Если приложение показывает уведомления, только пока открыто, скорее всего, оно зависит от FCM. Обычно помогает Play в его профиле с исключением для батареи.",
+          "src": [
+            "gos-faq-notifications",
+            "gos-usage-installation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "h2": "Чего он по-прежнему не умеет",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Некоторым функциям Play нужен привилегированный доступ к системе, поэтому слой совместимости не может их предоставить. Другие добавляются по отдельности. Android Auto, например, работает только через собственные дополнительные переключатели.",
+          "src": [
+            "gos-usage-limitations"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Всё, что рассчитывает на Play как на основу системы, не работает, потому что GrapheneOS никогда так его не использует. Там, где Android даёт выбрать поставщика, например синтеза речи, Play может быть одним из вариантов.",
+          "src": [
+            "gos-usage-limitations"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Песочница не меняет и ваш аккаунт. Если вы входите в Google, Google видит активность этого аккаунта, как на любом другом телефоне."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-features-play",
+      "title": "Функции GrapheneOS: Sandboxed Google Play",
+      "url": "https://grapheneos.org/features#sandboxed-google-play"
+    },
+    {
+      "id": "gos-usage-installation",
+      "title": "Руководство по GrapheneOS: Sandboxed Google Play, установка",
+      "url": "https://grapheneos.org/usage#sandboxed-google-play-installation"
+    },
+    {
+      "id": "gos-usage-configuration",
+      "title": "Руководство по GrapheneOS: Sandboxed Google Play, настройка",
+      "url": "https://grapheneos.org/usage#sandboxed-google-play-configuration"
+    },
+    {
+      "id": "gos-usage-location-sharing",
+      "title": "Руководство по GrapheneOS: Sandboxed Google Play, передача геоданных",
+      "url": "https://grapheneos.org/usage#sandboxed-google-play-location-sharing"
+    },
+    {
+      "id": "gos-usage-limitations",
+      "title": "Руководство по GrapheneOS: Sandboxed Google Play, ограничения",
+      "url": "https://grapheneos.org/usage#sandboxed-google-play-limitations"
+    },
+    {
+      "id": "gos-usage-banking",
+      "title": "Руководство по GrapheneOS: банковские приложения",
+      "url": "https://grapheneos.org/usage#banking-apps"
+    },
+    {
+      "id": "gos-attestation",
+      "title": "GrapheneOS: Attestation compatibility guide",
+      "url": "https://grapheneos.org/articles/attestation-compatibility-guide"
+    },
+    {
+      "id": "gos-faq-notifications",
+      "title": "FAQ GrapheneOS: правильно ли работают уведомления в GrapheneOS?",
+      "url": "https://grapheneos.org/faq#notifications"
+    },
+    {
+      "id": "gos-faq-google",
+      "title": "FAQ GrapheneOS: будет ли GrapheneOS поддерживать сервисы Google?",
+      "url": "https://grapheneos.org/faq#google-services"
+    },
+    {
+      "id": "gos-features-repo",
+      "title": "Функции GrapheneOS: репозиторий приложений GrapheneOS",
+      "url": "https://grapheneos.org/features#grapheneos-app-repository"
+    },
+    {
+      "id": "gos-usage-esim",
+      "title": "Руководство по GrapheneOS: поддержка eSIM",
+      "url": "https://grapheneos.org/usage#esim-support"
+    }
+  ]
+}

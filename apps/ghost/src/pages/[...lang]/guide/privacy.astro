@@ -1,0 +1,22 @@
+---
+import GuideLayout from '../../../components/GuideLayout.astro';
+import { type GhostLocale, localeParams, tr as makeTr } from '../../../lib/i18n';
+
+export const getStaticPaths = () => localeParams();
+const { locale } = Astro.props as { locale: GhostLocale };
+const tr = makeTr(locale);
+const { list } = tr;
+const K = 'guide.privacy';
+const faq = list<{ q: string; a: string }>(`${K}.faq`);
+---
+
+<GuideLayout locale={locale} step="privacy">
+  <div class="faq">
+    {faq.map((q, i) => (
+      <details open={i === 0}>
+        <summary>{q.q}</summary>
+        <div class="faq__a"><p set:html={q.a} /></div>
+      </details>
+    ))}
+  </div>
+</GuideLayout>

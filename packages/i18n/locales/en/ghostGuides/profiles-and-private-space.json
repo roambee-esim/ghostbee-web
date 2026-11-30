@@ -1,0 +1,237 @@
+{
+  "meta": {
+    "status": "published",
+    "level": "intermediate",
+    "factsChecked": "2026-11-29",
+    "related": [
+      "setup",
+      "esim",
+      "sandboxed-google-play",
+      "vpn-and-private-dns",
+      "sign-in-and-sessions"
+    ]
+  },
+  "title": "User profiles and Private Space",
+  "summary": "Separate parts of your life on one phone: when to use a second profile, a Private Space, or neither.",
+  "lede": "By the end, you know what a profile keeps apart, when a second profile or a Private Space is worth it, and how to put one back at rest.",
+  "keywords": "user profile, secondary user, multiple users, Owner, Private Space, end session, log out, notification forwarding, separate identity, Google Play profile, work profile, encryption keys",
+  "sections": [
+    {
+      "id": "what-a-profile-separates",
+      "h2": "What a profile keeps apart",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A user profile is a separate space on the phone. It has its own apps, its own app data, and its own contacts, photos and files. Apps can't see the apps in another profile, and they can only talk to apps in their own profile, when both agree.",
+          "src": ["gos-features-profiles"]
+        },
+        {
+          "type": "p",
+          "text": "Each profile also has its own encryption keys, tied to its own lock method. A profile you haven't unlocked stays encrypted, even while another one is in use.",
+          "src": ["gos-features-profiles", "gos-faq-encryption"]
+        },
+        {
+          "type": "p",
+          "text": "GrapheneOS allows up to 31 secondary profiles plus a guest, instead of the usual 3 plus a guest. You manage them in <strong>Settings › System › Users</strong>.",
+          "src": ["gos-features-more-profiles"]
+        },
+        {
+          "type": "shot",
+          "shot": "users",
+          "caption": "Settings › System › Users, with the list of profiles and Add user"
+        }
+      ]
+    },
+    {
+      "id": "owner-profile",
+      "h2": "The Owner profile is special",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The first profile on the phone is the Owner. It also holds data the whole system needs. That is why you unlock the Owner first after every restart, before any other profile can be used.",
+          "src": ["gos-faq-encryption"]
+        },
+        {
+          "type": "p",
+          "text": "The Owner can't read the data inside other profiles. It can delete a profile without unlocking it.",
+          "src": ["gos-faq-encryption"]
+        }
+      ]
+    },
+    {
+      "id": "second-profile",
+      "h2": "A second profile for Google Play or noisy apps",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The GrapheneOS FAQ suggests using profiles as separate identities. Apps in one profile have no direct way to link themselves to apps in another. A profile made for one purpose can be deleted when you are done with it.",
+          "src": ["gos-faq-identifiers"]
+        },
+        {
+          "type": "p",
+          "text": "A common setup: keep the Owner for the apps you trust most, and put apps that need Google Play, or that you trust less, in a second profile. Sandboxed Google Play is installed per profile, so it exists only where you add it.",
+          "src": ["gos-faq-google", "gos-faq-identifiers"]
+        },
+        {
+          "type": "tip",
+          "text": "From the Owner, you can install an app that is already in the Owner into another profile without downloading it again. You can also stop a secondary profile from installing apps on its own.",
+          "src": ["gos-features-install-available", "gos-features-disable-install"]
+        }
+      ]
+    },
+    {
+      "id": "private-space",
+      "h2": "Private Space, and what hiding it doesn't do",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Private Space is an Android 15 feature, and GrapheneOS supports it. It is a separate profile that sits inside your main one. Its apps appear in their own section of the app drawer, and it has its own lock or uses your main one.",
+          "src": ["android-private-space", "gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "When you lock it, Android stops the profile: its apps can't run, and they can't show notifications. Its files and accounts stay apart from your main space.",
+          "src": ["android-private-space"]
+        },
+        {
+          "type": "warn",
+          "text": "Android can also hide a Private Space. GrapheneOS adds a warning in Settings that this hiding is only superficial, with known ways to detect it. Don't count on it to keep anything from a person who looks through your phone.",
+          "src": ["gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "Use Private Space for convenience, such as apps you want out of sight and silent until you open them. For stronger separation, use a full secondary profile."
+        },
+        {
+          "type": "shot",
+          "shot": "private-space-setup",
+          "caption": "Setting up a Private Space, with the choice of lock"
+        }
+      ]
+    },
+    {
+      "id": "end-session",
+      "h2": "Ending a session, and why it matters",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Switching away from a profile leaves it running. <strong>End session</strong> logs it out: its apps stop, and its encryption keys are removed from memory. The profile's data is back at rest, as if the phone had just restarted.",
+          "src": ["gos-features-end-session", "gos-faq-encryption"]
+        },
+        {
+          "type": "p",
+          "text": "You find <strong>End session</strong> in the menu you get by holding the power button, and in the user switcher. It works for secondary profiles. The Owner can only be put back at rest by restarting the phone.",
+          "src": ["gos-faq-encryption", "gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "So one idea is to do your daily things in a secondary profile, and end its session when you put the phone away. The Owner stays unlocked, but your daily data doesn't.",
+          "src": ["gos-faq-encryption"]
+        },
+        {
+          "type": "shot",
+          "shot": "end-session-menu",
+          "caption": "The power button menu with End session"
+        }
+      ]
+    },
+    {
+      "id": "notification-forwarding",
+      "h2": "Notifications from other profiles",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A profile that runs in the background can forward its notifications to the profile you are using. It is off by default. You turn it on inside each profile whose notifications you want to see.",
+          "src": ["gos-features-notification-forwarding"]
+        },
+        {
+          "type": "p",
+          "text": "A profile whose session you ended sends nothing, because its apps aren't running.",
+          "src": ["gos-features-end-session"]
+        }
+      ]
+    },
+    {
+      "id": "esim-and-ghostbee",
+      "h2": "eSIMs and GhostBee across profiles",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS turns off the eSIM management apps in secondary profiles. Add and manage eSIMs in the Owner profile.",
+          "src": ["gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "If you use the GhostBee app in another profile, switch to the Owner to add the eSIM. Open GhostBee in the Owner too, or type the activation code there in <strong>Settings › Network & internet › SIMs</strong>. The steps are in <a href=\"/guide/esim\">the eSIM step</a>."
+        },
+        {
+          "type": "p",
+          "text": "Each profile has its own VPN settings. A VPN you set up in one profile doesn't cover the others.",
+          "src": ["gos-features-vpn-leaks"]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-features-profiles",
+      "title": "GrapheneOS features: Improved user profiles",
+      "url": "https://grapheneos.org/features#improved-user-profiles"
+    },
+    {
+      "id": "gos-features-more-profiles",
+      "title": "GrapheneOS features: More user profiles",
+      "url": "https://grapheneos.org/features#more-user-profiles"
+    },
+    {
+      "id": "gos-features-end-session",
+      "title": "GrapheneOS features: End session",
+      "url": "https://grapheneos.org/features#end-session"
+    },
+    {
+      "id": "gos-features-notification-forwarding",
+      "title": "GrapheneOS features: Notification forwarding",
+      "url": "https://grapheneos.org/features#notification-forwarding"
+    },
+    {
+      "id": "gos-features-install-available",
+      "title": "GrapheneOS features: Improved install available apps",
+      "url": "https://grapheneos.org/features#install-available-apps"
+    },
+    {
+      "id": "gos-features-disable-install",
+      "title": "GrapheneOS features: Disabling app installation",
+      "url": "https://grapheneos.org/features#disabling-app-installation"
+    },
+    {
+      "id": "gos-features-vpn-leaks",
+      "title": "GrapheneOS features: Improved VPN leak blocking",
+      "url": "https://grapheneos.org/features#improved-vpn-leak-blocking"
+    },
+    {
+      "id": "gos-faq-encryption",
+      "title": "GrapheneOS FAQ: How is disk encryption implemented?",
+      "url": "https://grapheneos.org/faq#encryption"
+    },
+    {
+      "id": "gos-faq-identifiers",
+      "title": "GrapheneOS FAQ: What about non-hardware identifiers?",
+      "url": "https://grapheneos.org/faq#non-hardware-identifiers"
+    },
+    {
+      "id": "gos-faq-google",
+      "title": "GrapheneOS FAQ: Will GrapheneOS include support for Google services?",
+      "url": "https://grapheneos.org/faq#google-services"
+    },
+    {
+      "id": "android-private-space",
+      "title": "Android Developers: Android 15 features, Private space",
+      "url": "https://developer.android.com/about/versions/15/features#private-space"
+    },
+    {
+      "id": "gos-releases",
+      "title": "GrapheneOS releases and changelogs",
+      "url": "https://grapheneos.org/releases"
+    }
+  ]
+}

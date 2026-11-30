@@ -1,0 +1,229 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Perfiles de usuario y espacio privado",
+  "summary": "Separa partes de tu vida en un solo teléfono: cuándo usar un segundo perfil, un espacio privado o ninguno.",
+  "lede": "Al final, sabes qué separa un perfil, cuándo vale la pena un segundo perfil o un espacio privado, y cómo devolver uno al reposo.",
+  "keywords": "perfil de usuario, usuario secundario, varios usuarios, Propietario, Owner, espacio privado, Private Space, cerrar sesión, terminar sesión, reenvío de notificaciones, identidad separada, perfil de Google Play, perfil de trabajo, claves de cifrado",
+  "sections": [
+    {
+      "id": "what-a-profile-separates",
+      "h2": "Qué separa un perfil",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Un perfil de usuario es un espacio aparte en el teléfono. Tiene sus propias apps, sus propios datos de apps y sus propios contactos, fotos y archivos. Las apps no ven las apps de otro perfil, y solo pueden comunicarse con apps de su propio perfil, si ambas están de acuerdo.",
+          "src": ["gos-features-profiles"]
+        },
+        {
+          "type": "p",
+          "text": "Cada perfil tiene además sus propias claves de cifrado, ligadas a su propio método de bloqueo. Un perfil que no has desbloqueado sigue cifrado, aunque otro esté en uso.",
+          "src": ["gos-features-profiles", "gos-faq-encryption"]
+        },
+        {
+          "type": "p",
+          "text": "GrapheneOS permite hasta 31 perfiles secundarios más un invitado, en lugar de los 3 más un invitado habituales. Los gestionas en <strong>Ajustes › Sistema › Usuarios</strong>.",
+          "src": ["gos-features-more-profiles"]
+        },
+        {
+          "type": "shot",
+          "shot": "users",
+          "caption": "Ajustes › Sistema › Usuarios, con la lista de perfiles y Añadir usuario"
+        }
+      ]
+    },
+    {
+      "id": "owner-profile",
+      "h2": "El perfil Propietario es especial",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "El primer perfil del teléfono es el Propietario (Owner). También guarda datos que necesita todo el sistema. Por eso, después de cada reinicio desbloqueas primero el Propietario, antes de poder usar cualquier otro perfil.",
+          "src": ["gos-faq-encryption"]
+        },
+        {
+          "type": "p",
+          "text": "El Propietario no puede leer los datos de otros perfiles. Puede borrar un perfil sin desbloquearlo.",
+          "src": ["gos-faq-encryption"]
+        }
+      ]
+    },
+    {
+      "id": "second-profile",
+      "h2": "Un segundo perfil para Google Play o apps ruidosas",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "La FAQ de GrapheneOS sugiere usar los perfiles como identidades separadas. Las apps de un perfil no tienen una forma directa de vincularse con las de otro. Un perfil creado para un fin concreto se puede borrar cuando ya no lo necesites.",
+          "src": ["gos-faq-identifiers"]
+        },
+        {
+          "type": "p",
+          "text": "Una configuración habitual: deja el Propietario para las apps en las que más confías, y pon las apps que necesitan Google Play, o en las que confías menos, en un segundo perfil. Sandboxed Google Play se instala por perfil, así que solo existe donde lo añades.",
+          "src": ["gos-faq-google", "gos-faq-identifiers"]
+        },
+        {
+          "type": "tip",
+          "text": "Desde el Propietario puedes instalar en otro perfil una app que ya está en el Propietario, sin volver a descargarla. También puedes impedir que un perfil secundario instale apps por su cuenta.",
+          "src": ["gos-features-install-available", "gos-features-disable-install"]
+        }
+      ]
+    },
+    {
+      "id": "private-space",
+      "h2": "El espacio privado, y lo que ocultarlo no hace",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "El espacio privado (Private Space) es una función de Android 15, y GrapheneOS la admite. Es un perfil aparte que vive dentro de tu perfil principal. Sus apps aparecen en su propia sección del cajón de apps, y tiene su propio bloqueo o usa el tuyo.",
+          "src": ["android-private-space", "gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "Cuando lo bloqueas, Android detiene el perfil: sus apps no pueden ejecutarse ni mostrar notificaciones. Sus archivos y cuentas quedan separados de tu espacio principal.",
+          "src": ["android-private-space"]
+        },
+        {
+          "type": "warn",
+          "text": "Android también puede ocultar un espacio privado. GrapheneOS añade en Ajustes un aviso de que esa ocultación es solo superficial y de que hay formas conocidas de detectarlo. No cuentes con él para esconder nada a alguien que revise tu teléfono.",
+          "src": ["gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "Usa el espacio privado por comodidad, por ejemplo para apps que quieres fuera de la vista y en silencio hasta que las abras. Para una separación más fuerte, usa un perfil secundario completo."
+        },
+        {
+          "type": "shot",
+          "shot": "private-space-setup",
+          "caption": "Configurar un espacio privado, con la elección de bloqueo"
+        }
+      ]
+    },
+    {
+      "id": "end-session",
+      "h2": "Cerrar una sesión, y por qué importa",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cambiar a otro perfil deja el anterior en marcha. <strong>End session</strong> cierra su sesión: sus apps se detienen y sus claves de cifrado se borran de la memoria. Los datos del perfil vuelven a estar en reposo, como si el teléfono acabara de reiniciarse.",
+          "src": ["gos-features-end-session", "gos-faq-encryption"]
+        },
+        {
+          "type": "p",
+          "text": "Encuentras <strong>End session</strong> en el menú que aparece al mantener pulsado el botón de encendido, y en el selector de usuarios. Funciona para perfiles secundarios. El Propietario solo vuelve al reposo reiniciando el teléfono.",
+          "src": ["gos-faq-encryption", "gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "Así que una idea es hacer tus cosas diarias en un perfil secundario y cerrar su sesión cuando guardas el teléfono. El Propietario sigue desbloqueado, pero tus datos del día a día no.",
+          "src": ["gos-faq-encryption"]
+        },
+        {
+          "type": "shot",
+          "shot": "end-session-menu",
+          "caption": "El menú del botón de encendido con End session"
+        }
+      ]
+    },
+    {
+      "id": "notification-forwarding",
+      "h2": "Notificaciones de otros perfiles",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Un perfil que funciona en segundo plano puede reenviar sus notificaciones al perfil que estás usando. Está desactivado por defecto. Lo activas dentro de cada perfil cuyas notificaciones quieres ver.",
+          "src": ["gos-features-notification-forwarding"]
+        },
+        {
+          "type": "p",
+          "text": "Un perfil cuya sesión cerraste no envía nada, porque sus apps no están en marcha.",
+          "src": ["gos-features-end-session"]
+        }
+      ]
+    },
+    {
+      "id": "esim-and-ghostbee",
+      "h2": "Las eSIM y GhostBee en varios perfiles",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS desactiva las apps de gestión de eSIM en los perfiles secundarios. Añade y gestiona las eSIM en el perfil Propietario.",
+          "src": ["gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "Si usas la app de GhostBee en otro perfil, cambia al Propietario para añadir la eSIM. Abre GhostBee también en el Propietario, o escribe allí el código de activación en <strong>Ajustes › Redes e Internet › SIM</strong>. Los pasos están en <a href=\"/guide/esim\">el paso de la eSIM</a>."
+        },
+        {
+          "type": "p",
+          "text": "Cada perfil tiene sus propios ajustes de VPN. Una VPN que configuras en un perfil no cubre los demás.",
+          "src": ["gos-features-vpn-leaks"]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-features-profiles",
+      "title": "Funciones de GrapheneOS: perfiles de usuario mejorados",
+      "url": "https://grapheneos.org/features#improved-user-profiles"
+    },
+    {
+      "id": "gos-features-more-profiles",
+      "title": "Funciones de GrapheneOS: más perfiles de usuario",
+      "url": "https://grapheneos.org/features#more-user-profiles"
+    },
+    {
+      "id": "gos-features-end-session",
+      "title": "Funciones de GrapheneOS: cerrar sesión",
+      "url": "https://grapheneos.org/features#end-session"
+    },
+    {
+      "id": "gos-features-notification-forwarding",
+      "title": "Funciones de GrapheneOS: reenvío de notificaciones",
+      "url": "https://grapheneos.org/features#notification-forwarding"
+    },
+    {
+      "id": "gos-features-install-available",
+      "title": "Funciones de GrapheneOS: instalación mejorada de apps disponibles",
+      "url": "https://grapheneos.org/features#install-available-apps"
+    },
+    {
+      "id": "gos-features-disable-install",
+      "title": "Funciones de GrapheneOS: desactivar la instalación de apps",
+      "url": "https://grapheneos.org/features#disabling-app-installation"
+    },
+    {
+      "id": "gos-features-vpn-leaks",
+      "title": "Funciones de GrapheneOS: mejor bloqueo de fugas de VPN",
+      "url": "https://grapheneos.org/features#improved-vpn-leak-blocking"
+    },
+    {
+      "id": "gos-faq-encryption",
+      "title": "GrapheneOS FAQ: ¿cómo está implementado el cifrado del disco?",
+      "url": "https://grapheneos.org/faq#encryption"
+    },
+    {
+      "id": "gos-faq-identifiers",
+      "title": "GrapheneOS FAQ: ¿y los identificadores que no son de hardware?",
+      "url": "https://grapheneos.org/faq#non-hardware-identifiers"
+    },
+    {
+      "id": "gos-faq-google",
+      "title": "GrapheneOS FAQ: ¿GrapheneOS admitirá los servicios de Google?",
+      "url": "https://grapheneos.org/faq#google-services"
+    },
+    {
+      "id": "android-private-space",
+      "title": "Android Developers: funciones de Android 15, espacio privado",
+      "url": "https://developer.android.com/about/versions/15/features#private-space"
+    },
+    {
+      "id": "gos-releases",
+      "title": "Versiones y changelogs de GrapheneOS",
+      "url": "https://grapheneos.org/releases"
+    }
+  ]
+}

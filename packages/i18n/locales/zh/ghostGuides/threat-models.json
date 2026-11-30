@@ -1,0 +1,228 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "威胁模型：日常隐私、高风险，以及 GhostBee 帮不上忙的地方",
+  "summary": "弄清楚你在防范谁，GhostBee 改变了什么，又有哪些是它改变不了的。",
+  "lede": "读完后，你会回答几个简单的问题，并知道 GhostBee 能为你覆盖什么、不能覆盖什么。",
+  "keywords": "威胁模型, 威胁建模, 安全计划, 隐私, 风险, 对手, 高风险, 记者, 活动人士, 数据经纪商, 跟踪, IMEI, 元数据, Access Now, Digital Security Helpline",
+  "sections": [
+    {
+      "id": "questions",
+      "h2": "先回答几个问题",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "威胁模型就是对几个问题简短而诚实的回答。EFF 和 Privacy Guides 的安全指南都使用了这些问题的不同版本。",
+          "src": [
+            "eff-plan",
+            "pg-threat"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "我想保护什么？例如你的消息、联系人、位置或身份。",
+            "我想防范谁？广告商、前伴侣、雇主、犯罪分子和国家，差别非常大。",
+            "他们尝试的可能性有多大？",
+            "如果他们得逞，后果有多严重？",
+            "我愿意接受多少麻烦和不便？"
+          ],
+          "src": [
+            "eff-plan",
+            "pg-threat"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "没有完美的保护，每项措施都有代价。这些答案告诉你，哪里值得投入精力，哪里不值得。",
+          "src": [
+            "pg-threat"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "threat-matrix",
+          "kind": "diagram",
+          "caption": "可能性与影响：日常风险在一角，针对性风险在另一角"
+        }
+      ]
+    },
+    {
+      "id": "everyday",
+      "h2": "日常隐私",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "对大多数人来说，主要问题是数据收集，而不是被针对。广告网络、数据经纪商以及大量的账户都在建立用户画像，常常是根据电子邮箱或电话号码。"
+        },
+        {
+          "type": "p",
+          "text": "这时，小步骤就有帮助：少用绑定真实号码的账户，给应用更少的权限，选择不问你是谁的套餐。GhostBee 适合这个层次。"
+        }
+      ]
+    },
+    {
+      "id": "higher-risk",
+      "h2": "更高风险：有人针对你",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "如果某个具体的人或组织在找你麻烦，情况就不同了。例如记者、活动人士、正在离开虐待关系的人，以及卷入法律纠纷的人。"
+        },
+        {
+          "type": "p",
+          "text": "手机和 eSIM 只是工具，不是计划。请向处理过类似情况的人求助，并把你身边的人考虑进来：你的安全也取决于他们。",
+          "src": [
+            "eff-plan"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "what-changes",
+      "h2": "GhostBee 改变了什么",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "账户和订单上没有电子邮箱、电话号码或姓名。你用用户名和恢复短语登录。",
+            "用加密货币付款，所以没有存储任何银行卡信息。",
+            "我们不存储你的 IP 地址、设备或所在国家。",
+            "本网站没有 Cookie，也没有分析工具。应用没有分析工具，也没有崩溃报告。"
+          ],
+          "src": [
+            "ghostbee-home",
+            "ghostbee-download"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "我们确实保存一些内容：你的用户名、为英国会计要求保存 6 年的订单、加密货币交易 ID，以及 eSIM 的 ICCID。",
+          "src": [
+            "ghostbee-home"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "what-doesnt",
+      "h2": "GhostBee 改变不了什么",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>移动网络</strong>能看到手机的 IMEI 和它使用的基站，因此大致知道你在哪里。移动网络就是这样工作的，用任何 SIM 都一样。",
+            "<strong>我们的 eSIM 供应商</strong>能看到 eSIM 用了多少流量，以及它接入了哪些网络。",
+            "<strong>出口网络</strong>能看到你连接了哪些网站，除非你使用 VPN。",
+            "<strong>公开区块链</strong>会向任何查询的人显示你的付款。",
+            "<strong>你自己的习惯</strong>：你登录了什么，发布了什么。"
+          ],
+          "src": [
+            "ghostbee-home",
+            "gos-cellular"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "只有飞行模式能阻止移动网络通过无线电跟踪手机。<a href=\"/guide/what-the-network-sees\">移动网络能看到什么</a>解释了原因。",
+          "src": [
+            "gos-cellular"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "undo-it",
+      "h2": "会抵消保护的做法",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "大多数隐私是通过你本想分开的事物之间的关联而失去的。一些常见情况："
+        },
+        {
+          "type": "list",
+          "items": [
+            "使用一个你在别处以真名也用过的用户名。<a href=\"/guide/choose-a-handle\">选择用户名</a>里有建议。",
+            "从你实名的交易所账户付款。交易所知道是谁发送了币，区块链则显示币去了哪里。",
+            "通过 eSIM 登录你平常用的账户。无论用什么连接，这些服务都知道你是谁。",
+            "在插有你实名 SIM 的同一部手机上使用 eSIM。两者共用一个 IMEI，所以能同时看到两个网络记录的人可以把它们联系起来。"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "这些都没有错。它们只是意味着，对于这项活动，GhostBee 的作用很小。<a href=\"/guide/on-chain-privacy\">加密货币付款有多私密？</a>更深入地讲解了付款。"
+        }
+      ]
+    },
+    {
+      "id": "life-or-liberty",
+      "h2": "如果你的生命或自由受到威胁",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "不要依靠 GhostBee 或任何单一产品来保证你的安全。请先联系专业机构。"
+        },
+        {
+          "type": "p",
+          "text": "一个例子是 Access Now 的 Digital Security Helpline（数字安全求助热线）。它为公民社会团体、活动人士、媒体机构、记者和人权捍卫者提供免费帮助，全天候服务，并支持多种语言。它会先确认你的情况是否属于其服务范围。",
+          "src": [
+            "accessnow"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "further-reading",
+      "h2": "延伸阅读",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<a href=\"https://ssd.eff.org/module/your-security-plan\">EFF Surveillance Self-Defense: Your Security Plan</a>",
+            "<a href=\"https://www.privacyguides.org/en/basics/threat-modeling/\">Privacy Guides: Threat Modeling</a>",
+            "<a href=\"https://grapheneos.org/faq#cellular-tracking\">GrapheneOS 常见问题：蜂窝网络跟踪</a>"
+          ],
+          "src": [
+            "eff-plan",
+            "pg-threat",
+            "gos-cellular"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "eff-plan",
+      "title": "EFF Surveillance Self-Defense: Your Security Plan",
+      "url": "https://ssd.eff.org/module/your-security-plan"
+    },
+    {
+      "id": "pg-threat",
+      "title": "Privacy Guides: Threat Modeling",
+      "url": "https://www.privacyguides.org/en/basics/threat-modeling/"
+    },
+    {
+      "id": "gos-cellular",
+      "title": "GrapheneOS 常见问题：蜂窝网络跟踪、窃听和静默短信",
+      "url": "https://grapheneos.org/faq#cellular-tracking"
+    },
+    {
+      "id": "accessnow",
+      "title": "Access Now：Digital Security Helpline",
+      "url": "https://www.accessnow.org/help/"
+    },
+    {
+      "id": "ghostbee-home",
+      "title": "GhostBee：我们保存什么，别人仍能看到什么",
+      "url": "https://ghostbee.io/"
+    },
+    {
+      "id": "ghostbee-download",
+      "title": "GhostBee 指南：下载应用（应用包含什么）",
+      "url": "https://ghostbee.io/guide/download"
+    }
+  ]
+}

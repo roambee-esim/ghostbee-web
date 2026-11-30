@@ -1,0 +1,373 @@
+/* App Kit step 5 "Wallpapers" (WallpaperStep.astro). Phone frame: ../wallpapers/wallpapers.css. */
+
+.akw-lede {
+  max-width: 68ch;
+  color: var(--gh-muted);
+}
+.akw-layout {
+  display: grid;
+  gap: 24px;
+  align-items: start;
+}
+@media (min-width: 1280px) {
+  .akw-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(340px, 440px);
+  }
+}
+.akw-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block-end: 8px;
+}
+.akw-count {
+  margin: 0 0 8px;
+  font-family: var(--gh-mono);
+  font-size: var(--gh-fs-xs);
+  color: var(--gh-dim);
+}
+.akw-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: 10px;
+  max-height: min(64vh, 720px);
+  margin: 0;
+  padding: 4px;
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-width: thin;
+}
+.akw-grid li {
+  margin: 0;
+}
+.akw-grid li[hidden] {
+  display: none;
+}
+.akw-tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 360 / 780;
+  overflow: hidden;
+  border: 1px solid var(--gh-line);
+  border-radius: 10px;
+  background: #000;
+  cursor: pointer;
+}
+.akw-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.akw-tile input {
+  position: absolute;
+  top: 6px;
+  inset-inline-end: 6px;
+  z-index: 1;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--gh-red);
+}
+.akw-tile:has(input:focus-visible) {
+  outline: 2px solid var(--gh-fg);
+  outline-offset: 2px;
+}
+.akw-tile--on {
+  border-color: var(--gh-red);
+  box-shadow:
+    0 0 0 1px var(--gh-red),
+    0 0 18px -4px var(--gh-red-glow);
+}
+.akw-tile__id {
+  position: absolute;
+  inset-inline-start: 4px;
+  bottom: 4px;
+  padding: 1px 4px;
+  font-family: var(--gh-mono);
+  font-size: 0.625rem;
+  color: var(--gh-fg);
+  background: rgb(0 0 0 / 0.75);
+}
+
+.akw-side {
+  display: grid;
+  gap: 16px;
+}
+.akw-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-start;
+}
+.akw-phone.wp-phone {
+  width: min(200px, 46vw);
+  border-radius: 30px;
+  padding: 6px;
+}
+.akw-phone.wp-phone > img,
+.akw-phone .wp-phone__ui {
+  border-radius: 25px;
+}
+.akw-phone .wp-phone__ui {
+  inset: 6px;
+}
+.akw-preview__meta {
+  display: grid;
+  flex: 1;
+  gap: 10px;
+  min-width: 170px;
+}
+.akw-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: var(--gh-fs-sm);
+}
+.akw-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--gh-red);
+}
+.akw-main {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--gh-line);
+}
+.akw-main legend {
+  padding-inline: 4px;
+  font-size: var(--gh-fs-sm);
+  color: var(--gh-muted);
+}
+.akw-main__list {
+  display: grid;
+  gap: 4px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+.akw-mainopt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  font-family: var(--gh-mono);
+  font-size: var(--gh-fs-xs);
+}
+.akw-mainopt input {
+  accent-color: var(--gh-red);
+}
+.akw-none {
+  margin: 0;
+  font-size: var(--gh-fs-sm);
+  color: var(--gh-dim);
+}
+.akw-none[hidden],
+.akw-main[hidden] {
+  display: none;
+}
+
+/* ---- numbered instructions, live state ---- */
+.akw-panel h3 {
+  margin-top: 0;
+}
+.akw-guide {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+}
+@media (min-width: 560px) {
+  .akw-guide {
+    grid-template-columns: 1fr 128px;
+  }
+}
+.akw-steps {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: akw;
+}
+.akw-steps li {
+  position: relative;
+  padding: 8px 10px;
+  padding-inline-start: 42px;
+  border: 1px solid transparent;
+  border-inline-start: 2px solid var(--gh-line);
+  color: var(--gh-dim);
+  font-size: var(--gh-fs-sm);
+  counter-increment: akw;
+}
+.akw-steps li::before {
+  content: counter(akw);
+  position: absolute;
+  inset-inline-start: 10px;
+  top: 8px;
+  width: 22px;
+  height: 22px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-family: var(--gh-mono);
+  font-size: 0.75rem;
+  line-height: 20px;
+  text-align: center;
+}
+.akw-steps li[data-state="now"] {
+  border-color: var(--gh-line-2);
+  border-inline-start-color: var(--gh-red);
+  background: rgb(255 68 56 / 0.07);
+  color: var(--gh-fg);
+  font-weight: 600;
+}
+.akw-steps li[data-state="now"]::before {
+  border-color: var(--gh-red);
+  background: var(--gh-red);
+  color: var(--gh-on-red);
+}
+.akw-steps li[data-state="done"] {
+  border-inline-start-color: var(--gh-muted);
+  color: var(--gh-muted);
+}
+.akw-steps li[data-state="done"]::before {
+  content: "✓";
+  color: var(--gh-fg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .akw-steps li {
+    transition:
+      background-color 0.25s var(--gh-ease),
+      color 0.25s var(--gh-ease);
+  }
+}
+
+.akw-illu {
+  margin: 0;
+  width: 128px;
+  justify-self: center;
+}
+.akw-illu svg {
+  display: block;
+  width: 128px;
+  height: auto;
+}
+.akw-illu figcaption {
+  margin-top: 6px;
+}
+.akw-illu__body {
+  fill: #15181c;
+  stroke: #3a3f47;
+  stroke-width: 1.5;
+}
+.akw-illu__screen {
+  fill: #000;
+}
+.akw-illu__sheet {
+  fill: #1b1f24;
+  stroke: #3a3f47;
+}
+.akw-illu__opt rect {
+  fill: #262a30;
+}
+.akw-illu__opt .akw-illu__opt--on {
+  fill: rgb(255 68 56 / 0.22);
+  stroke: var(--gh-red);
+}
+.akw-illu__txt text,
+.akw-illu__btntxt {
+  font-family: var(--gh-sans);
+  font-size: 8.5px;
+  text-anchor: middle;
+  fill: var(--gh-fg);
+}
+.akw-illu__btn {
+  fill: var(--gh-red);
+}
+.akw-illu__btntxt {
+  fill: var(--gh-on-red);
+  font-weight: 600;
+}
+
+.akw-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0 0;
+}
+.akw-actions [hidden] {
+  display: none;
+}
+.akw-manual {
+  margin-top: 12px;
+  border-top: 1px solid var(--gh-line);
+  padding-top: 10px;
+}
+.akw-manual summary {
+  cursor: pointer;
+  min-height: 32px;
+  font-weight: 600;
+}
+.akw-styles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+}
+.akw-style {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid var(--gh-line-2);
+  cursor: pointer;
+}
+.akw-style:has(input:checked) {
+  border-color: var(--gh-red);
+}
+.akw-style input {
+  accent-color: var(--gh-red);
+}
+.akw-qr {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  font-family: var(--gh-mono);
+  font-size: var(--gh-fs-xs);
+}
+.akw-qr p {
+  margin: 0;
+}
+.akw-dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--gh-mono);
+  font-size: var(--gh-fs-xs);
+}
+.akw-skip {
+  margin: 0;
+}
+@media (min-width: 560px) {
+  .akw-guide:has(.akw-qr) {
+    grid-template-columns: 1fr auto;
+  }
+}
+.akw-qr .ak-qr__svg {
+  width: 150px;
+  height: 150px;
+}
+/* long translated button labels wrap instead of widening the step on phones */
+.akw .btn {
+  white-space: normal;
+  text-align: center;
+}
+.akw-layout > *,
+.akw-guide > * {
+  min-width: 0;
+}

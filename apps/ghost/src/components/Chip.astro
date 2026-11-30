@@ -1,0 +1,12 @@
+---
+/** Status chip styled like a system readout: `[ VERIFIED ]`, `[ OPTIONAL ]`, `[ WARNING ]`. */
+import type { Tr } from '../lib/i18n';
+
+interface Props {
+  tr: Tr;
+  kind: 'verified' | 'optional' | 'warning' | 'note' | 'soon' | 'source';
+}
+const { tr, kind } = Astro.props;
+---
+
+<span class={`chip chip--${kind}`}>{tr.t(`ui.chip.${kind}`)}</span>

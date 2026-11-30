@@ -1,0 +1,40 @@
+---
+/**
+ * /donate (and /<locale>/donate): voluntary crypto donations to GhostBee, "from our wallet" on a
+ * reserved address index (src/data/donate.json, scripts/donate.mjs). Calm copy, no account, no
+ * name, no tracking: the page is static, the QR codes are inline SVG built at build time.
+ */
+import DonateNetworks from '../../components/donate/DonateNetworks.astro';
+import Base from '../../layouts/Base.astro';
+import { type GhostLocale, localeParams, tr as makeTr } from '../../lib/i18n';
+
+export const getStaticPaths = () => localeParams();
+const { locale } = Astro.props as { locale: GhostLocale };
+const tr = makeTr(locale);
+const { t, href } = tr;
+const PATH = '/donate';
+---
+
+<Base
+  locale={locale}
+  path={PATH}
+  title={t('donate.metaTitle')}
+  description={t('donate.metaDescription')}
+  seo={{ kind: 'page', crumbs: [{ name: t('donate.title'), path: PATH }], kicker: t('donate.label') }}
+>
+  <div class="wrap dn-page">
+    <nav class="crumbs" aria-label={t('ui.breadcrumb')}>
+      <ol>
+        <li><a href={href('/')}>{t('site.name')}</a></li>
+        <li><span aria-current="page">{t('donate.title')}</span></li>
+      </ol>
+    </nav>
+    <header class="page-head">
+      <p class="label">{t('donate.label')}</p>
+      <h1>{t('donate.title')}</h1>
+      <p class="lede">{t('donate.lede')}</p>
+      <p class="dn-page__private">{t('donate.private')}</p>
+    </header>
+    <DonateNetworks tr={tr} id="donate" level={2} />
+  </div>
+</Base>

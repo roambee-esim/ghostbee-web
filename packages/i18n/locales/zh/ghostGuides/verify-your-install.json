@@ -1,0 +1,252 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "确认你的手机运行的是正版 GrapheneOS",
+  "summary": "验证启动、开机画面上的启动密钥哈希，以及用第二台手机或认证服务运行 Auditor。",
+  "lede": "读完后，你已把启动密钥哈希与官方列表比对过，完成了第一次 Auditor 检查，并知道这两项检查无法告诉你什么。",
+  "keywords": "验证启动, verified boot, 启动密钥哈希, 黄色提示, 第三方系统, Auditor, Auditee, 认证, attestation.app, 远程验证, 配对, 首次使用信任, TOFU, 正版, 篡改, 完整性",
+  "sections": [
+    {
+      "id": "verified-boot",
+      "h2": "验证启动能保护什么，不能保护什么",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "每次开机时，验证启动都会在运行前检查固件和整个操作系统。用来检查固件的密钥在出厂时就烧录进芯片。",
+          "src": [
+            "gos-web-verify"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "安装 GrapheneOS 时，GrapheneOS 的密钥会存入手机的安全元件。每次开机，固件的最后一个阶段用这个密钥检查操作系统。基于安全补丁级别的回滚索引，可以阻止任何人安装更旧的版本。",
+          "src": [
+            "gos-web-verify"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "验证启动需要锁定的引导加载程序才能完整发挥作用。安全元件中的密钥只能在手机解锁时更改。解锁会像恢复出厂设置一样清除安全元件。",
+          "src": [
+            "gos-web-lock",
+            "gos-web-hash"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "验证启动和 Auditor 检查的是操作系统和固件。它们不检查你安装的应用，也无法告诉你某个应用是否无害。"
+        }
+      ]
+    },
+    {
+      "id": "key-hash",
+      "h2": "开机时的黄色提示和密钥哈希",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "由于 GrapheneOS 不是原厂系统，手机开机时会短暂显示一个黄色提示。提示中有一个 ID：手机正在使用的验证启动密钥的哈希（SHA-256）。",
+          "src": [
+            "gos-web-hash"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "重启手机，留意黄色提示。如果它一闪而过，可以拍照记下。",
+            "打开<a href=\"https://grapheneos.org/install/web#verified-boot-key-hash\">验证启动密钥哈希的官方列表</a>，找到你的型号。",
+            "逐个字符比对整个哈希。它必须与你的具体型号的官方哈希完全一致。"
+          ],
+          "src": [
+            "gos-web-hash"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "boot-key-notice",
+          "caption": "开机时的黄色提示，显示验证启动密钥的 ID"
+        },
+        {
+          "type": "warn",
+          "text": "我们不会把哈希复制到本页。请始终与官方列表比对，这样第三方页面上的错误永远误导不了你。"
+        },
+        {
+          "type": "p",
+          "text": "验证启动的运作并不依赖你检查哈希。这项检查是为你自己做的：它在安装后确认手机信任的是 GrapheneOS 的密钥。",
+          "src": [
+            "gos-web-hash"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "auditor",
+      "h2": "Auditor：为什么结果显示在另一台手机上",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Auditor 是 GrapheneOS 的应用，通过基于硬件的认证来验证硬件、固件和操作系统。它随 GrapheneOS 预装。",
+          "src": [
+            "gos-web-attestation",
+            "attestation-tutorial"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Auditor 的用意是在不信任这台手机会说实话的前提下了解它。所以结果从不显示在被检查的手机上，而是由第二台 Android 手机或认证服务显示。",
+          "src": [
+            "gos-web-attestation"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "被检查的手机是 <strong>Auditee</strong>。它必须是受支持的型号。",
+            "负责检查的手机是 <strong>Auditor</strong>。任何搭载 Android 13 或更新版本且有摄像头的手机都可以。对于不运行 GrapheneOS 的手机，Play 商店里也有 Auditor。"
+          ],
+          "src": [
+            "attestation-tutorial"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Auditor 会验证手机运行的是已验证的操作系统、引导加载程序已锁定，并且没有被篡改。它还能发现系统、补丁或应用被降级到旧版本。",
+          "src": [
+            "attestation-about"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "auditor",
+          "caption": "Auditor 的起始界面，可在 Auditor 和 Auditee 之间选择"
+        }
+      ]
+    },
+    {
+      "id": "pairing",
+      "h2": "配对，以及第一次检查信任的是什么",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "在负责检查的手机上打开 Auditor，选择 <strong>Auditor</strong>。它会显示一个二维码。",
+            "在你的 GrapheneOS 手机上打开 Auditor，选择 <strong>Auditee</strong>。扫描检查手机上的二维码。",
+            "在检查手机上点按二维码继续。然后扫描 Auditee 显示的二维码。",
+            "在检查手机上查看结果。"
+          ],
+          "src": [
+            "attestation-tutorial"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "auditor-pairing",
+          "caption": "Auditor 检查中的两台手机：Auditee 扫描 Auditor 上的验证码"
+        },
+        {
+          "type": "p",
+          "text": "第一次检查会建立配对。Auditor 在手机的安全硬件中生成密钥并记住它们。之后的检查都与这次配对比对，这是一种首次使用信任模型。",
+          "src": [
+            "gos-web-attestation",
+            "attestation-about"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "第一次检查本身依赖 Android 的认证根证书。GrapheneOS 说明了已知的局限。泄露的认证密钥可能骗过这第一次检查。把检查转发给另一台型号、系统和补丁级别相同的手机，也可能骗过它。针对转发的情况，GrapheneOS 计划加入可选的序列号认证。",
+          "src": [
+            "gos-web-attestation"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "安装后尽快完成第一次配对，趁你确信手机没离开过你手的时候。配对成功的结果会显示一个指纹，以及第一次或最近一次检查的时间。",
+          "src": [
+            "attestation-tutorial"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote",
+      "h2": "用认证服务定期检查",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "除了第二台手机，你也可以使用 attestation.app 上的可选认证服务。它按计划检查手机，如果手机没有按时发送有效结果，可以给你发邮件。",
+          "src": [
+            "gos-web-attestation",
+            "attestation-tutorial"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "在另一台设备上，于 attestation.app 创建账号。",
+            "在你的手机上打开 Auditor，选择 <strong>Enable remote verification</strong>。",
+            "扫描网站上显示的账号二维码。",
+            "设置接收警报的邮箱地址，然后刷新网站查看第一个结果。"
+          ],
+          "src": [
+            "attestation-tutorial"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "这项服务需要账号，警报需要邮箱地址。用第二台手机做本地检查则都不需要。",
+          "src": [
+            "attestation-tutorial"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "when-again",
+      "h2": "什么时候再检查",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "手机离开过你的掌控之后，比如送修或边境检查之后。",
+            "如果手机开机后表现异常，或者黄色提示看起来不一样。",
+            "如果你买的手机已经装好了 GrapheneOS：请看<a href=\"/guide/preinstalled-and-back-to-stock\">预装 GrapheneOS 的手机</a>。",
+            "平时也可以偶尔检查，养成习惯。用同一台 Auditor 手机做本地检查很快。"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-web-verify",
+      "title": "GrapheneOS 网页安装程序：验证安装",
+      "url": "https://grapheneos.org/install/web#verifying-installation"
+    },
+    {
+      "id": "gos-web-hash",
+      "title": "GrapheneOS 网页安装程序：验证启动密钥哈希",
+      "url": "https://grapheneos.org/install/web#verified-boot-key-hash"
+    },
+    {
+      "id": "gos-web-lock",
+      "title": "GrapheneOS 网页安装程序：锁定引导加载程序",
+      "url": "https://grapheneos.org/install/web#locking-the-bootloader"
+    },
+    {
+      "id": "gos-web-attestation",
+      "title": "GrapheneOS 网页安装程序：基于硬件的认证",
+      "url": "https://grapheneos.org/install/web#hardware-based-attestation"
+    },
+    {
+      "id": "attestation-tutorial",
+      "title": "attestation.app：Auditor 教程",
+      "url": "https://attestation.app/tutorial"
+    },
+    {
+      "id": "attestation-about",
+      "title": "attestation.app：关于 Auditor 应用",
+      "url": "https://attestation.app/about"
+    }
+  ]
+}

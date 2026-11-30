@@ -1,0 +1,214 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Ein GrapheneOS-Handy sichern",
+  "summary": "Was Seedvault sichert, wo du das Backup aufbewahrst, und was in keinem Backup steckt: eSIMs, die GhostBee-App, deine Phrase.",
+  "lede": "Am Ende hast du ein verschlüsseltes Backup an einem Ort, den du kontrollierst, seinen Code sicher verwahrt, und eine klare Liste, was du trotzdem von Hand einrichten müsstest.",
+  "keywords": "Backup, Sicherung, Wiederherstellung, Seedvault, verschlüsseltes Backup, USB-Stick, WebDAV, DAVx5, Cloud-Backup, Wiederherstellungscode, neues Handy, Übertragung, Dateien, allowBackup",
+  "sections": [
+    {
+      "id": "seedvault",
+      "h2": "Seedvault, und seine Zukunft",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS enthält Seedvault, eine App für verschlüsselte Backups. Sie sichert App-Daten und kann auch deine Dateien sichern. Sie kann einmal am Tag von selbst im Hintergrund laufen.",
+          "src": ["gos-features-backups", "seedvault-readme"]
+        },
+        {
+          "type": "p",
+          "text": "Seedvault ist ins System eingebaut und lässt sich nicht als normale App installieren. GrapheneOS plant nach eigenen Angaben, es durch ein eigenes neues Backup-System zu ersetzen. Im Moment ist es die Backup-Möglichkeit, die das System bietet.",
+          "src": ["seedvault-readme", "gos-features-backups", "gos-faq-google"]
+        },
+        {
+          "type": "p",
+          "text": "Du findest es, indem du in den Einstellungen nach <strong>Backup</strong> suchst. Beim Einschalten von Backups fragt das Handy nach deiner Sperrmethode.",
+          "src": ["gos-releases"]
+        },
+        {
+          "type": "shot",
+          "shot": "seedvault-setup",
+          "caption": "Die Backup-Einstellungen von Seedvault mit der Wahl des Speicherorts"
+        }
+      ]
+    },
+    {
+      "id": "usb-drive",
+      "h2": "Auf einen USB-Stick sichern",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ein USB-Stick ist der einfachste Ort für ein Backup. Nichts verlässt deine Hände.",
+          "src": ["seedvault-readme"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Entsperre das Handy und steck den Stick ein. Erst entsperren ist wichtig: Mit der Standardeinstellung für den USB-C-Anschluss nimmt ein gesperrtes Handy kein neues USB-Gerät an.",
+            "Wähle in den Einstellungen von Seedvault den Stick als Speicherort.",
+            "Schreib den Wiederherstellungscode auf, den Seedvault dir zeigt (siehe unten).",
+            "Starte ein erstes Backup und bewahre den Stick an einem anderen Ort auf als das Handy."
+          ],
+          "src": ["seedvault-readme", "gos-faq-file-transfer"]
+        },
+        {
+          "type": "p",
+          "text": "Das Backup landet in einem Ordner namens <code>.SeedVaultAndroidBackup</code>. Manche Computer blenden ihn wegen des Punkts am Anfang aus.",
+          "src": ["seedvault-faq"]
+        },
+        {
+          "type": "shot",
+          "shot": "seedvault-usb",
+          "caption": "Ein USB-Stick als Speicherort für Seedvault-Backups"
+        }
+      ]
+    },
+    {
+      "id": "cloud-storage",
+      "h2": "In einen Cloud-Speicher sichern",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Seedvault kann auch in jeden Cloud-Speicher sichern, für den es eine Speicheranbieter-App auf dem Handy gibt. Ein Beispiel ist DAVx⁵, dessen WebDAV-Anbieter GrapheneOS für Seedvault-Backups zulässt. Neuere Seedvault-Versionen haben außerdem eine eigene WebDAV-Option.",
+          "src": ["gos-features-backups", "gos-releases", "seedvault-readme"]
+        },
+        {
+          "type": "p",
+          "text": "Das Backup wird verschlüsselt, bevor es das Handy verlässt.",
+          "src": ["seedvault-readme"]
+        },
+        {
+          "type": "p",
+          "text": "Der Speicherdienst sieht trotzdem, wann Backups ankommen und wie groß sie sind."
+        }
+      ]
+    },
+    {
+      "id": "recovery-code",
+      "h2": "Der Wiederherstellungscode: verwahr ihn wie deine Phrase",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Seedvault verschlüsselt dein Backup mit einem Schlüssel, der aus einer Wortliste entsteht, seinem Wiederherstellungscode. Es nutzt die BIP39-Wortliste, wie viele Krypto-Wallets. Ohne den Code kann niemand das Backup wiederherstellen, auch du nicht.",
+          "src": ["seedvault-readme"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Schreib ihn auf Papier oder präg ihn in Metall, und bewahre ihn getrennt vom Handy auf.",
+            "Bewahre ihn nicht im Backup selbst auf, nicht in einem Foto und nicht in einer Cloud-Notiz.",
+            "Er ist eine andere Liste als deine GhostBee-Wiederherstellungsphrase. Beschrifte beide, damit du sie nie verwechselst."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "not-in-a-backup",
+      "h2": "Was nicht in einem Backup steckt",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>eSIMs.</strong> Ein eSIM-Profil liegt im eSIM-Chip des Handys, nicht in App-Daten, also enthält kein App-Backup es. Auf einem neuen Handy brauchst du eine neue eSIM.",
+            "<strong>Apps, die Backups ablehnen.</strong> Android erlaubt einer App, sich vom Backup auszunehmen, und das System setzt das durch, auch für Seedvault. Viele Apps mit sensiblen Daten tun das.",
+            "<strong>Die GhostBee-App.</strong> Sie nimmt sich ganz aus: Ihre Daten sind nie in einem Backup oder einer Übertragung von Gerät zu Gerät.",
+            "<strong>Apps, die du seit der Installation oder einem erzwungenen Beenden nicht geöffnet hast.</strong> Android überspringt sie, bis du sie wieder benutzt.",
+            "<strong>Die meisten Daten des Browsers Vanadium.</strong> GrapheneOS lässt sie vorerst aus Backups heraus."
+          ],
+          "src": ["android-esim", "android-autobackup", "seedvault-faq", "gos-features-vanadium"]
+        },
+        {
+          "type": "warn",
+          "text": "Ein wiederhergestelltes Backup stellt deine GhostBee-Anmeldung nicht wieder her. Melde dich erneut mit deinem Handle und deiner Wiederherstellungsphrase an, oder mit einem Passkey, den du hinzugefügt hast. Deine Wiederherstellungsphrase gehört auf Papier oder Metall, nie in ein Backup, eine Cloud oder einen Passwortmanager."
+        }
+      ]
+    },
+    {
+      "id": "restore",
+      "h2": "Auf einem neuen Handy wiederherstellen",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Installiere GrapheneOS auf dem neuen Handy.",
+            "Wähle bei der Einrichtung die Wiederherstellung, und verbinde den Stick oder den Speicheranbieter mit deinem Backup.",
+            "Gib den Wiederherstellungscode ein.",
+            "Warte, während deine Apps neu installiert und ihre Daten zurückgespielt werden.",
+            "Melde dich bei GhostBee mit deinem Handle und deiner Wiederherstellungsphrase an, und füge im Eigentümer-Profil eine neue eSIM hinzu."
+          ],
+          "src": ["seedvault-faq", "gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "Hast du die Einrichtung schon abgeschlossen, können neuere Seedvault-Versionen über das Menü auf ihrem Hauptbildschirm wiederherstellen.",
+          "src": ["seedvault-faq"]
+        }
+      ]
+    },
+    {
+      "id": "files",
+      "h2": "Dateien: behalte auch eine eigene Kopie",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Behalte für Fotos und Dokumente zusätzlich eine einfache Kopie, die du überall öffnen kannst, ganz ohne Seedvault. Steck einen USB-Stick in das entsperrte Handy und kopiere die Ordner mit der App Dateien.",
+          "src": ["gos-faq-file-transfer"]
+        },
+        {
+          "type": "p",
+          "text": "Du kannst Dateien auch über USB mit Dateiübertragung (MTP) auf einen Computer kopieren. Das gibt dem Computer Zugriff auf alle deine Dateien in diesem Profil, daher bevorzugt die GrapheneOS FAQ einen USB-Stick.",
+          "src": ["gos-faq-file-transfer"]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-features-backups",
+      "title": "GrapheneOS-Funktionen: verschlüsselte Backups",
+      "url": "https://grapheneos.org/features#encrypted-backups"
+    },
+    {
+      "id": "gos-faq-google",
+      "title": "GrapheneOS FAQ: Wird GrapheneOS Google-Dienste unterstützen?",
+      "url": "https://grapheneos.org/faq#google-services"
+    },
+    {
+      "id": "gos-faq-file-transfer",
+      "title": "GrapheneOS FAQ: Wie übertrage ich Dateien auf ein anderes Gerät?",
+      "url": "https://grapheneos.org/faq#file-transfer"
+    },
+    {
+      "id": "gos-features-vanadium",
+      "title": "GrapheneOS-Funktionen: Vanadium",
+      "url": "https://grapheneos.org/features#vanadium"
+    },
+    {
+      "id": "gos-releases",
+      "title": "GrapheneOS-Versionen und Changelogs",
+      "url": "https://grapheneos.org/releases"
+    },
+    {
+      "id": "seedvault-readme",
+      "title": "Seedvault auf GitHub: README",
+      "url": "https://github.com/seedvault-app/seedvault"
+    },
+    {
+      "id": "seedvault-faq",
+      "title": "Seedvault-Wiki: FAQ",
+      "url": "https://github.com/seedvault-app/seedvault/wiki/FAQ"
+    },
+    {
+      "id": "android-autobackup",
+      "title": "Android Developers: Nutzerdaten mit Auto Backup sichern",
+      "url": "https://developer.android.com/identity/data/autobackup"
+    },
+    {
+      "id": "android-esim",
+      "title": "Android Open Source Project: eSIM implementieren",
+      "url": "https://source.android.com/docs/core/connect/esim-overview"
+    }
+  ]
+}

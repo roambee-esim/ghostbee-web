@@ -1,0 +1,294 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "कमांड लाइन से इंस्टॉल करना",
+  "summary": "GrapheneOS तक टर्मिनल वाला रास्ता: नया fastboot, factory images के सिग्नेचर की जाँच, फिर अनलॉक, फ़्लैश और लॉक।",
+  "lede": "आख़िर तक आप जान जाएँगे कि कमांड लाइन इंस्टॉल का हर चरण क्या करता है, ताकि आप आधिकारिक कमांड चला सकें और कोई चरण विफल हो तो पहचान सकें।",
+  "keywords": "CLI, कमांड लाइन, टर्मिनल, fastboot, platform-tools, adb, PATH, ssh-keygen, सिग्नेचर, allowed_signers, factory images, फ़ैक्टरी इमेज, flash-all, tmpfs, TMPDIR, udev, fwupd, avb",
+  "sections": [
+    {
+      "id": "cli-or-web",
+      "h2": "कमांड लाइन कब चुनें",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "ज़्यादातर लोगों के लिए <a href=\"/guide/web-installer-explained\">वेब इंस्टॉलर</a> ही ठीक है। यह ब्राउज़र में चलता है, किसी दूसरे Android फ़ोन पर भी। कमांड लाइन इंस्टॉल के लिए ऐसा कंप्यूटर चाहिए जिस पर आधिकारिक रूप से समर्थित कोई डेस्कटॉप सिस्टम चलता हो।",
+          "src": [
+            "gos-cli-prereq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "कमांड लाइन तब चुनें जब आप हर चरण ख़ुद देखना और चलाना चाहते हों, या आपका ब्राउज़र WebUSB इस्तेमाल न कर सके। ज़रूरतें वेब इंस्टॉलर जैसी ही हैं: 2 GB ख़ाली मेमोरी, 32 GB ख़ाली स्टोरेज, एक अच्छी केबल, कोई हब नहीं और कोई वर्चुअल मशीन नहीं।",
+          "src": [
+            "gos-cli-prereq"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "यह गाइड चरण समझाती है। इसमें कमांड नहीं दी गई हैं। उन्हें इंस्टॉल वाले दिन <a href=\"https://grapheneos.org/install/cli\">आधिकारिक कमांड लाइन गाइड</a> से चलाएँ, क्योंकि कॉपी की गई कमांड या की पुरानी हो सकती है। GhostBee का GrapheneOS प्रोजेक्ट से कोई संबंध नहीं है।"
+        }
+      ]
+    },
+    {
+      "id": "fastboot",
+      "h2": "नया fastboot पाना",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "fastboot वह टूल है जो fastboot मोड में फ़ोन से बात करता है। आधिकारिक गाइड के अनुसार वर्ज़न 35.0.1 या उससे नया चाहिए। जिस फ़ोल्डर में यह है, वह आपके <code>PATH</code> में होना चाहिए, ताकि फ़्लैश करने वाली स्क्रिप्ट इसे ढूँढ सके।",
+          "src": [
+            "gos-cli-fastboot"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "अक्सर समस्या सिस्टम पैकेज में होती है। GrapheneOS के अनुसार ज़्यादातर डिस्ट्रीब्यूशन डेवलपमेंट स्नैपशॉट देते हैं, वर्ज़न नंबर बदल देते हैं और पीछे रह जाते हैं। Debian और Ubuntu में कोई काम का पैकेज नहीं है। Arch Linux में एक है।",
+          "src": [
+            "gos-cli-fastboot"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "ज़्यादातर लोगों के लिए आधिकारिक सलाह Google के अलग platform-tools हैं। गाइड बताती है कि उन्हें कैसे डाउनलोड करें, डाउनलोड को SHA-256 चेकसम से कैसे जाँचें, कैसे अनज़िप करें और मौजूदा टर्मिनल के <code>PATH</code> में कैसे जोड़ें।",
+          "src": [
+            "gos-cli-fastboot"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "फिर आगे बढ़ने से पहले वर्ज़न जाँचें:",
+          "src": [
+            "gos-cli-version"
+          ]
+        },
+        {
+          "type": "code",
+          "code": "fastboot --version",
+          "label": "fastboot का वर्ज़न जाँचें",
+          "command": true
+        },
+        {
+          "type": "p",
+          "text": "आउटपुट की पहली लाइन <code>fastboot version</code> और एक नंबर से शुरू होती है। यह 35.0.1 या उससे ज़्यादा होना चाहिए। दूसरी लाइन बताती है कि यह fastboot कहाँ इंस्टॉल है, ताकि आप पक्का कर सकें कि यह वही कॉपी है जो आपने अभी जोड़ी।",
+          "src": [
+            "gos-cli-version"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "पूरे इंस्टॉल के लिए एक ही टर्मिनल विंडो इस्तेमाल करें। <code>PATH</code> का बदलाव सिर्फ़ उसी विंडो पर लागू होता है; नई विंडो में आपको इसे फिर से सेट करना होगा।",
+          "src": [
+            "gos-cli-terminal",
+            "gos-cli-fastboot"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Windows पर गाइड एक सामान्य PowerShell विंडो इस्तेमाल करती है, न कि पुराना Command Prompt और न ही एडमिनिस्ट्रेटर वाला PowerShell।",
+          "src": [
+            "gos-cli-terminal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "signature",
+      "h2": "factory images का सिग्नेचर जाँचना",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "HTTPS रास्ते में डाउनलोड को बचाता है। सिग्नेचर की जाँच इससे आगे जाती है: यह साबित करती है कि zip फ़ाइल GrapheneOS की रिलीज़ की से साइन हुई है। इसमें OpenSSH का <code>ssh-keygen -Y verify</code> इस्तेमाल होता है, जो macOS और Windows में पहले से है; Linux पर आपको शायद OpenSSH क्लाइंट इंस्टॉल करना पड़े।",
+          "src": [
+            "gos-cli-openssh",
+            "gos-cli-images"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "आप पब्लिक की की फ़ाइल, <code>allowed_signers</code>, आधिकारिक रिलीज़ सर्वर से डाउनलोड करते हैं। गाइड ऐसी दूसरी आधिकारिक जगहें भी बताती है जहाँ यही की प्रकाशित है, ताकि आप मिलान कर सकें।",
+            "आप अपने डिवाइस और वर्ज़न के लिए factory images की zip और उसकी <code>.sig</code> फ़ाइल डाउनलोड करते हैं।",
+            "<code>ssh-keygen</code> zip को सिग्नेचर और की से जाँचता है, साइन करने वाले <code>contact@grapheneos.org</code> के लिए।"
+          ],
+          "src": [
+            "gos-cli-images"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "अच्छा नतीजा एक लाइन होती है जो इस तरह शुरू होती है। पूरी लाइन, की के फ़िंगरप्रिंट समेत, आधिकारिक गाइड से मिलाएँ:",
+          "src": [
+            "gos-cli-images"
+          ]
+        },
+        {
+          "type": "code",
+          "code": "Good \"factory images\" signature for contact@grapheneos.org with ED25519 key SHA256:…",
+          "label": "अच्छे नतीजे का रूप (फ़िंगरप्रिंट जानबूझकर छोटा किया गया)"
+        },
+        {
+          "type": "warn",
+          "text": "अगर जाँच कुछ और दिखाए, तो रुक जाएँ। जाँच में विफल फ़ाइल फ़्लैश न करें। उसे आधिकारिक रिलीज़ सर्वर से फिर डाउनलोड करें और जाँच दोहराएँ।"
+        },
+        {
+          "type": "p",
+          "text": "जब GrapheneOS अपनी साइनिंग की बदलता है, तो नई की को पुरानी की से साइन करता है।",
+          "src": [
+            "gos-cli-images"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unlock-flash-lock",
+      "h2": "अनलॉक, फ़्लैश, लॉक: कमांड क्या करती हैं",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "<strong>Fastboot मोड</strong>: फ़ोन शुरू होते समय वॉल्यूम डाउन दबाए रखें, जब तक लाल त्रिकोण और \"Fastboot Mode\" न दिखे। केबल जोड़ें। Linux पर पहले udev नियम इंस्टॉल होने चाहिए।",
+            "<strong>अनलॉक</strong>: एक fastboot कमांड फ़ोन से bootloader अनलॉक करने को कहती है। आप फ़ोन पर वॉल्यूम और पावर बटन से पुष्टि करते हैं। इससे सारा डेटा मिट जाता है।",
+            "<strong>फ़्लैश</strong>: आप जाँची हुई zip को अनज़िप करते हैं और उसकी <code>flash-all</code> स्क्रिप्ट चलाते हैं। यह फ़र्मवेयर फ़्लैश करती है, bootloader में रीस्टार्ट करती है और ऑपरेटिंग सिस्टम फ़्लैश करती है। ख़त्म होने तक फ़ोन को न छुएँ।",
+            "<strong>लॉक</strong>: एक fastboot कमांड bootloader को फिर से लॉक करती है, जिसकी पुष्टि आप फ़ोन पर करते हैं। इससे डेटा एक बार और मिटता है और पूरा verified boot चालू हो जाता है।"
+          ],
+          "src": [
+            "gos-cli-bootloader",
+            "gos-cli-nonroot",
+            "gos-cli-unlock",
+            "gos-cli-flash",
+            "gos-cli-lock"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "लॉक करना ज़रूरी है। bootloader लॉक होने पर verified boot ऑपरेटिंग सिस्टम के पार्टिशन में बदलाव पकड़ लेता है, और fastboot उन्हें फ़्लैश, फ़ॉर्मैट या मिटा नहीं सकता।",
+          "src": [
+            "gos-cli-lock"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "h2": "समस्याएँ हल करना",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>आउटपुट सँभालकर रखें।</strong> विफल फ़्लैश का टेक्स्ट दिखाता है कि गड़बड़ कहाँ हुई। आधिकारिक GrapheneOS चैट में मदद माँगते समय इसे साथ दें।",
+            "<strong>Linux पर /tmp में जगह कम।</strong> कई डिस्ट्रीब्यूशन <code>/tmp</code> को मेमोरी में रखते हैं, अक्सर उसके आधे हिस्से तक सीमित, और यह फ़्लैश के लिए कम पड़ सकता है। गाइड बताती है कि स्क्रिप्ट को डिस्क पर किसी अस्थायी फ़ोल्डर की ओर कैसे भेजें।",
+            "<strong>Linux पर \"Device in use\"।</strong> हो सकता है fwupd ने फ़ोन अपने कब्ज़े में ले लिया हो। गाइड में बताए तरीके से अगले रीस्टार्ट तक उस सेवा को रोक दें।",
+            "<strong>fastboot नहीं मिला, या पुराना वर्ज़न।</strong> उसी टर्मिनल में <code>PATH</code> जाँचें, और वर्ज़न की जाँच फिर से चलाएँ।",
+            "<strong>Windows फ़ोन नहीं देख पा रहा।</strong> मौजूदा Windows 10 और 11 में ड्राइवर शामिल है। पुराने वर्ज़न इसे Windows Update के वैकल्पिक अपडेट से ले सकते हैं।"
+          ],
+          "src": [
+            "gos-cli-troubleshooting",
+            "gos-cli-fwupd",
+            "gos-cli-fastboot",
+            "gos-cli-connect"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "afterwards",
+      "h2": "इसके बाद: verified boot और OEM unlocking बंद",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "bootloader स्क्रीन पर <strong>Start</strong> चुना होने पर फ़ोन शुरू करें। पहले सेटअप की आख़िरी स्क्रीन पर OEM unlocking वाला विकल्प चुना हुआ ही रहने दें: GrapheneOS की सलाह के अनुसार यह OEM unlocking बंद कर देता है।",
+          "src": [
+            "gos-cli-post"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "फिर जाँचें कि फ़ोन पर असली GrapheneOS चल रहा है। जिस कंप्यूटर से आपने फ़्लैश किया, वह हैक हो गया हो तब भी, verified boot और attestation बदले गए सिस्टम को पकड़ सकते हैं। <a href=\"/guide/verify-your-install\">जाँच वाली गाइड</a> तरीका बताती है।",
+          "src": [
+            "gos-cli-post"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-cli-prereq",
+      "title": "GrapheneOS CLI इंस्टॉल: ज़रूरतें",
+      "url": "https://grapheneos.org/install/cli#prerequisites"
+    },
+    {
+      "id": "gos-cli-terminal",
+      "title": "GrapheneOS CLI इंस्टॉल: टर्मिनल खोलना",
+      "url": "https://grapheneos.org/install/cli#opening-terminal"
+    },
+    {
+      "id": "gos-cli-fastboot",
+      "title": "GrapheneOS CLI इंस्टॉल: fastboot पाना",
+      "url": "https://grapheneos.org/install/cli#obtaining-fastboot"
+    },
+    {
+      "id": "gos-cli-version",
+      "title": "GrapheneOS CLI इंस्टॉल: fastboot का वर्ज़न जाँचना",
+      "url": "https://grapheneos.org/install/cli#checking-fastboot-version"
+    },
+    {
+      "id": "gos-cli-nonroot",
+      "title": "GrapheneOS CLI इंस्टॉल: non-root के रूप में फ़्लैश करना",
+      "url": "https://grapheneos.org/install/cli#flashing-as-non-root"
+    },
+    {
+      "id": "gos-cli-fwupd",
+      "title": "GrapheneOS CLI इंस्टॉल: Linux डिस्ट्रीब्यूशन पर fwupd की गड़बड़ियों से बचना",
+      "url": "https://grapheneos.org/install/cli#working-around-fwupd-bugs-on-linux-distributions"
+    },
+    {
+      "id": "gos-cli-bootloader",
+      "title": "GrapheneOS CLI इंस्टॉल: bootloader इंटरफ़ेस में बूट करना",
+      "url": "https://grapheneos.org/install/cli#booting-into-the-bootloader-interface"
+    },
+    {
+      "id": "gos-cli-connect",
+      "title": "GrapheneOS CLI इंस्टॉल: डिवाइस जोड़ना",
+      "url": "https://grapheneos.org/install/cli#connecting-device"
+    },
+    {
+      "id": "gos-cli-unlock",
+      "title": "GrapheneOS CLI इंस्टॉल: bootloader अनलॉक करना",
+      "url": "https://grapheneos.org/install/cli#unlocking-the-bootloader"
+    },
+    {
+      "id": "gos-cli-openssh",
+      "title": "GrapheneOS CLI इंस्टॉल: OpenSSH पाना",
+      "url": "https://grapheneos.org/install/cli#obtaining-openssh"
+    },
+    {
+      "id": "gos-cli-images",
+      "title": "GrapheneOS CLI इंस्टॉल: factory images पाना",
+      "url": "https://grapheneos.org/install/cli#obtaining-factory-images"
+    },
+    {
+      "id": "gos-cli-flash",
+      "title": "GrapheneOS CLI इंस्टॉल: factory images फ़्लैश करना",
+      "url": "https://grapheneos.org/install/cli#flashing-factory-images"
+    },
+    {
+      "id": "gos-cli-troubleshooting",
+      "title": "GrapheneOS CLI इंस्टॉल: समस्याएँ हल करना",
+      "url": "https://grapheneos.org/install/cli#troubleshooting"
+    },
+    {
+      "id": "gos-cli-lock",
+      "title": "GrapheneOS CLI इंस्टॉल: bootloader लॉक करना",
+      "url": "https://grapheneos.org/install/cli#locking-the-bootloader"
+    },
+    {
+      "id": "gos-cli-post",
+      "title": "GrapheneOS CLI इंस्टॉल: इंस्टॉल के बाद",
+      "url": "https://grapheneos.org/install/cli#post-installation"
+    }
+  ]
+}

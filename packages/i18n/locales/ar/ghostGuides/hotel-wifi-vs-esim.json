@@ -1,0 +1,288 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "شبكة Wi-Fi في الفندق أم eSIM الخاصة بك؟",
+  "summary": "ما الذي تراه شبكة فندق أو مقهى، وكيف يغيّر GrapheneOS عنوان Wi-Fi الخاص بك، ومتى تكون بيانات الجوّال الخيار الأفضل.",
+  "lede": "في النهاية تعرف ما تعرفه شبكة Wi-Fi مشتركة عنك، وأي إعدادات تحدّ من ذلك، وكيف تقارَن بشريحة eSIM.",
+  "keywords": "Wi-Fi الفندق، Wi-Fi عامة، Wi-Fi المقهى، بوابة الدخول، صفحة تسجيل الدخول، عنوان MAC، عنوان MAC عشوائي، البحث عن شبكات Wi-Fi، البحث عن Bluetooth، فحص الاتصال، HTTPS، VPN، DNS، نقطة اتصال",
+  "sections": [
+    {
+      "id": "who-sees",
+      "h2": "من يدير الشبكة، وماذا يرى",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "يدير شبكة الفندق أو المقهى المكانُ نفسه أو شركة يتعاقد معها. ومثل أي مزوّد إنترنت، يرى هذا المشغّل أشياء ولا يرى أخرى.",
+          "src": [
+            "gos-dns-visited",
+            "gos-default-dns"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "عنوان Wi-Fi لهاتفك (عنوان MAC)، ويجعله GrapheneOS عشوائيًا.",
+            "متى تتصل، وكم من الوقت، وكم من البيانات تستخدم.",
+            "عناوين IP التي تتصل بها، وأسماء معظم المواقع، حتى مع DNS مشفّر.",
+            "استعلامات DNS، إذا استخدمت DNS الخاص بالشبكة، وهو الإعداد الافتراضي."
+          ],
+          "src": [
+            "gos-wifi-assoc",
+            "gos-dns-visited",
+            "gos-default-dns"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "لا يستطيع قراءة ما ترسله عبر HTTPS أو في تطبيق مشفّر من طرف إلى طرف.",
+          "src": [
+            "gos-cellular"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "captive-portals",
+      "h2": "صفحات تسجيل الدخول وفحوصات الاتصال",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "كثير من الفنادق تعرض صفحة تسجيل دخول (بوابة دخول) قبل أن تتصل بالإنترنت. يكتشفها GrapheneOS بفحص اتصال: يطلب صفحة فارغة من خادم اختبار. فإذا ردّت الشبكة بصفحتها الخاصة، يعرف الهاتف أن تسجيل الدخول مطلوب.",
+          "src": [
+            "gos-connections"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "لا يرسل الفحص أي بيانات عنك. تختار خادمه في <strong>الإعدادات › الشبكة والإنترنت › Internet connectivity check</strong>: خادم GrapheneOS (الافتراضي)، أو خادم Google القياسي، أو إيقافه.",
+          "src": [
+            "gos-connections"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "قد تطلب صفحة الدخول رقم الغرفة أو اسمًا أو بريدًا إلكترونيًا. لا تعطِ إلا ما يريحك ربطه بإقامتك."
+        }
+      ]
+    },
+    {
+      "id": "mac-randomization",
+      "h2": "عنوان Wi-Fi جديد لكل اتصال",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "افتراضيًا يستخدم GrapheneOS عنوان MAC عشوائيًا جديدًا في كل مرة تتصل فيها بشبكة. أما Android العادي فيحتفظ بعنوان عشوائي واحد لكل شبكة.",
+          "src": [
+            "gos-wifi-assoc",
+            "gos-features-wifi"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "قبل إعادة الاتصال، يمسح GrapheneOS أيضًا حالة عنوانه على الشبكة، ولا يرسل اسم الجهاز. وهذا يصعّب على الشبكة معرفة أن الهاتف نفسه عاد.",
+          "src": [
+            "gos-wifi-assoc",
+            "gos-features-wifi"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "يمكنك تغيير ذلك لكل شبكة في <strong>الإعدادات › الشبكة والإنترنت › الإنترنت › الشبكة › الخصوصية</strong>. توجد ثلاثة خيارات: عنوان عشوائي جديد لكل اتصال، أو عنوان عشوائي واحد لهذه الشبكة، أو العنوان الحقيقي للجهاز.",
+          "src": [
+            "gos-wifi-assoc"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "wifi-privacy-options",
+          "caption": "إعداد الخصوصية لشبكة Wi-Fi، مع خيارات عنوان MAC الثلاثة"
+        },
+        {
+          "type": "note",
+          "text": "إذا طلبت صفحة دخول الفندق تسجيل الدخول من جديد بعد كل إعادة اتصال، فاختر العنوان العشوائي الخاص بالشبكة لتلك الشبكة فقط."
+        }
+      ]
+    },
+    {
+      "id": "scanning",
+      "h2": "البحث عن Wi-Fi وBluetooth",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "عندما يبحث الهاتف عن الشبكات، يستخدم دائمًا عناوين عشوائية. ويخفي برنامج Pixel الثابت أيضًا تفاصيل أخرى قد تكشف الهاتف أثناء البحث.",
+          "src": [
+            "gos-wifi-scanning"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "يستطيع Android البحث عن Wi-Fi وBluetooth حتى وهما متوقفان، للمساعدة في تحديد الموقع. يوقف GrapheneOS الاثنين افتراضيًا. راجع <strong>الإعدادات › الموقع الجغرافي › خدمات الموقع الجغرافي › البحث عن شبكات Wi-Fi وأجهزة Bluetooth</strong>.",
+          "src": [
+            "gos-wifi-scanning"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "scanning-toggles",
+          "caption": "خدمات الموقع الجغرافي، مع إيقاف البحث عن Wi-Fi وBluetooth"
+        },
+        {
+          "type": "tip",
+          "text": "تجنّب حفظ الشبكات المخفية. فعلى الهاتف أن يبثّ أسماءها ليجدها مجددًا، أينما كنت.",
+          "src": [
+            "gos-wifi-scanning"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "https-vpn-dns",
+      "h2": "HTTPS وVPN وDNS على شبكة Wi-Fi مشتركة",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>HTTPS</strong> يحمي محتوى كل موقع، لكنه لا يخفي أي المواقع تفتح.",
+            "<strong>نظام أسماء النطاقات الخاص</strong> يشفّر استعلامات DNS. لكن أسماء المواقع تظهر عند بدء الاتصال، لذا يخفي أقل مما يبدو.",
+            "<strong>VPN</strong> يخفي وجهاتك عن مشغّل Wi-Fi. ويراها مزوّد VPN بدلًا منه."
+          ],
+          "src": [
+            "gos-dns-visited",
+            "gos-vpn"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "إذا كنت تستخدم تطبيق VPN، يقترح GrapheneOS تفعيل <strong>حظر الاتصالات بدون VPN</strong>، وعدم استخدام DNS الخاص في الوقت نفسه. يشرح <a href=\"/guide/vpn-and-private-dns\">VPN وDNS الخاص</a> الإعدادات.",
+          "src": [
+            "gos-vpn"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "h2": "متى تفضّل eSIM",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "لا يوجد خيار أكثر خصوصية من كل النواحي. جهات مختلفة ترى أشياء مختلفة."
+        },
+        {
+          "type": "table",
+          "head": [
+            "",
+            "Wi-Fi الفندق",
+            "شريحة eSIM"
+          ],
+          "rows": [
+            [
+              "عنوان الجهاز",
+              "عنوان MAC عشوائي",
+              "رقم IMEI لهاتفك"
+            ],
+            [
+              "الموقع",
+              "أنك داخل المكان",
+              "موقعك التقريبي، من الأبراج الخلوية"
+            ],
+            [
+              "اسمك",
+              "فقط إذا طلبته صفحة الدخول وأعطيته",
+              "ليس من GhostBee"
+            ],
+            [
+              "المواقع وحركة البيانات",
+              "مشغّل Wi-Fi",
+              "الشبكة التي تخرج منها بياناتك"
+            ],
+            [
+              "الاستهلاك",
+              "مشغّل Wi-Fi",
+              "مورّد eSIM"
+            ]
+          ],
+          "src": [
+            "gos-wifi-assoc",
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "تكون eSIM منطقية عندما تطلب صفحة الدخول بيانات شخصية أو تكون شبكة Wi-Fi غير موثوقة. كما تفصل تصفحك عن غرفتك. وتكون Wi-Fi منطقية للتنزيلات الكبيرة، مثل التحديثات، إذا كانت باقتك صغيرة."
+        }
+      ]
+    },
+    {
+      "id": "hotspot",
+      "h2": "شارك بيانات eSIM بدلًا من ذلك",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "إذا كنت لا تريد أن ينضم حاسوبك المحمول إلى شبكة الفندق، فشارك معه بيانات eSIM. افتح <strong>الإعدادات › الشبكة والإنترنت › نقطة الاتصال والتوصيل › نقطة اتصال Wi-Fi</strong>، وأبقِ كلمة مرور مضبوطة.",
+          "src": [
+            "pixel-hotspot"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "كل ما يستخدمه الحاسوب يُحسب من باقتك. في <a href=\"/guide/data-usage-and-hotspot\">استخدام البيانات ونقطة الاتصال</a> التفاصيل."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-wifi-scanning",
+      "title": "دليل استخدام GrapheneOS: خصوصية Wi-Fi، البحث",
+      "url": "https://grapheneos.org/usage#wifi-privacy-scanning"
+    },
+    {
+      "id": "gos-wifi-assoc",
+      "title": "دليل استخدام GrapheneOS: خصوصية Wi-Fi، عند الاتصال بنقطة وصول",
+      "url": "https://grapheneos.org/usage#wifi-privacy-associated"
+    },
+    {
+      "id": "gos-features-wifi",
+      "title": "ميزات GrapheneOS: خصوصية Wi-Fi",
+      "url": "https://grapheneos.org/features#wifi-privacy"
+    },
+    {
+      "id": "gos-connections",
+      "title": "الأسئلة الشائعة لـ GrapheneOS: ما الاتصالات التي يجريها النظام وتطبيقاته المضمّنة افتراضيًا؟",
+      "url": "https://grapheneos.org/faq#default-connections"
+    },
+    {
+      "id": "gos-dns-visited",
+      "title": "الأسئلة الشائعة لـ GrapheneOS: هل يخفي DNS-over-TLS (DNS الخاص) المواقع التي تزورها؟",
+      "url": "https://grapheneos.org/faq#private-dns-visited"
+    },
+    {
+      "id": "gos-default-dns",
+      "title": "الأسئلة الشائعة لـ GrapheneOS: ما خوادم DNS المستخدمة افتراضيًا؟",
+      "url": "https://grapheneos.org/faq#default-dns"
+    },
+    {
+      "id": "gos-vpn",
+      "title": "الأسئلة الشائعة لـ GrapheneOS: ما دعم VPN وTor المتوفر؟",
+      "url": "https://grapheneos.org/faq#vpn-support"
+    },
+    {
+      "id": "gos-cellular",
+      "title": "الأسئلة الشائعة لـ GrapheneOS: التتبع عبر الشبكة الخلوية والاعتراض والرسائل الصامتة",
+      "url": "https://grapheneos.org/faq#cellular-tracking"
+    },
+    {
+      "id": "pixel-hotspot",
+      "title": "مساعدة هاتف Pixel: مشاركة اتصال الجوّال عبر التوصيل أو نقطة الاتصال",
+      "url": "https://support.google.com/pixelphone/answer/2812516?hl=en"
+    },
+    {
+      "id": "ghostbee-home",
+      "title": "GhostBee: ما نحتفظ به، وما يراه الآخرون مع ذلك",
+      "url": "https://ghostbee.io/"
+    }
+  ]
+}

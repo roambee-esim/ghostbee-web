@@ -1,0 +1,172 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Duress-PIN und -Passwort: was sie tun, und was du verlierst",
+  "summary": "Ein zweiter Code, der das Handy samt seinen eSIMs auf einen Schlag löscht. Lies das, bevor du ihn einschaltest.",
+  "lede": "Am Ende weißt du genau, was ein Duress-Code löscht, was du für einen Neuanfang bräuchtest, und wie du ihn nicht aus Versehen auslöst.",
+  "keywords": "Duress PIN, Duress Password, Notfall-PIN, löschen, Panik-Code, Zurücksetzen, Handy löschen, eSIM gelöscht, Notfalllöschung, Sperrbildschirm, Wiederherstellung",
+  "sections": [
+    {
+      "id": "what-happens",
+      "h2": "Was passiert, wenn er eingegeben wird",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Eine Duress-PIN oder ein Duress-Passwort ist ein zweiter Code, den du wählst. Tippt ihn jemand dort ein, wo das Handy nach deiner PIN oder deinem Passwort fragt, löscht sich das Handy. Das gilt für den Sperrbildschirm und für jede andere Abfrage deiner Sperrmethode.",
+          "src": ["gos-features-duress"]
+        },
+        {
+          "type": "p",
+          "text": "Das Löschen lässt sich nicht rückgängig machen und nicht unterbrechen. Das Handy startet vorher nicht neu. Es vernichtet die Schlüssel, die deine Daten schützen, sodass sich die Daten nicht wiederherstellen lassen. Außerdem löscht es jede installierte eSIM und schaltet sich dann aus.",
+          "src": ["gos-features-duress", "gos-releases"]
+        }
+      ]
+    },
+    {
+      "id": "set-up",
+      "h2": "Einrichten: eine PIN und ein Passwort",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Öffne im Eigentümer-Profil <strong>Einstellungen › Sicherheit & Datenschutz › Geräteentsperrung › Duress Password</strong>.",
+            "Leg eine Duress-PIN fest. Sie gilt nur dort, wo das Handy nach einer PIN fragt.",
+            "Leg ein Duress-Passwort fest. Es gilt nur dort, wo das Handy nach einem Passwort fragt."
+          ],
+          "src": ["gos-features-duress"]
+        },
+        {
+          "type": "p",
+          "text": "Du brauchst beides, auch wenn du nur eine PIN nutzt. Verschiedene Profile können verschiedene Sperrmethoden haben, und die Funktion muss alle abdecken.",
+          "src": ["gos-features-duress"]
+        },
+        {
+          "type": "shot",
+          "shot": "duress-setting",
+          "caption": "Der Bildschirm Duress Password im Eigentümer-Profil"
+        }
+      ]
+    },
+    {
+      "id": "where-it-works",
+      "h2": "Wo er funktioniert, und wo nicht",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Er funktioniert auf dem Sperrbildschirm und in anderen Abfragen deiner Sperrmethode.",
+            "Die Duress-PIN funktioniert auch als zweite PIN der Zwei-Faktor-Entsperrung per Fingerabdruck.",
+            "Als SIM-PIN eingegeben funktioniert sie nicht.",
+            "Ist ein Duress-Code gleich deiner echten PIN oder deinem echten Passwort, gewinnt der echte, und nichts wird gelöscht."
+          ],
+          "src": ["gos-features-duress"]
+        }
+      ]
+    },
+    {
+      "id": "what-you-lose",
+      "h2": "Was du verlierst",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Alles auf dem Handy: Apps, Fotos, Nachrichten und Einstellungen, in jedem Profil.",
+            "<strong>Deine GhostBee-eSIMs.</strong> Sie werden mit allem anderen vom Handy gelöscht. Ein Aktivierungscode funktioniert nur einmal, der alte Code bringt also keine eSIM zurück.",
+            "Deine Anmeldung in der GhostBee-App auf diesem Handy."
+          ],
+          "src": ["gos-features-duress", "ghostbee-esim-once"]
+        },
+        {
+          "type": "warn",
+          "text": "Ein Löschen, das du selbst auslöst, ist kein Fehler auf unserer Seite. Ein Tarif, der sich verbunden und Daten verbraucht hat, wird deshalb nicht erstattet. Einzelheiten stehen in der <a href=\"https://roambee.io/legal/refund\">Erstattungsrichtlinie</a>. Bevor du auf eine Neuinstallation zählst, kontaktiere uns aus der App: Ob eine benutzte eSIM je neu ausgestellt werden kann, entscheidet das Netz, das sie ausgestellt hat.",
+          "src": ["ghostbee-refund", "ghostbee-esim-once"]
+        }
+      ]
+    },
+    {
+      "id": "recovery",
+      "h2": "Wieder auf die Beine kommen",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Dein GhostBee-Konto ist nicht auf dem Handy, ein Löschen entfernt es also nicht. Installiere auf dem zurückgesetzten Handy die App und melde dich mit deinem Handle und deiner Wiederherstellungsphrase an. Deshalb gehört die Phrase auf Papier oder Metall, weg vom Handy, nie in eine Cloud oder einen Passwortmanager."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Richte GrapheneOS neu ein und stell dann deine Apps und Daten aus einem Backup wieder her, falls du eines gemacht hast.",
+            "Melde dich bei GhostBee mit deinem Handle und deiner Wiederherstellungsphrase an.",
+            "Kauf eine neue eSIM und füge sie im Eigentümer-Profil hinzu."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Mach regelmäßig Backups, bevor du das einschaltest. Ein Backup, das nicht beim Handy liegt, ist der einzige Weg, deine Daten zurückzubekommen."
+        }
+      ]
+    },
+    {
+      "id": "avoiding-accidents",
+      "h2": "Unfälle vermeiden",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Wähl Duress-Codes, die sich klar von deinen echten unterscheiden, nicht nur in einer Ziffer.",
+            "Nimm keinen Code, den ein Kind oder ein Freund erraten und aus Spaß ausprobieren könnte.",
+            "Übe deine echte Entsperrung, bis sie sitzt, bevor du einen Duress-Code hinzufügst.",
+            "Teste ihn nie auf einem Handy, das du brauchst. Nichts fragt „Bist du sicher?“"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Fällt dir keine Situation ein, in der du ihn nutzen würdest, brauchst du ihn wahrscheinlich nicht. Er passt zu einem Bedrohungsmodell mit hohem Risiko, nicht zu alltäglichem Datenschutz."
+        }
+      ]
+    },
+    {
+      "id": "the-law",
+      "h2": "Das Gesetz",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "In manchen Situationen kann schon das Löschen eines Geräts eine Straftat sein. Ein Beispiel: Im Vereinigten Königreich ist es strafbar, eine Prüfung nach Schedule 7 des Terrorism Act 2000 vorsätzlich zu behindern oder vereiteln zu wollen. Andere Länder haben eigene Regeln.",
+          "src": ["uk-tact-sch7-18"]
+        },
+        {
+          "type": "note",
+          "text": "Dieser Leitfaden erklärt eine Funktion. Er ist keine Rechtsberatung, und wir raten nicht dazu, sie an einer Grenze, bei der Polizei oder bei irgendeiner Kontrolle zu nutzen."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-features-duress",
+      "title": "GrapheneOS-Funktionen: Duress-PIN/-Passwort",
+      "url": "https://grapheneos.org/features#duress"
+    },
+    {
+      "id": "gos-releases",
+      "title": "GrapheneOS-Versionen und Changelogs",
+      "url": "https://grapheneos.org/releases"
+    },
+    {
+      "id": "uk-tact-sch7-18",
+      "title": "legislation.gov.uk: Terrorism Act 2000, Schedule 7, Paragraph 18",
+      "url": "https://www.legislation.gov.uk/ukpga/2000/11/schedule/7/paragraph/18"
+    },
+    {
+      "id": "ghostbee-esim-once",
+      "title": "GhostBee-Leitfaden: Wie eine eSIM auf dein Handy kommt (warum ein Code nur einmal funktioniert)",
+      "url": "https://ghostbee.io/guide/how-esim-works#sec-works-once"
+    },
+    {
+      "id": "ghostbee-refund",
+      "title": "Erstattungsrichtlinie von Roambee (gilt für GhostBee)",
+      "url": "https://roambee.io/legal/refund"
+    }
+  ]
+}

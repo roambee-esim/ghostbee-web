@@ -1,0 +1,242 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Un paiement en crypto est-il privé ?",
+  "summary": "Registres publics, adresses réutilisées, plateformes et stablecoins gelés : ce qu’un paiement en crypto pour votre eSIM révèle, et à qui.",
+  "lede": "À la fin, vous savez ce que tout le monde peut voir d’un paiement en crypto, ce qui le relie à vous, et ce que GhostBee en conserve.",
+  "keywords": "confidentialité crypto, confidentialité blockchain, registre public, explorateur de blocs, traçable, analyse de chaîne, réutilisation d’adresse, nouvelle adresse, plateforme d’échange, KYC, ID de transaction, adresse d’envoi, gel de stablecoin, adresse bloquée, Tether, Circle, Monero, XMR, Tor",
+  "sections": [
+    {
+      "id": "public-by-design",
+      "h2": "La plupart des blockchains sont publiques par conception",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chaque transaction Bitcoin est publique et conservée pour toujours. N’importe qui peut consulter une adresse et voir son solde et chaque paiement entrant et sortant. Bitcoin.org qualifie Bitcoin de réseau de paiement probablement le plus transparent au monde.",
+          "src": [
+            "btc-privacy"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Les autres réseaux acceptés par GhostBee, TRON, TON et les réseaux EVM, sont aussi des registres publics. Tout le monde peut y voir un paiement vers nous : son montant, l’adresse d’où il vient et notre adresse de réception.",
+          "src": [
+            "ghostbee-home",
+            "privacy-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Le registre n’affiche pas de noms. Ce qu’il montre peut quand même mener à vous, dès qu’une de vos adresses est liée à votre identité. Et l’inscription est permanente : un lien difficile à trouver aujourd’hui peut devenir facile plus tard.",
+          "src": [
+            "btc-privacy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "what-links-you",
+      "h2": "Ce qui relie un paiement à vous",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>Les plateformes d’échange.</strong> Une plateforme qui connaît votre identité connaît aussi les adresses vers lesquelles vous retirez et depuis lesquelles vous payez.",
+            "<strong>La réutilisation d’adresses.</strong> Payer depuis la même adresse ou y recevoir à nouveau permet de relier ces paiements. La plupart des portefeuilles modernes créent une nouvelle adresse pour chaque paiement reçu.",
+            "<strong>Les adresses que vous publiez.</strong> Une adresse sur un site ou un profil social relie tout son historique à ce profil.",
+            "<strong>Ce que vous dites d’un achat.</strong> Partager le montant et l’heure d’un paiement peut désigner une seule transaction.",
+            "<strong>Votre adresse IP.</strong> Les nœuds d’un réseau pair à pair peuvent enregistrer l’adresse IP d’où vient une transaction."
+          ],
+          "src": [
+            "hmrc-carf",
+            "btc-address-change",
+            "btc-privacy"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "chain-links",
+          "kind": "diagram",
+          "caption": "Comment un paiement peut être relié : un compte de plateforme, une adresse réutilisée et une publication désignent tous la même adresse d’envoi"
+        }
+      ]
+    },
+    {
+      "id": "what-ghostbee-sees",
+      "h2": "Ce que GhostBee voit et conserve",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Pour chaque commande, nous conservons la cryptomonnaie et le réseau, l’adresse de réception que nous avons créée, le montant, l’ID de transaction et ses confirmations. Nous conservons aussi les adresses d’où vient le paiement, pour les comparer à une liste de sanctions et traiter les remboursements.",
+          "src": [
+            "privacy-crypto",
+            "ghostbee-pay"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Les commandes sont conservées 6 ans pour la comptabilité britannique. Nous ne stockons ni votre adresse IP, ni votre appareil, votre pays, votre e-mail, votre numéro de téléphone ou votre nom.",
+          "src": [
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Pour savoir si vous avez payé, nous interrogeons des services blockchain publics sur notre adresse de réception. Nous ne leur envoyons rien sur vous.",
+          "src": [
+            "privacy-crypto"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Nous ne pouvons pas cacher ce que montre la blockchain. Une adresse d’envoi qui mène à vous continue de le faire, quoi que nous conservions."
+        }
+      ]
+    },
+    {
+      "id": "frozen-stablecoins",
+      "h2": "Les stablecoins peuvent être gelés par leur émetteur",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "L’USDT et l’USDC sont émis par des entreprises, Tether et Circle. Leurs conditions leur permettent de bloquer des adresses. Les jetons d’une adresse bloquée ne peuvent plus bouger.",
+          "src": [
+            "tether-terms",
+            "circle-terms"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Les conditions de Circle ajoutent que des USDC envoyés à une adresse bloquée, ou reçus d’elle, peuvent être gelés. Un stablecoin est donc public sur son réseau, et son émetteur peut agir sur ce qu’il y voit.",
+          "src": [
+            "circle-terms"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "monero",
+      "h2": "Monero : différent par conception",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Monero (XMR) masque par défaut l’expéditeur, le destinataire et le montant de chaque transaction. Il utilise pour cela trois techniques : les signatures de cercle, les montants confidentiels (RingCT) et les adresses de réception cachées (adresses furtives).",
+          "src": [
+            "monero-different"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Sa propre FAQ dit clairement que cela a des limites. Il ne protège pas ce que vous dites à l’autre partie, les clés que vous donnez, ni un téléphone compromis. Un nœud distant auquel vous vous connectez peut voir votre adresse IP.",
+          "src": [
+            "monero-magic",
+            "monero-remote-node"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Monero est prévu pour GhostBee, sans date pour l’instant. À son arrivée, nos obligations en matière de sanctions resteront les mêmes.",
+          "src": [
+            "ghostbee-pay"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "h2": "Ce qui aide, et ce que nous ne conseillerons pas",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Certaines habitudes rendent vos paiements plus difficiles à relier entre eux. Ce sont des conseils courants :",
+          "src": [
+            "btc-privacy",
+            "btc-address-change"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Laissez votre portefeuille utiliser une nouvelle adresse pour chaque paiement reçu.",
+            "Ne publiez ni vos adresses, ni les détails de vos achats.",
+            "Utilisez des portefeuilles séparés pour des usages séparés."
+          ],
+          "src": [
+            "btc-privacy",
+            "btc-address-change"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nous ne donnons pas de conseils sur les services de mixage ni sur la façon de cacher l’origine des fonds. Bitcoin.org note que la légalité du mixage varie selon les pays, et qu’il faut confier ses fonds à l’opérateur.",
+          "src": [
+            "btc-privacy"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "GhostBee garde votre nom hors de votre compte et de votre commande. Il ne rend pas un paiement privé sur la blockchain."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "btc-privacy",
+      "title": "Bitcoin.org : Protégez votre vie privée",
+      "url": "https://bitcoin.org/en/protect-your-privacy"
+    },
+    {
+      "id": "btc-address-change",
+      "title": "FAQ Bitcoin.org : Pourquoi mon adresse Bitcoin change-t-elle ?",
+      "url": "https://bitcoin.org/en/faq#why-does-my-bitcoin-address-change"
+    },
+    {
+      "id": "hmrc-carf",
+      "title": "GOV.UK (HMRC) : informations à fournir aux prestataires de cryptoactifs britanniques",
+      "url": "https://www.gov.uk/guidance/information-youll-need-to-give-to-uk-cryptoasset-service-providers"
+    },
+    {
+      "id": "tether-terms",
+      "title": "Tether : conditions d’utilisation",
+      "url": "https://tether.to/en/legal/"
+    },
+    {
+      "id": "circle-terms",
+      "title": "Circle : conditions de l’USDC",
+      "url": "https://www.circle.com/legal/usdc-terms"
+    },
+    {
+      "id": "monero-different",
+      "title": "FAQ Monero : En quoi la confidentialité de Monero diffère-t-elle des autres cryptomonnaies ?",
+      "url": "https://www.getmonero.org/get-started/faq/#anchor-different"
+    },
+    {
+      "id": "monero-magic",
+      "title": "FAQ Monero : Monero est-il magique et protège-t-il ma vie privée quoi que je fasse ?",
+      "url": "https://www.getmonero.org/get-started/faq/#anchor-magic"
+    },
+    {
+      "id": "monero-remote-node",
+      "title": "FAQ Monero : Est-il dangereux d’utiliser un nœud distant ?",
+      "url": "https://www.getmonero.org/get-started/faq/#anchor-danger-rnode"
+    },
+    {
+      "id": "ghostbee-home",
+      "title": "GhostBee : ce que nous conservons, et ce que les autres voient quand même",
+      "url": "https://ghostbee.io/"
+    },
+    {
+      "id": "ghostbee-pay",
+      "title": "Compte GhostBee : payer en crypto",
+      "url": "https://ghostbee.io/guide/account#h-pay"
+    },
+    {
+      "id": "privacy-crypto",
+      "title": "Politique de confidentialité : paiements en crypto",
+      "url": "https://roambee.io/legal/privacy#crypto-payments"
+    }
+  ]
+}

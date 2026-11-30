@@ -1,0 +1,300 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "GrapheneOS पर पासकी: Bitwarden, Proton Pass, KeePassDX",
+  "summary": "GrapheneOS में पासकी रखने की कोई बिल्ट-इन जगह नहीं है। तीन आम प्रोवाइडर ऐप कैसे काम करते हैं, आपकी पासकी कहाँ रखते हैं, और किससे संपर्क करते हैं।",
+  "lede": "आख़िर तक आपने एक पासकी प्रोवाइडर चुनकर Android में सेट कर लिया होगा और GhostBee पासकी जोड़ ली होगी, या आप जानेंगे कि वह क्यों नहीं दिखती।",
+  "keywords": "पासकी, passkey, WebAuthn, FIDO, क्रेडेंशियल प्रोवाइडर, Credential Manager, पासवर्ड मैनेजर, Bitwarden, Proton Pass, KeePassDX, Digital Asset Links, assetlinks, फ़्रेज़ के बिना साइन इन",
+  "sections": [
+    {
+      "id": "what-a-passkey-is",
+      "h2": "पासकी क्या है, और फ़्रेज़ क्यों रहता है",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "पासकी क्रिप्टोग्राफ़िक कुंजियों की एक जोड़ी है। GhostBee पब्लिक कुंजी रखता है। प्राइवेट कुंजी आपकी तरफ़ के एक ऐप में रहती है, जिसे पासकी प्रोवाइडर कहते हैं, और वह कभी हम तक नहीं पहुँचती।",
+          "src": [
+            "fido-passkeys",
+            "android-cm"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "हर पासकी एक ही साइट की होती है। GhostBee पासकी सिर्फ़ <code>ghostbee.io</code> और GhostBee ऐप के लिए काम करती है, इसलिए कोई नक़ली साइट उसे इस्तेमाल नहीं कर सकती। कुछ प्रोवाइडर पासकी को आपके डिवाइसों में सिंक करते हैं; कुछ उन्हें एक ही डिवाइस पर रखते हैं।",
+          "src": [
+            "fido-passkeys",
+            "bitwarden-passkeys"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "पासकी वैकल्पिक है। आपका हैंडल और रिकवरी फ़्रेज़ काम करते रहते हैं, इसलिए पासकी जोड़ने के बाद भी अपनी काग़ज़ वाली कॉपी रखें।"
+        }
+      ]
+    },
+    {
+      "id": "set-a-provider",
+      "h2": "Android में प्रोवाइडर चुनना",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Android ऐप को Credential Manager नाम की एक सिस्टम सेवा के ज़रिए पासकी इस्तेमाल करने देता है। पासकी ख़ुद किसी प्रोवाइडर ऐप में रहती हैं। GrapheneOS में Google के ऐप नहीं आते, इसलिए जब तक आप कोई प्रोवाइडर इंस्टॉल न करें, कोई प्रोवाइडर नहीं होता। Google की अपनी क्रेडेंशियल सेवा सिर्फ़ तब होती है जब आप सैंडबॉक्स्ड Google Play इंस्टॉल करें।",
+          "src": [
+            "android-cm",
+            "gos-releases-credential"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "नीचे के तीनों प्रोवाइडर Android 14 से पासकी सपोर्ट करते हैं। ये उदाहरण हैं, सिफ़ारिश नहीं।",
+          "src": [
+            "bitwarden-passkeys",
+            "proton-passkeys",
+            "keepassdx-wiki"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "प्रोवाइडर ऐप इंस्टॉल करें और उसे सेट अप करें।",
+            "<strong>Settings › Passwords, passkeys & accounts</strong> खोलें।",
+            "प्रोवाइडर को पासवर्ड और पासकी के लिए पसंदीदा सेवा के रूप में चुनें।"
+          ],
+          "src": [
+            "gos-releases-credential",
+            "keepassdx-wiki"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "passkey-provider-settings",
+          "caption": "GrapheneOS पर Settings › Passwords, passkeys & accounts, एक प्रोवाइडर ऐप चुना हुआ"
+        }
+      ]
+    },
+    {
+      "id": "bitwarden",
+      "h2": "Bitwarden",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bitwarden पासकी को आपके Bitwarden वॉल्ट में रखता है। वॉल्ट एंड-टू-एंड एन्क्रिप्टेड है और आपके Bitwarden अकाउंट के ज़रिए उन सभी डिवाइसों पर सिंक होता है जहाँ आप Bitwarden इस्तेमाल करते हैं।",
+          "src": [
+            "bitwarden-passkeys"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "सेट अप करने के लिए Bitwarden ऐप खोलें, <strong>Settings › Autofill › Passkey management</strong> पर जाएँ, और लिंक से Android सेटिंग्स में जाएँ। Android पर Bitwarden पासकी मुख्य साइन-इन की तरह काम करती हैं, और GhostBee उन्हें इसी तरह इस्तेमाल करता है।",
+          "src": [
+            "bitwarden-passkeys"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "जब ब्राउज़र की जगह कोई ऐप पासकी माँगता है, तो Bitwarden जाँचता है कि ऐप उस साइट का है या नहीं। वह Google की Digital Asset Links सेवा से पूछता है कि क्या <code>ghostbee.io</code> GhostBee ऐप को सूचीबद्ध करता है। यह पूछताछ Bitwarden के काम करने का तरीक़ा है; GhostBee ऐप ख़ुद Google से संपर्क नहीं करता।",
+          "src": [
+            "bitwarden-origin",
+            "dal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "proton-pass",
+      "h2": "Proton Pass",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Proton Pass पासकी को आपके Proton Pass वॉल्ट में रखता है, जो आपके Proton अकाउंट से सिंक होता है। इसकी पासकी के लिए Android 14 या नया वर्ज़न चाहिए।",
+          "src": [
+            "proton-passkeys"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Android सेटिंग्स में Proton Pass को पासवर्ड और पासकी का डिफ़ॉल्ट ऐप बनाएँ। उसके बाद और कुछ सेट अप नहीं करना पड़ता। अगर Proton Pass प्रोवाइडर के रूप में न दिखे, तो Proton उसके सपोर्ट से संपर्क करने को कहता है।",
+          "src": [
+            "proton-passkeys"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "keepassdx",
+      "h2": "KeePassDX",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "KeePassDX पासकी को फ़ोन पर आपकी KeePass डेटाबेस फ़ाइल में रखता है। यह अक्टूबर 2025 में आए वर्ज़न 4.2.0 से पासकी सपोर्ट करता है, और पूरी तरह ऑफ़लाइन काम करता है। फ़ाइल को दूसरे डिवाइस पर सिंक करना आपके हाथ में है।",
+          "src": [
+            "keepassdx-420",
+            "keepassdx-wiki"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "इसे KeePassDX में <strong>Settings › Form filling › Credential provider service</strong> में चालू करें, फिर Android सेटिंग्स में चुनें। पासकी एंट्री में वही फ़ील्ड नाम होते हैं जो KeePassXC में।",
+          "src": [
+            "keepassdx-wiki"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "KeePassDX के पास इंटरनेट एक्सेस नहीं है, इसलिए वह यह नहीं देख सकता कि कौन-सा ऐप किस साइट का है। इसकी जगह वह ऐप का पैकेज नाम और सिग्नेचर पासकी एंट्री में सेव करता है। पहली बार यह दोनों वैल्यू के साथ <strong>Signature missing</strong> डायलॉग दिखा सकता है।",
+          "src": [
+            "keepassdx-wiki"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "OK दबाने से पहले जाँचें कि पैकेज <code>io.ghostbee.app</code> है। सिग्नेचर हमारे <a href=\"/guide/download\">डाउनलोड पेज</a> पर या ऐप में <strong>सेटिंग्स › ऐप के बारे में</strong> में दिए सर्टिफ़िकेट से मिलना चाहिए।"
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "h2": "एक साथ तुलना",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "",
+            "Bitwarden",
+            "Proton Pass",
+            "KeePassDX"
+          ],
+          "rows": [
+            [
+              "पासकी कहाँ रहती है",
+              "Bitwarden वॉल्ट, एंड-टू-एंड एन्क्रिप्टेड",
+              "Proton Pass वॉल्ट",
+              "आपकी KeePass डेटाबेस फ़ाइल"
+            ],
+            [
+              "डिवाइसों के बीच सिंक",
+              "हाँ, आपके Bitwarden अकाउंट से",
+              "हाँ, आपके Proton अकाउंट से",
+              "सिर्फ़ अगर आप फ़ाइल कॉपी या सिंक करें"
+            ],
+            [
+              "ऐप की जाँच कैसे होती है",
+              "Google की Digital Asset Links सेवा से पूछता है",
+              "इसकी पासकी गाइड में नहीं बताया गया",
+              "सेव किया पैकेज नाम और सिग्नेचर, कोई पूछताछ नहीं"
+            ],
+            [
+              "Android वर्ज़न",
+              "14 या नया",
+              "14 या नया",
+              "14 या नया"
+            ]
+          ],
+          "src": [
+            "bitwarden-passkeys",
+            "bitwarden-origin",
+            "proton-passkeys",
+            "keepassdx-wiki"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "add-and-remove",
+      "h2": "GhostBee पासकी जोड़ना और हटाना",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "GhostBee ऐप में <strong>अकाउंट</strong> खोलें और <strong>पासकी</strong> के नीचे <strong>पासकी जोड़ें</strong> पर टैप करें।",
+            "अगर आपका पिछला साइन-इन 10 मिनट से पुराना है, तो ऐप पहले आपका रिकवरी फ़्रेज़ माँगता है।",
+            "आपका प्रोवाइडर खुलता है। पुष्टि करें कि उसे पासकी सेव करनी है।",
+            "ऐप \"पासकी जुड़ गई।\" दिखाता है और उसे <strong>पासकी</strong> में दिखाता है।"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "आपके पास ज़्यादा से ज़्यादा 10 पासकी हो सकती हैं। किसी को हटाने के लिए उसके पास <strong>हटाएँ</strong> पर टैप करें। इसके लिए भी हाल का साइन-इन चाहिए। GhostBee में हटाने से वह आपके प्रोवाइडर से डिलीट नहीं होती, इसलिए वहाँ भी डिलीट करें।"
+        },
+        {
+          "type": "note",
+          "text": "नया रिकवरी फ़्रेज़ सभी पासकी हटा देता है। बाद में अपनी पासकी फिर से जोड़ें।"
+        },
+        {
+          "type": "shot",
+          "shot": "app-passkey",
+          "caption": "पासकी जोड़ता GhostBee ऐप, प्रोवाइडर की पुष्टि वाली विंडो के साथ"
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "h2": "जब पासकी नहीं दिखती",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>\"पासकी के लिए Android 14 या नया वर्ज़न चाहिए।\"</strong> आपका Android वर्ज़न थर्ड-पार्टी प्रोवाइडर के लिए बहुत पुराना है। अपना हैंडल और फ़्रेज़ इस्तेमाल करें।",
+            "<strong>कोई प्रोवाइडर नहीं खुलता।</strong> जाँचें कि प्रोवाइडर <strong>Settings › Passwords, passkeys & accounts</strong> में चुना हुआ है और आप उसमें साइन इन हैं।",
+            "<strong>Bitwarden ऐप के लिए एरर दिखाता है।</strong> उसकी जाँच के लिए Google की Digital Asset Links सेवा से कनेक्शन चाहिए। चालू कनेक्शन पर फिर कोशिश करें।",
+            "<strong>KeePassDX \"Wrong signature\" दिखाता है।</strong> सेव किया सिग्नेचर ऐप से मेल नहीं खाता। जाँचें कि आपका GhostBee ऐप हमारे डाउनलोड पेज से आया है।",
+            "<strong>\"GhostBee के लिए कोई पासकी नहीं मिली।\"</strong> पासकी किसी दूसरे प्रोवाइडर में हो सकती है, या हटा दी गई है। अपने हैंडल और फ़्रेज़ से साइन इन करें, फिर नई जोड़ें।"
+          ],
+          "src": [
+            "bitwarden-origin",
+            "keepassdx-wiki"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "fido-passkeys",
+      "title": "FIDO Alliance: पासकी",
+      "url": "https://fidoalliance.org/passkeys/"
+    },
+    {
+      "id": "android-cm",
+      "title": "Android Developers: Credential Manager से यूज़र को साइन इन कराना",
+      "url": "https://developer.android.com/identity/sign-in/credential-manager"
+    },
+    {
+      "id": "gos-releases-credential",
+      "title": "GrapheneOS रिलीज़: 2025020300 (क्रेडेंशियल सेवा सेटिंग, सैंडबॉक्स्ड Google Play)",
+      "url": "https://grapheneos.org/releases#2025020300"
+    },
+    {
+      "id": "bitwarden-passkeys",
+      "title": "Bitwarden हेल्प सेंटर: पासकी ऑटोफ़िल",
+      "url": "https://bitwarden.com/help/storing-passkeys/"
+    },
+    {
+      "id": "bitwarden-origin",
+      "title": "Bitwarden Android सोर्स कोड: OriginManagerImpl.kt, Digital Asset Links जाँच",
+      "url": "https://github.com/bitwarden/android/blob/2461e3bc9b0f77778ff963bb011d83e59aff8f31/app/src/main/kotlin/com/x8bit/bitwarden/data/credentials/manager/OriginManagerImpl.kt#L37-L63"
+    },
+    {
+      "id": "dal",
+      "title": "Google Developers: Digital Asset Links, शुरुआत",
+      "url": "https://developers.google.com/digital-asset-links/v1/getting-started"
+    },
+    {
+      "id": "proton-passkeys",
+      "title": "Proton Pass सपोर्ट: पासकी कैसे इस्तेमाल करें",
+      "url": "https://proton.me/support/pass-use-passkeys"
+    },
+    {
+      "id": "keepassdx-420",
+      "title": "KeePassDX 4.2.0 रिलीज़ नोट्स",
+      "url": "https://github.com/Kunzisoft/KeePassDX/releases/tag/4.2.0"
+    },
+    {
+      "id": "keepassdx-wiki",
+      "title": "KeePassDX विकी: पासकी",
+      "url": "https://github.com/Kunzisoft/KeePassDX/wiki/Passkeys"
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Uso de dados, Economia de dados e compartilhar conexão",
+  "summary": "Veja quais apps usam seu plano, corte o desperdício em segundo plano e compartilhe dados com um notebook por um ponto de acesso.",
+  "lede": "No fim, você vê para onde vão seus dados, limita o que os apps usam em segundo plano e compartilha os dados do seu eSIM com outro aparelho.",
+  "keywords": "uso de dados, dados móveis, uso de dados do app, aviso de dados, limite de dados, Economia de dados, dados em segundo plano, dados irrestritos, ponto de acesso, tethering, compartilhar dados, notebook, atualizações nos dados móveis, Nonstop",
+  "sections": [
+    {
+      "id": "see-usage",
+      "h2": "Onde ver seu uso",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Abra <strong>Configurações › Rede e internet › Chips</strong>. O total do período fica no alto.",
+            "Toque em <strong>Uso de dados do app</strong> para ver um gráfico e uma lista de apps.",
+            "Use a seta ao lado das datas para escolher outro período."
+          ],
+          "src": [
+            "pixel-usage"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "data-usage-sim",
+          "caption": "Uso de dados do app no eSIM, com o período e a lista de apps"
+        },
+        {
+          "type": "note",
+          "text": "O telefone conta os dados sozinho, e as redes podem contar de outro jeito. O número que encerra o seu plano é o do fornecedor. O app GhostBee avisa quando os dados de um plano acabam.",
+          "src": [
+            "pixel-usage"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "warning-limit",
+      "h2": "Avisos e limites",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "O Android pode avisar você em um nível que você escolhe e desligar os dados móveis em um limite.",
+          "src": [
+            "pixel-usage"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Abra <strong>Configurações › Rede e internet › Chips › Aviso e limite de dados</strong>.",
+            "Ative <strong>Definir aviso de dados</strong> e digite uma quantidade. Você recebe uma notificação ao chegar nela.",
+            "Se quiser um corte total, ative <strong>Definir limite de dados</strong> e digite uma quantidade. Os dados móveis desligam ao chegar nela."
+          ],
+          "src": [
+            "pixel-usage"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Ponha o limite um pouco abaixo do tamanho do seu plano, porque a contagem do telefone e a do fornecedor podem ser diferentes."
+        }
+      ]
+    },
+    {
+      "id": "data-saver",
+      "h2": "Economia de dados e dados em segundo plano",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A Economia de dados impede a maioria dos apps de usar dados móveis em segundo plano. Eles só recebem dados em segundo plano no Wi-Fi. O app que você está usando continua podendo usar dados móveis.",
+          "src": [
+            "pixel-datasaver"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Abra <strong>Configurações › Rede e internet › Economia de dados</strong> e ative.",
+            "Em <strong>Dados irrestritos</strong>, libere os poucos apps que precisam funcionar em segundo plano, como um app de mensagens."
+          ],
+          "src": [
+            "pixel-datasaver"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "network-permission",
+      "h2": "A permissão Network para economizar dados",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A permissão Network do GrapheneOS bloqueia um app em todas as redes, inclusive dados móveis. Para apps que nunca precisam ficar online, é o jeito mais simples de impedir que usem seu plano.",
+          "src": [
+            "gos-network"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "<a href=\"/guide/network-and-sensors-permissions\">Permissões Network e Sensors</a> mostra como desativar na instalação ou depois."
+        }
+      ]
+    },
+    {
+      "id": "updates-on-data",
+      "h2": "Atualizações nos dados móveis",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "As atualizações do GrapheneOS podem ser grandes. A opção <strong>Permitted networks</strong> do atualizador, em <strong>Configurações › Sistema › Atualização do sistema</strong>, decide onde elas são baixadas.",
+          "src": [
+            "gos-updates"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Any</strong> (padrão): qualquer conexão, inclusive seu eSIM.",
+            "<strong>Non-roaming</strong>: não quando a conexão móvel está marcada como roaming. Um eSIM GhostBee está em roaming, então as atualizações esperam pelo Wi-Fi.",
+            "<strong>Unmetered</strong>: sem dados móveis e sem redes Wi-Fi marcadas como limitadas."
+          ],
+          "src": [
+            "gos-updates"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Não deixe as atualizações paradas por muito tempo. Se pausá-las nos dados móveis, conecte-se ao Wi-Fi com frequência para receber as atualizações de segurança."
+        }
+      ]
+    },
+    {
+      "id": "hotspot",
+      "h2": "Compartilhar dados com um ponto de acesso",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Um ponto de acesso deixa um notebook ou tablet usar os dados do seu eSIM pelo Wi-Fi. Até 10 aparelhos podem se conectar.",
+          "src": [
+            "pixel-hotspot"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Desative primeiro a Economia de dados. Um ponto de acesso Wi-Fi não funciona enquanto ela estiver ativada.",
+            "Abra <strong>Configurações › Rede e internet › Ponto de acesso e tethering › Ponto de acesso Wi-Fi</strong>.",
+            "Defina um nome e uma senha longa. Deixe <strong>Segurança</strong> ativada: nunca escolha <strong>Nenhuma</strong>.",
+            "Deixe <strong>Desativar ponto de acesso automaticamente</strong> ativado. Assim ele para quando nada está conectado.",
+            "Ative o ponto de acesso e conecte o outro aparelho a ele."
+          ],
+          "src": [
+            "pixel-hotspot"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "hotspot-settings",
+          "caption": "Configurações do ponto de acesso Wi-Fi, com segurança ativada e desligamento automático"
+        },
+        {
+          "type": "note",
+          "text": "Um notebook costuma gastar muito mais dados que um telefone, por exemplo com as próprias atualizações. Fique de olho no uso enquanto ele estiver conectado."
+        }
+      ]
+    },
+    {
+      "id": "tethering-allowed",
+      "h2": "Seu plano permite compartilhar conexão?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Algumas redes limitam o tethering ou cobram à parte. O GrapheneOS remove configurações da operadora que fariam o tethering depender da aprovação dela, mas as condições do plano continuam valendo.",
+          "src": [
+            "pixel-hotspot",
+            "gos-carrier-support"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Confira os detalhes do plano no app GhostBee antes de contar com um ponto de acesso. Os planos Nonstop são para uso pessoal: sem revenda, sem servidores e sem uso permanente como ponto de acesso."
+        }
+      ]
+    },
+    {
+      "id": "nonstop",
+      "h2": "Planos Nonstop e a franquia diária",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Um plano Nonstop dá a você uma franquia diária em velocidade máxima. Depois disso, os dados continuam em velocidade menor pelo resto do dia, e a franquia recomeça no dia seguinte."
+        },
+        {
+          "type": "p",
+          "text": "O app mostra a franquia e a velocidade exatas de cada plano. O aviso de dados do Android conta por período, não por dia, então ele não acompanha a franquia diária por você."
+        },
+        {
+          "type": "p",
+          "text": "<a href=\"/guide/nonstop-and-auto-renew\">Planos Nonstop, extensão e renovação automáticas</a> explica como um plano Nonstop pode se estender com seu crédito."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "pixel-usage",
+      "title": "Ajuda do Pixel: reduzir e gerenciar o uso de dados móveis",
+      "url": "https://support.google.com/pixelphone/answer/2819524?hl=en"
+    },
+    {
+      "id": "pixel-datasaver",
+      "title": "Ajuda do Pixel: usar menos dados móveis com a Economia de dados",
+      "url": "https://support.google.com/pixelphone/answer/7055392?hl=en"
+    },
+    {
+      "id": "pixel-hotspot",
+      "title": "Ajuda do Pixel: compartilhar a conexão móvel por tethering ou ponto de acesso",
+      "url": "https://support.google.com/pixelphone/answer/2812516?hl=en"
+    },
+    {
+      "id": "gos-network",
+      "title": "Recursos do GrapheneOS: permissão Network",
+      "url": "https://grapheneos.org/features#network-permission-toggle"
+    },
+    {
+      "id": "gos-updates",
+      "title": "Guia de uso do GrapheneOS: atualizações, configurações",
+      "url": "https://grapheneos.org/usage#updates-settings"
+    },
+    {
+      "id": "gos-carrier-support",
+      "title": "Recursos do GrapheneOS: amplo suporte a operadoras sem acesso invasivo",
+      "url": "https://grapheneos.org/features#broad-carrier-support"
+    }
+  ]
+}

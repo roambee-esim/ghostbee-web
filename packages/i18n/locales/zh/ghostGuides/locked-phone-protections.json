@@ -1,0 +1,234 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "锁屏状态下保护手机",
+  "summary": "密码短语或 PIN 码、指纹加第二个 PIN 码、PIN 码乱序、自动重启，以及 USB-C 端口设置。",
+  "lede": "读完后，你会选好手机的解锁方式，按自己的需要设好自动重启和 USB-C 端口，并且知道每项设置能防范什么。",
+  "keywords": "锁屏, 屏幕锁定, PIN 码, 密码短语, 密码, 指纹, 双重验证指纹解锁, PIN scrambling, Auto reboot, 自动重启, Before First Unlock, BFU, AFU, USB-C port, 仅充电, 静止数据, 公共充电",
+  "sections": [
+    {
+      "id": "before-first-unlock",
+      "h2": "首次解锁之前和之后",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "你的数据加密密钥，被一把由手机根据你的 PIN 码或密码短语推导出的密钥保护，而这把密钥从不保存。重启后，在你解锁之前数据无法解密。这种状态叫 Before First Unlock（BFU，首次解锁前），你的数据处于静止状态。",
+          "src": ["gos-faq-encryption"]
+        },
+        {
+          "type": "p",
+          "text": "解锁一次之后，即使屏幕再次锁定，密钥也会留在内存中。这就是 After First Unlock（AFU，首次解锁后）。处于 AFU 的锁屏手机，比刚重启过的手机更容易受到攻击。下面几项设置就是为了减少这种风险，或让手机回到 BFU。",
+          "src": ["gos-faq-encryption", "gos-features-auto-reboot"]
+        }
+      ]
+    },
+    {
+      "id": "unlock-method",
+      "h2": "PIN 码、密码短语，还是指纹加 PIN 码",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "手机的安全芯片会限制猜测。每次输错后它会加上越来越长的等待时间，总共只允许 20 次尝试。因此按 GrapheneOS 的说法，即使是随机的 6 位 PIN 码也能提供很高的保护。",
+          "src": ["gos-faq-encryption", "gos-features-passwords"]
+        },
+        {
+          "type": "p",
+          "text": "即使安全芯片哪天被攻破，长密码短语也能保护你的数据。GrapheneOS 支持最长 128 个字符的密码，而 Android 通常只支持 16 个。几个随机单词就能组成一个很长却仍然好输入的密码短语。",
+          "src": ["gos-features-passwords", "gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "一天输入很多次长密码短语很累。<strong>Two-factor fingerprint unlock</strong> 解决了这个问题。密码短语仍是你的主要解锁方式，日常解锁则用指纹再加一个短 PIN 码。输错 PIN 码会计入正常的尝试次数限制。",
+          "src": ["gos-features-2fa-fingerprint"]
+        },
+        {
+          "type": "p",
+          "text": "在 GrapheneOS 上，指纹解锁总共允许 5 次尝试。想故意关掉它，就用一根没有录入的手指失败 5 次。之后手机会要求输入你的主 PIN 码或密码短语。",
+          "src": ["gos-features-fingerprint"]
+        },
+        {
+          "type": "tip",
+          "text": "用设置里的搜索框可以找到这些选项：搜索 <strong>屏幕锁定</strong> 或 <strong>指纹</strong>。"
+        }
+      ]
+    },
+    {
+      "id": "pin-scrambling",
+      "h2": "PIN 码乱序",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "打开 PIN scrambling 后，每次打开 PIN 键盘，数字都会换到新的位置。旁边盯着你手的人能看出的信息更少。它适用于锁屏，也适用于手机要求输入 SIM 卡 PIN 或 PUK 码的时候。",
+          "src": ["gos-features-pin-scrambling", "gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "代价是速度：每个数字都得找一下。在设置里搜索 <strong>scramble</strong> 就能找到开关。"
+        },
+        {
+          "type": "shot",
+          "shot": "pin-scrambling",
+          "caption": "锁屏设置中的 PIN scrambling 开关"
+        }
+      ]
+    },
+    {
+      "id": "auto-reboot",
+      "h2": "自动重启：18 小时，或你自己定",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Auto reboot 会在锁屏手机超过设定时间仍未成功解锁时重启它。重启让你的数据回到静止状态，即 BFU。每次锁屏时计时器开始，解锁任何一个用户资料都会停止计时。",
+          "src": ["gos-features-auto-reboot"]
+        },
+        {
+          "type": "p",
+          "text": "默认是 18 小时。你可以选择 10 分钟到 72 小时，或者关闭。在 BFU 状态下什么也不会发生，所以手机不会反复重启。",
+          "src": ["gos-features-auto-reboot"]
+        },
+        {
+          "type": "p",
+          "text": "时间越短，你的数据越早回到静止状态。代价是你要更频繁地输入 PIN 码或密码短语。修改这项设置时，手机会要求你验证锁屏方式。",
+          "src": ["gos-features-auto-reboot", "gos-releases"]
+        },
+        {
+          "type": "shot",
+          "shot": "auto-reboot-setting",
+          "caption": "Auto reboot 设置及其时间列表"
+        }
+      ]
+    },
+    {
+      "id": "usb-c-port",
+      "h2": "USB-C 端口设置",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "这项设置在系统运行时保护手机免受经由 USB-C 端口的攻击。它有 5 种模式：",
+          "src": ["gos-usage-usb", "gos-features-usb"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Off</strong>：没有数据，手机开机时也不充电。",
+            "<strong>Charging-only</strong>：从不传数据，总是可以充电。",
+            "<strong>Charging-only when locked</strong>：默认模式。手机解锁时可以传数据。",
+            "<strong>Charging-only when locked, except before first unlock</strong>：和默认一样，但在 BFU 时也可以传数据。",
+            "<strong>On</strong>：始终允许数据。"
+          ],
+          "src": ["gos-usage-usb", "gos-features-usb"]
+        },
+        {
+          "type": "p",
+          "text": "在默认模式下，手机一锁屏就立即阻止任何新的 USB 连接。已经建立的连接会继续工作，直到你拔掉。然后手机会在硬件层面关闭 USB 数据线路。",
+          "src": ["gos-usage-usb", "gos-features-usb"]
+        },
+        {
+          "type": "p",
+          "text": "<strong>Off</strong> 只在手机正常运行时停止充电。关机时仍然可以充电，所以你不会把自己挡在充电之外。",
+          "src": ["gos-features-usb"]
+        },
+        {
+          "type": "p",
+          "text": "GrapheneOS 文档给出的位置是 <strong>设置 › 安全 › Exploit protection › USB-C port</strong>。在较新的版本中，上层菜单可能叫 <strong>安全和隐私</strong>。",
+          "src": ["gos-usage-usb", "gos-faq-file-transfer"]
+        },
+        {
+          "type": "shot",
+          "shot": "usb-c-port-setting",
+          "caption": "USB-C port 设置及其 5 种模式"
+        }
+      ]
+    },
+    {
+      "id": "public-charging",
+      "h2": "在公共场所充电",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "机场或咖啡馆里的 USB 充电口，可能不只是充电口。在默认模式下，锁屏的手机不会接受它发起的新数据连接，只会充电。用不熟悉的接口充电时，让手机保持锁屏。",
+          "src": ["gos-usage-usb", "gos-features-usb"]
+        },
+        {
+          "type": "p",
+          "text": "在默认模式下，照样可以把文件复制到电脑：解锁手机，插上线，然后在 USB 通知里选择文件传输。",
+          "src": ["gos-faq-file-transfer"]
+        }
+      ]
+    },
+    {
+      "id": "everyday-setup",
+      "h2": "一套合理的日常设置",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "用几个随机单词组成的密码短语作为主要解锁方式，至少也要用随机的 6 位 PIN 码。",
+            "如果你用密码短语，日常解锁用指纹加短 PIN 码。",
+            "Auto reboot 保持默认的 18 小时；如果你常把手机放在一边，可以设得更短。",
+            "USB-C 端口设为默认的 <strong>Charging-only when locked</strong>。",
+            "如果解锁时身边常有人站得很近，就打开 PIN scrambling。"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "这些设置让锁屏的手机更难被打开。一旦有人拿到已解锁的手机，它们就帮不上忙了；它们也不会改变你使用手机时应用或网络能看到的内容。"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-features-auto-reboot",
+      "title": "GrapheneOS 功能介绍：自动重启",
+      "url": "https://grapheneos.org/features#auto-reboot"
+    },
+    {
+      "id": "gos-features-usb",
+      "title": "GrapheneOS 功能介绍：减少攻击面（USB-C 端口和 pogo 触点控制）",
+      "url": "https://grapheneos.org/features#attack-surface-reduction"
+    },
+    {
+      "id": "gos-usage-usb",
+      "title": "GrapheneOS 使用指南：USB-C 端口和 pogo 触点控制",
+      "url": "https://grapheneos.org/usage#usb-c-port-and-pogo-pins-control"
+    },
+    {
+      "id": "gos-features-pin-scrambling",
+      "title": "GrapheneOS 功能介绍：PIN 码乱序",
+      "url": "https://grapheneos.org/features#pin-scrambling"
+    },
+    {
+      "id": "gos-features-2fa-fingerprint",
+      "title": "GrapheneOS 功能介绍：双重验证指纹解锁",
+      "url": "https://grapheneos.org/features#two-factor-fingerprint-unlock"
+    },
+    {
+      "id": "gos-features-fingerprint",
+      "title": "GrapheneOS 功能介绍：更安全的指纹解锁",
+      "url": "https://grapheneos.org/features#more-secure-fingerprint-unlock"
+    },
+    {
+      "id": "gos-features-passwords",
+      "title": "GrapheneOS 功能介绍：支持更长的密码",
+      "url": "https://grapheneos.org/features#supports-longer-passwords"
+    },
+    {
+      "id": "gos-faq-encryption",
+      "title": "GrapheneOS FAQ：磁盘加密是怎样实现的？",
+      "url": "https://grapheneos.org/faq#encryption"
+    },
+    {
+      "id": "gos-faq-file-transfer",
+      "title": "GrapheneOS FAQ：怎样把文件传到另一台设备？",
+      "url": "https://grapheneos.org/faq#file-transfer"
+    },
+    {
+      "id": "gos-releases",
+      "title": "GrapheneOS 版本发布和更新日志",
+      "url": "https://grapheneos.org/releases"
+    }
+  ]
+}

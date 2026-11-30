@@ -1,0 +1,160 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "国家说明：登记和限制",
+  "summary": "哪些地方要求登记外国手机，这对漫游的流量 eSIM 意味着什么，并附上每个国家监管机构自己的页面。",
+  "lede": "读完后，你会知道所列国家是否要求登记手机，以及出发前在哪里查看监管机构的规定。",
+  "keywords": "IMEI 登记, 手机登记, 设备登记, 外国手机, 漫游, 本地 SIM, Türkiye, 土耳其, BTK, 巴基斯坦, PTA, DIRBS, 尼泊尔, NTA, MDMS, 监管机构",
+  "sections": [
+    {
+      "id": "roaming-vs-local",
+      "h2": "漫游还是本地 SIM：为什么规定不同",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "有些国家按 IMEI 建立手机登记库。未登记的手机可能被本地网络断开。这些系统主要针对使用本地 SIM 的手机。",
+          "src": [
+            "pta-dirbs",
+            "nta-mdms"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "GhostBee eSIM 是在本地网络上漫游的外国套餐。不少监管机构对漫游手机和使用本地 SIM 的手机区别对待，但并非都说得很清楚。"
+        }
+      ]
+    },
+    {
+      "id": "how-to-read",
+      "h2": "如何阅读这些说明",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "每条说明都链接到监管机构自己的页面，并注明我们最后一次阅读的日期。",
+            "我们只描述该页面所写的内容。我们不概括法律，这也不是法律建议。",
+            "规定会变化。出发前请打开监管机构的页面，尤其是长期停留时。",
+            "只有在找到监管机构的来源后，我们才会列出一个国家。没有列出的国家，表示我们还没有核查，并不表示没有规定。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "turkiye",
+      "h2": "土耳其（Türkiye）",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "监管机构 BTK 表示，从国外带入的手机自入境之日起 120 天内可以不登记使用。此后，未登记的手机会被网络断开。",
+          "src": [
+            "btk-mcks",
+            "btk-notice"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "我们阅读的 BTK 页面没有说明这如何适用于只用外国 eSIM 漫游的手机。如果你计划停留超过 120 天，请先询问 BTK 或查看它的页面。",
+          "src": [
+            "btk-mcks"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "核查日期：2026-11-29。"
+        }
+      ]
+    },
+    {
+      "id": "pakistan",
+      "h2": "巴基斯坦",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "监管机构 PTA 运营一个名为 DIRBS 的设备登记库。它的常见问题说明，使用漫游服务的用户可以继续使用手机而无需登记。如果插入本地 SIM，就需要登记。",
+          "src": [
+            "pta-dirbs"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "对于确实使用本地 SIM 的访客，PTA 介绍了一种临时登记方式：一台设备，最长 120 天。",
+          "src": [
+            "pta-dirbs"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "核查日期：2026-11-29。"
+        }
+      ]
+    },
+    {
+      "id": "nepal",
+      "h2": "尼泊尔",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "监管机构 NTA 运营一个移动设备管理系统（MDMS）。它的细则规定，原则上细则不适用于在尼泊尔漫游的外国网络用户的手机。",
+          "src": [
+            "nta-mdms"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "同一细则保留了一个例外：被怀疑威胁国家安全或用于犯罪活动的漫游手机，仍可被追踪或屏蔽。",
+          "src": [
+            "nta-mdms"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "核查日期：2026-11-29。"
+        }
+      ]
+    },
+    {
+      "id": "not-sold",
+      "h2": "GhostBee 不销售套餐的国家",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "我们不为受制裁的目的地销售套餐。如果应用中没有某个国家，就表示没有该国的 GhostBee 套餐。"
+        }
+      ]
+    },
+    {
+      "id": "corrections",
+      "h2": "提出更正",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "如果监管机构的页面与这些说明不一致，请附上链接写信给 <a href=\"mailto:{{supportEmail}}\">{{supportEmail}}</a>。我们会核查，并更新该条说明及其日期。"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "btk-mcks",
+      "title": "BTK（土耳其信息和通信技术管理局）：中央设备登记系统（土耳其语）",
+      "url": "https://tuketici.btk.gov.tr/merkezi-cihaz-kayit-sistemi"
+    },
+    {
+      "id": "btk-notice",
+      "title": "BTK：旅客从国外带入设备的登记，信息说明（PDF，土耳其语）",
+      "url": "https://www.btk.gov.tr/s3/web-btk-site/7708c26c-5161-4919-8b3d-daa31d4ac8fb/2026/03/4a580ce9-d7ea-4aae-aba3-2956b82a9eb6.pdf"
+    },
+    {
+      "id": "pta-dirbs",
+      "title": "PTA（巴基斯坦电信管理局）：DIRBS 常见问题",
+      "url": "https://dirbs.pta.gov.pk/faqs"
+    },
+    {
+      "id": "nta-mdms",
+      "title": "NTA（尼泊尔电信管理局）：Mobile Device Management System Bylaws, 2075（PDF）",
+      "url": "https://nta.gov.np/uploads/contents/MDMS_Bylaw_2075.pdf"
+    }
+  ]
+}

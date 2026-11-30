@@ -1,0 +1,90 @@
+---
+import Chip from '../../../components/Chip.astro';
+import Code from '../../../components/Code.astro';
+import GuideLayout from '../../../components/GuideLayout.astro';
+import Prose from '../../../components/Prose.astro';
+import Shot from '../../../components/Shot.astro';
+import { type GhostLocale, localeParams, tr as makeTr } from '../../../lib/i18n';
+import { apksignerDigest, RELEASE, releaseVars } from '../../../lib/release';
+import { ANDROID_CERT_SHA256 } from '../../../worker/assetlinks';
+
+export const getStaticPaths = () => localeParams();
+const { locale } = Astro.props as { locale: GhostLocale };
+const tr = makeTr(locale);
+const { t, list } = tr;
+const K = 'guide.download';
+const r = RELEASE;
+const v = r ? releaseVars(tr, r) : null;
+// The file name the browser saves (Content-Disposition from the Worker).
+const file = r ? r.file : 'ghostbee.apk';
+const CMDS = [
+  ['linux', `sha256sum ${file}`],
+  ['mac', `shasum -a 256 ${file}`],
+  ['windows', `certutil -hashfile ${file} SHA256`],
+] as const;
+const cert = r ? r.certSha256 : ANDROID_CERT_SHA256[0]!;
+// Obtainium (HTML source) takes every <a href> ending in .apk on this page and installs the
+// alphanumerically last one, so the page links to the versioned APK only (never ghostbee.apk).
+const SOURCE_URL = 'https://ghostbee.io/guide/download';
+const JSON_URL = 'https://ghostbee.io/download/latest.json';
+---
+
+<GuideLayout
+  locale={locale}
+  step="download"
+  lede={r && v ? t(`${K}.ledeLive`, { version: v.version }) : undefined}
+  description={r ? t(`${K}.metaDescriptionLive`) : undefined}
+>
+  {r && v ? (
+    <section aria-labelledby="h-apk" class="sec">
+      <h2 id="h-apk">{t(`${K}.apk.h`)}</h2>
+      {list(`${K}.apkLive.p`).map((x) => <p set:html={x} />)}
+      <p class="dl__cta">
+        <a class="btn btn--eye btn--dl" href={r.path} download={r.file} type="application/vnd.android.package-archive">
+          {t('download.button', { version: v.version, size: v.size })}
+        </a>
+      </p>
+      <dl class="fields">
+        <div><dt>{t('download.version')}</dt><dd><span class="fp" translate="no">{r.version}</span> · {t('download.releasedOn', { date: v.date })}</dd></div>
+        <div><dt>{t('download.requires')}</dt><dd>{t('download.requiresValue')}</dd></div>
+      </dl>
+      <Code tr={tr} id="apk-sha256" code={r.sha256} label={t('download.sha')} />
+      <Code tr={tr} id="apk-cert" code={cert} label={t('download.cert')} />
+    </section>
+  ) : (
+    <>
+      <p><Chip tr={tr} kind="soon" /></p>
+      <Prose tr={tr} k={`${K}.apk`}>
+        <dl class="fields">
+          <div><dt>{t('download.sha')}</dt><dd>{t('download.pending')}</dd></div>
+          <div><dt>{t('download.cert')}</dt><dd><code class="fp" translate="no">{cert}</code></dd></div>
+        </dl>
+      </Prose>
+    </>
+  )}
+  <section aria-labelledby="h-check" class="sec">
+    <h2 id="h-check">{t(`${K}.check.h`)}</h2>
+    {list(`${K}.check.p`).map((x) => <p set:html={x} />)}
+    {CMDS.map(([os, cmd]) => <Code tr={tr} id={`cmd-${os}`} code={cmd} label={t(`${K}.check.${os}`)} command />)}
+    <Code tr={tr} id="cmd-apksigner" code={`apksigner verify --print-certs ${file}`} label={t('download.cert')} command />
+    <p>{t(`${K}.check.apksigner`)}</p>
+    <Code tr={tr} id="cert-apksigner" code={apksignerDigest(cert)} />
+    <p>{t(`${K}.check.cert`)}</p>
+  </section>
+  {r ? (
+    <Prose tr={tr} k={`${K}.obtainiumLive`}>
+      <Fragment slot="lead">
+        <Code tr={tr} id="obtainium-url" code={SOURCE_URL} label={t(`${K}.obtainiumLive.urlLabel`)} />
+        <Code tr={tr} id="obtainium-json" code={JSON_URL} label={t(`${K}.obtainiumLive.jsonLabel`)} />
+      </Fragment>
+      <Shot tr={tr} id="obtainium-add" />
+    </Prose>
+  ) : (
+    <Prose tr={tr} k={`${K}.obtainium`}>
+      <Shot tr={tr} id="obtainium-add" />
+    </Prose>
+  )}
+  <Prose tr={tr} k={`${K}.source`} />
+  <Prose tr={tr} k={`${K}.perms`} chip="verified" />
+  <Prose tr={tr} k={`${K}.stores`} />
+</GuideLayout>

@@ -1,0 +1,273 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Comment fonctionne un paiement en crypto chez GhostBee",
+  "summary": "De « Créer le paiement » à « eSIM prête » : le devis, le montant exact, le délai, les confirmations, et ce qui se passe si vous envoyez trop peu, trop ou trop tard.",
+  "lede": "À la fin, vous savez lire l’écran de paiement, pourquoi un paiement met du temps à compter, et quoi faire en cas de problème.",
+  "keywords": "paiement crypto, caisse, payer en crypto, devis, taux de change, adresse de dépôt, adresse de paiement, code QR, confirmations, paiement insuffisant, trop-perçu, paiement en retard, expiré, paiement retenu, crédit prépayé, Bitcoin, USDT, USDC, TRON, TON",
+  "sections": [
+    {
+      "id": "price-and-quote",
+      "h2": "Le prix est en EUR, le devis dans votre cryptomonnaie",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chaque forfait GhostBee a un prix en EUR. À la caisse, vous choisissez une cryptomonnaie et un réseau, et l’app convertit ce prix en un montant exact de cette cryptomonnaie.",
+          "src": [
+            "ghostbee-pay"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ce montant est le <strong>devis</strong>. Il utilise le prix de marché actuel de la cryptomonnaie et ajoute des frais crypto. Les <a href=\"https://roambee.io/legal/terms#paying-with-crypto\">Conditions d’utilisation</a> indiquent les frais actuels et la durée de validité d’un devis.",
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Le devis est fixe pendant un temps limité : une variation de prix pendant ce temps ne change pas ce que vous devez. L’écran de paiement indique le temps restant.",
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-checkout",
+          "caption": "L’écran de caisse : le forfait, son prix en EUR et la liste des cryptomonnaies et réseaux pour payer"
+        }
+      ]
+    },
+    {
+      "id": "the-payment-screen",
+      "h2": "L’adresse, le montant et le délai",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Après avoir choisi <strong>Créer le paiement</strong>, l’écran de paiement affiche tout ce dont votre portefeuille a besoin :"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Cryptomonnaie et réseau</strong> : quoi envoyer, et sur quelle blockchain. L’USDT sur TRON et l’USDT sur TON sont des paiements différents.",
+            "<strong>Montant</strong> : le montant exact à envoyer, dans cette cryptomonnaie.",
+            "<strong>Adresse</strong> : où l’envoyer. Sur la plupart des réseaux, chaque commande a sa propre adresse.",
+            "<strong>Commentaire (mémo)</strong>, sur TON seulement : toutes les commandes TON partagent une adresse, et le commentaire nous dit à quelle commande appartient un virement.",
+            "<strong>Temps restant</strong> : combien de temps le devis reste fixe."
+          ],
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "N’envoyez que la cryptomonnaie indiquée, sur le réseau indiqué, à l’adresse indiquée. Une autre cryptomonnaie ou un autre réseau n’atteint jamais votre commande, et les fonds peuvent être perdus. <a href=\"/guide/send-without-mistakes\">Envoyer des cryptos sans les perdre</a> explique les vérifications.",
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Votre portefeuille paie les frais de réseau en plus du montant. Ce qui arrive doit quand même couvrir le devis. Si vous payez depuis une plateforme d’échange, vérifiez si elle déduit ses frais de retrait du montant saisi.",
+          "src": [
+            "terms-crypto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qr-or-copy",
+      "h2": "Payer depuis un autre appareil ou depuis ce téléphone",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Un téléphone ne peut pas scanner un code QR affiché sur son propre écran. La façon de payer dépend donc de l’endroit où se trouve votre portefeuille."
+        },
+        {
+          "type": "h3",
+          "text": "Portefeuille sur un autre appareil"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Ouvrez le portefeuille sur l’autre appareil et choisissez d’envoyer ou de scanner.",
+            "Scannez le code QR de l’écran de paiement GhostBee. Il contient l’adresse, le montant et, sur TON, le commentaire.",
+            "Avant de confirmer, comparez l’adresse, le montant et le réseau dans le portefeuille avec l’écran GhostBee. Certains portefeuilles ne lisent que l’adresse dans un code QR."
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-pay-qr",
+          "caption": "L’écran de paiement avec son code QR, le montant, le réseau et le temps restant"
+        },
+        {
+          "type": "h3",
+          "text": "Portefeuille sur ce téléphone"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Choisissez <strong>Ouvrir dans l’app de portefeuille</strong>. Si une app de portefeuille du téléphone peut traiter le paiement, elle s’ouvre avec les informations remplies.",
+            "Si aucune app ne s’ouvre, copiez l’adresse et collez-la dans votre portefeuille. Copiez ensuite le montant et collez-le aussi. Sur TON, copiez aussi le commentaire.",
+            "Comparez l’adresse collée avec l’écran GhostBee, puis envoyez."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confirmations",
+      "h2": "Confirmations : pourquoi un paiement n’est pas instantané",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Quand vous envoyez, votre portefeuille transmet la transaction au réseau. Elle compte une fois inscrite dans un bloc, et chaque bloc suivant ajoute une <strong>confirmation</strong>. Chaque confirmation rend une annulation moins probable.",
+          "src": [
+            "btc-confirm"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "La vitesse dépend du réseau. Bitcoin ajoute un bloc environ toutes les 10 minutes en moyenne, mais un bloc peut arriver bien plus tôt ou plus tard. Des frais bas peuvent aussi retarder la première confirmation. Sur TON, un virement est définitif après un bloc de la chaîne principale, en général en moins d’une seconde.",
+          "src": [
+            "btc-confirm",
+            "ton-finality"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "L’écran de paiement indique combien de confirmations votre cryptomonnaie demande et combien elle en a. Il vérifie tout seul tant qu’il est ouvert. Si les vérifications automatiques s’arrêtent, choisissez <strong>Vérifier maintenant</strong>."
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>En attente du paiement</strong> : rien n’est encore arrivé.",
+            "<strong>Paiement détecté</strong> : votre virement est sur le réseau et reçoit des confirmations.",
+            "<strong>Payé</strong> : le paiement est confirmé, et l’eSIM est en préparation.",
+            "<strong>Livrée</strong> : le code d’activation est dans l’app."
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-pay-status",
+          "caption": "L’état du paiement : paiement détecté, avec le nombre de confirmations reçues et le nombre nécessaire"
+        }
+      ]
+    },
+    {
+      "id": "under-over-late",
+      "h2": "Trop peu, trop, ou trop tard",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Les montants ne correspondent pas toujours au dernier chiffre près. Les Conditions d’utilisation acceptent un petit écart sous le devis, pour que l’arrondi ne bloque pas une commande. Au-delà :",
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Trop peu</strong> (« Montant insuffisant ») : rien n’est perdu. Envoyez le reste à la même adresse, avec la même cryptomonnaie sur le même réseau, et la commande se termine toute seule. Ou écrivez-nous pour finaliser la commande avec ce qui est arrivé, ou pour un remboursement.",
+            "<strong>Trop</strong> : la commande passe. Vous pouvez nous demander de rendre le surplus.",
+            "<strong>Trop tard</strong> (« Expirée ») : si rien n’arrive à temps, la commande est annulée. Les cryptos qui arrivent ensuite sont quand même détectées, mais pas traitées automatiquement. Écrivez-nous : nous livrons la commande si le paiement la couvre, ou nous la remboursons."
+          ],
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Renvoyer des cryptos coûte des frais de réseau et notre traitement. La <a href=\"https://roambee.io/legal/refund#crypto-refunds\">Politique de remboursement</a> explique les frais de traitement retenus sur un remboursement en crypto.",
+          "src": [
+            "refund-crypto"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Pour nous joindre, écrivez à <a href=\"mailto:{{supportEmail}}\">{{supportEmail}}</a> avec votre numéro de commande. Nous ne demandons jamais votre phrase de récupération ni les clés de votre portefeuille."
+        }
+      ]
+    },
+    {
+      "id": "held-payments",
+      "h2": "Paiements retenus",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nous comparons les adresses d’où vient un paiement avec une copie locale des adresses crypto de la liste de sanctions américaine (la liste SDN de l’OFAC). Les adresses ne sont jamais envoyées à un service extérieur.",
+          "src": [
+            "ghostbee-pay",
+            "ofac-562"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Si une adresse d’envoi correspond, ou si nous ne pouvons pas lire les adresses d’envoi, la commande est retenue. Elle affiche <strong>En vérification</strong>, et aucune eSIM n’est émise avant l’examen par notre équipe. Celle-ci livre ensuite la commande ou la rembourse."
+        },
+        {
+          "type": "p",
+          "text": "Nous ne proposons que les cryptomonnaies dont nous pouvons lire les adresses d’envoi. C’est pourquoi certaines que vous connaissez d’autres boutiques manquent dans la liste."
+        }
+      ]
+    },
+    {
+      "id": "pay-from-credit",
+      "h2": "Payer plutôt avec votre crédit",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Vous pouvez aussi recharger un crédit prépayé, puis payer des forfaits avec. Un forfait payé avec le crédit coûte son prix en EUR et est payé tout de suite : pas de devis, pas d’adresse, pas d’attente de confirmations.",
+          "src": [
+            "ghostbee-credit"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Une recharge est elle-même un paiement en crypto comme celui décrit plus haut. Le crédit est ajouté une fois ce paiement confirmé. Si votre crédit ne suffit pas pour un forfait, l’app indique la différence. Une commande ne peut pas être partagée entre crédit et crypto.",
+          "src": [
+            "ghostbee-credit"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghostbee-pay",
+      "title": "Compte GhostBee : payer en crypto",
+      "url": "https://ghostbee.io/guide/account#h-pay"
+    },
+    {
+      "id": "ghostbee-credit",
+      "title": "Compte GhostBee : crédit prépayé",
+      "url": "https://ghostbee.io/guide/account#h-credit"
+    },
+    {
+      "id": "terms-crypto",
+      "title": "Conditions d’utilisation : payer en crypto",
+      "url": "https://roambee.io/legal/terms#paying-with-crypto"
+    },
+    {
+      "id": "refund-crypto",
+      "title": "Politique de remboursement : paiements en crypto",
+      "url": "https://roambee.io/legal/refund#crypto-refunds"
+    },
+    {
+      "id": "btc-confirm",
+      "title": "FAQ Bitcoin.org : Pourquoi dois-je attendre une confirmation ?",
+      "url": "https://bitcoin.org/en/faq#why-do-i-have-to-wait-10-minutes"
+    },
+    {
+      "id": "ton-finality",
+      "title": "Documentation TON : traitement des paiements, finalité des transactions",
+      "url": "https://docs.ton.org/applications/payments/overview#transaction-finality"
+    },
+    {
+      "id": "ofac-562",
+      "title": "FAQ 562 de l’OFAC : adresses de monnaie numérique sur la liste SDN",
+      "url": "https://ofac.treasury.gov/faqs/562"
+    }
+  ]
+}

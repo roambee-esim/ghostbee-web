@@ -1,0 +1,210 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "আপডেট, যা নিয়ে ভাবতে হয় না",
+  "summary": "GrapheneOS কীভাবে নিজে আপডেট হয়, কোন কয়েকটি সেটিং বদলানো দরকার, আর রিস্টার্ট কেন জরুরি।",
+  "metaDescription": "GrapheneOS কীভাবে নিজে আপডেট হয়, আপডেট সার্ভার কী জানে, কোন কয়েকটি সেটিং বদলানো দরকার, বিদেশে আপডেট, আর রিস্টার্ট কেন জরুরি।",
+  "lede": "শেষে আপনি জানবেন আপডেটার নিজে কী করে, আপনার কানেকশন আর ব্যাটারি অনুযায়ী সেটি সেট করে ফেলবেন, আর জানবেন কখন রিস্টার্ট করতে হবে।",
+  "keywords": "system update, সিস্টেম আপডেট, OTA, সিকিউরিটি আপডেট, updater, Release channel, Stable, Beta, Permitted networks, roaming, রোমিং, Unmetered, automatic reboot, রিস্টার্ট, App Store, Vanadium, changelog, রিলিজ নোট",
+  "sections": [
+    {
+      "id": "how-it-works",
+      "h2": "আপডেট কীভাবে কাজ করে",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "ফোনে কানেকশন থাকলে GrapheneOS মোটামুটি প্রতি 6 ঘণ্টায় নতুন ভার্সন খোঁজে। নতুন ভার্সন এলে সেটি ব্যাকগ্রাউন্ডে ডাউনলোড ও ইনস্টল করে। ডাউনলোড থেমে গেলে পরে যেখানে থেমেছিল সেখান থেকে চলে।",
+          "src": ["gos-usage-updates"]
+        },
+        {
+          "type": "p",
+          "text": "নতুন ভার্সন সিস্টেমের একটি দ্বিতীয় কপিতে যায়, আপনি যেটা চালাচ্ছেন সেটায় নয়। শুধু রিস্টার্ট করলেই আপনি সেখানে যান। নতুন ভার্সন চালু না হলে ফোন আগের ভার্সনে ফিরে যায়, আর আপডেটার আবার চেষ্টা করে।",
+          "src": ["gos-usage-updates"]
+        },
+        {
+          "type": "p",
+          "text": "আপডেট তৈরি হলে একটি নোটিফিকেশন রিস্টার্ট করতে বলে। এর বোতাম ব্যবহার করুন, বা স্বাভাবিকভাবে ফোন রিস্টার্ট করুন। ফোন লক থাকলেও আপডেটার চলে, রিস্টার্টের পর প্রথমবার আনলক করার আগেও।",
+          "src": ["gos-usage-updates"]
+        },
+        {
+          "type": "p",
+          "text": "বেশিরভাগ সময় ফোন শুধু আপনার ভার্সন আর নতুন ভার্সনের মধ্যে পরিবর্তনগুলো ডাউনলোড করে (ডেল্টা আপডেট)। প্রতিটি আপডেটের পর তাড়াতাড়ি রিস্টার্ট করলে এটি সবচেয়ে ভালো কাজ করে।",
+          "src": ["gos-usage-updates"]
+        }
+      ]
+    },
+    {
+      "id": "what-the-server-learns",
+      "h2": "আপডেট সার্ভার কী জানতে পারে",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "আপনার আপডেট খুঁজতে ফোন একটি ফাইল চায়, যার নামে থাকে ডিভাইসের মডেল, আপনার রিলিজ চ্যানেল আর বর্তমান ভার্সন। অনুরোধের সঙ্গে আর কিছু পাঠানো হয় না। যেকোনো সার্ভারের মতো এটিও দেখে অনুরোধ কোন IP ঠিকানা থেকে এসেছে।",
+          "src": ["gos-faq-connections", "gos-usage-updates"]
+        },
+        {
+          "type": "p",
+          "text": "আপডেটগুলো সাইন করা, আর ফোন কিছু ইনস্টল করার আগে সিগনেচার যাচাই করে। পুরোনো ভার্সনও সে নেয় না। তাই আপডেটের বিষয়বস্তুর জন্য সার্ভারকে বিশ্বাস করতে হয় না।",
+          "src": ["gos-usage-updates", "gos-faq-connections"]
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "h2": "যে সেটিংগুলো দেখে নেওয়া ভালো",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<strong>Settings › System › System update</strong> খুলুন। বেশিরভাগ মানুষের জন্য ডিফল্টই ঠিক। অপশনগুলো এই:",
+          "src": ["gos-usage-updates-settings"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Check for updates</strong>: এখনই একটি চেক চায়। তবু নিচের অন্য শর্তগুলো পূরণ না হওয়া পর্যন্ত অপেক্ষা করে।",
+            "<strong>Release channel</strong>: ডিফল্ট হলো Stable। Beta তাদের জন্য যারা টেস্টে সাহায্য করতে চান, আর সাধারণত Stable-এর খুব কাছাকাছি চলে।",
+            "<strong>Permitted networks</strong>: আপডেটার কোন কানেকশন ব্যবহার করতে পারবে। নিচে আরও আছে।",
+            "<strong>Require battery above warning level</strong>: ব্যাটারি কম থাকলে আপডেট অপেক্ষা করে।",
+            "<strong>Require device to be charging</strong>: শুধু চার্জ হওয়ার সময় আপডেট চলে।",
+            "<strong>Automatic reboot</strong>: আপডেটের পর ফোনকে নিজে রিস্টার্ট হতে দেয়। আপনি চালু না করা পর্যন্ত এটি বন্ধ থাকে।"
+          ],
+          "src": ["gos-usage-updates-settings"]
+        },
+        {
+          "type": "shot",
+          "shot": "system-update",
+          "caption": "Settings › System › System update, রিলিজ চ্যানেল আর আপডেটের অবস্থাসহ"
+        }
+      ]
+    },
+    {
+      "id": "automatic-reboot",
+      "h2": "নিজে থেকে রিস্টার্ট",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "ইনস্টল হওয়া আপডেট ফোন রিস্টার্ট না হওয়া পর্যন্ত কিছু করে না। <strong>Automatic reboot</strong> চালু থাকলে, আপডেটের পর অনেকক্ষণ ফোন ব্যবহার না হলে সেটি নিজেই রিস্টার্ট হয়। যে ফোন আপনি কম ধরেন, সেটিও আপনার সাহায্য ছাড়াই আপডেট থাকে।",
+          "src": ["gos-usage-updates-settings"]
+        },
+        {
+          "type": "p",
+          "text": "অপরিকল্পিত রিস্টার্ট যদি ভুল সময়ে আসতে পারে, তাহলে সেটিং বন্ধ রাখুন আর নোটিফিকেশন বললে রিস্টার্ট করুন।"
+        },
+        {
+          "type": "note",
+          "text": "এটি লক করা ফোনের auto reboot টাইমার থেকে আলাদা ফিচার। দেখুন <a href=\"/guide/locked-phone-protections\">ফোন লক থাকা অবস্থায় সুরক্ষা</a>।"
+        }
+      ]
+    },
+    {
+      "id": "abroad",
+      "h2": "বিদেশে থাকাকালীন আপডেট",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<strong>Permitted networks</strong>-এ তিনটি অপশন আছে। <strong>Any</strong> ডিফল্ট, আর সব কানেকশন ব্যবহার করে। <strong>Non-roaming</strong> মোবাইল কানেকশন রোমিং হিসেবে চিহ্নিত থাকলে আপডেট থামিয়ে রাখে। <strong>Unmetered</strong> মোবাইল ডেটায় আর metered হিসেবে চিহ্নিত Wi-Fi-তে আপডেট থামিয়ে রাখে।",
+          "src": ["gos-usage-updates-settings"]
+        },
+        {
+          "type": "p",
+          "text": "GhostBee eSIM-এ ডেটা রোমিং চালু থাকা দরকার, তাই <strong>Non-roaming</strong> বা <strong>Unmetered</strong> থাকলে আপডেটার Wi-Fi-র অপেক্ষা করে। এতে আপনার প্ল্যানের ডেটা বাঁচে। তবে আপনি কখনো Wi-Fi ব্যবহার না করলে কয়েক দিন আপডেট নাও পেতে পারেন।",
+          "src": ["gos-usage-updates-settings"]
+        },
+        {
+          "type": "p",
+          "text": "আপডেটের সাইজ বদলায়, তাই পরিকল্পনার জন্য কোনো নির্দিষ্ট সংখ্যা নেই। প্ল্যান ছোট হলে <strong>Unmetered</strong> বেছে নিন, আর মাঝে মাঝে ভরসার কোনো Wi-Fi-তে যুক্ত হন।"
+        },
+        {
+          "type": "shot",
+          "shot": "update-permitted-networks",
+          "caption": "Permitted networks অপশন: Any, Non-roaming বা Unmetered"
+        }
+      ]
+    },
+    {
+      "id": "keep-it-on",
+      "h2": "আপডেটার চালু রাখুন",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "System Updater অ্যাপ বন্ধ করা যায়, কিন্তু GrapheneOS-এর ডকুমেন্টেশন জোর দিয়ে এর বিরুদ্ধে পরামর্শ দেয়। সিকিউরিটি ফিক্স কখনো কখনো স্বাভাবিক মাসিক ছন্দের বাইরে আসে, আর আপডেটার ছাড়া ফোন সেগুলো পায় না। ডেটা খরচ নিয়ে চিন্তা হলে বরং <strong>Permitted networks</strong> বদলান।",
+          "src": ["gos-usage-updates-disabling", "gos-faq-connections"]
+        }
+      ]
+    },
+    {
+      "id": "app-updates",
+      "h2": "অ্যাপ আপডেট: App Store আর Vanadium",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS-এর নিজস্ব অ্যাপ রিপোজিটরি ক্লায়েন্ট আছে, নাম <strong>App Store</strong>। এটি সিস্টেমের সঙ্গে আসা কিছু অ্যাপ আর GrapheneOS রিপোজিটরির অন্য অ্যাপগুলো আপডেট করে। এই আপডেট দুটি সিস্টেম আপডেটের মাঝেও আসতে পারে।",
+          "src": ["gos-features-app-store", "gos-faq-connections"]
+        },
+        {
+          "type": "p",
+          "text": "বিল্ট-ইন ব্রাউজার Vanadium এদের একটি। অন্য অ্যাপ যে WebView দিয়ে ওয়েব পেজ দেখায়, সেটিও এটি দেয়, তাই আপনি অন্য ব্রাউজার ব্যবহার করলেও Vanadium-এর আপডেট গুরুত্বপূর্ণ। দুটি সিস্টেম রিলিজের মাঝে App Store দিয়ে Vanadium-এর নতুন ভার্সন এসেছে।",
+          "src": ["gos-features-vanadium", "gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "অন্য জায়গা থেকে ইনস্টল করা অ্যাপ সেখান থেকেই আপডেট হয় যেখান থেকে আপনি নিয়েছেন, যেমন অন্য কোনো অ্যাপ স্টোর।"
+        }
+      ]
+    },
+    {
+      "id": "release-notes",
+      "h2": "কী বদলাল: রিলিজ নোট",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "প্রতিটি ভার্সনের changelog অফিশিয়াল releases পেজে থাকে। বিল্ট-ইন Info অ্যাপ একই নোট ফোনে দেখায়: খুললে সেটি GrapheneOS ওয়েবসাইট থেকে সেগুলো নিয়ে আসে।",
+          "src": ["gos-releases", "gos-faq-connections"]
+        },
+        {
+          "type": "tip",
+          "text": "রিলিজ নোটে নতুন সেটিং আর বদলানো মেনুর কথা থাকে। আপডেটের পর একবার চোখ বুলালেই বুঝবেন ফোনে কিছু জায়গা বদলেছে কি না।"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-usage-updates",
+      "title": "GrapheneOS ব্যবহার গাইড: আপডেট",
+      "url": "https://grapheneos.org/usage#updates"
+    },
+    {
+      "id": "gos-usage-updates-settings",
+      "title": "GrapheneOS ব্যবহার গাইড: আপডেট, সেটিং",
+      "url": "https://grapheneos.org/usage#updates-settings"
+    },
+    {
+      "id": "gos-usage-updates-disabling",
+      "title": "GrapheneOS ব্যবহার গাইড: আপডেট, বন্ধ করা",
+      "url": "https://grapheneos.org/usage#updates-disabling"
+    },
+    {
+      "id": "gos-faq-connections",
+      "title": "GrapheneOS FAQ: সিস্টেম আর সঙ্গে আসা অ্যাপগুলো ডিফল্টভাবে কোন কানেকশন করে?",
+      "url": "https://grapheneos.org/faq#default-connections"
+    },
+    {
+      "id": "gos-features-app-store",
+      "title": "GrapheneOS ফিচার: GrapheneOS অ্যাপ রিপোজিটরি",
+      "url": "https://grapheneos.org/features#grapheneos-app-repository"
+    },
+    {
+      "id": "gos-features-vanadium",
+      "title": "GrapheneOS ফিচার: Vanadium",
+      "url": "https://grapheneos.org/features#vanadium"
+    },
+    {
+      "id": "gos-releases",
+      "title": "GrapheneOS রিলিজ আর changelog",
+      "url": "https://grapheneos.org/releases"
+    }
+  ]
+}

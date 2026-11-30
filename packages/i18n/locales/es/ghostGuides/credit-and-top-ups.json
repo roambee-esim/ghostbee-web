@@ -1,0 +1,158 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Saldo prepago y recargas",
+  "summary": "Recarga una vez en cripto y compra planes al instante: los límites, el reembolso del saldo sin usar y qué pasa con el saldo si eliminas la cuenta.",
+  "lede": "Al terminar, sabrás recargar saldo, pagar un plan con él y recuperar a tiempo el saldo sin usar.",
+  "keywords": "saldo, prepago, recargar, recarga, monedero, prepago, pagar con saldo, reembolsar saldo, saldo sin usar, historial de saldo, EUR, crédito",
+  "sections": [
+    {
+      "id": "what-credit-is",
+      "h2": "Qué es el saldo",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "El saldo es dinero que pagas a GhostBee por adelantado, un prepago, guardado en tu cuenta en euros (EUR). Lo pagas en cripto, como un plan. Después puedes comprar planes con él al instante, sin un pago en cripto nuevo cada vez."
+        },
+        {
+          "type": "p",
+          "text": "El saldo nunca caduca. No genera intereses y solo sirve para planes de GhostBee."
+        }
+      ]
+    },
+    {
+      "id": "amounts-and-limit",
+      "h2": "Cuánto puedes recargar",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Una recarga es cualquier importe en euros enteros de 25 € a 2000 €. La app también ofrece importes listos para tocar.",
+            "Tu saldo puede llegar como máximo a 2500 €. Las recargas que aún esperan el pago cuentan para ese límite.",
+            "Si una recarga superara el límite, la app te dice cuánto puedes añadir todavía."
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Abre <strong>Cuenta</strong> y toca la tarjeta <strong>Saldo</strong>.",
+            "Toca <strong>Recargar</strong>, elige un importe y luego una moneda y una red.",
+            "Envía exactamente el importe que se muestra, en esa red. El saldo se añade en cuanto se confirma el pago."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Las recargas usan las mismas monedas, comprobaciones y pantalla de pago que un plan. Consulta <a href=\"/guide/how-crypto-checkout-works\">Cómo funciona un pago en cripto de GhostBee</a>."
+        },
+        {
+          "type": "shot",
+          "shot": "app-credit-topup",
+          "caption": "La app GhostBee: elegir el importe de una recarga, con los límites debajo de los importes"
+        }
+      ]
+    },
+    {
+      "id": "pay-from-credit",
+      "h2": "Pagar un plan con saldo",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Al pagar, elige <strong>Saldo</strong> en <strong>Pagar con</strong>. El plan se paga al momento a su precio en EUR y la eSIM se prepara enseguida."
+        },
+        {
+          "type": "p",
+          "text": "Si tu saldo no llega, la app muestra cuánto falta y te ofrece una recarga. Un pedido no se puede pagar en parte con saldo y en parte con cripto."
+        },
+        {
+          "type": "p",
+          "text": "Si se reembolsa un plan que pagaste con saldo, el dinero vuelve a tu saldo, no a una dirección cripto."
+        }
+      ]
+    },
+    {
+      "id": "refunds",
+      "h2": "Recuperar el saldo sin usar",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Puedes pedir que te devuelvan el saldo sin usar en los 14 días siguientes a la recarga. Los planes gastan primero tu saldo más antiguo, así que lo que suele quedar por reembolsar son las recargas más recientes."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Abre <strong>Cuenta › Saldo</strong>. En <strong>Reembolsar saldo sin usar</strong>, la app muestra cuánto se puede reembolsar y hasta cuándo.",
+            "Toca <strong>Pedir reembolso</strong>. Si tu último inicio de sesión fue hace más de 10 minutos, la app te pide antes la frase.",
+            "Nuestro equipo paga a mano la parte que siga sin usar, a la dirección de la que vino la recarga."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Al pagar, las direcciones de envío se comparan con la lista de sanciones de EE. UU., que incluye direcciones cripto. Nunca enviamos un reembolso a una dirección de esa lista.",
+          "src": [
+            "ofac-562"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "El reembolso va solo a la dirección de la que salieron las monedas. Si recargas desde una cuenta de un exchange, esa dirección puede ser del exchange. Recarga desde un monedero que controles si es posible que quieras un reembolso."
+        },
+        {
+          "type": "note",
+          "text": "Pasados 14 días, el saldo sin usar sigue en tu cuenta para futuros planes, pero ya no se puede devolver."
+        }
+      ]
+    },
+    {
+      "id": "automations",
+      "h2": "El saldo y las opciones automáticas",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "La renovación automática de planes de datos y la ampliación automática de planes Nonstop pagan solo con saldo, nunca con cripto. Las dos están desactivadas hasta que las actives."
+        },
+        {
+          "type": "p",
+          "text": "Cuando tu saldo no llega, se pausan en lugar de cobrar nada. Se reanudan solas cuando se abona una recarga. Los detalles están en <a href=\"/guide/nonstop-and-auto-renew\">Planes Nonstop, ampliación y renovación automáticas</a>."
+        }
+      ]
+    },
+    {
+      "id": "deleting",
+      "h2": "Eliminar la cuenta supone renunciar al saldo",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Si eliminas tu cuenta con saldo, renuncias a ese saldo y ya no se puede reembolsar. La app te avisa y te pide antes que confirmes el importe."
+        },
+        {
+          "type": "tip",
+          "text": "¿Piensas irte? Pide primero tu reembolso, en los 14 días siguientes a tu última recarga, y elimina la cuenta cuando esté pagado."
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "h2": "Tu historial de saldo",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<strong>Cuenta › Saldo</strong> muestra tu saldo, las recargas que esperan el pago y un historial de los últimos 50 movimientos: recargas, planes pagados, reembolsos y correcciones. Cada línea muestra el día, no la hora."
+        },
+        {
+          "type": "shot",
+          "shot": "app-credit-balance",
+          "caption": "La app GhostBee: el saldo y su historial"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ofac-562",
+      "title": "FAQ 562 de la OFAC: cómo identifica la OFAC la información relacionada con monedas digitales en la lista SDN",
+      "url": "https://ofac.treasury.gov/faqs/562"
+    }
+  ]
+}

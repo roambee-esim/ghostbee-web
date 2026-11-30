@@ -1,0 +1,187 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Storage Scopes und Contact Scopes",
+  "summary": "Lass eine App glauben, sie hätte Zugriff auf deine Dateien oder Kontakte, während du genau bestimmst, was sie sieht.",
+  "metaDescription": "Storage Scopes und Contact Scopes in GrapheneOS: Gib einer App, die Datei- oder Kontaktzugriff verlangt, nur die Dateien und Kontakte, die du wählst.",
+  "lede": "Am Ende kannst du einer App, die auf Datei- oder Kontaktzugriff besteht, nur die Dateien und Kontakte geben, die du auswählst, und nichts weiter.",
+  "keywords": "Storage Scopes, Contact Scopes, Dateiberechtigung, Fotoberechtigung, Medienzugriff, Zugriff auf alle Dateien, Kontaktberechtigung, Adressbuch, Messenger-Kontakte, gemeinsamer Speicher, Dateiauswahl, Datenschutz",
+  "sections": [
+    {
+      "id": "how-storage-works",
+      "h2": "So funktioniert der Speicherzugriff unter Android",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Jede App hat ihren eigenen privaten Speicher. Andere Apps können ihn nicht lesen, die App braucht dafür keine Berechtigung, und er wird gelöscht, wenn du die App deinstallierst.",
+          "src": ["gos-usage-storage"]
+        },
+        {
+          "type": "p",
+          "text": "Deine Fotos, Downloads und Dokumente liegen im gemeinsamen Speicher, den alle Apps erreichen können, wenn du sie lässt. Auch ohne Berechtigung kann eine moderne App dort neue Dateien speichern und ihre eigenen Dateien ändern oder löschen. Um Dateien anderer Apps zu sehen, braucht sie eine Berechtigung, etwa Medienzugriff oder <strong>All files access</strong>.",
+          "src": ["gos-usage-storage"]
+        },
+        {
+          "type": "p",
+          "text": "Daneben gibt es die Dateiauswahl des Systems. Du wählst eine Datei oder einen Ordner, und die App bekommt nur das, ganz ohne Berechtigung.",
+          "src": ["gos-usage-storage"]
+        }
+      ]
+    },
+    {
+      "id": "storage-scopes",
+      "h2": "Storage Scopes: Zugriff zu deinen Bedingungen",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Manche Apps verweigern den Dienst, bis du eine Speicherberechtigung erteilst. Mit <strong>Storage Scopes</strong> sagt GrapheneOS der App, sie habe jede Speicherberechtigung, um die sie gebeten hat. In Wirklichkeit hat sie keine davon.",
+          "src": ["gos-usage-storage-scopes", "gos-features-storage-scopes"]
+        },
+        {
+          "type": "p",
+          "text": "Die App kann weiter Dateien speichern und die Dateien sehen, die sie selbst angelegt hat. Dateien anderer Apps sieht sie nicht, außer du fügst sie hinzu. Du kannst eine einzelne Datei oder einen ganzen Ordner hinzufügen, über die Dateiauswahl des Systems.",
+          "src": ["gos-usage-storage-scopes"]
+        },
+        {
+          "type": "warn",
+          "text": "Du kannst Storage Scopes nur einschalten, solange die App keine Speicherberechtigung hat. Hast du ihr früher eine erteilt, nimm sie zuerst in <strong>App-Info › Berechtigungen</strong> zurück.",
+          "src": ["gos-usage-storage-scopes"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Drück lange auf das Symbol der App und öffne <strong>App-Info › Berechtigungen</strong>.",
+            "Öffne die Speicherberechtigung, um die die App bittet (Fotos, Medien oder Dateien), und wähle <strong>Storage Scopes</strong>.",
+            "Damit die App vorhandene Dateien sieht, füge sie als Scopes hinzu: Wähle eine Datei, oder einen Ordner für alles darin."
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "storage-scopes-toggle",
+          "caption": "Der Bildschirm der Speicherberechtigung einer App mit der Option Storage Scopes"
+        },
+        {
+          "type": "p",
+          "text": "Ältere Apps mit dem alten Speichermodell wechseln unter Storage Scopes zum modernen. Eine App, die nach <strong>All files access</strong> fragt, darf freier schreiben, zum Beispiel einen Ordner auf oberster Ebene anlegen. Zusätzliche Leserechte bekommt sie nicht.",
+          "src": ["gos-usage-storage-scopes"]
+        }
+      ]
+    },
+    {
+      "id": "contact-scopes",
+      "h2": "Contact Scopes: standardmäßig ein leeres Adressbuch",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Die normale Kontaktberechtigung heißt alles oder nichts: Die App kann jeden Kontakt auf dem Handy lesen und ändern. Viele Messenger starten ohne sie nicht.",
+          "src": ["gos-usage-contact-scopes"]
+        },
+        {
+          "type": "p",
+          "text": "Mit <strong>Contact Scopes</strong> glaubt die App, sie habe die Kontaktberechtigung, sieht aber eine leere Liste. Dann fügst du nur hinzu, was sie sehen soll:",
+          "src": ["gos-usage-contact-scopes", "gos-features-contact-scopes"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Eine Nummer oder E-Mail-Adresse</strong>: Die App bekommt diese Angabe und den Namen des Kontakts. Jede Nummer und Adresse wird einzeln hinzugefügt.",
+            "<strong>Ein Kontakt</strong>: alle Angaben dieses Kontakts, außer dem Foto.",
+            "<strong>Eine Gruppe</strong> (ein Label in Kontakte): alle in dieser Gruppe."
+          ],
+          "src": ["gos-usage-contact-scopes"]
+        },
+        {
+          "type": "p",
+          "text": "Die App sieht nie, in welchem Konto ein Kontakt gespeichert ist. Dieser Kontoname ist oft deine E-Mail-Adresse.",
+          "src": ["gos-usage-contact-scopes"]
+        },
+        {
+          "type": "shot",
+          "shot": "contact-scopes-add",
+          "caption": "Contact Scopes für eine App, mit den Optionen, eine Nummer, einen Kontakt oder eine Gruppe hinzuzufügen"
+        }
+      ]
+    },
+    {
+      "id": "no-writing",
+      "h2": "Schreibzugriff ist gesperrt",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Mit Contact Scopes kann die App deine Kontakte überhaupt nicht ändern. Sie kann keine Angabe bearbeiten, keinen Kontakt hinzufügen und keinen löschen. Dein Adressbuch bleibt so, wie du es führst.",
+          "src": ["gos-usage-contact-scopes"]
+        }
+      ]
+    },
+    {
+      "id": "typical-setups",
+      "h2": "Typische Einstellungen",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>Ein Messenger, der deine Kontakte will</strong>: Schalte Contact Scopes ein und füge nur die Leute hinzu, mit denen du dort schreibst, oder eine Gruppe, die du für diese App angelegt hast.",
+            "<strong>Eine App, die deine Fotos will, um ein Bild zu senden</strong>: Schalte Storage Scopes ein und füge den einen Ordner hinzu, aus dem du teilst.",
+            "<strong>Eine App, die nur Dateien speichern muss</strong>, etwa ein Scanner oder ein Rekorder: Storage Scopes ohne hinzugefügte Dateien reicht oft."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Das sind Beispiele, keine Regeln. Das Ziel ist jedes Mal dasselbe: Die App funktioniert und sieht nur, was du ausgewählt hast."
+        }
+      ]
+    },
+    {
+      "id": "when-it-complains",
+      "h2": "Wenn eine App trotzdem meckert",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>Die App findet Dateien nicht, die sie früher angelegt hat.</strong> Nach dem Deinstallieren und Neuinstallieren verliert eine App unter Storage Scopes den Zugriff auf ihre alten Dateien. Füge sie wieder als Scopes hinzu.",
+            "<strong>In der App fehlt eine Datei.</strong> Prüfe, ob du die Datei oder ihren Ordner hinzugefügt hast, nicht einen daneben.",
+            "<strong>Im Messenger taucht niemand auf.</strong> Das ist Contact Scopes bei der Arbeit. Füge die Kontakte hinzu, die die App kennen soll."
+          ],
+          "src": ["gos-usage-storage-scopes", "gos-usage-contact-scopes"]
+        },
+        {
+          "type": "p",
+          "text": "Braucht eine App wirklich die volle Berechtigung, kannst du die Scopes ausschalten und sie erteilen. Überleg dir stattdessen ein eigenes Nutzerprofil für diese App: Dann sieht sie nur die Dateien und Kontakte dieses Profils. Siehe <a href=\"/guide/profiles-and-private-space\">Nutzerprofile und privater Bereich</a>."
+        },
+        {
+          "type": "note",
+          "text": "Die Beschriftungen dieser Bildschirme haben sich zwischen GrapheneOS-Versionen geändert. Passt ein Name hier nicht zu deinem Handy, such auf den Berechtigungsseiten der App nach dem Wort Scopes."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-usage-storage",
+      "title": "GrapheneOS-Bedienungsanleitung: Speicherzugriff",
+      "url": "https://grapheneos.org/usage#storage-access"
+    },
+    {
+      "id": "gos-usage-storage-scopes",
+      "title": "GrapheneOS-Bedienungsanleitung: Storage Scopes",
+      "url": "https://grapheneos.org/usage#storage-scopes"
+    },
+    {
+      "id": "gos-usage-contact-scopes",
+      "title": "GrapheneOS-Bedienungsanleitung: Contact Scopes",
+      "url": "https://grapheneos.org/usage#contact-scopes"
+    },
+    {
+      "id": "gos-features-storage-scopes",
+      "title": "GrapheneOS-Funktionen: Storage Scopes",
+      "url": "https://grapheneos.org/features#storage-scopes"
+    },
+    {
+      "id": "gos-features-contact-scopes",
+      "title": "GrapheneOS-Funktionen: Contact Scopes",
+      "url": "https://grapheneos.org/features#contact-scopes"
+    }
+  ]
+}

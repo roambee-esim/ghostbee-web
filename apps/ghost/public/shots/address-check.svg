@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 290" width="560" height="290" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" fill="#E8E6E1">
+  <title>A real address and a lookalike: only the middle differs</title>
+  <rect width="560" height="290" fill="#0D0F12"/>
+  <path d="M8 24V8h16M536 8h16v16M552 266v16h-16M24 282H8v-16" fill="none" stroke="#3A3F47" stroke-width="1.5"/>
+  <text x="24" y="34" font-size="12" letter-spacing="1.5" fill="#FF4438">CHECK EVERY GROUP OF 4</text>
+  <text x="536" y="34" font-size="12" text-anchor="end" fill="#8B9198">example addresses</text>
+
+  <text x="24" y="76" font-size="12" letter-spacing="1.5" fill="#8B9198">REAL</text>
+  <rect x="16" y="86" width="528" height="40" fill="#14171B" stroke="#A9ADB3" stroke-width="1.5"/>
+  <g font-size="18" font-weight="700">
+    <text x="28" y="112">TJ4m</text><text x="84" y="112">8QpX</text><text x="140" y="112">r2Vd</text>
+    <text x="196" y="112">K7wN</text><text x="252" y="112">e5Hs</text><text x="308" y="112">Lb3Y</text>
+    <text x="364" y="112">c9Fu</text><text x="420" y="112">Zt6R</text><text x="476" y="112">q8</text>
+  </g>
+
+  <g font-size="14" font-weight="700" text-anchor="middle">
+    <text x="50" y="152" fill="#A9ADB3">=</text>
+    <text x="106" y="152" fill="#FF4438">≠</text><text x="162" y="152" fill="#FF4438">≠</text>
+    <text x="218" y="152" fill="#FF4438">≠</text><text x="274" y="152" fill="#FF4438">≠</text>
+    <text x="330" y="152" fill="#FF4438">≠</text>
+    <text x="386" y="152" fill="#A9ADB3">=</text><text x="442" y="152" fill="#A9ADB3">=</text>
+    <text x="487" y="152" fill="#A9ADB3">=</text>
+  </g>
+
+  <text x="24" y="182" font-size="12" letter-spacing="1.5" fill="#8B9198">LOOKALIKE</text>
+  <rect x="16" y="192" width="528" height="40" fill="#14171B" stroke="#FF4438" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <g font-size="18" font-weight="700">
+    <text x="28" y="218">TJ4m</text>
+    <text x="84" y="218" fill="#FF4438">Wd7k</text><text x="140" y="218" fill="#FF4438">Qy2B</text>
+    <text x="196" y="218" fill="#FF4438">h9Rt</text><text x="252" y="218" fill="#FF4438">X3sP</text>
+    <text x="308" y="218" fill="#FF4438">vN6e</text>
+    <text x="364" y="218">c9Fu</text><text x="420" y="218">Zt6R</text><text x="476" y="218">q8</text>
+  </g>
+
+  <g fill="none" stroke="#3A3F47" stroke-width="1.5">
+    <path d="M28 244v6h44v-6"/><path d="M84 244v6h268v-6"/><path d="M364 244v6h134v-6"/>
+  </g>
+  <g font-size="12" text-anchor="middle">
+    <text x="50" y="268" fill="#A9ADB3">start</text>
+    <text x="218" y="268" fill="#FF4438">middle differs</text>
+    <text x="431" y="268" fill="#A9ADB3">end</text>
+  </g>
+</svg>

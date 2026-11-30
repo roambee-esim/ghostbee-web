@@ -1,0 +1,318 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "沙盒化 Google Play：何时用、怎么用",
+  "summary": "如果某个应用需要 Google Play，就把 Play 作为普通应用装在你选的配置文件里，并了解它在那里能做什么、不能做什么。",
+  "lede": "读完后，你会知道自己是否真的需要 Google Play、装在哪里、要检查哪些设置，以及它在 GrapheneOS 上仍然做不到什么。",
+  "keywords": "Google Play, Play 服务, Play 商店, GMS, 沙盒化 Play, 银行应用, Play Integrity, 认证, 推送通知, FCM, 位置, 配置文件",
+  "sections": [
+    {
+      "id": "you-may-not-need-it",
+      "h2": "你可能根本不需要它",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS 不带 Google 应用和服务，也永远不会内置它们。很多应用没有 Google Play 也能正常运行，另一些只是少了几项功能。",
+          "src": [
+            "gos-faq-google"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "GrapheneOS 本身、eSIM 和 GhostBee 都不需要 Google Play。只有当你需要的应用没有它就无法运行时，才去安装。",
+          "src": [
+            "gos-usage-esim"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "what-sandboxed-means",
+      "h2": "这里的“沙盒化”是什么意思",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "在大多数 Android 手机上，Google Play 服务是系统的一部分，拥有广泛的特权访问。在 GrapheneOS 上，你把官方 Google Play 应用作为普通应用安装。一个兼容层让它们在普通的应用沙盒中工作，没有任何特殊权限。",
+          "src": [
+            "gos-features-play"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Play 读不到其他应用的数据。和任何应用一样，每项标准权限都需要你的同意。",
+            "即使安装了 Play，GrapheneOS 也不会用它作为自身服务的后端。",
+            "同一配置文件中的应用可以选择使用 Play。其他配置文件中的应用不能。"
+          ],
+          "src": [
+            "gos-features-play",
+            "gos-usage-limitations"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "沙盒化不等于不联网。Google Play 服务和使用它的应用仍然会和 Google 的服务器通信，和在其他手机上一样。沙盒限制的是 Play 在你手机上能接触到什么，而不是你通过它发给 Google 的内容。"
+        }
+      ]
+    },
+    {
+      "id": "which-profile",
+      "h2": "装在哪里：机主配置文件还是单独的配置文件",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Play 只在你安装它的那个配置文件里可用。因此常见的有两种做法。",
+          "src": [
+            "gos-features-play"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>只用机主配置文件。</strong>最简单的做法。Play 在那里和其他应用一样处于沙盒中，但该配置文件中的每个应用都可以选择使用它。",
+            "<strong>为 Play 应用单独建一个配置文件。</strong>让大多数应用远离 Play，把需要它的应用放进单独的配置文件。切换得多一些，但你的控制也更多。"
+          ],
+          "src": [
+            "gos-usage-installation"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "GrapheneOS 使用指南建议尽量不用 Play，把需要它的应用当作例外。配置文件的工作方式见<a href=\"/guide/profiles-and-private-space\">用户配置文件和 Private Space</a>。",
+          "src": [
+            "gos-usage-installation"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "eSIM 只能在机主配置文件中添加。这与 Google Play 无关：eSIM 设置不需要它也能用。"
+        }
+      ]
+    },
+    {
+      "id": "install",
+      "h2": "从 GrapheneOS App Store 安装",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "切换到要放 Play 的配置文件。",
+            "打开 GrapheneOS 自带的 <strong>App Store</strong> 应用。",
+            "选择 <strong>Google Play services</strong> 并安装。这也会安装 Google Play 商店，因为两者互相依赖。",
+            "登录 Google 账号是可选的。只有从 Play 商店安装应用或进行应用内购买时才需要。"
+          ],
+          "src": [
+            "gos-usage-installation",
+            "gos-features-repo"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-store-play",
+          "caption": "GrapheneOS App Store 中准备安装的 Google Play services"
+        },
+        {
+          "type": "p",
+          "text": "App Store 也负责更新 Google Play 服务和 Play 商店。你从 Play 商店安装的应用由 Play 商店更新，前提是你同意它作为应用来源。",
+          "src": [
+            "gos-usage-installation",
+            "gos-features-play"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "h2": "重要的设置",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS 在<strong>设置 › 应用 › Sandboxed Google Play</strong>中为兼容层添加了一个菜单。",
+          "src": [
+            "gos-usage-configuration"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>位置重定向。</strong>默认情况下，向 Play 请求位置的应用会改从 GrapheneOS 的位置服务获取。为此你不需要给 Play 任何位置权限。",
+            "<strong>电池优化例外。</strong>如果应用需要在后台接收推送通知，就给 Google Play 服务设置这个例外。Play 商店应用不需要。",
+            "<strong>其他权限。</strong>只给 Play 你所用功能需要的权限。例如，Google 地图的位置共享在 Play 服务内运行，需要为它开启位置“始终允许”和身体活动权限。"
+          ],
+          "src": [
+            "gos-usage-configuration",
+            "gos-usage-installation",
+            "gos-usage-location-sharing"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "sandboxed-play-settings",
+          "caption": "Sandboxed Google Play 菜单，位置重定向已开启"
+        },
+        {
+          "type": "tip",
+          "text": "你可以关闭重定向，改用 Google 自己的网络位置服务。使用指南说这很少需要，因为 GrapheneOS 有自己的可选网络定位功能。"
+        }
+      ]
+    },
+    {
+      "id": "banking-and-attestation",
+      "h2": "银行和支付应用，以及认证",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "很多银行应用依赖 Play 服务，所以在同一配置文件中装上 Play 往往就够了。有些还会做 GrapheneOS 本身无法通过的检查。",
+          "src": [
+            "gos-usage-banking"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "常见的是 Google 的 Play Integrity API。它接受 Google 认证的操作系统，而 GrapheneOS 不在其中。GrapheneOS 不会试图伪造这些检查。",
+          "src": [
+            "gos-usage-banking",
+            "gos-attestation"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "应用开发者还有另一条路。Android 的硬件认证让应用可以凭 GrapheneOS 的官方签名密钥接受它。GrapheneOS 为想这样做的开发者发布了一份指南。",
+          "src": [
+            "gos-attestation"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "如果银行应用拒绝运行，请银行通过硬件认证支持 GrapheneOS，并附上 GrapheneOS 指南的链接。",
+            "如果你在<strong>设置 › 安全和隐私 › Exploit protection</strong>中关闭了 <strong>Native code debugging</strong>，试着重新打开。有些银行应用没有它就无法使用。"
+          ],
+          "src": [
+            "gos-usage-banking",
+            "gos-attestation"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "哪些银行应用能用的列表由志愿者维护。GrapheneOS 表示无法为其担保，所以只把它们当作参考，自己测试应用。"
+        }
+      ]
+    },
+    {
+      "id": "notifications",
+      "h2": "有 Play 和没有 Play 时的通知",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "通知在 GrapheneOS 上可以正常工作。变化在于应用没打开时如何收到通知。",
+          "src": [
+            "gos-faq-notifications"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "有些应用与自己的服务器保持连接，显示为一条静默的常驻通知。它们不需要 Play。",
+            "有些应用通过 Android 的标准调度器不时检查新消息。它们也不需要 Play，只是有些延迟。",
+            "很多应用只能通过 Google 的推送服务 Firebase Cloud Messaging（FCM）接收后台消息。为此，它们需要同一配置文件中有 Play。"
+          ],
+          "src": [
+            "gos-faq-notifications"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "如果某个应用只在打开时显示通知，它很可能依赖 FCM。在它的配置文件中安装 Play 并设置电池例外，通常就能解决。",
+          "src": [
+            "gos-faq-notifications",
+            "gos-usage-installation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "h2": "它仍然做不到的事",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "有些 Play 功能需要系统特权访问，所以兼容层无法提供。另一些会逐个加入。例如 Android Auto 只能通过它专门的额外开关使用。",
+          "src": [
+            "gos-usage-limitations"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "凡是要求 Play 作为系统后端的功能都无法使用，因为 GrapheneOS 从不这样用它。在 Android 允许你选择提供方的地方（例如文字转语音），Play 可以是选项之一。",
+          "src": [
+            "gos-usage-limitations"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "沙盒也不会改变你的账号。如果你登录 Google，Google 会看到该账号的活动，和在其他手机上一样。"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-features-play",
+      "title": "GrapheneOS 功能：Sandboxed Google Play",
+      "url": "https://grapheneos.org/features#sandboxed-google-play"
+    },
+    {
+      "id": "gos-usage-installation",
+      "title": "GrapheneOS 使用指南：Sandboxed Google Play，安装",
+      "url": "https://grapheneos.org/usage#sandboxed-google-play-installation"
+    },
+    {
+      "id": "gos-usage-configuration",
+      "title": "GrapheneOS 使用指南：Sandboxed Google Play，配置",
+      "url": "https://grapheneos.org/usage#sandboxed-google-play-configuration"
+    },
+    {
+      "id": "gos-usage-location-sharing",
+      "title": "GrapheneOS 使用指南：Sandboxed Google Play，位置共享",
+      "url": "https://grapheneos.org/usage#sandboxed-google-play-location-sharing"
+    },
+    {
+      "id": "gos-usage-limitations",
+      "title": "GrapheneOS 使用指南：Sandboxed Google Play，限制",
+      "url": "https://grapheneos.org/usage#sandboxed-google-play-limitations"
+    },
+    {
+      "id": "gos-usage-banking",
+      "title": "GrapheneOS 使用指南：银行应用",
+      "url": "https://grapheneos.org/usage#banking-apps"
+    },
+    {
+      "id": "gos-attestation",
+      "title": "GrapheneOS：Attestation compatibility guide",
+      "url": "https://grapheneos.org/articles/attestation-compatibility-guide"
+    },
+    {
+      "id": "gos-faq-notifications",
+      "title": "GrapheneOS 常见问题：GrapheneOS 上的通知能正常工作吗？",
+      "url": "https://grapheneos.org/faq#notifications"
+    },
+    {
+      "id": "gos-faq-google",
+      "title": "GrapheneOS 常见问题：GrapheneOS 会支持 Google 服务吗？",
+      "url": "https://grapheneos.org/faq#google-services"
+    },
+    {
+      "id": "gos-features-repo",
+      "title": "GrapheneOS 功能：GrapheneOS 应用仓库",
+      "url": "https://grapheneos.org/features#grapheneos-app-repository"
+    },
+    {
+      "id": "gos-usage-esim",
+      "title": "GrapheneOS 使用指南：eSIM 支持",
+      "url": "https://grapheneos.org/usage#esim-support"
+    }
+  ]
+}

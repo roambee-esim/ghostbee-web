@@ -1,0 +1,65 @@
+---
+import GuideLayout from '../../../components/GuideLayout.astro';
+import Prose from '../../../components/Prose.astro';
+import Shot from '../../../components/Shot.astro';
+import VisualCard from '../../../components/visualizer/VisualCard.astro';
+import { type GhostLocale, localeParams, tr as makeTr } from '../../../lib/i18n';
+
+export const getStaticPaths = () => localeParams();
+const { locale } = Astro.props as { locale: GhostLocale };
+const tr = makeTr(locale);
+const { t, list, href } = tr;
+const K = 'guide.install';
+const steps = list<{ h: string; b: string }>(`${K}.steps`);
+const nf = new Intl.NumberFormat(tr.intl, { minimumIntegerDigits: 2 });
+/** Photos placed after these steps (bootloader screens can't be screenshotted). */
+const PHOTOS: Record<number, string> = { 1: 'bootloader-screen', 2: 'unlock-confirm' };
+---
+
+<GuideLayout locale={locale} step="install">
+  <div>
+    <VisualCard tr={tr} />
+    <p class="vz-ours-line"><span>{t('visualizer.ours.label')}:</span> <a href={href('/install')}>{t('visualizer.ours.open')} <span class="arrow" aria-hidden="true">→</span></a></p>
+  </div>
+  <figure class="diagram hud">
+    <svg viewBox="0 0 560 176" role="img" aria-label={t(`${K}.diagram`)}>
+      <g fill="none" stroke="#A9ADB3" stroke-width="1.5">
+        <rect x="12" y="14" width="170" height="100" rx="4" />
+        <path d="M60 130h74M97 114v16" />
+        <rect x="442" y="8" width="66" height="126" rx="10" />
+        <path d="M467 18h16" />
+      </g>
+      <path d="M182 64h260" stroke="#FF4438" stroke-width="2" stroke-dasharray="6 5" />
+      <circle cx="442" cy="64" r="4" fill="#FF4438" />
+      <circle cx="182" cy="64" r="4" fill="#FF4438" />
+      <text x="97" y="164" text-anchor="middle">{t(`${K}.diagramComputer`)}</text>
+      <text x="312" y="52" text-anchor="middle">{t(`${K}.diagramCable`)}</text>
+      <text x="475" y="164" text-anchor="middle">{t(`${K}.diagramPhone`)}</text>
+    </svg>
+    <figcaption>{t(`${K}.diagram`)}</figcaption>
+  </figure>
+
+  <section aria-labelledby="h-steps" class="sec">
+    <h2 id="h-steps">{t(`${K}.stepsTitle`)}</h2>
+    <ol class="bigsteps">
+      {steps.map((s, i) => (
+        <li class="bigstep">
+          <span class="bigstep__n" aria-hidden="true">{nf.format(i + 1)}</span>
+          <div class="bigstep__body">
+            <h3>{s.h}</h3>
+            <p set:html={s.b} />
+            {i === 4 && (
+              <div class="callout callout--warn" role="note"><p>{t(`${K}.flashing.warn`)}</p></div>
+            )}
+            {PHOTOS[i] && <Shot tr={tr} id={PHOTOS[i]} kind="photo" />}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <Prose tr={tr} k={`${K}.after`} />
+  <Prose tr={tr} k={`${K}.verify`} chip="verified">
+    <Shot tr={tr} id="boot-key-notice" kind="photo" />
+  </Prose>
+  <Prose tr={tr} k={`${K}.cli`} />
+</GuideLayout>

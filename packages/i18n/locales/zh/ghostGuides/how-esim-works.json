@@ -1,0 +1,205 @@
+{
+  "meta": { "status": "translated", "basedOn": "2026-11-29" },
+  "title": "eSIM 是怎样装到你手机上的",
+  "summary": "用通俗的话讲清 eUICC 芯片、EID、激活码，以及把配置文件交给你的服务器。",
+  "metaDescription": "用通俗的话讲 eSIM 的原理：eUICC 芯片、EID、激活码里有什么、把配置文件交给你的服务器，以及 GrapheneOS 在其中的位置。",
+  "lede": "读完本指南，你会知道 eSIM 的每个部分是做什么的、激活码里有什么，以及手机显示正在下载时发生了什么。",
+  "keywords": "eSIM, SIM 卡, eUICC, EID, ICCID, LPA, SM-DP+, SM-DS, 激活码, 二维码, QR, 配置文件, 下载, 匹配 ID, matching ID, 确认码",
+  "sections": [
+    {
+      "id": "sim-or-esim",
+      "h2": "SIM 卡还是 eSIM：作用相同，交付方式不同",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "SIM 卡是一块小芯片，里面存着移动网络识别你套餐所需的内容：数据、密钥和小程序。技术规范把这一整套内容称为<strong>配置文件</strong>（profile）。",
+          "src": ["gsma-sgp22"]
+        },
+        {
+          "type": "p",
+          "text": "eSIM 的作用完全相同，区别在于交付方式：芯片内置在手机里，配置文件通过互联网送达。这块芯片叫 eUICC（嵌入式 UICC；UICC 是 SIM 卡的正式名称）。它可以存储多个配置文件，由你选择开启哪些。",
+          "src": ["gsma-sgp22", "android-esim"]
+        }
+      ]
+    },
+    {
+      "id": "the-parts",
+      "h2": "逐一认识各个部分",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>eUICC</strong>：手机里的芯片，存储 eSIM 配置文件，并保护它们的密钥。",
+            "<strong>EID</strong>：eUICC 自己的编号，共 32 位数字。它属于芯片，而不属于某个套餐。",
+            "<strong>ICCID</strong>：单个配置文件的序列号。你添加的每个 eSIM 都有自己的 ICCID。",
+            "<strong>LPA</strong>（Local Profile Assistant，本地配置文件助手）：手机上的软件，负责下载配置文件以及开启和关闭它们。它是芯片和服务器之间的中间人。",
+            "<strong>SM-DP+</strong>：准备配置文件、并把每个配置文件交给正确芯片的服务器。它由签发该配置文件的公司运营。",
+            "<strong>SM-DS</strong>：一些网络使用的查找服务，让手机无需代码就能找到等待中的配置文件。使用激活码时，手机不需要它。"
+          ],
+          "src": ["gsma-sgp22", "android-esim"]
+        },
+        {
+          "type": "p",
+          "text": "这些名称来自 SGP.22，即 GSMA 针对手机等消费设备制定的 eSIM 规范。Android 遵循这一规范。",
+          "src": ["gsma-sgp22", "android-esim"]
+        },
+        {
+          "type": "shot",
+          "shot": "esim-roles",
+          "kind": "diagram",
+          "caption": "SM-DP+ 服务器、手机上的 LPA 和 eUICC 芯片，以及它们之间传递的内容"
+        }
+      ]
+    },
+    {
+      "id": "activation-code",
+      "h2": "激活码里有什么",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "激活码是一行简短的文字。eSIM 的二维码（QR 码）就是同一段文字，只是画成了由点组成的方块。这行文字的格式如下："
+        },
+        {
+          "type": "code",
+          "code": "LPA:1$smdp.example.com$EXAMPLE-MATCHING-ID",
+          "label": "仅为示例，不是真实的激活码"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<code>LPA:</code> 告诉手机这是一个 eSIM 激活码。规范要求在每个二维码前面加上它。",
+            "<code>1</code> 表示激活码的格式。",
+            "第一个 <code>$</code> 之后的部分，是存有你配置文件的 SM-DP+ 服务器地址。",
+            "最后一部分是<strong>匹配 ID</strong>（matching ID）。服务器用它找到你的配置文件所属的订单。"
+          ],
+          "src": ["gsma-sgp22"]
+        },
+        {
+          "type": "p",
+          "text": "有些激活码末尾还有额外的部分。其中一项可以表明需要<strong>确认码</strong>：这是服务商另行提供给你的第二个短代码。如果某个 eSIM 需要确认码，手机会在下载过程中要求你输入。",
+          "src": ["gsma-sgp22"]
+        },
+        {
+          "type": "warn",
+          "text": "对待尚未使用的激活码，要像对待钥匙一样。拿到它的人可能会抢在你之前尝试下载配置文件。不要把它发布到任何公开的地方，也不要分享它的照片或截图。"
+        }
+      ]
+    },
+    {
+      "id": "works-once",
+      "h2": "为什么激活码只能用一次",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "SM-DP+ 会为它保存的每个配置文件记录一个状态：已预留、就绪、已下载、已安装。一旦你的手机安装了配置文件并报告成功，这个订单就完成了。再次使用同一个激活码通常会报错，即使是在同一部手机上。",
+          "src": ["gsma-sgp22"]
+        },
+        {
+          "type": "p",
+          "text": "用过的配置文件能否再次签发，由签发它的公司决定。所以，只有在不再需要某个 eSIM 时才删除它：删除会把配置文件从芯片上移除，旧的激活码也无法把它找回来。如果是 GhostBee 的 eSIM，请在删除之前先通过应用联系我们。",
+          "src": ["gsma-sgp22"]
+        }
+      ]
+    },
+    {
+      "id": "downloading",
+      "h2": "“正在下载…”期间发生了什么",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "你输入激活码之后，手机和服务器会经过几个步骤。你只会看到一个进度界面。",
+          "src": ["gsma-sgp22", "android-esim"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "LPA 从激活码中读取服务器地址，并通过互联网连接到该服务器。这就是添加 eSIM 时需要 Wi-Fi 或其他数据连接的原因。",
+            "芯片和服务器用证书互相证明自己的身份。芯片的证书来自制造它的公司，因此服务器知道自己在和一块真正的 eUICC 通信。",
+            "在这个过程中，手机会发送匹配 ID。服务器找到你的订单，并检查它是否已就绪。",
+            "服务器用双方刚刚商定的密钥，专门为这块芯片加密配置文件，然后发送过来。只有这块 eUICC 能把它解开。",
+            "芯片安装配置文件。随后手机向服务器发回一份简短的报告，其中包含新配置文件的 ICCID。"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "由于配置文件在下载过程中与一块芯片绑定，SM-DP+ 会通过 EID 得知是哪块芯片接收了它。",
+          "src": ["gsma-sgp22"]
+        },
+        {
+          "type": "shot",
+          "shot": "esim-downloading",
+          "caption": "正在下载 eSIM"
+        }
+      ]
+    },
+    {
+      "id": "grapheneos",
+      "h2": "GrapheneOS 在其中的角色",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS 无需额外软件，就能使用手机上已有的 eSIM。要添加或管理 eSIM，它需要 Google 的专有软件，而这个软件默认是关闭的。",
+          "src": ["gos-usage-esim"]
+        },
+        {
+          "type": "p",
+          "text": "你可以在 <strong>设置 › 网络和互联网 › eSIM 支持</strong> 中开启它。重启后这项设置依然保持开启。它不依赖 Google Play，也从不与 Google Play 共享数据。只有当你的移动网络使用 Google 服务时，它才会连接该服务。",
+          "src": ["gos-usage-esim"]
+        },
+        {
+          "type": "note",
+          "text": "如果网络连接正常，但添加 eSIM 时卡在“正在检查网络信息…”，请在电话应用中拨打 <code>*#*#4636#*#*</code>，然后在打开的菜单中开启 DSDS。<a href=\"/guide/esim\">指南中的 eSIM 步骤</a>会一步步带你完成。",
+          "src": ["gos-usage-esim"]
+        },
+        {
+          "type": "p",
+          "text": "如果你的 eSIM 设置了 PIN 码锁定，安装后请保持 eSIM 支持开启。这样即使忘了 PIN 码，你仍然可以在锁定屏幕上关闭这个 eSIM。如果不开启，你就需要 PUK 码才能重新进入。",
+          "src": ["gos-usage-esim"]
+        }
+      ]
+    },
+    {
+      "id": "what-ghostbee-knows",
+      "h2": "GhostBee 知道你 eSIM 的哪些信息",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "我们会把 eSIM 的 ICCID 和你的订单保存在一起，用于交付 eSIM，以及在出现问题时提供帮助。我们从不索要你的姓名、电子邮件地址或电话号码。",
+          "src": ["ghostbee-home"]
+        },
+        {
+          "type": "p",
+          "text": "SM-DP+ 不是我们的。它由签发配置文件的公司运营，因此该公司会在下载过程中得知芯片的 EID。我们的 eSIM 供应商还能看到这个 eSIM 用了多少流量，以及接入了哪些网络。",
+          "src": ["gsma-sgp22", "ghostbee-home"]
+        },
+        {
+          "type": "p",
+          "text": "新的 eSIM 不会改变你手机的 IMEI，也就是识别手机本身的号码。无论使用哪张 SIM 卡或 eSIM，移动网络都能看到 IMEI 以及你的手机使用的基站。",
+          "src": ["ghostbee-home"]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gsma-sgp22",
+      "title": "GSMA SGP.22，RSP 技术规范，2.6 版（PDF）",
+      "url": "https://www.gsma.com/solutions-and-impact/technologies/esim/wp-content/uploads/2024/09/SGP.22-v2.6.pdf"
+    },
+    {
+      "id": "android-esim",
+      "title": "Android 开源项目：实现 eSIM",
+      "url": "https://source.android.com/docs/core/connect/esim-overview"
+    },
+    {
+      "id": "gos-usage-esim",
+      "title": "GrapheneOS 使用指南：eSIM 支持",
+      "url": "https://grapheneos.org/usage#esim-support"
+    },
+    {
+      "id": "ghostbee-home",
+      "title": "GhostBee：我们保存什么，其他人仍能看到什么",
+      "url": "https://ghostbee.io/"
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "تحديثات لا تحتاج إلى التفكير فيها",
+  "summary": "كيف يحدّث GrapheneOS نفسه، والإعدادات القليلة التي تستحق التغيير، ولماذا تهمّ إعادة التشغيل.",
+  "metaDescription": "كيف يحدّث GrapheneOS نفسه، وما الذي يعرفه خادم التحديثات، والإعدادات القليلة التي تستحق التغيير، والتحديث في الخارج، ولماذا تهمّ إعادة التشغيل.",
+  "lede": "في النهاية ستعرف ما يفعله برنامج التحديث وحده، وستكون قد ضبطته على اتصالك وبطاريتك، وتعرف متى تعيد التشغيل.",
+  "keywords": "تحديث النظام, OTA, تحديث أمني, برنامج التحديث, Release channel, Stable, Beta, Permitted networks, تجوال, Unmetered, إعادة تشغيل تلقائية, إعادة التشغيل, App Store, Vanadium, سجل التغييرات, ملاحظات الإصدار",
+  "sections": [
+    {
+      "id": "how-it-works",
+      "h2": "كيف تعمل التحديثات",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "يبحث GrapheneOS عن إصدار جديد كل 6 ساعات تقريبًا ما دام الهاتف متصلًا. وإذا وجد واحدًا، ينزّله ويثبّته في الخلفية. وإذا انقطع التنزيل، يكمل لاحقًا من حيث توقف.",
+          "src": ["gos-usage-updates"]
+        },
+        {
+          "type": "p",
+          "text": "يُثبَّت الإصدار الجديد على نسخة ثانية من النظام، لا على النسخة التي تستخدمها. ولا ينقلك إليه إلا إعادة التشغيل. وإذا لم يبدأ الإصدار الجديد، يعود الهاتف إلى الإصدار السابق ويحاول برنامج التحديث مجددًا.",
+          "src": ["gos-usage-updates"]
+        },
+        {
+          "type": "p",
+          "text": "عندما يجهز التحديث، يطلب منك إشعار إعادة التشغيل. استخدم زرّ الإشعار أو أعد تشغيل الهاتف كالمعتاد. ويعمل برنامج التحديث والهاتف مقفل أيضًا، حتى قبل أول فتح للقفل بعد إعادة التشغيل.",
+          "src": ["gos-usage-updates"]
+        },
+        {
+          "type": "p",
+          "text": "في أغلب الأحيان ينزّل الهاتف التغييرات فقط بين إصدارك والإصدار الجديد (تحديث دلتا). وينجح ذلك أكثر عندما تعيد التشغيل بعد كل تحديث بوقت قصير.",
+          "src": ["gos-usage-updates"]
+        }
+      ]
+    },
+    {
+      "id": "what-the-server-learns",
+      "h2": "ما الذي يعرفه خادم التحديثات",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "لكي يجد الهاتف تحديثك، يطلب ملفًا يحمل اسم طراز جهازك وقناة الإصدار وإصدارك الحالي. ولا يُرسل أي شيء آخر مع الطلب. ويرى الخادم أيضًا عنوان IP الذي جاء منه الطلب، مثل أي خادم.",
+          "src": ["gos-faq-connections", "gos-usage-updates"]
+        },
+        {
+          "type": "p",
+          "text": "التحديثات موقّعة، ويتحقق الهاتف من التوقيع قبل أن يثبّت أي شيء. ويرفض أيضًا الإصدارات الأقدم. لذلك لا تحتاج إلى الثقة بالخادم في محتوى التحديث.",
+          "src": ["gos-usage-updates", "gos-faq-connections"]
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "h2": "الإعدادات التي تستحق نظرة",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "افتح <strong>الإعدادات › النظام › تحديث النظام</strong>. الإعدادات التلقائية تناسب معظم الناس. هذه هي الخيارات:",
+          "src": ["gos-usage-updates-settings"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Check for updates</strong>: يطلب فحصًا الآن. لكنه ينتظر حتى تتحقق الشروط الأخرى أدناه.",
+            "<strong>Release channel</strong>: القناة التلقائية هي Stable. وBeta لمن يريد المساعدة في الاختبار، وهي تتبع Stable عن قرب عادةً.",
+            "<strong>Permitted networks</strong>: الاتصالات التي يُسمح لبرنامج التحديث باستخدامها. المزيد أدناه.",
+            "<strong>Require battery above warning level</strong>: تنتظر التحديثات ما دامت البطارية منخفضة.",
+            "<strong>Require device to be charging</strong>: تجري التحديثات فقط أثناء الشحن.",
+            "<strong>Automatic reboot</strong>: يسمح للهاتف بإعادة التشغيل وحده بعد التحديث. يبقى معطّلًا حتى تفعّله."
+          ],
+          "src": ["gos-usage-updates-settings"]
+        },
+        {
+          "type": "shot",
+          "shot": "system-update",
+          "caption": "الإعدادات › النظام › تحديث النظام، مع قناة الإصدار وحالة التحديث"
+        }
+      ]
+    },
+    {
+      "id": "automatic-reboot",
+      "h2": "إعادة التشغيل التلقائية",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "لا يغيّر التحديث المثبّت شيئًا حتى يعيد الهاتف التشغيل. ومع تفعيل <strong>Automatic reboot</strong>، يعيد الهاتف التشغيل وحده بعد التحديث عندما يبقى دون استخدام وقتًا طويلًا. وهكذا يبقى الهاتف الذي نادرًا ما تلمسه محدّثًا دون مساعدتك.",
+          "src": ["gos-usage-updates-settings"]
+        },
+        {
+          "type": "p",
+          "text": "إذا كانت إعادة تشغيل غير مخطط لها قد تأتي في وقت غير مناسب، فاترك الإعداد معطّلًا وأعد التشغيل عندما يطلب الإشعار ذلك."
+        },
+        {
+          "type": "note",
+          "text": "هذه ميزة مختلفة عن مؤقّت إعادة التشغيل التلقائي للهاتف المقفل. راجع <a href=\"/guide/locked-phone-protections\">حماية الهاتف وهو مقفل</a>."
+        }
+      ]
+    },
+    {
+      "id": "abroad",
+      "h2": "التحديث وأنت في الخارج",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "لـ <strong>Permitted networks</strong> ثلاثة خيارات. <strong>Any</strong> هو التلقائي ويستخدم أي اتصال. و<strong>Non-roaming</strong> يوقف التحديثات مؤقتًا ما دام اتصال الجوّال معلَّمًا كتجوال. و<strong>Unmetered</strong> يوقفها على بيانات الجوّال وعلى شبكات Wi-Fi المعلَّمة كمحدودة.",
+          "src": ["gos-usage-updates-settings"]
+        },
+        {
+          "type": "p",
+          "text": "تحتاج شريحة eSIM من GhostBee إلى تفعيل تجوال البيانات، لذلك مع <strong>Non-roaming</strong> أو <strong>Unmetered</strong> ينتظر برنامج التحديث شبكة Wi-Fi. وهذا يوفّر بيانات باقتك. لكنه يعني أيضًا أنك قد تبقى أيامًا بلا تحديث إذا لم تستخدم Wi-Fi أبدًا.",
+          "src": ["gos-usage-updates-settings"]
+        },
+        {
+          "type": "p",
+          "text": "تختلف أحجام التحديثات، فلا يوجد رقم ثابت تخطط له. إذا كانت باقتك صغيرة، فاختر <strong>Unmetered</strong> واتصل من حين لآخر بشبكة Wi-Fi تثق بها."
+        },
+        {
+          "type": "shot",
+          "shot": "update-permitted-networks",
+          "caption": "خيار Permitted networks: ‏Any أو Non-roaming أو Unmetered"
+        }
+      ]
+    },
+    {
+      "id": "keep-it-on",
+      "h2": "أبقِ برنامج التحديث مفعّلًا",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "يمكن تعطيل تطبيق System Updater، لكن وثائق GrapheneOS تنصح بشدة بعدم فعل ذلك. فإصلاحات الأمان تصدر أحيانًا خارج الإيقاع الشهري المعتاد، والهاتف بلا برنامج تحديث يفوّتها. وإذا كان استهلاك البيانات هو ما يقلقك، فغيّر <strong>Permitted networks</strong> بدلًا من ذلك.",
+          "src": ["gos-usage-updates-disabling", "gos-faq-connections"]
+        }
+      ]
+    },
+    {
+      "id": "app-updates",
+      "h2": "تحديثات التطبيقات: App Store وVanadium",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "لدى GrapheneOS عميله الخاص لمستودع التطبيقات، واسمه <strong>App Store</strong>. وهو يحدّث بعض التطبيقات التي تأتي مع النظام، وباقي التطبيقات في مستودع GrapheneOS. وقد تصل هذه التحديثات بين تحديثات النظام.",
+          "src": ["gos-features-app-store", "gos-faq-connections"]
+        },
+        {
+          "type": "p",
+          "text": "المتصفح المدمج Vanadium واحد منها. وهو يوفّر أيضًا WebView الذي تستخدمه تطبيقات أخرى لعرض صفحات الويب، لذا يهمّ تحديث Vanadium حتى لو كنت تستخدم متصفحًا آخر. وقد صدرت إصدارات جديدة من Vanadium عبر App Store بين إصدارين للنظام.",
+          "src": ["gos-features-vanadium", "gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "التطبيقات التي ثبّتّها من مكان آخر تُحدَّث من المكان الذي حصلت عليها منه، مثل متجر تطبيقات آخر."
+        }
+      ]
+    },
+    {
+      "id": "release-notes",
+      "h2": "ما الذي تغيّر: ملاحظات الإصدار",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "لكل إصدار سجل تغييرات في صفحة الإصدارات الرسمية. ويعرض تطبيق Info المدمج الملاحظات نفسها على الهاتف: فهو يجلبها من موقع GrapheneOS عندما تفتحه.",
+          "src": ["gos-releases", "gos-faq-connections"]
+        },
+        {
+          "type": "tip",
+          "text": "تذكر ملاحظات الإصدار الإعدادات الجديدة والقوائم التي تغيّرت. ونظرة سريعة بعد التحديث تخبرك إن كان شيء ما قد تغيّر مكانه في هاتفك."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-usage-updates",
+      "title": "دليل استخدام GrapheneOS: التحديثات",
+      "url": "https://grapheneos.org/usage#updates"
+    },
+    {
+      "id": "gos-usage-updates-settings",
+      "title": "دليل استخدام GrapheneOS: التحديثات، الإعدادات",
+      "url": "https://grapheneos.org/usage#updates-settings"
+    },
+    {
+      "id": "gos-usage-updates-disabling",
+      "title": "دليل استخدام GrapheneOS: التحديثات، التعطيل",
+      "url": "https://grapheneos.org/usage#updates-disabling"
+    },
+    {
+      "id": "gos-faq-connections",
+      "title": "GrapheneOS FAQ: ما الاتصالات التي يجريها النظام والتطبيقات المرفقة تلقائيًا؟",
+      "url": "https://grapheneos.org/faq#default-connections"
+    },
+    {
+      "id": "gos-features-app-store",
+      "title": "ميزات GrapheneOS: مستودع تطبيقات GrapheneOS",
+      "url": "https://grapheneos.org/features#grapheneos-app-repository"
+    },
+    {
+      "id": "gos-features-vanadium",
+      "title": "ميزات GrapheneOS: ‏Vanadium",
+      "url": "https://grapheneos.org/features#vanadium"
+    },
+    {
+      "id": "gos-releases",
+      "title": "إصدارات GrapheneOS وسجلات التغييرات",
+      "url": "https://grapheneos.org/releases"
+    }
+  ]
+}

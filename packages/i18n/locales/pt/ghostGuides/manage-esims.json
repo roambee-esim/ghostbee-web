@@ -1,0 +1,202 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Desativar, apagar e trocar de telefone com seus eSIMs",
+  "summary": "Desativar ou apagar, por que apagar é definitivo, o que acontece em um telefone novo e o que uma limpeza faz com seus eSIMs.",
+  "lede": "No fim, você sabe quando desativar ou apagar um eSIM, e o que uma redefinição, uma limpeza ou uma venda fazem com ele.",
+  "keywords": "desativar eSIM, apagar eSIM, excluir eSIM, remover eSIM, telefone novo, transferir eSIM, redefinição de fábrica, limpeza duress, vender o telefone, renomear eSIM, nome",
+  "sections": [
+    {
+      "id": "off-or-delete",
+      "h2": "Desativar ou apagar",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "O chip eSIM tem duas ações separadas. Desativar mantém o perfil no chip, pronto para ser ativado de novo. Apagar remove o perfil do chip.",
+          "src": [
+            "gsma-sgp22"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Abra <strong>Configurações › Rede e internet › Chips</strong> e toque no eSIM.",
+            "Para pausar, desative <strong>Usar chip</strong>. Ative de novo quando quiser.",
+            "Para remover de vez, escolha <strong>Apagar eSIM</strong> e confirme."
+          ],
+          "src": [
+            "pixel-dual"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "esim-turn-off",
+          "caption": "As configurações de um eSIM, com Usar chip desativado"
+        },
+        {
+          "type": "note",
+          "text": "Deixe o <strong>eSIM support</strong> ativado enquanto tiver eSIMs. Desde março de 2026, o GrapheneOS não deixa desativar um eSIM com o eSIM support desligado. Desativado desse jeito, o eSIM podia ficar bloqueado até alguém desfazer isso com ferramentas de desenvolvedor.",
+          "src": [
+            "gos-releases"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "delete-when-done",
+      "h2": "Apague só quando não precisar mais",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Apagar é definitivo. O código de ativação funcionou uma vez e não traz o perfil de volta. Se um perfil apagado pode ser emitido de novo é decisão da empresa que o emitiu.",
+          "src": [
+            "gsma-sgp22"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Entre viagens, desative o eSIM em vez de apagar.",
+            "Mantenha um eSIM que você talvez recarregue. Quando o plano permite, uma recarga adiciona dados e dias ao eSIM que você já tem.",
+            "Apague quando os dados acabarem ou o prazo vencer, e você não for recarregar."
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Com um eSIM GhostBee, fale com a gente pelo app antes de apagar, se algo não estiver claro. O que pode ser recuperado depois depende do fornecedor, então pergunte antes, não depois."
+        },
+        {
+          "type": "shot",
+          "shot": "esim-erase-confirm",
+          "caption": "A confirmação antes de apagar um eSIM"
+        }
+      ]
+    },
+    {
+      "id": "offline-delete",
+      "h2": "Apagar sem conexão",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Depois de algumas ações, como apagar, o chip cria um aviso curto para o servidor que entregou o perfil. O telefone o envia quando tiver conexão de novo.",
+          "src": [
+            "gsma-sgp22"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A especificação trata esse aviso como \"melhor esforço\": falta de conexão ou um chip cheio podem impedir que ele chegue. Aí o servidor pode não saber que o perfil sumiu.",
+          "src": [
+            "gsma-sgp22"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Apague um eSIM com o telefone conectado, no Wi-Fi ou nos dados móveis."
+        }
+      ]
+    },
+    {
+      "id": "new-phone",
+      "h2": "Telefone novo: em geral, um eSIM novo",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "No download, o perfil é criptografado para um único chip. Você não pode copiá-lo para outro telefone como um arquivo.",
+          "src": [
+            "gsma-sgp22"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Algumas operadoras oferecem transferência entre telefones, mas é um serviço delas. Para um eSIM GhostBee, conte com um eSIM novo para o telefone novo, e escreva para a gente antes se o plano atual ainda tiver dados."
+        }
+      ]
+    },
+    {
+      "id": "reset-and-wipe",
+      "h2": "Redefinição de fábrica e limpeza duress",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Um PIN ou senha duress no GrapheneOS apaga o telefone e todos os eSIMs instalados. A limpeza não pode ser interrompida nem desfeita.",
+          "src": [
+            "gos-duress"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Uma redefinição completa do chip eSIM apaga todos os perfis dele, em qualquer estado.",
+          "src": [
+            "gsma-sgp22"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Quando você apagar todos os dados nas Configurações, leia cada tela antes de confirmar e veja se os eSIMs também serão apagados. <a href=\"/guide/duress-pin\">PIN e senha duress</a> explica o que você perde com uma limpeza."
+        }
+      ]
+    },
+    {
+      "id": "selling",
+      "h2": "Vender ou dar o telefone",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Apague todos os eSIMs antes de entregar o telefone, com ele conectado. Os eSIMs ficam presos ao chip, não a você, então um comprador poderia usar o que sobrou neles."
+        },
+        {
+          "type": "p",
+          "text": "Depois apague o telefone. <a href=\"/guide/preinstalled-and-back-to-stock\">Voltar ao sistema original</a> trata do caso em que você reinstala antes o sistema do Google."
+        }
+      ]
+    },
+    {
+      "id": "labels",
+      "h2": "Dar nomes aos eSIMs",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Com vários eSIMs, a lista se enche de nomes de redes. Dê a cada um um nome que você reconheça."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Abra <strong>Configurações › Rede e internet › Chips</strong> e toque no eSIM.",
+            "Toque no nome no alto, ou no ícone de editar, e digite um novo, por exemplo \"GhostBee Japão\".",
+            "Salve o novo nome."
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "esim-rename",
+          "caption": "Renomear um eSIM nas configurações dele"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gsma-sgp22",
+      "title": "GSMA SGP.22, RSP Technical Specification, versão 2.6 (PDF)",
+      "url": "https://www.gsma.com/solutions-and-impact/technologies/esim/wp-content/uploads/2024/09/SGP.22-v2.6.pdf"
+    },
+    {
+      "id": "pixel-dual",
+      "title": "Ajuda do Pixel: como usar dois chips no seu Google Pixel",
+      "url": "https://support.google.com/pixelphone/answer/9449293?hl=en"
+    },
+    {
+      "id": "gos-releases",
+      "title": "Notas de versão do GrapheneOS: 2026030100",
+      "url": "https://grapheneos.org/releases#2026030100"
+    },
+    {
+      "id": "gos-duress",
+      "title": "Recursos do GrapheneOS: PIN/senha duress",
+      "url": "https://grapheneos.org/features#duress"
+    }
+  ]
+}

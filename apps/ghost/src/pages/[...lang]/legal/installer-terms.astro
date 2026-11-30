@@ -1,0 +1,10 @@
+---
+/** /legal/installer-terms (and /<locale>/…): see components/installer/LegalDoc.astro. */
+import LegalDoc from '../../../components/installer/LegalDoc.astro';
+import { type GhostLocale, localeParams } from '../../../lib/i18n';
+
+export const getStaticPaths = () => localeParams();
+const { locale } = Astro.props as { locale: GhostLocale };
+---
+
+<LegalDoc locale={locale} doc="installerTerms" path="/legal/installer-terms" />

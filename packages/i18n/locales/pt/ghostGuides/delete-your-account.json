@@ -1,0 +1,141 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Excluir sua conta GhostBee",
+  "summary": "O que é removido na hora, o que fica para a contabilidade e por quê, e o que acontece com seus eSIMs e seu crédito.",
+  "lede": "No final, você sabe exatamente o que excluir a conta remove e mantém, e fez as etapas anteriores na ordem certa.",
+  "keywords": "excluir conta, apagar conta, encerrar conta, apagar, esquecimento, retenção de dados, registros, contabilidade, abrir mão do crédito, sair do GhostBee",
+  "sections": [
+    {
+      "id": "before-you-delete",
+      "h2": "Antes de excluir",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>Seus eSIMs continuam funcionando</strong> até acabarem os dados ou os dias. Excluir a conta não os remove do seu telefone.",
+            "<strong>O crédito é perdido.</strong> O crédito que sobrar na conta não pode ser reembolsado depois que a conta for excluída.",
+            "<strong>Copie o que ainda precisar.</strong> Depois da exclusão, o app não consegue mais mostrar seus pedidos, códigos de ativação nem consumo.",
+            "<strong>Você precisa da sua frase.</strong> Excluir exige um login feito nos últimos 10 minutos, então o app pode pedi-la."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refund-first",
+      "h2": "Recuperar antes o crédito não usado",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "O crédito não usado pode ser reembolsado em até 14 dias após a recarga, para o endereço de onde a recarga veio. Se for o seu caso, peça o reembolso primeiro."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Abra <strong>Conta › Crédito</strong> e toque em <strong>Pedir reembolso</strong> em <strong>Reembolsar crédito não usado</strong>.",
+            "Espere até o app mostrar que seu pedido de reembolso foi pago.",
+            "Depois, exclua a conta."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "As regras completas estão em <a href=\"/guide/credit-and-top-ups\">Crédito pré-pago e recargas</a>."
+        }
+      ]
+    },
+    {
+      "id": "how-to-delete",
+      "h2": "Como excluir",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Abra <strong>Conta</strong> e role até <strong>Sair e excluir</strong>.",
+            "Toque em <strong>Excluir conta</strong>. Se o seu último login foi há mais de 10 minutos, confirme com sua frase de recuperação.",
+            "Em <strong>Digite seu apelido para confirmar</strong>, digite seu apelido.",
+            "Se a conta ainda tiver crédito, o app mostra o valor. Marque <strong>Abro mão dos meus … de crédito</strong> para continuar.",
+            "Toque em <strong>Excluir conta</strong>, ou em <strong>Excluir e abrir mão de …</strong> se tiver crédito. O app confirma: “Sua conta foi excluída.”"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-delete-confirm",
+          "caption": "O app GhostBee: a tela Excluir conta, com o campo do apelido e o aviso sobre o crédito"
+        }
+      ]
+    },
+    {
+      "id": "what-is-removed",
+      "h2": "O que é removido na hora",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Seu apelido.",
+            "O hash com chave da sua frase de recuperação.",
+            "Suas chaves de acesso (as chaves públicas que guardamos) e suas sessões.",
+            "Suas configurações de renovação e extensão automáticas."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A chave de acesso no app do seu provedor continua lá até você apagá-la. Depois que a conta for excluída, ela não serve para entrar em nada."
+        }
+      ]
+    },
+    {
+      "id": "what-stays",
+      "h2": "O que fica, e por quê",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Seus pedidos e os registros de crédito ficam, porque as regras do Reino Unido exigem que uma empresa guarde sua contabilidade. A regra é de 6 anos a partir do fim do exercício a que pertencem, e mais em alguns casos.",
+          "src": [
+            "govuk-records"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Esses registros não estão mais ligados a nenhuma conta. Eles têm dados como o plano, o valor, a moeda e o ID da transação, mas nenhum apelido. Seu e-mail, telefone, nome ou endereço IP nunca foram guardados."
+        },
+        {
+          "type": "note",
+          "text": "Então excluir sua conta não apaga todos os rastros. Um pagamento numa blockchain pública também fica lá para sempre, seja o que for que apaguemos."
+        }
+      ]
+    },
+    {
+      "id": "esims-after",
+      "h2": "Seus eSIMs depois da exclusão",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Um eSIM instalado está no seu telefone, não na sua conta. Ele continua funcionando até acabar. Para removê-lo do telefone, veja <a href=\"/guide/manage-esims\">Desativar, excluir e transferir eSIMs</a>."
+        }
+      ]
+    },
+    {
+      "id": "coming-back",
+      "h2": "Voltar mais tarde",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Você pode criar uma conta nova a qualquer momento, com um apelido e uma frase novos. Nada da conta antiga passa para a nova: nem pedidos, nem crédito, nem chaves de acesso."
+        },
+        {
+          "type": "p",
+          "text": "Seu apelido antigo fica livre quando a conta é excluída. Talvez você o consiga de novo, mas outra pessoa pode pegá-lo antes."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "govuk-records",
+      "title": "GOV.UK: administrar uma sociedade limitada, registros da empresa e contabilidade",
+      "url": "https://www.gov.uk/running-a-limited-company/company-and-accounting-records"
+    }
+  ]
+}

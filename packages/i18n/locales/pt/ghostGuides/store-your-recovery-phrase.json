@@ -1,0 +1,217 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Guardar sua frase de recuperação",
+  "summary": "Papel ou metal, dois lugares, sem fotos: manter suas 12 palavras legíveis por anos e testar se você as anotou certo.",
+  "lede": "No final, sua frase de recuperação estará anotada, guardada em dois lugares seguros e testada uma vez.",
+  "keywords": "frase de recuperação, seed, frase semente, 12 palavras, mnemônico, BIP39, backup, papel, placa de metal, aço, frase perdida, nova frase, trocar frase, verificar frase",
+  "sections": [
+    {
+      "id": "what-it-is",
+      "h2": "O que é a frase",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Sua frase de recuperação tem 12 palavras em inglês. O app a cria no seu telefone quando você cria a conta e a mostra uma única vez. Junto com o seu apelido, ela faz login em qualquer telefone."
+        },
+        {
+          "type": "p",
+          "text": "As palavras vêm do BIP39, um padrão público com uma lista fixa de 2048 palavras. Cada palavra vale 11 bits, então 12 palavras guardam 128 bits de aleatoriedade mais uma soma de verificação de 4 bits. Por causa dela, uma palavra errada geralmente faz a verificação falhar.",
+          "src": [
+            "bip39"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A lista em inglês foi escolhida para que as quatro primeiras letras bastem para distinguir cada palavra de todas as outras.",
+          "src": [
+            "bip39",
+            "bip39-english"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-phrase",
+          "caption": "O app GhostBee mostra uma única vez uma frase de demonstração, com capturas de tela bloqueadas"
+        }
+      ]
+    },
+    {
+      "id": "why-we-cant-recover",
+      "h2": "Por que não podemos recuperá-la",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A frase nunca sai do seu telefone. O app envia apenas uma prova de mão única feita com seu apelido e a frase, e nosso servidor guarda um hash com chave dessa prova. Nada do que guardamos volta a ser as suas palavras."
+        },
+        {
+          "type": "p",
+          "text": "Não há e-mail nem telefone para redefinir a conta. Se você perder a frase e não tiver chave de acesso, ninguém consegue devolver seu acesso, nem nós. O crédito da conta se perde junto."
+        }
+      ]
+    },
+    {
+      "id": "paper",
+      "h2": "Papel: escrever para continuar legível",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Use papel simples e resistente e uma caneta que não borre.",
+            "Escreva as palavras em letra de forma maiúscula, numeradas de 1 a 12, na ordem que o app mostra.",
+            "Escreva seu apelido na mesma folha. Você precisa dos dois para entrar.",
+            "Compare cada palavra com a tela, letra por letra, antes de tocar em <strong>Já anotei</strong>.",
+            "Faça uma segunda cópia do mesmo jeito, à mão."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A tela da frase bloqueia capturas de tela e não tem botão Copiar, de propósito. Suas cópias ficam só no papel."
+        }
+      ]
+    },
+    {
+      "id": "metal",
+      "h2": "Metal: contra fogo e água",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Papel queima, desbota e molha. Letras estampadas ou gravadas numa placa de aço duram muito mais. Vários fabricantes vendem placas e cápsulas para isso; não recomendamos nenhum."
+        },
+        {
+          "type": "p",
+          "text": "Como as quatro primeiras letras identificam cada palavra, algumas placas só têm espaço para quatro letras por palavra. No login, você digita as palavras inteiras, e o app as sugere da lista.",
+          "src": [
+            "bip39",
+            "bip39-english"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Quando terminar a cópia em metal, compare-a com a cópia em papel. Um erro ao estampar passa despercebido com facilidade."
+        },
+        {
+          "type": "shot",
+          "shot": "phrase-on-metal",
+          "kind": "photo",
+          "caption": "Uma placa de aço com uma frase de exemplo estampada, marcada EXAMPLE, não é uma frase real"
+        }
+      ]
+    },
+    {
+      "id": "where-to-keep",
+      "h2": "Onde guardar e por que não dividir",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Guarde duas cópias completas em dois lugares que você controla, por exemplo em casa e com uma pessoa de confiança.",
+            "Em casa, escolha um lugar onde ela não vá para o lixo, e não perto do telefone.",
+            "Pense bem antes de levar uma cópia numa viagem. Sem ela, um app com login ou uma chave de acesso continuam funcionando, mas as ações que pedem a frase terão de esperar até você voltar."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Não divida as 12 palavras em partes. Quem encontrar uma metade terá muito menos palavras para adivinhar. E se você perder qualquer metade, a frase se perde. Duas cópias completas são mais simples e mais seguras.",
+          "src": [
+            "bip39"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "never",
+      "h2": "Nunca guarde assim",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Em foto ou captura de tela.",
+            "Numa nota ou armazenamento na nuvem, ou num documento no computador.",
+            "Num gerenciador de senhas. Se sua chave de acesso também estiver lá, uma única invasão entregaria as duas formas de entrar na sua conta.",
+            "Num e-mail, numa mensagem de chat ou numa mensagem para você mesmo.",
+            "Em qualquer site ou app que não seja o GhostBee."
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Nunca pedimos sua frase de recuperação. Quem pedir não somos nós, diga o que disser."
+        }
+      ]
+    },
+    {
+      "id": "test-it",
+      "h2": "Teste a frase",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Teste sua cópia em papel enquanto ainda está conectado. Se uma palavra estiver errada, ainda dá para corrigir."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "No app, abra <strong>Conta</strong> e toque em <strong>Verificar sua frase de recuperação</strong>.",
+            "Digite as 12 palavras do seu papel. Nada é guardado; a verificação faz login de novo com a frase.",
+            "Se o app disser que a frase está correta, pronto.",
+            "Se não bater, procure no papel uma palavra escrita errado ou trocada de lugar. Se não achar o erro, crie uma nova frase (veja abaixo)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "O teste de verdade é entrar num segundo telefone ou depois de reinstalar o app. Use seu apelido e a cópia em papel."
+        }
+      ]
+    },
+    {
+      "id": "family",
+      "h2": "Se outra pessoa puder precisar dela",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Quem precisar entrar na conta, um familiar por exemplo, precisa do seu apelido e da frase. Quem tiver os dois pode usar a conta, crédito incluído."
+        },
+        {
+          "type": "p",
+          "text": "Uma opção é um envelope lacrado junto dos seus documentos importantes. Coloque nele o apelido, a frase e um bilhete curto: o que é o GhostBee e onde conseguir o app. Diga à pessoa onde está o envelope, não o que há dentro."
+        }
+      ]
+    },
+    {
+      "id": "rotate",
+      "h2": "Trocar a frase",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Crie uma nova frase se alguém pode ter visto a sua ou se uma cópia se perdeu."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Abra <strong>Conta</strong> e toque em <strong>Criar uma nova frase</strong> em <strong>Nova frase de recuperação</strong>.",
+            "Digite sua frase atual.",
+            "Anote as novas palavras em papel, como acima, e confira.",
+            "Destrua todas as cópias da frase antiga."
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Uma nova frase encerra todas as outras sessões e remove todas as suas chaves de acesso. Depois, adicione uma chave de acesso de novo se você usa uma."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "bip39",
+      "title": "BIP39: código mnemônico para gerar chaves determinísticas",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki"
+    },
+    {
+      "id": "bip39-english",
+      "title": "BIP39: lista de palavras em inglês",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0039/english.txt"
+    }
+  ]
+}

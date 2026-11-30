@@ -1,0 +1,202 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "eSIMs ausschalten, löschen und umziehen",
+  "summary": "Ausschalten oder löschen, warum Löschen endgültig ist, was auf einem neuen Telefon passiert und was ein Löschen des Geräts mit deinen eSIMs macht.",
+  "lede": "Am Ende weißt du, wann du eine eSIM ausschaltest oder löschst und was Zurücksetzen, Löschen oder Verkauf mit ihr machen.",
+  "keywords": "eSIM ausschalten, eSIM deaktivieren, eSIM löschen, eSIM entfernen, neues Telefon, eSIM übertragen, Zurücksetzen auf Werkseinstellungen, Duress-Löschung, Telefon verkaufen, eSIM umbenennen, Name",
+  "sections": [
+    {
+      "id": "off-or-delete",
+      "h2": "Ausschalten oder löschen",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Der eSIM-Chip kennt zwei getrennte Aktionen. Ausschalten lässt das Profil auf dem Chip, bereit zum Wiedereinschalten. Löschen entfernt das Profil vom Chip.",
+          "src": [
+            "gsma-sgp22"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Öffne <strong>Einstellungen › Netzwerk & Internet › SIMs</strong> und tippe auf die eSIM.",
+            "Zum Pausieren schalte <strong>SIM verwenden</strong> aus. Schalte es wieder ein, wann immer du willst.",
+            "Zum endgültigen Entfernen wähle <strong>eSIM löschen</strong> und bestätige."
+          ],
+          "src": [
+            "pixel-dual"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "esim-turn-off",
+          "caption": "Die Einstellungen einer eSIM, mit ausgeschaltetem SIM verwenden"
+        },
+        {
+          "type": "note",
+          "text": "Lass <strong>eSIM support</strong> an, solange du eSIMs hast. Seit März 2026 lässt GrapheneOS dich eine eSIM nicht ausschalten, während eSIM support aus ist. So ausgeschaltet, könnte die eSIM blockiert bleiben, bis jemand es mit Entwicklerwerkzeugen rückgängig macht.",
+          "src": [
+            "gos-releases"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "delete-when-done",
+      "h2": "Lösche erst, wenn du fertig bist",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Löschen ist endgültig. Der Aktivierungscode hat einmal funktioniert und bringt das Profil nicht zurück. Ob ein gelöschtes Profil neu ausgestellt werden kann, entscheidet die Firma, die es ausgestellt hat.",
+          "src": [
+            "gsma-sgp22"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Schalte die eSIM zwischen Reisen aus, statt sie zu löschen.",
+            "Behalte eine eSIM, die du vielleicht aufladen willst. Wenn der Tarif es unterstützt, fügt eine Aufladung Daten und Tage zu der eSIM hinzu, die du schon hast.",
+            "Lösche sie, wenn ihre Daten aufgebraucht sind oder ihre Zeit abgelaufen ist und du sie nicht aufladen willst."
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Melde dich bei einer GhostBee eSIM vor dem Löschen über die App bei uns, wenn etwas unklar ist. Ob nach dem Löschen etwas wiederhergestellt werden kann, hängt vom Anbieter ab: Frag also vorher, nicht danach."
+        },
+        {
+          "type": "shot",
+          "shot": "esim-erase-confirm",
+          "caption": "Die Bestätigung, bevor eine eSIM gelöscht wird"
+        }
+      ]
+    },
+    {
+      "id": "offline-delete",
+      "h2": "Löschen ohne Verbindung",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nach manchen Aktionen, etwa einer Löschung, erstellt der Chip eine kurze Meldung für den Server, der das Profil geliefert hat. Das Telefon schickt sie, sobald es wieder eine Verbindung hat.",
+          "src": [
+            "gsma-sgp22"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Die Spezifikation behandelt diese Meldung als Best Effort: Eine fehlende Verbindung oder ein voller Chip kann verhindern, dass sie ankommt. Dann erfährt der Server vielleicht nicht, dass das Profil weg ist.",
+          "src": [
+            "gsma-sgp22"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Lösche eine eSIM, während das Telefon online ist, über WLAN oder mobile Daten."
+        }
+      ]
+    },
+    {
+      "id": "new-phone",
+      "h2": "Neues Telefon: meist eine neue eSIM",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Beim Herunterladen wird das Profil nur für einen Chip verschlüsselt. Du kannst es nicht wie eine Datei auf ein anderes Telefon kopieren.",
+          "src": [
+            "gsma-sgp22"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Manche Heimatanbieter bieten einen Umzug zwischen Telefonen an, aber das ist ihr eigener Dienst. Plane für eine GhostBee eSIM eine neue eSIM für das neue Telefon ein, und schreib uns vorher, wenn dein aktueller Tarif noch Daten hat."
+        }
+      ]
+    },
+    {
+      "id": "reset-and-wipe",
+      "h2": "Zurücksetzen und Duress-Löschung",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Eine Duress-PIN oder ein Duress-Passwort unter GrapheneOS löscht das Telefon und jede installierte eSIM. Die Löschung lässt sich weder unterbrechen noch rückgängig machen.",
+          "src": [
+            "gos-duress"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ein vollständiges Zurücksetzen des eSIM-Chips löscht jedes Profil darauf, egal in welchem Zustand.",
+          "src": [
+            "gsma-sgp22"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Wenn du in den Einstellungen alle Daten löschst, lies jeden Bildschirm vor dem Bestätigen und prüfe, ob auch eSIMs gelöscht werden. <a href=\"/guide/duress-pin\">Duress-PIN und -Passwort</a> erklärt, was du bei einer Löschung verlierst."
+        }
+      ]
+    },
+    {
+      "id": "selling",
+      "h2": "Das Telefon verkaufen oder weitergeben",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Lösche jede eSIM, bevor du das Telefon weitergibst, und zwar während es online ist. Die eSIMs hängen am Chip, nicht an dir, sonst könnte ein Käufer nutzen, was noch darauf ist."
+        },
+        {
+          "type": "p",
+          "text": "Lösche danach das Telefon. <a href=\"/guide/preinstalled-and-back-to-stock\">Zurück zum Original-System</a> behandelt den Fall, dass du vorher Googles Betriebssystem wieder aufspielst."
+        }
+      ]
+    },
+    {
+      "id": "labels",
+      "h2": "eSIMs benennen",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Mit mehreren eSIMs füllt sich die Liste mit Netznamen. Gib jeder einen Namen, den du wiedererkennst."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Öffne <strong>Einstellungen › Netzwerk & Internet › SIMs</strong> und tippe auf die eSIM.",
+            "Tippe oben auf den Namen oder auf das Bearbeiten-Symbol und gib einen neuen ein, zum Beispiel „GhostBee Japan“.",
+            "Speichere den neuen Namen."
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "esim-rename",
+          "caption": "Eine eSIM in ihren Einstellungen umbenennen"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gsma-sgp22",
+      "title": "GSMA SGP.22, RSP Technical Specification, Version 2.6 (PDF)",
+      "url": "https://www.gsma.com/solutions-and-impact/technologies/esim/wp-content/uploads/2024/09/SGP.22-v2.6.pdf"
+    },
+    {
+      "id": "pixel-dual",
+      "title": "Pixel-Hilfe: Zwei SIM-Karten auf dem Google Pixel verwenden",
+      "url": "https://support.google.com/pixelphone/answer/9449293?hl=en"
+    },
+    {
+      "id": "gos-releases",
+      "title": "GrapheneOS-Versionshinweise: 2026030100",
+      "url": "https://grapheneos.org/releases#2026030100"
+    },
+    {
+      "id": "gos-duress",
+      "title": "GrapheneOS-Funktionen: Duress-PIN/-Passwort",
+      "url": "https://grapheneos.org/features#duress"
+    }
+  ]
+}

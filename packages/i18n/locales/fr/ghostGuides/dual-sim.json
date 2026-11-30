@@ -1,0 +1,223 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Double SIM : votre numéro et les données GhostBee sur un seul téléphone",
+  "summary": "Gardez votre SIM habituelle pour les appels et les SMS, utilisez GhostBee pour les données et gardez les frais d’itinérance sous contrôle.",
+  "lede": "À la fin, votre SIM principale gère les appels et les SMS, l’eSIM GhostBee gère les données, et vous savez quels réglages décident de quoi.",
+  "keywords": "double SIM, DSDS, deux SIM, eSIM et carte SIM, SIM principale, SIM pour les données mobiles, appels et SMS, itinérance, itinérance des données, changement automatique des données, Backup Calling, appels inter-SIM",
+  "sections": [
+    {
+      "id": "dsds",
+      "h2": "Ce que veut dire double SIM sur un Pixel",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Un Pixel 3a ou plus récent peut utiliser une carte SIM et une eSIM en même temps. Google appelle cela double SIM, double veille (DSDS) : les deux SIM restent prêtes, et vous choisissez laquelle fait quoi.",
+          "src": [
+            "pixel-dual"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "À partir du Pixel 7, deux eSIM peuvent être actives en même temps, si les réseaux le permettent. Votre forfait principal peut donc aussi être une eSIM.",
+          "src": [
+            "pixel-dual"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Une eSIM GhostBee sert uniquement aux données. Elle n’a pas de numéro de téléphone, elle ne peut donc pas recevoir d’appels ni de SMS. Votre SIM principale s’en charge.",
+          "src": [
+            "ghostbee-home"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "defaults",
+      "h2": "Choisir la SIM pour les données, les appels et les SMS",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Ouvrez <strong>Paramètres › Réseau et Internet › SIM</strong>.",
+            "Sous vos SIM principales, réglez <strong>Données mobiles</strong> sur l’eSIM GhostBee. Une seule SIM peut servir aux données.",
+            "Réglez <strong>Appels</strong> et <strong>SMS</strong> sur votre SIM principale."
+          ],
+          "src": [
+            "pixel-dual"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "sims-preferences",
+          "caption": "SIM, avec l’eSIM choisie pour les données mobiles et la SIM principale pour les appels et les SMS"
+        },
+        {
+          "type": "note",
+          "text": "Sur les Pixel 8 et plus anciens, les données passent par la SIM qui appelle pendant toute la durée de l’appel. Si l’itinérance des données est désactivée sur cette SIM, les données peuvent s’arrêter jusqu’à la fin de l’appel.",
+          "src": [
+            "pixel-dual"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roaming",
+      "h2": "Itinérance : activée pour GhostBee, désactivée pour la SIM principale",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Ouvrez l’eSIM GhostBee dans <strong>SIM</strong> et activez l’<strong>Itinérance</strong>. Les eSIM GhostBee ont besoin de l’itinérance des données.",
+            "Ouvrez votre SIM principale et désactivez l’<strong>Itinérance</strong>, pour qu’elle ne puisse pas utiliser de données mobiles à l’étranger."
+          ],
+          "src": [
+            "ghostbee-esim"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "sims-data-roaming",
+          "caption": "L’eSIM que vous venez d’ajouter, avec l’Itinérance activée"
+        },
+        {
+          "type": "p",
+          "text": "Ce réglage d’itinérance concerne les données. Les appels et les SMS de la SIM principale passent quand même par un réseau étranger, aux tarifs de votre opérateur."
+        },
+        {
+          "type": "p",
+          "text": "Si votre SIM principale vient d’un pays de l’UE et que vous voyagez dans l’UE, le « roaming comme à la maison » s’applique en général : appels, SMS et données coûtent comme chez vous. Il couvre aussi l’Islande, le Liechtenstein, la Norvège, l’Ukraine et la Moldavie, mais pas le Royaume-Uni.",
+          "src": [
+            "eu-roaming"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "En dehors de ces règles, vérifiez les tarifs d’itinérance de votre opérateur avant de partir. Avec certains forfaits, même recevoir un appel à l’étranger est payant."
+        }
+      ]
+    },
+    {
+      "id": "auto-switch",
+      "h2": "Changement automatique des données et Backup Calling",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS prend en charge les appels inter-SIM, qu’Android appelle Backup Calling. Il faut activer <strong>Changement automatique des données</strong> dans <strong>Paramètres › Réseau et Internet › SIM</strong>.",
+          "src": [
+            "gos-cross-sim"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Backup Calling permet à votre SIM principale de passer des appels via les données de l’eSIM GhostBee, un peu comme les appels Wi-Fi. C’est utile quand la SIM principale n’a pas de réseau à l’étranger. Quand c’est actif, « Backup Calling » s’affiche à côté du nom du réseau.",
+          "src": [
+            "gos-cross-sim"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Si l’option manque pour votre opérateur, GrapheneOS peut la forcer dans <strong>Paramètres › Réseau et Internet › SIM › SIM › Carrier settings overrides</strong>. Elle ne fonctionne que si l’opérateur la prend en charge.",
+          "src": [
+            "gos-carrier-overrides"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Sur les Pixel 8a et plus récents, le même réglage permet aussi de prendre un appel sur une SIM pendant un appel sur l’autre. L’opérateur doit prendre en charge les appels Wi-Fi pour cette SIM.",
+          "src": [
+            "pixel-dual"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "auto-data-switch",
+          "caption": "SIM, avec Changement automatique des données"
+        }
+      ]
+    },
+    {
+      "id": "home-sim-off",
+      "h2": "Désactiver complètement la SIM principale",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Vous pouvez désactiver la SIM principale un moment : ouvrez-la dans <strong>SIM</strong> et désactivez <strong>Utiliser la SIM</strong>. Elle reste sur le téléphone, et vous pouvez la réactiver plus tard.",
+          "src": [
+            "pixel-dual"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Tant qu’elle est désactivée, personne ne peut joindre votre numéro. Les appels et les SMS n’arrivent pas, y compris les codes de connexion par SMS, et Backup Calling ne fonctionne pas. <a href=\"/guide/keep-your-number\">Garder votre numéro</a> explique ce que cela signifie pour vous."
+        }
+      ]
+    },
+    {
+      "id": "messages",
+      "h2": "Les messages vers votre numéro pendant le voyage",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Avec la SIM principale activée, les SMS vers votre numéro arrivent tant qu’elle capte un réseau à l’étranger. Votre opérateur décide du prix : vérifiez ses conditions d’itinérance."
+        },
+        {
+          "type": "p",
+          "text": "Les messageries qui passent par les données utilisent l’eSIM GhostBee, quelle que soit la SIM réglée pour les SMS. <a href=\"/guide/messengers-without-numbers\">Écrire sans donner de numéro</a> donne des exemples."
+        }
+      ]
+    },
+    {
+      "id": "battery-signal",
+      "h2": "Batterie et réseau",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Avec deux SIM en veille, le téléphone reste en contact avec le réseau pour chacune. Si vous n’avez pas besoin du numéro principal pendant un moment, vous pouvez le désactiver."
+        },
+        {
+          "type": "p",
+          "text": "Chaque SIM affiche ses propres barres de réseau. L’eSIM GhostBee peut afficher le nom du réseau local plutôt que GhostBee, ce qui est normal en itinérance.",
+          "src": [
+            "ghostbee-esim"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "pixel-dual",
+      "title": "Aide Pixel : utiliser deux cartes SIM sur votre téléphone Google Pixel",
+      "url": "https://support.google.com/pixelphone/answer/9449293?hl=en"
+    },
+    {
+      "id": "gos-cross-sim",
+      "title": "Guide d’utilisation de GrapheneOS : appels inter-SIM",
+      "url": "https://grapheneos.org/usage#cross-sim-calling"
+    },
+    {
+      "id": "gos-carrier-overrides",
+      "title": "Guide d’utilisation de GrapheneOS : Carrier settings overrides",
+      "url": "https://grapheneos.org/usage#carrier-settings-overrides"
+    },
+    {
+      "id": "eu-roaming",
+      "title": "Commission européenne : itinérance (roaming comme à la maison)",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/roaming"
+    },
+    {
+      "id": "ghostbee-esim",
+      "title": "Guide GhostBee : l’eSIM sur GrapheneOS",
+      "url": "https://ghostbee.io/guide/esim"
+    },
+    {
+      "id": "ghostbee-home",
+      "title": "GhostBee : ce qu’est GhostBee (données uniquement, sans numéro de téléphone)",
+      "url": "https://ghostbee.io/"
+    }
+  ]
+}

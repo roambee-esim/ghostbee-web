@@ -1,0 +1,30 @@
+---
+/**
+ * /apps (and /<locale>/apps): the GhostBee App Kit, a deep link into the apps part of the
+ * GhostBee setup wizard (the same wizard as /install; GrapheneOS part reachable from its rail).
+ * Components, client script and styles: src/components/appkit/ (catalog: scripts/appkit.mjs).
+ * The Worker sends the installer headers here too (src/worker/installer-headers.ts: usb,
+ * fullscreen, wake lock, connect-src releases.grapheneos.org).
+ */
+import AppKit from '../../../components/appkit/AppKit.astro';
+import { appsTr } from '../../../components/appkit/i18n';
+import Base from '../../../layouts/Base.astro';
+import { type GhostLocale, localeParams, tr as makeTr } from '../../../lib/i18n';
+
+export const getStaticPaths = () => localeParams();
+const { locale } = Astro.props as { locale: GhostLocale };
+const tr = makeTr(locale);
+const { t } = appsTr(locale);
+---
+
+<Base
+  locale={locale}
+  path="/apps"
+  title={t('meta.title')}
+  description={t('meta.description')}
+  seo={{ kind: 'page', crumbs: [{ name: t('meta.breadcrumb'), path: '/apps' }] }}
+>
+  <div class="wrap ak-wrap">
+    <AppKit tr={tr} page="apps" />
+  </div>
+</Base>

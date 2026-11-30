@@ -1,0 +1,176 @@
+---
+/**
+ * App Kit step 5 "Wallpapers" (optional, skippable): pick up to 12 of the 100 GhostBee
+ * wallpapers (grid + series filter + phone-frame preview), choose the main one, then
+ * - USB: copy them to Pictures/GhostBee over the open WebADB session and open the phone's
+ *   "Set wallpaper" screen (wallpaper.ts / wallpaper-ui.ts), with numbered instructions next to
+ *   the preview that follow the current action; only the visitor's "I set it" counts as success;
+ * - live wallpaper (GhostBee app 0.2.0+ found on the phone): open its preview on the phone;
+ * - Obtainium (no USB): a QR / link to /wallpapers for the phone, the how-to and direct downloads.
+ * The illustration is our own drawing of what the phone shows, not a copy of the system UI.
+ */
+import type { Tr } from '../../lib/i18n';
+import { localePath } from '../../lib/i18n';
+import { SITE_URL } from '../../lib/site';
+import { FAMILIES, url, WALLPAPERS } from '../wallpapers/data';
+import '../wallpapers/wallpapers.css';
+import './wallpaper-step.css';
+import type { AppsTr } from './i18n';
+import { LIVE_STYLES, MAX_PICK, WP_DIR } from './wallpaper';
+
+interface Props {
+  tr: Tr;
+  atr: AppsTr;
+}
+const { tr, atr } = Astro.props;
+const { t, list } = atr;
+const K = 'wallpaper';
+const nf = new Intl.NumberFormat(tr.intl);
+const pageUrl = `${SITE_URL}${localePath(tr.locale, '/wallpapers')}`;
+const shortUrl = pageUrl.replace(/^https:\/\//, '');
+const gt = tr.t;
+const alt = (w: (typeof WALLPAPERS)[number]) =>
+  `${gt(`wallpapers.families.${w.family}.alt`)} (${gt('wallpapers.variant', { n: nf.format(w.n) })})`;
+const usbSteps = list<string>(`${K}.usb.steps`, { n: 0, total: 0, dir: 'Pictures/GhostBee' });
+const liveSteps = list<string>(`${K}.live.steps`, { style: LIVE_STYLES[0]!.label });
+const qrSteps = list<string>(`${K}.qr.steps`, { url: shortUrl });
+---
+
+<section class="ak-step akw" data-step="wallpaper" hidden aria-labelledby="ak-wp-h" data-akw data-akw-url={pageUrl} data-akw-dir={WP_DIR}>
+  <h2 id="ak-wp-h" tabindex="-1">{t(`${K}.h`)}</h2>
+  <p class="akw-lede">{t(`${K}.lede`, { max: nf.format(MAX_PICK) })}</p>
+  <div class="akw-layout">
+    <div class="akw-pick">
+      <div class="akw-filter" role="group" aria-label={t(`${K}.filterLabel`)}>
+        <button type="button" class="ak-pill" data-akw-f="" aria-pressed="true">{t(`${K}.all`)}</button>
+        {FAMILIES.map((f) => (
+          <button type="button" class="ak-pill" data-akw-f={f} aria-pressed="false">{gt(`wallpapers.families.${f}.name`)}</button>
+        ))}
+      </div>
+      <p class="akw-count" data-akw-count aria-live="polite"></p>
+      <ul class="akw-grid" role="list">
+        {WALLPAPERS.map((w) => (
+          <li data-akw-fam={w.family}>
+            <label class="akw-tile">
+              <input type="checkbox" data-akw-pick={w.id} />
+              <img src={url.thumb(w.id)} width="360" height="780" loading="lazy" decoding="async" alt={alt(w)} />
+              <span class="akw-tile__id" dir="ltr" translate="no" aria-hidden="true">{w.id}</span>
+            </label>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="akw-side">
+      <div class="akw-preview">
+        <div class="wp-phone akw-phone" data-akw-phone>
+          <img data-akw-img src={url.thumb(WALLPAPERS[0]!.id)} width="360" height="780" alt="" decoding="async" />
+          <div class="wp-phone__ui" aria-hidden="true">
+            <span class="wp-phone__cam"></span>
+            <span class="wp-phone__date" data-akw-date></span>
+            <span class="wp-phone__time" data-akw-time dir="ltr"></span>
+            <span class="wp-phone__nav"></span>
+          </div>
+        </div>
+        <div class="akw-preview__meta">
+          <p class="akw-check"><input type="checkbox" id="akw-clock" data-akw-clock checked /><label for="akw-clock">{t(`${K}.clock`)}</label></p>
+          <fieldset class="akw-main" data-akw-mainset hidden>
+            <legend>{t(`${K}.mainLabel`)}</legend>
+            <div class="akw-main__list" data-akw-mainlist></div>
+          </fieldset>
+          <p class="akw-none" data-akw-none>{t(`${K}.none`)}</p>
+        </div>
+      </div>
+
+      <!-- USB: numbered instructions that follow the current action -->
+      <section class="hud akw-panel" data-akw-panel="usb" hidden aria-labelledby="akw-usb-h">
+        <h3 id="akw-usb-h">{t(`${K}.usb.h`)}</h3>
+        <div class="akw-guide">
+          <ol class="akw-steps" data-akw-steps="usb">
+            {usbSteps.map((x, i) => <li data-akw-i={i} data-state={i === 0 ? 'now' : 'todo'}><span>{x}</span></li>)}
+          </ol>
+          <figure class="akw-illu" aria-labelledby="akw-illu-c">
+            <svg viewBox="0 0 160 300" role="img" aria-labelledby="akw-illu-c">
+              <rect class="akw-illu__body" x="4" y="4" width="152" height="292" rx="22" />
+              <rect class="akw-illu__screen" x="12" y="12" width="136" height="276" rx="16" />
+              <defs><clipPath id="akw-clip"><rect x="12" y="12" width="136" height="276" rx="16" /></clipPath></defs>
+              <image data-akw-illu-img href={url.thumb(WALLPAPERS[0]!.id)} x="12" y="12" width="136" height="276" preserveAspectRatio="xMidYMid slice" clip-path="url(#akw-clip)" />
+              <rect class="akw-illu__sheet" x="12" y="168" width="136" height="120" rx="14" />
+              <g class="akw-illu__opt">
+                <rect x="22" y="180" width="116" height="20" rx="4" />
+                <rect x="22" y="204" width="116" height="20" rx="4" />
+                <rect class="akw-illu__opt--on" x="22" y="228" width="116" height="20" rx="4" />
+              </g>
+              <g class="akw-illu__txt">
+                <text x="80" y="194">{t(`${K}.usb.illu.home`)}</text>
+                <text x="80" y="218">{t(`${K}.usb.illu.lock`)}</text>
+                <text x="80" y="242">{t(`${K}.usb.illu.both`)}</text>
+              </g>
+              <rect class="akw-illu__btn" x="34" y="256" width="92" height="22" rx="11" />
+              <text class="akw-illu__btntxt" x="80" y="271">{t(`${K}.usb.illu.set`)}</text>
+            </svg>
+            <figcaption id="akw-illu-c" class="sr-only">{t(`${K}.usb.illu.alt`)}</figcaption>
+          </figure>
+        </div>
+        <p class="ak-small">{t(`${K}.usb.chooser`)}</p>
+        <p class="akw-actions">
+          <button type="button" class="btn btn--eye" data-akw-go disabled>{t(`${K}.usb.go`)}</button>
+          <button type="button" class="btn btn--eye" data-akw-ok hidden>{t(`${K}.usb.confirm`)}</button>
+          <button type="button" class="btn btn--sm" data-akw-again hidden>{t(`${K}.usb.again`)}</button>
+        </p>
+        <p class="ak-note" data-akw-status="usb" role="status" hidden></p>
+        <details class="akw-manual" data-akw-manual="usb">
+          <summary>{t(`${K}.usb.manualH`)}</summary>
+          <ol class="ak-list">{list<string>(`${K}.usb.manual`, { file: 'gb-…webp' }).map((x) => <li>{x}</li>)}</ol>
+        </details>
+      </section>
+
+      <!-- Live wallpaper (GhostBee app 0.2.0+ on the phone) -->
+      <section class="hud akw-panel" data-akw-panel="live" hidden aria-labelledby="akw-live-h">
+        <h3 id="akw-live-h">{t(`${K}.live.h`)}</h3>
+        <p data-akw-live-lede></p>
+        <fieldset class="akw-styles">
+          <legend class="sr-only">{t(`${K}.live.h`)}</legend>
+          {LIVE_STYLES.map((s, i) => (
+            <label class="akw-style" data-akw-since={s.since} hidden={s.since > LIVE_STYLES[0]!.since}><input type="radio" name="akw-live" value={s.id} checked={i === 0} data-akw-style /> <span>{t(`${K}.live.styles.${s.id}`)}</span></label>
+          ))}
+        </fieldset>
+        <ol class="akw-steps" data-akw-steps="live">
+          {liveSteps.map((x, i) => <li data-akw-i={i} data-state="todo"><span>{x}</span></li>)}
+        </ol>
+        <p class="akw-actions">
+          <button type="button" class="btn" data-akw-livego></button>
+          <button type="button" class="btn btn--eye" data-akw-liveok hidden>{t(`${K}.live.confirm`)}</button>
+        </p>
+        <p class="ak-note" data-akw-status="live" role="status" hidden></p>
+        <details class="akw-manual">
+          <summary>{t(`${K}.usb.manualH`)}</summary>
+          <p data-akw-live-manual></p>
+        </details>
+      </section>
+
+      <!-- No USB (Obtainium): the phone opens the gallery itself -->
+      <section class="hud akw-panel" data-akw-panel="qr" hidden aria-labelledby="akw-qr-h">
+        <h3 id="akw-qr-h">{t(`${K}.qr.h`)}</h3>
+        <p class="ak-note" data-akw-nosession hidden>{t(`${K}.usb.noSession`)}</p>
+        <div class="akw-guide">
+          <ol class="akw-steps" data-akw-steps="qr">
+            {qrSteps.map((x, i) => <li data-akw-i={i} data-state={i === 0 ? 'now' : 'todo'}><span>{x}</span></li>)}
+          </ol>
+          <div class="akw-qr">
+            <svg class="ak-qr__svg" data-akw-qr role="img" aria-label={t(`${K}.qr.qrAlt`)} viewBox="0 0 10 10"></svg>
+            <p><a href={pageUrl} target="_blank" rel="noopener" dir="ltr">{shortUrl}</a></p>
+          </div>
+        </div>
+        <p class="ak-small" data-akw-here hidden>{t(`${K}.qr.here`)}</p>
+        <ul class="akw-dl" data-akw-dl></ul>
+        <details class="akw-manual">
+          <summary>{t(`${K}.usb.manualH`)}</summary>
+          <ol class="ak-list">{list<string>(`${K}.qr.manual`).map((x) => <li>{x}</li>)}</ol>
+        </details>
+      </section>
+
+      <p class="akw-skip"><button type="button" class="btn btn--sm" data-akw-skip>{t(`${K}.skip`)} <span class="arrow" aria-hidden="true">→</span></button></p>
+    </div>
+  </div>
+</section>

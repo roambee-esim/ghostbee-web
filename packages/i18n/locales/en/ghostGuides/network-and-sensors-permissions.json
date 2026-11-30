@@ -1,0 +1,218 @@
+{
+  "meta": {
+    "status": "published",
+    "level": "basic",
+    "factsChecked": "2026-11-29",
+    "related": [
+      "setup",
+      "storage-and-contact-scopes",
+      "profiles-and-private-space",
+      "data-usage-and-hotspot"
+    ]
+  },
+  "title": "Network and Sensors permissions",
+  "summary": "Cut an app off the internet or from motion sensors, and what the app sees when you do.",
+  "metaDescription": "Use the GrapheneOS Network and Sensors permissions to cut an app off the internet or the motion sensors, what the app sees, and what these switches don't do.",
+  "lede": "By the end, you can keep any app off the internet or away from the motion sensors, and you know what changes for the app when you do.",
+  "keywords": "firewall, internet access, block internet, offline, mobile data, localhost, accelerometer, gyroscope, compass, motion sensors, permission",
+  "sections": [
+    {
+      "id": "what-network-blocks",
+      "h2": "What the Network permission blocks",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "On Android, an app needs a permission called <code>INTERNET</code> to use the network. Android grants it when the app is installed, without asking you. GrapheneOS turns this hidden permission into a switch you control, called <strong>Network</strong>.",
+          "src": ["android-internet", "android-permissions", "gos-faq-firewall"]
+        },
+        {
+          "type": "p",
+          "text": "With Network off, the app can't open connections itself. It also can't get the system to fetch things for it, for example through Android's download service. A firewall that only filters network traffic would stop the first kind, not the second.",
+          "src": ["gos-faq-firewall"]
+        },
+        {
+          "type": "p",
+          "text": "The switch covers every network: mobile data, Wi-Fi, and the phone's own internal network (localhost). Blocking localhost matters, because apps in different user profiles could otherwise use it to talk to each other.",
+          "src": ["gos-features-network"]
+        },
+        {
+          "type": "p",
+          "text": "Each user profile has its own setting. The same app can be online in one profile and offline in another.",
+          "src": ["gos-features-network"]
+        }
+      ]
+    },
+    {
+      "id": "turn-it-off",
+      "h2": "Turning it off at install, or later",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Network is on by default, so that apps work the way their developers expect. You decide app by app.",
+          "src": ["gos-features-network"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "When you install an app, the confirmation screen shows a <strong>Network</strong> switch. Turn it off before you confirm, if the app should never go online.",
+            "For an app you already have, long-press its icon and open <strong>App info › Permissions</strong>.",
+            "Open <strong>Network</strong> and set it to not allowed."
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "install-network-toggle",
+          "caption": "The install confirmation, with the Network switch"
+        },
+        {
+          "type": "shot",
+          "shot": "network-permission",
+          "caption": "An app's permissions, with Network and Sensors"
+        }
+      ]
+    },
+    {
+      "id": "what-the-app-sees",
+      "h2": "What the app sees: no network, not an error",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS doesn't tell the app that a permission was taken away. It reports that the network is down. The app gets the same errors it would get in a tunnel or in airplane mode.",
+          "src": ["gos-features-network"]
+        },
+        {
+          "type": "p",
+          "text": "This is on purpose. Apps are written to cope with a lost connection, so they don't crash. Background tasks that wait for a connection don't start either, so the app doesn't keep retrying and draining the battery.",
+          "src": ["gos-features-network", "gos-faq-firewall"]
+        },
+        {
+          "type": "note",
+          "text": "The app may show its own message, such as \"You're offline\". That's expected: from the app's side, the phone has no connection."
+        }
+      ]
+    },
+    {
+      "id": "sensors",
+      "h2": "The Sensors permission",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Android already asks before an app can use the camera, the microphone, body sensors or your physical activity. Other sensors have no permission at all in standard Android: the accelerometer, the gyroscope, the compass, the barometer, the thermometer and similar ones. GrapheneOS adds one switch for all of them, called <strong>Sensors</strong>.",
+          "src": ["gos-features-sensors"]
+        },
+        {
+          "type": "p",
+          "text": "With Sensors off, the app still gets an answer when it asks, but every value is zero, and no sensor updates arrive.",
+          "src": ["gos-features-sensors"]
+        },
+        {
+          "type": "p",
+          "text": "When a blocked app tries to read a sensor, GrapheneOS shows a notification, so you can see that the app wanted sensor data. You can turn these notifications off if you don't want them.",
+          "src": ["gos-features-sensors"]
+        },
+        {
+          "type": "shot",
+          "shot": "sensors-notification",
+          "caption": "The notification when a blocked app tries to read a sensor"
+        }
+      ]
+    },
+    {
+      "id": "sensors-off-by-default",
+      "h2": "Making Sensors off by default",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Like Network, Sensors is on by default, for compatibility. You can change the default for the apps you install yourself.",
+          "src": ["gos-features-sensors"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Open <strong>Settings › Security & privacy › More security & privacy</strong>.",
+            "Change the default for the Sensors permission, so that apps start without it.",
+            "For apps you installed earlier, check the setting in each app's <strong>App info › Permissions</strong>."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Some apps need sensors to do their job: a compass, a spirit level, or a game you steer by tilting the phone. If one of them stops working, allow Sensors for that app only."
+        }
+      ]
+    },
+    {
+      "id": "good-candidates",
+      "h2": "Apps that often don't need the internet",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ask one question for each app: does it do anything for me online? If not, turn Network off. Some common examples:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "A keyboard. It sees everything you type, and typing works without a connection.",
+            "A gallery or photo editor that only works with files on the phone.",
+            "A calculator, a notes app, a file manager or a PDF reader.",
+            "An offline maps app, after you have downloaded the maps you need."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "An app with Network off can't use any mobile data either. That helps when your eSIM plan has a fixed amount of data."
+        },
+        {
+          "type": "warn",
+          "text": "Keep Network on for the GhostBee app. It needs the internet to show plans, take payments and deliver your eSIM."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "h2": "What these switches don't do",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Network also stops an app from asking other apps in the same profile to connect for it, as long as those apps check the permission the way Android expects. Two apps built to work together, where one doesn't check, could still pass data between them, and the one with network access could send it out. If that worries you for a certain app, keep it in a separate user profile.",
+          "src": ["gos-features-network"]
+        },
+        {
+          "type": "p",
+          "text": "The switches control access, nothing more. They don't show what an app sends while it is allowed online, and they don't change what the servers it talks to can see."
+        },
+        {
+          "type": "p",
+          "text": "Network and Sensors sit next to the standard Android permissions. Camera, microphone and location keep their own switches in <strong>App info › Permissions</strong>.",
+          "src": ["android-permissions"]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-features-network",
+      "title": "GrapheneOS features: Network permission toggle",
+      "url": "https://grapheneos.org/features#network-permission-toggle"
+    },
+    {
+      "id": "gos-features-sensors",
+      "title": "GrapheneOS features: Sensors permission toggle",
+      "url": "https://grapheneos.org/features#sensors-permission-toggle"
+    },
+    {
+      "id": "gos-faq-firewall",
+      "title": "GrapheneOS FAQ: Does GrapheneOS provide a firewall?",
+      "url": "https://grapheneos.org/faq#firewall"
+    },
+    {
+      "id": "android-internet",
+      "title": "Android Developers: Manifest.permission, INTERNET",
+      "url": "https://developer.android.com/reference/android/Manifest.permission#INTERNET"
+    },
+    {
+      "id": "android-permissions",
+      "title": "Android Developers: Permissions on Android",
+      "url": "https://developer.android.com/guide/topics/permissions/overview"
+    }
+  ]
+}

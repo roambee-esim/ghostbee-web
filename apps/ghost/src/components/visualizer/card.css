@@ -1,0 +1,62 @@
+/* Link card from the written install guide to the visualizer (VisualCard.astro). */
+.vzcard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 22px;
+  margin-block-end: 28px;
+  color: var(--gh-fg);
+  text-decoration: none;
+}
+.vzcard:hover {
+  color: var(--gh-fg);
+}
+.vzcard__art svg {
+  display: block;
+  width: 120px;
+  height: auto;
+}
+.vzcard__txt {
+  display: grid;
+  gap: 6px;
+  flex: 1 1 260px;
+}
+.vzcard__h {
+  font-family: var(--gh-display);
+  font-size: var(--gh-fs-lg);
+  line-height: var(--gh-lh-head);
+}
+.vzcard__p {
+  color: var(--gh-muted);
+  font-size: var(--gh-fs-sm);
+}
+.vzcard__cta {
+  margin-top: 4px;
+  font-family: var(--gh-mono);
+  font-size: var(--gh-fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gh-red);
+}
+
+/* Below the card on /guide/install: our open-source installer (/install, Beta), offered second. */
+.vz-ours-line {
+  margin: 10px 0 0;
+  font-family: var(--gh-mono);
+  font-size: var(--gh-fs-xs);
+  letter-spacing: 0.04em;
+  color: var(--gh-muted);
+}
+.vz-ours-line a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--gh-fg);
+  text-underline-offset: 3px;
+}
+.vz-ours-line a:hover,
+.vz-ours-line a:focus-visible {
+  color: var(--gh-red);
+}

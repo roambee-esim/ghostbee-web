@@ -1,0 +1,205 @@
+{
+  "meta": { "status": "translated", "basedOn": "2026-11-29" },
+  "title": "Como um eSIM chega ao seu telefone",
+  "summary": "O chip eUICC, o EID, o código de ativação e o servidor que entrega seu perfil, em palavras simples.",
+  "metaDescription": "Como funciona um eSIM, em palavras simples: o chip eUICC, o EID, o que há num código de ativação, o servidor que entrega seu perfil e o papel do GrapheneOS.",
+  "lede": "No final, você vai saber o que cada parte de um eSIM faz, o que existe dentro de um código de ativação e o que acontece enquanto o telefone diz que está baixando.",
+  "keywords": "eSIM, chip, cartão SIM, eUICC, EID, ICCID, LPA, SM-DP+, SM-DS, código de ativação, QR code, perfil, download, matching ID, código de confirmação",
+  "sections": [
+    {
+      "id": "sim-or-esim",
+      "h2": "Cartão SIM ou eSIM: o mesmo trabalho, entrega diferente",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Um cartão SIM é um pequeno chip que guarda o que uma rede móvel precisa para reconhecer seu plano: dados, chaves e pequenos programas. As especificações chamam esse conjunto de <strong>perfil</strong>.",
+          "src": ["gsma-sgp22"]
+        },
+        {
+          "type": "p",
+          "text": "Um eSIM faz o mesmo trabalho. A diferença está na entrega: o chip vem embutido no telefone, e o perfil chega pela internet. O chip se chama eUICC (UICC embutido; UICC é o nome formal de um cartão SIM). Ele pode guardar mais de um perfil, e você escolhe quais ficam ativados.",
+          "src": ["gsma-sgp22", "android-esim"]
+        }
+      ]
+    },
+    {
+      "id": "the-parts",
+      "h2": "As partes, uma por uma",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>eUICC</strong>: o chip do seu telefone que guarda os perfis de eSIM e mantém as chaves deles em segurança.",
+            "<strong>EID</strong>: o número próprio do eUICC, com 32 dígitos. Ele pertence ao chip, não a um plano.",
+            "<strong>ICCID</strong>: o número de série de um perfil. Cada eSIM que você adiciona tem o seu.",
+            "<strong>LPA</strong> (Local Profile Assistant): o software do telefone que baixa os perfis e os ativa e desativa. Ele faz a ponte entre o chip e o servidor.",
+            "<strong>SM-DP+</strong>: o servidor que prepara os perfis e entrega cada um ao chip certo. Ele é operado pela empresa que emite o perfil.",
+            "<strong>SM-DS</strong>: um serviço de busca que algumas redes usam, para que um telefone encontre um perfil à espera sem um código. Com um código de ativação, o telefone não precisa dele."
+          ],
+          "src": ["gsma-sgp22", "android-esim"]
+        },
+        {
+          "type": "p",
+          "text": "Esses nomes vêm da SGP.22, a especificação de eSIM da GSMA para aparelhos de consumo, como telefones. O Android segue essa especificação.",
+          "src": ["gsma-sgp22", "android-esim"]
+        },
+        {
+          "type": "shot",
+          "shot": "esim-roles",
+          "kind": "diagram",
+          "caption": "O servidor SM-DP+, a LPA no telefone e o chip eUICC, e o que passa entre eles"
+        }
+      ]
+    },
+    {
+      "id": "activation-code",
+      "h2": "O que existe dentro de um código de ativação",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Um código de ativação é uma linha curta de texto. Um QR code de eSIM é o mesmo texto, desenhado como um quadrado de pontos. A linha tem este formato:"
+        },
+        {
+          "type": "code",
+          "code": "LPA:1$smdp.example.com$EXAMPLE-MATCHING-ID",
+          "label": "Apenas um exemplo, não é um código real"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<code>LPA:</code> diz ao telefone que este é um código de eSIM. A especificação coloca isso na frente de todo QR code.",
+            "<code>1</code> é o formato do código.",
+            "A parte depois do primeiro <code>$</code> é o endereço do servidor SM-DP+ que guarda seu perfil.",
+            "A última parte é o <strong>matching ID</strong> (ID de correspondência). O servidor usa esse ID para encontrar o pedido ao qual seu perfil pertence."
+          ],
+          "src": ["gsma-sgp22"]
+        },
+        {
+          "type": "p",
+          "text": "Alguns códigos têm partes extras no final. Uma delas pode dizer que é preciso um <strong>código de confirmação</strong>: um segundo código curto que o provedor dá a você separadamente. Se um eSIM precisar dele, o telefone pede durante o download.",
+          "src": ["gsma-sgp22"]
+        },
+        {
+          "type": "warn",
+          "text": "Trate um código de ativação não usado como uma chave. Quem tiver esse código pode tentar baixar o perfil antes de você. Não publique o código em nenhum lugar público, e não compartilhe foto nem captura de tela dele."
+        }
+      ]
+    },
+    {
+      "id": "works-once",
+      "h2": "Por que um código funciona só uma vez",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "O SM-DP+ mantém um status para cada perfil que guarda: reservado, pronto, baixado, instalado. Depois que seu telefone instala o perfil e informa o sucesso, aquele pedido está concluído. Usar o mesmo código de novo normalmente termina em erro, mesmo no mesmo telefone.",
+          "src": ["gsma-sgp22"]
+        },
+        {
+          "type": "p",
+          "text": "Se um perfil usado pode ser emitido de novo depende da empresa que o emitiu. Por isso, exclua um eSIM só quando não precisar mais dele: excluir remove o perfil do chip, e o código antigo não vai trazê-lo de volta. Com um eSIM GhostBee, fale com a gente pelo app antes de excluí-lo.",
+          "src": ["gsma-sgp22"]
+        }
+      ]
+    },
+    {
+      "id": "downloading",
+      "h2": "O que acontece durante “Baixando…”",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Depois que você digita o código, o telefone e o servidor passam por algumas etapas. Você só vê uma tela de progresso.",
+          "src": ["gsma-sgp22", "android-esim"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "A LPA lê o endereço do servidor no código e se conecta a ele pela internet. É por isso que você precisa de Wi-Fi ou de outra conexão de dados para adicionar um eSIM.",
+            "O chip e o servidor provam um ao outro quem são, com certificados. O certificado do chip vem da empresa que o fabricou, então o servidor sabe que está falando com um eUICC de verdade.",
+            "Como parte dessa troca, o telefone envia o matching ID. O servidor encontra seu pedido e verifica se ele está pronto.",
+            "O servidor criptografa o perfil para este único chip, com chaves que os dois lados combinaram há pouco, e o envia. Só este eUICC consegue abri-lo.",
+            "O chip instala o perfil. Depois, o telefone envia um relatório curto de volta ao servidor, que inclui o ICCID do novo perfil."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Como o perfil fica vinculado a um chip durante o download, o SM-DP+ fica sabendo qual chip o recebeu, pelo EID dele.",
+          "src": ["gsma-sgp22"]
+        },
+        {
+          "type": "shot",
+          "shot": "esim-downloading",
+          "caption": "O download do eSIM em andamento"
+        }
+      ]
+    },
+    {
+      "id": "grapheneos",
+      "h2": "Onde o GrapheneOS entra",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "O GrapheneOS consegue usar eSIMs que já estão no telefone sem software extra. Para adicionar ou gerenciar eSIMs, ele precisa de um software proprietário do Google, que vem desativado por padrão.",
+          "src": ["gos-usage-esim"]
+        },
+        {
+          "type": "p",
+          "text": "Você o ativa em <strong>Configurações › Rede e internet › eSIM support</strong>. A configuração continua ativada depois de reiniciar. Ela não depende do Google Play e nunca compartilha dados com o Google Play. Ela só se conecta a um serviço do Google se a sua rede móvel usar um.",
+          "src": ["gos-usage-esim"]
+        },
+        {
+          "type": "note",
+          "text": "Se a adição de um eSIM parar em “Checking network info…” enquanto sua conexão funciona, disque <code>*#*#4636#*#*</code> no app Telefone e ative DSDS no menu que abrir. A <a href=\"/guide/esim\">etapa de eSIM do guia</a> mostra o passo a passo.",
+          "src": ["gos-usage-esim"]
+        },
+        {
+          "type": "p",
+          "text": "Se o seu eSIM estiver bloqueado com um PIN, deixe eSIM support ativado depois da instalação. Assim, você ainda consegue desativar o eSIM na tela de bloqueio se esquecer o PIN. Sem isso, você precisaria do código PUK para voltar a ter acesso.",
+          "src": ["gos-usage-esim"]
+        }
+      ]
+    },
+    {
+      "id": "what-ghostbee-knows",
+      "h2": "O que o GhostBee sabe sobre seu eSIM",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Guardamos o ICCID do eSIM junto com seu pedido, para entregar o eSIM e para ajudar se algo der errado. Nunca pedimos seu nome, endereço de e-mail ou número de telefone.",
+          "src": ["ghostbee-home"]
+        },
+        {
+          "type": "p",
+          "text": "O SM-DP+ não é nosso. Ele é operado pela empresa que emite o perfil, então essa empresa fica sabendo o EID do chip durante o download. Nosso fornecedor de eSIM também vê quantos dados o eSIM usa e em quais redes ele entra.",
+          "src": ["gsma-sgp22", "ghostbee-home"]
+        },
+        {
+          "type": "p",
+          "text": "Um eSIM novo não muda o IMEI do seu telefone, o número que identifica o próprio aparelho. A rede móvel vê o IMEI e as células que seu telefone usa, com qualquer chip ou eSIM.",
+          "src": ["ghostbee-home"]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gsma-sgp22",
+      "title": "GSMA SGP.22, especificação técnica RSP, versão 2.6 (PDF)",
+      "url": "https://www.gsma.com/solutions-and-impact/technologies/esim/wp-content/uploads/2024/09/SGP.22-v2.6.pdf"
+    },
+    {
+      "id": "android-esim",
+      "title": "Android Open Source Project: implementar eSIM",
+      "url": "https://source.android.com/docs/core/connect/esim-overview"
+    },
+    {
+      "id": "gos-usage-esim",
+      "title": "Guia de uso do GrapheneOS: eSIM support",
+      "url": "https://grapheneos.org/usage#esim-support"
+    },
+    {
+      "id": "ghostbee-home",
+      "title": "GhostBee: o que guardamos e o que outros ainda veem",
+      "url": "https://ghostbee.io/"
+    }
+  ]
+}

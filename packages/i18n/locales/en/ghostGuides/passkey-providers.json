@@ -1,0 +1,235 @@
+{
+  "meta": {
+    "status": "draft",
+    "level": "intermediate",
+    "factsChecked": "2026-11-29",
+    "related": ["account", "privacy", "store-your-recovery-phrase", "sign-in-and-sessions"]
+  },
+  "title": "Passkeys on GrapheneOS: Bitwarden, Proton Pass, KeePassDX",
+  "summary": "GrapheneOS has no built-in passkey store. How three common provider apps work, where they keep your passkey, and what they contact.",
+  "lede": "By the end, you have chosen a passkey provider, set it in Android, and added a GhostBee passkey, or you know why one doesn't appear.",
+  "keywords": "passkey, passkeys, WebAuthn, FIDO, credential provider, Credential Manager, password manager, Bitwarden, Proton Pass, KeePassDX, Digital Asset Links, assetlinks, sign in without phrase",
+  "sections": [
+    {
+      "id": "what-a-passkey-is",
+      "h2": "What a passkey is, and why the phrase stays",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A passkey is a pair of cryptographic keys. GhostBee keeps the public key. The private key stays in an app on your side, called a passkey provider, and never reaches us.",
+          "src": ["fido-passkeys", "android-cm"]
+        },
+        {
+          "type": "p",
+          "text": "Each passkey belongs to one site. A GhostBee passkey works only for <code>ghostbee.io</code> and the GhostBee app, so a look-alike site can't use it. Some providers sync passkeys across your devices; others keep them on one device.",
+          "src": ["fido-passkeys", "bitwarden-passkeys"]
+        },
+        {
+          "type": "p",
+          "text": "A passkey is optional. Your handle and recovery phrase keep working, so keep your paper copy even after you add one."
+        }
+      ]
+    },
+    {
+      "id": "set-a-provider",
+      "h2": "Choosing a provider in Android",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Android lets apps use passkeys through a system service called Credential Manager. The passkeys themselves live in a provider app. GrapheneOS doesn't include Google's apps, so there is no provider until you install one. Google's own credential service is only there if you install sandboxed Google Play.",
+          "src": ["android-cm", "gos-releases-credential"]
+        },
+        {
+          "type": "p",
+          "text": "The three providers below support passkeys from Android 14. Examples, not recommendations.",
+          "src": ["bitwarden-passkeys", "proton-passkeys", "keepassdx-wiki"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Install the provider app and set it up.",
+            "Open <strong>Settings › Passwords, passkeys & accounts</strong>.",
+            "Choose the provider as your preferred service for passwords and passkeys."
+          ],
+          "src": ["gos-releases-credential", "keepassdx-wiki"]
+        },
+        {
+          "type": "shot",
+          "shot": "passkey-provider-settings",
+          "caption": "Settings › Passwords, passkeys & accounts on GrapheneOS, with a provider app chosen"
+        }
+      ]
+    },
+    {
+      "id": "bitwarden",
+      "h2": "Bitwarden",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bitwarden keeps passkeys in your Bitwarden vault. The vault is end-to-end encrypted and synced to every device where you use Bitwarden, through your Bitwarden account.",
+          "src": ["bitwarden-passkeys"]
+        },
+        {
+          "type": "p",
+          "text": "To set it up, open the Bitwarden app, go to <strong>Settings › Autofill › Passkey management</strong>, and follow the link into the Android settings. On Android, Bitwarden passkeys work as the main sign-in, which is how GhostBee uses them.",
+          "src": ["bitwarden-passkeys"]
+        },
+        {
+          "type": "p",
+          "text": "When an app rather than a browser asks for a passkey, Bitwarden checks that the app belongs to the site. It asks Google's Digital Asset Links service whether <code>ghostbee.io</code> lists the GhostBee app. That lookup is how Bitwarden works; the GhostBee app itself doesn't contact Google.",
+          "src": ["bitwarden-origin", "dal"]
+        }
+      ]
+    },
+    {
+      "id": "proton-pass",
+      "h2": "Proton Pass",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Proton Pass stores passkeys in your Proton Pass vault, which syncs through your Proton account. Its passkeys need Android 14 or newer.",
+          "src": ["proton-passkeys"]
+        },
+        {
+          "type": "p",
+          "text": "Make Proton Pass your default app for passwords and passkeys in the Android settings. After that, no extra setup is needed. If Proton Pass doesn't appear as a provider, Proton asks you to contact its support.",
+          "src": ["proton-passkeys"]
+        }
+      ]
+    },
+    {
+      "id": "keepassdx",
+      "h2": "KeePassDX",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "KeePassDX keeps passkeys in your KeePass database file on the phone. It has supported passkeys since version 4.2.0, released in October 2025, and works fully offline. Syncing the file to other devices is up to you.",
+          "src": ["keepassdx-420", "keepassdx-wiki"]
+        },
+        {
+          "type": "p",
+          "text": "Turn it on in KeePassDX under <strong>Settings › Form filling › Credential provider service</strong>, then choose it in the Android settings. Passkey entries use the same field names as KeePassXC.",
+          "src": ["keepassdx-wiki"]
+        },
+        {
+          "type": "p",
+          "text": "KeePassDX has no internet access, so it can't look up which app belongs to a site. Instead it saves the app's package name and signature in the passkey entry. The first time, it may show a <strong>Signature missing</strong> dialog with both values.",
+          "src": ["keepassdx-wiki"]
+        },
+        {
+          "type": "warn",
+          "text": "Before you press OK, check that the package is <code>io.ghostbee.app</code>. The signature must match the certificate on our <a href=\"/guide/download\">download page</a> or in the app under <strong>Settings › About</strong>."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "h2": "Side by side",
+      "blocks": [
+        {
+          "type": "table",
+          "head": ["", "Bitwarden", "Proton Pass", "KeePassDX"],
+          "rows": [
+            ["Where the passkey is kept", "Bitwarden vault, end-to-end encrypted", "Proton Pass vault", "Your KeePass database file"],
+            ["Sync between devices", "Yes, through your Bitwarden account", "Yes, through your Proton account", "Only if you copy or sync the file"],
+            ["How it checks the app", "Asks Google's Digital Asset Links service", "Not stated in its passkey guide", "Saved package name and signature, no lookup"],
+            ["Android version", "14 or newer", "14 or newer", "14 or newer"]
+          ],
+          "src": ["bitwarden-passkeys", "bitwarden-origin", "proton-passkeys", "keepassdx-wiki"]
+        }
+      ]
+    },
+    {
+      "id": "add-and-remove",
+      "h2": "Adding and removing a GhostBee passkey",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Open <strong>Account</strong> in the GhostBee app and tap <strong>Add a passkey</strong> under <strong>Passkeys</strong>.",
+            "If your last sign-in was more than 10 minutes ago, the app first asks for your recovery phrase.",
+            "Your provider opens. Confirm that it should save the passkey.",
+            "The app shows \"Passkey added.\" and lists it under <strong>Passkeys</strong>."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "You can have up to 10 passkeys. To remove one, tap <strong>Remove</strong> next to it. That also needs a recent sign-in. Removing it in GhostBee doesn't delete it from your provider, so delete it there too."
+        },
+        {
+          "type": "note",
+          "text": "A new recovery phrase removes every passkey. Add yours again afterwards."
+        },
+        {
+          "type": "shot",
+          "shot": "app-passkey",
+          "caption": "The GhostBee app adding a passkey, with the provider's confirmation sheet"
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "h2": "When the passkey doesn't appear",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>\"Passkeys need Android 14 or newer.\"</strong> Your Android version is too old for third-party providers. Use your handle and phrase.",
+            "<strong>No provider opens.</strong> Check that the provider is chosen in <strong>Settings › Passwords, passkeys & accounts</strong> and that you are signed in to it.",
+            "<strong>Bitwarden shows an error for the app.</strong> Its check needs a connection to Google's Digital Asset Links service. Try again on a working connection.",
+            "<strong>KeePassDX shows \"Wrong signature\".</strong> The saved signature doesn't match the app. Check that your GhostBee app came from our download page.",
+            "<strong>\"No passkey for GhostBee was found.\"</strong> The passkey may be in another provider, or it was removed. Sign in with your handle and phrase, then add a new one."
+          ],
+          "src": ["bitwarden-origin", "keepassdx-wiki"]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "fido-passkeys",
+      "title": "FIDO Alliance: Passkeys",
+      "url": "https://fidoalliance.org/passkeys/"
+    },
+    {
+      "id": "android-cm",
+      "title": "Android Developers: Sign in your user with Credential Manager",
+      "url": "https://developer.android.com/identity/sign-in/credential-manager"
+    },
+    {
+      "id": "gos-releases-credential",
+      "title": "GrapheneOS releases: 2025020300 (credential service setting, sandboxed Google Play)",
+      "url": "https://grapheneos.org/releases#2025020300"
+    },
+    {
+      "id": "bitwarden-passkeys",
+      "title": "Bitwarden Help Center: Autofill passkeys",
+      "url": "https://bitwarden.com/help/storing-passkeys/"
+    },
+    {
+      "id": "bitwarden-origin",
+      "title": "Bitwarden Android source: OriginManagerImpl.kt, Digital Asset Links check",
+      "url": "https://github.com/bitwarden/android/blob/2461e3bc9b0f77778ff963bb011d83e59aff8f31/app/src/main/kotlin/com/x8bit/bitwarden/data/credentials/manager/OriginManagerImpl.kt#L37-L63"
+    },
+    {
+      "id": "dal",
+      "title": "Google Developers: Digital Asset Links, getting started",
+      "url": "https://developers.google.com/digital-asset-links/v1/getting-started"
+    },
+    {
+      "id": "proton-passkeys",
+      "title": "Proton Pass support: How to use passkeys",
+      "url": "https://proton.me/support/pass-use-passkeys"
+    },
+    {
+      "id": "keepassdx-420",
+      "title": "KeePassDX 4.2.0 release notes",
+      "url": "https://github.com/Kunzisoft/KeePassDX/releases/tag/4.2.0"
+    },
+    {
+      "id": "keepassdx-wiki",
+      "title": "KeePassDX wiki: Passkeys",
+      "url": "https://github.com/Kunzisoft/KeePassDX/wiki/Passkeys"
+    }
+  ]
+}

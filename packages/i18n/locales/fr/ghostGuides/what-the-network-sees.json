@@ -1,0 +1,375 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Ce qu’un réseau mobile peut voir",
+  "summary": "IMEI, IMSI, ICCID, EID, cellule et trafic : ce qu’est chacun, qui peut le lire, et ce qu’une nouvelle eSIM change.",
+  "lede": "À la fin, vous savez quels numéros identifient votre téléphone et votre forfait, ce qu’une nouvelle eSIM change, et quels réglages aident.",
+  "keywords": "IMEI, IMSI, ICCID, EID, SUCI, antenne relais, localisation, pistage, IMSI catcher, Stingray, fausse station de base, 2G, LTE uniquement, mode Avion, métadonnées",
+  "sections": [
+    {
+      "id": "identifiers",
+      "h2": "Quatre numéros, et ceux qui changent avec une nouvelle eSIM",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Un téléphone sur un réseau mobile porte quatre identifiants. Deux appartiennent au matériel, deux au forfait."
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>IMEI</strong> : le numéro du téléphone lui-même, 15 chiffres. Les 8 premiers indiquent le modèle, les 6 suivants l’appareil précis, et le dernier est un chiffre de contrôle.",
+            "<strong>IMSI</strong> : le numéro de votre abonnement, 15 chiffres au plus. Il commence par un code pays et un code réseau, pour qu’un réseau étranger sache où envoyer ses demandes à votre sujet.",
+            "<strong>ICCID</strong> : le numéro de série d’un profil SIM. Chaque eSIM que vous ajoutez a le sien.",
+            "<strong>EID</strong> : le numéro de la puce eSIM (l’eUICC) elle-même, 32 chiffres. Il reste le même quelles que soient les eSIM ajoutées."
+          ],
+          "src": [
+            "tgpp-23003",
+            "gsma-sgp22"
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "Numéro",
+            "Appartient à",
+            "Nouveau avec une nouvelle eSIM ?",
+            "Vu par"
+          ],
+          "rows": [
+            [
+              "IMEI",
+              "Le téléphone",
+              "Non",
+              "Chaque réseau mobile auquel le téléphone se connecte"
+            ],
+            [
+              "IMSI",
+              "L’abonnement",
+              "Oui",
+              "Le réseau auquel vous vous connectez et l’entreprise qui a émis l’eSIM"
+            ],
+            [
+              "ICCID",
+              "Le profil SIM",
+              "Oui",
+              "L’entreprise qui a émis l’eSIM, et le vendeur"
+            ],
+            [
+              "EID",
+              "La puce eSIM",
+              "Non",
+              "Le serveur qui livre chaque eSIM que vous téléchargez"
+            ]
+          ],
+          "src": [
+            "tgpp-23003",
+            "gsma-sgp22",
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Une nouvelle eSIM donne donc au réseau un nouveau numéro d’abonnement, mais le même téléphone. Les réseaux vérifient l’IMEI dans leur fonctionnement normal, avec n’importe quelle SIM ou eSIM.",
+          "src": [
+            "tgpp-23003",
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "N’essayez pas de modifier l’IMEI. GrapheneOS précise que le matériel d’un Pixel de série ne le permet pas. Dans certains pays, comme le Royaume-Uni, modifier l’identifiant d’un téléphone est une infraction pénale.",
+          "src": [
+            "gos-carrier",
+            "uk-imei"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "identifiers",
+          "kind": "diagram",
+          "caption": "Les quatre identifiants : l’IMEI et l’EID restent avec le téléphone, l’IMSI et l’ICCID viennent avec chaque eSIM"
+        }
+      ]
+    },
+    {
+      "id": "cell-location",
+      "h2": "La cellule : pourquoi le réseau sait à peu près où vous êtes",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Pour joindre votre téléphone, le réseau doit savoir laquelle de ses cellules (antennes) est proche. Se connecter à un réseau, c’est toujours lui dire qui vous êtes.",
+          "src": [
+            "gos-cellular"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Cela fonctionne sans appel ni SMS. Le réseau peut estimer la position du téléphone à partir des cellules qu’il utilise, qu’un message soit envoyé ou non.",
+          "src": [
+            "gos-cellular"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Aucune SIM ni eSIM n’y change rien. Seul le mode Avion empêche le réseau mobile de suivre le téléphone par sa radio.",
+          "src": [
+            "gos-cellular"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apps",
+      "h2": "Ce que les apps ne peuvent pas lire",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Depuis Android 10, les apps ordinaires ne peuvent obtenir ni l’IMEI, ni le numéro de série, ni les numéros de série des SIM, ni les identifiants d’abonné. Les apps conçues pour un Android plus ancien reçoivent une valeur vide.",
+          "src": [
+            "gos-hwids"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Une exception : l’app réglée par défaut pour les SMS et MMS peut lire certains identifiants, dont l’IMEI. Sur GrapheneOS, c’est normalement sa propre app Messages, sauf si vous la changez.",
+          "src": [
+            "gos-hwids"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Les apps voient tout de même quelques réglages généraux, comme votre fuseau horaire et le code pays du réseau. Elles peuvent aussi savoir sur quel modèle de téléphone elles tournent.",
+          "src": [
+            "gos-hwids"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "suci",
+      "h2": "L’identifiant masqué de la 5G, et ce qu’il ne règle pas",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "La 5G ajoute une protection pour le numéro d’abonnement. Le téléphone ne l’envoie pas en clair sur la liaison radio 5G. Il envoie une version masquée à usage unique, le SUCI, chiffrée avec une clé de votre réseau d’origine.",
+          "src": [
+            "tgpp-33501"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Cette protection a ses limites. Elle ne couvre que la liaison radio 5G. Si le réseau d’origine n’a pas mis sa clé sur la SIM, le téléphone utilise le « schéma nul », qui ne masque rien.",
+          "src": [
+            "tgpp-33501"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Le SUCI cache le numéro d’abonnement à une écoute, pas au réseau. Le réseau sait toujours qui vous êtes et quelles cellules vous utilisez.",
+          "src": [
+            "tgpp-33501",
+            "gos-cellular"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fake-base-stations",
+      "h2": "Fausses stations de base, 2G et mode LTE uniquement",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Une fausse station de base (aussi appelée IMSI catcher ou simulateur de cellule) se fait passer pour une vraie antenne. Les téléphones proches s’y connectent. Elle peut alors noter leurs IMSI et estimer où ils sont.",
+          "src": [
+            "eff-css"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Le plus grand risque, c’est la 2G. Un réseau 2G ne prouve pas au téléphone qu’il est authentique, et une fausse station peut forcer les téléphones à passer en 2G. Elle peut alors lire les appels et SMS non chiffrés.",
+          "src": [
+            "google-2g",
+            "eff-css"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Android 12 a ajouté un réglage qui coupe la 2G dans le modem. GrapheneOS permet de désactiver la 2G sur les Pixel 6 et plus récents. Cherchez <strong>Autoriser la 2G</strong> dans les réglages de votre SIM.",
+          "src": [
+            "google-2g",
+            "gos-carrier"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "GrapheneOS propose aussi un mode LTE uniquement. Il désactive la 2G, la 3G et la 5G, et le téléphone exécute ainsi beaucoup moins de code radio. Vous le réglez dans <strong>Paramètres › Réseau et Internet › SIM › SIM › Type de réseau préféré</strong>.",
+          "src": [
+            "gos-lte"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "preferred-network-type",
+          "caption": "Type de réseau préféré pour une SIM, avec l’option LTE uniquement"
+        },
+        {
+          "type": "note",
+          "text": "Le mode LTE uniquement sert à réduire ce qu’un attaquant peut atteindre dans le logiciel radio. Il ne rend pas le réseau digne de confiance, et ce n’est pas une protection contre le pistage. Là où il n’y a que de la 2G ou de la 3G, vous n’avez pas de réseau.",
+          "src": [
+            "gos-lte",
+            "gos-cellular"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Les apps qui prétendent détecter les fausses stations de base ne sont pas forcément fiables. Une écoute passive, qui ne fait que recevoir, est indétectable.",
+          "src": [
+            "eff-css"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "airplane-mode",
+      "h2": "Mode Avion, et Wi-Fi seul",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Sur les Pixel pris en charge par GrapheneOS, le mode Avion coupe complètement la radio mobile, en émission comme en réception. Le réseau ne peut alors ni joindre ni suivre le téléphone par elle.",
+          "src": [
+            "gos-cellular"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Vous pouvez réactiver le Wi-Fi en gardant le mode Avion. La radio mobile reste coupée, et le téléphone fonctionne en Wi-Fi seul. Le réseau Wi-Fi voit alors ses propres informations : voir <a href=\"/guide/hotel-wifi-vs-esim\">Wi-Fi de l’hôtel ou votre eSIM ?</a>",
+          "src": [
+            "gos-cellular"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic",
+      "h2": "Le trafic : contenu chiffré, métadonnées visibles",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Considérez chaque réseau mobile comme non fiable. Ce que vous envoyez en HTTPS ou dans une messagerie chiffrée de bout en bout ne peut pas être lu en chemin.",
+          "src": [
+            "gos-cellular"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Certaines choses restent visibles pour le réseau : les adresses IP auxquelles vous vous connectez, combien de données vous utilisez et quand. Le nom des sites apparaît aussi en général, même avec un DNS chiffré, car l’ouverture de la connexion nomme encore le site.",
+          "src": [
+            "gos-dns-visited",
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Les appels et SMS classiques ne sont protégés que par le réseau lui-même. Pour tout ce qui est privé, utilisez plutôt une app chiffrée de bout en bout via les données.",
+          "src": [
+            "gos-cellular"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Un VPN déplace cette vue du réseau mobile vers le fournisseur du VPN. Les réglages sont dans <a href=\"/guide/vpn-and-private-dns\">VPN et DNS privé</a>."
+        }
+      ]
+    },
+    {
+      "id": "ghostbee",
+      "h2": "Ce que cela signifie pour une eSIM GhostBee",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Le réseau mobile reçoit un nouvel IMSI et un nouvel ICCID, sans nom, adresse e-mail ni numéro de téléphone venant de nous.",
+            "Il voit toujours l’IMEI de votre téléphone et les cellules que vous utilisez, donc à peu près où vous êtes.",
+            "Notre fournisseur d’eSIM voit combien de données l’eSIM utilise et à quels réseaux elle se connecte.",
+            "Nous gardons l’ICCID de l’eSIM avec votre commande. Nous ne conservons ni votre adresse IP, ni votre appareil, ni votre position."
+          ],
+          "src": [
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Si vous utilisez le même téléphone avec une SIM à votre nom, les deux forfaits partagent un même IMEI. Quelqu’un qui voit les données des deux réseaux pourrait les relier. <a href=\"/guide/threat-models\">Modèles de menace</a> vous aide à décider si cela compte pour vous.",
+          "src": [
+            "tgpp-23003",
+            "ghostbee-home"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "tgpp-23003",
+      "title": "3GPP TS 23.003 : Numbering, addressing and identification (IMSI, IMEI)",
+      "url": "https://www.3gpp.org/DynaReport/23003.htm"
+    },
+    {
+      "id": "tgpp-33501",
+      "title": "3GPP TS 33.501 : Security architecture and procedures for 5G system (SUCI)",
+      "url": "https://www.3gpp.org/DynaReport/33501.htm"
+    },
+    {
+      "id": "gsma-sgp22",
+      "title": "GSMA SGP.22, RSP Technical Specification, version 2.6 (PDF)",
+      "url": "https://www.gsma.com/solutions-and-impact/technologies/esim/wp-content/uploads/2024/09/SGP.22-v2.6.pdf"
+    },
+    {
+      "id": "gos-cellular",
+      "title": "FAQ GrapheneOS : suivi par le réseau mobile, interception et SMS silencieux",
+      "url": "https://grapheneos.org/faq#cellular-tracking"
+    },
+    {
+      "id": "gos-hwids",
+      "title": "FAQ GrapheneOS : les apps peuvent-elles accéder aux identifiants matériels ?",
+      "url": "https://grapheneos.org/faq#hardware-identifiers"
+    },
+    {
+      "id": "gos-carrier",
+      "title": "Guide d’utilisation de GrapheneOS : fonctions opérateur",
+      "url": "https://grapheneos.org/usage#carrier-functionality"
+    },
+    {
+      "id": "gos-lte",
+      "title": "Guide d’utilisation de GrapheneOS : mode LTE uniquement",
+      "url": "https://grapheneos.org/usage#lte-only-mode"
+    },
+    {
+      "id": "gos-dns-visited",
+      "title": "FAQ GrapheneOS : le DNS-over-TLS (DNS privé) masque-t-il les sites visités ?",
+      "url": "https://grapheneos.org/faq#private-dns-visited"
+    },
+    {
+      "id": "google-2g",
+      "title": "Google Online Security Blog : fonctions de sécurité cellulaire d’Android 14 (2G, chiffrement nul)",
+      "url": "https://security.googleblog.com/2023/08/android-14-introduces-first-of-its-kind.html"
+    },
+    {
+      "id": "eff-css",
+      "title": "EFF Street Level Surveillance : simulateurs de cellule / IMSI catchers",
+      "url": "https://sls.eff.org/technologies/cell-site-simulators-imsi-catchers"
+    },
+    {
+      "id": "uk-imei",
+      "title": "Législation britannique : Mobile Telephones (Re-programming) Act 2002, section 1",
+      "url": "https://www.legislation.gov.uk/ukpga/2002/31/section/1"
+    },
+    {
+      "id": "ghostbee-home",
+      "title": "GhostBee : ce que nous gardons, et ce que d’autres voient encore",
+      "url": "https://ghostbee.io/"
+    }
+  ]
+}

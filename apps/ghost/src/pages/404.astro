@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { tr as makeTr } from '../lib/i18n';
+
+const tr = makeTr('en');
+const { t, href } = tr;
+---
+
+<Base locale="en" path="/404" title={t('notFound.metaTitle')} description={t('notFound.body')} noindex>
+  <div class="wrap notfound">
+    <p class="label">404</p>
+    <h1>{t('notFound.title')}</h1>
+    <p class="lede">{t('notFound.body')}</p>
+    <a class="btn btn--eye" href={href('/')}>{t('notFound.home')}</a>
+  </div>
+</Base>

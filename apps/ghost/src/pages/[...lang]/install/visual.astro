@@ -1,0 +1,69 @@
+---
+/**
+ * /install/visual (and /<locale>/install/visual): the GrapheneOS install visualizer. A visual
+ * companion to the official web installer: it shows the steps, it never connects to the phone.
+ * Components and script: src/components/visualizer/.
+ */
+import {
+  OFFICIAL_INSTALLER,
+  OFFICIAL_INSTALLER_SHORT,
+} from '../../../components/visualizer/tokens';
+import Visualizer from '../../../components/visualizer/Visualizer.astro';
+import Base from '../../../layouts/Base.astro';
+import { CHECKED, type GhostLocale, localeParams, longDate, tr as makeTr } from '../../../lib/i18n';
+
+export const getStaticPaths = () => localeParams();
+const { locale } = Astro.props as { locale: GhostLocale };
+const tr = makeTr(locale);
+const { t, href } = tr;
+const K = 'visualizer';
+const PATH = '/install/visual';
+---
+
+<Base
+  locale={locale}
+  path={PATH}
+  title={t(`${K}.metaTitle`)}
+  description={t(`${K}.metaDescription`)}
+  nav="guide"
+  seo={{
+    kind: 'guide',
+    crumbs: [
+      { name: t('nav.guide'), path: '/guide' },
+      { name: t('guide.install.nav'), path: '/guide/install' },
+      { name: t(`${K}.kicker`), path: PATH },
+    ],
+    modified: CHECKED.toISOString().slice(0, 10),
+  }}
+>
+  <div class="wrap">
+    <nav class="crumbs" aria-label={t('ui.breadcrumb')}>
+      <ol>
+        <li><a href={href('/')}>{t('site.name')}</a></li>
+        <li><a href={href('/guide')}>{t('nav.guide')}</a></li>
+        <li><a href={href('/guide/install')}>{t('guide.install.nav')}</a></li>
+        <li><span aria-current="page">{t(`${K}.kicker`)}</span></li>
+      </ol>
+    </nav>
+    <header class="page-head vz-head">
+      <p class="label">{t(`${K}.kicker`)}</p>
+      <h1>{t(`${K}.title`)}</h1>
+      <p class="lede">{t(`${K}.lede`)}</p>
+      <div class="vz-off vz-head__off">
+        <p class="vz-off__l"><span>{t(`${K}.official.label`)}:</span> <span dir="ltr">{OFFICIAL_INSTALLER_SHORT}</span></p>
+        <a class="btn btn--eye vz-off__btn" href={OFFICIAL_INSTALLER} target="_blank" rel="noopener noreferrer">
+          {t(`${K}.official.open`)}<span class="sr-only"> {t(`${K}.official.newTab`)}</span>
+        </a>
+        <p class="vz-off__alt"><span>{t(`${K}.ours.label`)}:</span> <a class="vz-off__ours" href={href('/install')} data-vz-ours>{t(`${K}.ours.open`)} <span class="arrow" aria-hidden="true">→</span></a></p>
+      </div>
+      <p class="vz-head__note" role="note">{t(`${K}.disclaimer`)}</p>
+      <p class="checked">{t('ui.checked', { date: longDate(locale, CHECKED) })}</p>
+    </header>
+
+    <Visualizer tr={tr} />
+
+    <p class="vz-text">
+      {t(`${K}.textGuide`)} <a href={href('/guide/install')}>{t(`${K}.textGuideLink`)}</a>
+    </p>
+  </div>
+</Base>

@@ -1,0 +1,177 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "出发前：一份清单",
+  "summary": "在家连着 Wi-Fi 时要做的事，让手机保持最新，落地后 eSIM 就能用。",
+  "metaDescription": "出行前一周的清单：更新 GrapheneOS，在家装好 eSIM 并先保持关闭，下载离线地图，并设置好原 SIM 卡的漫游。",
+  "lede": "读完后，你的手机已更新，eSIM 已安装但处于关闭状态，落地后你不需要别人帮忙就能上网。",
+  "keywords": "旅行, 清单, 出发前, 行程, 提前安装 eSIM, 漫游, 离线地图, 更新, USB-C, 充电器, 恢复短语, 支持",
+  "sections": [
+    {
+      "id": "a-week-before",
+      "h2": "提前一周：更新手机，检查套餐",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "在家安装待装的系统更新，那里重启不碍事。GrapheneOS 会自动检查更新；你也可以在<strong>设置 › 系统 › 系统更新</strong>中手动检查。",
+          "src": [
+            "gos-updates-settings"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "在同一菜单里，<strong>Permitted networks</strong> 可以阻止通过移动数据或在漫游时下载更新。如果流量有限，出发前设置好。",
+          "src": [
+            "gos-updates-settings"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "在 GhostBee 应用中，确认你的套餐覆盖行程中的每个国家，包括需要上网的中转地。"
+        }
+      ]
+    },
+    {
+      "id": "install-at-home",
+      "h2": "在家购买并安装 eSIM，然后保持关闭",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "添加 eSIM 需要联网，所以在家用 Wi-Fi 完成。如果还没打开，先打开<strong>设置 › 网络和互联网 › eSIM support</strong>。完整步骤见 <a href=\"/guide/esim\">GrapheneOS 上的 eSIM</a>。",
+          "src": [
+            "gos-usage-esim"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "数据套餐的天数从激活开始计算：也就是 eSIM 第一次连接目的地网络的时候。在家安装不会开始计时。"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "用 GhostBee 应用里的激活码安装 eSIM。",
+            "打开<strong>设置 › 网络和互联网 › SIM 卡</strong>，选择新的 eSIM 并关闭它。",
+            "确认应用显示它已安装。"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "到达前不要打开 eSIM。如果它开着，并在途中找到可用的网络，可能会提前激活。"
+        },
+        {
+          "type": "note",
+          "text": "如果是 Nonstop 套餐，安装前在应用的套餐页面查看它的天数如何计算。"
+        }
+      ]
+    },
+    {
+      "id": "credit",
+      "h2": "如果可能续期，先充值余额",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "如果旅途中可能需要更多流量或天数，出发前充值预付余额。之后在应用里直接用余额支付，路上不需要再发起加密货币付款。见<a href=\"/guide/credit-and-top-ups\">预付余额和充值</a>。"
+        }
+      ]
+    },
+    {
+      "id": "phrase-at-home",
+      "h2": "恢复短语留在家里，不放包里",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "恢复短语应写在纸上或刻在金属上，放在家中安全的地方。不要和手机一起带着，也不要为了旅行给它拍照。手机丢了的话，凭家里的短语可以在另一台设备上重新登录。见<a href=\"/guide/store-your-recovery-phrase\">保存恢复短语</a>。"
+        },
+        {
+          "type": "p",
+          "text": "确保你不用查手机也记得自己的用户名。"
+        }
+      ]
+    },
+    {
+      "id": "offline",
+      "h2": "离线地图、票据和地址",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "趁有 Wi-Fi，下载目的地的离线地图。",
+            "把车票、登机牌和预订确认以文件形式存在手机上。",
+            "写下第一晚住处的地址，以防手机不能马上上网。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home-sim",
+      "h2": "国内 SIM 卡：关闭漫游，决定是否接打电话",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "如果你平时用的 SIM 卡留在手机里，请关闭它的<strong>漫游</strong>，以免产生昂贵的漫游流量。这样数据就走没有电话号码的 GhostBee eSIM。"
+        },
+        {
+          "type": "p",
+          "text": "决定国内 SIM 卡是否继续开着用于通话和短信。你的运营商可能对境外通话收费。两条线路如何配合，见<a href=\"/guide/dual-sim\">双卡</a>。"
+        }
+      ]
+    },
+    {
+      "id": "charging",
+      "h2": "充电器、数据线和 USB-C 设置",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "带上自己的充电器和数据线。在 GrapheneOS 默认的 USB-C 设置 <strong>Charging-only when locked</strong> 下，锁定的手机可以在任何接口充电，但会阻止新的数据连接。使用公共充电器时无需更改任何设置。",
+          "src": [
+            "gos-usage-usb"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "该设置在<strong>设置 › 安全和隐私 › Exploit protection › USB-C port</strong>。",
+          "src": [
+            "gos-usage-usb"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "support",
+      "h2": "记下联系我们的方式",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "如果出了问题，请写信到 <a href=\"mailto:{{supportEmail}}\">{{supportEmail}}</a>，并写明订单号。邮件在任何 Wi-Fi 下都能用。把邮箱地址和订单号记在 GhostBee 应用以外的地方。"
+        },
+        {
+          "type": "warn",
+          "text": "我们从不索要你的恢复短语。不要把它发给任何人，包括我们。"
+        },
+        {
+          "type": "p",
+          "text": "落地后最初几分钟，见<a href=\"/guide/on-arrival\">落地之后</a>。"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-updates-settings",
+      "title": "GrapheneOS 使用指南：更新设置",
+      "url": "https://grapheneos.org/usage#updates-settings"
+    },
+    {
+      "id": "gos-usage-esim",
+      "title": "GrapheneOS 使用指南：eSIM 支持",
+      "url": "https://grapheneos.org/usage#esim-support"
+    },
+    {
+      "id": "gos-usage-usb",
+      "title": "GrapheneOS 使用指南：USB-C port and pogo pins control",
+      "url": "https://grapheneos.org/usage#usb-c-port-and-pogo-pins-control"
+    }
+  ]
+}

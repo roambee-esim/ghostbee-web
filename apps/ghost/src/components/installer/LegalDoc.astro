@@ -1,0 +1,75 @@
+---
+/**
+ * One installer legal document (`legal.installerTerms` / `legal.installerPrivacy`). English is
+ * the binding version; every other locale shows a "convenience translation" banner with a link
+ * to the English page. Draft 1.0, to be reviewed by a UK lawyer before relying on it.
+ */
+import Base from '../../layouts/Base.astro';
+import { type GhostLocale, localePath, longDate, tr as makeTr } from '../../lib/i18n';
+import './installer.css';
+
+interface Section {
+  h: string;
+  p?: string[];
+  list?: string[];
+}
+interface Props {
+  locale: GhostLocale;
+  doc: 'installerTerms' | 'installerPrivacy';
+  path: string;
+}
+const LEGAL_UPDATED = new Date('2026-11-29T12:00:00Z');
+const { locale, doc, path } = Astro.props;
+const tr = makeTr(locale);
+const { t, list, href } = tr;
+const K = `legal.${doc}`;
+const sections = list<Section>(`${K}.sections`);
+const en = locale === 'en';
+---
+
+<Base
+  locale={locale}
+  path={path}
+  title={`${t(`${K}.title`)} · ${t('installer.name')}`}
+  description={t(`${K}.description`)}
+  seo={{
+    kind: 'page',
+    crumbs: [
+      { name: t('installer.name'), path: '/install' },
+      { name: t(`${K}.title`), path },
+    ],
+    modified: LEGAL_UPDATED.toISOString().slice(0, 10),
+  }}
+>
+  <div class="wrap">
+    <nav class="crumbs" aria-label={t('ui.breadcrumb')}>
+      <ol>
+        <li><a href={href('/')}>{t('site.name')}</a></li>
+        <li><a href={href('/install')}>{t('installer.name')}</a></li>
+        <li><span aria-current="page">{t(`${K}.title`)}</span></li>
+      </ol>
+    </nav>
+    <header class="page-head">
+      <p class="label">{t('installer.name')}</p>
+      <h1>{t(`${K}.title`)}</h1>
+      <p class="checked">{t('legal.updated', { date: longDate(locale, LEGAL_UPDATED) })} · {t('legal.draft')}</p>
+      <p class:list={['ins-legal__lang', { 'ins-legal__lang--tr': !en }]} role="note">
+        {en ? t('legal.binding') : t('legal.convenience')}
+        {!en && <> <a href={localePath('en', path)} hreflang="en" lang="en">{t('legal.englishLink')}</a></>}
+      </p>
+    </header>
+    <article class="prose ins-legal">
+      <nav aria-labelledby="ins-legal-toc" class="ins-legal__toc">
+        <p id="ins-legal-toc" class="label">{t('legal.toc')}</p>
+        <ol>{sections.map((s, i) => <li><a href={`#s${i + 1}`}>{s.h}</a></li>)}</ol>
+      </nav>
+      {sections.map((s, i) => (
+        <section aria-labelledby={`s${i + 1}`}>
+          <h2 id={`s${i + 1}`}>{s.h}</h2>
+          {(s.p ?? []).map((p) => <p>{p}</p>)}
+          {s.list && <ul>{s.list.map((x) => <li>{x}</li>)}</ul>}
+        </section>
+      ))}
+    </article>
+  </div>
+</Base>

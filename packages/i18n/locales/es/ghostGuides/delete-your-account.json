@@ -1,0 +1,141 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Eliminar tu cuenta GhostBee",
+  "summary": "Qué se borra en el acto, qué se queda para la contabilidad y por qué, y qué pasa con tus eSIM y tu saldo.",
+  "lede": "Al terminar, sabrás exactamente qué borra y qué conserva la eliminación de tu cuenta, y habrás hecho los pasos previos en el orden correcto.",
+  "keywords": "eliminar cuenta, borrar cuenta, cerrar cuenta, borrado, olvido, conservación de datos, registros, contabilidad, renunciar al saldo, dejar GhostBee",
+  "sections": [
+    {
+      "id": "before-you-delete",
+      "h2": "Antes de eliminar",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>Tus eSIM siguen funcionando</strong> hasta que se acaben sus datos o sus días. Eliminar la cuenta no las quita de tu teléfono.",
+            "<strong>Renuncias al saldo.</strong> El saldo que quede en la cuenta no se puede reembolsar una vez eliminada.",
+            "<strong>Copia lo que aún necesites.</strong> Tras la eliminación, la app ya no puede mostrar tus pedidos, códigos de activación ni consumo.",
+            "<strong>Necesitas tu frase.</strong> Eliminar requiere un inicio de sesión de los últimos 10 minutos, así que la app puede pedírtela."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refund-first",
+      "h2": "Recuperar antes el saldo sin usar",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "El saldo sin usar se puede reembolsar en los 14 días siguientes a la recarga, a la dirección desde la que llegó. Si es tu caso, pide primero el reembolso."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Abre <strong>Cuenta › Saldo</strong> y toca <strong>Pedir reembolso</strong> en <strong>Reembolsar saldo sin usar</strong>.",
+            "Espera a que la app muestre que tu solicitud de reembolso se ha pagado.",
+            "Después elimina la cuenta."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Las reglas completas están en <a href=\"/guide/credit-and-top-ups\">Saldo prepago y recargas</a>."
+        }
+      ]
+    },
+    {
+      "id": "how-to-delete",
+      "h2": "Cómo eliminarla",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Abre <strong>Cuenta</strong> y baja hasta <strong>Cerrar sesión y eliminar</strong>.",
+            "Toca <strong>Eliminar la cuenta</strong>. Si tu último inicio de sesión fue hace más de 10 minutos, confirma con tu frase de recuperación.",
+            "En <strong>Escribe tu alias para confirmar</strong>, escribe tu alias.",
+            "Si la cuenta aún tiene saldo, la app muestra el importe. Marca <strong>Renuncio a mis … de saldo</strong> para seguir.",
+            "Toca <strong>Eliminar la cuenta</strong>, o <strong>Eliminar y renunciar a …</strong> si tienes saldo. La app confirma: «Se ha eliminado tu cuenta.»"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-delete-confirm",
+          "caption": "La app GhostBee: la pantalla Eliminar la cuenta, con el campo del alias y el aviso sobre el saldo"
+        }
+      ]
+    },
+    {
+      "id": "what-is-removed",
+      "h2": "Qué se borra en el acto",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Tu alias.",
+            "El hash con clave de tu frase de recuperación.",
+            "Tus llaves de acceso (las claves públicas que guardamos) y tus sesiones.",
+            "Tus ajustes de renovación y ampliación automáticas."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "La llave de acceso de tu app proveedora sigue ahí hasta que la borres tú. Una vez eliminada la cuenta, ya no sirve para iniciar sesión en nada."
+        }
+      ]
+    },
+    {
+      "id": "what-stays",
+      "h2": "Qué se queda, y por qué",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Tus pedidos y los movimientos de saldo se quedan, porque las normas del Reino Unido obligan a una empresa a conservar su contabilidad. La regla es de 6 años desde el final del ejercicio al que pertenecen, y más en algunos casos.",
+          "src": [
+            "govuk-records"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Estos registros ya no están vinculados a ninguna cuenta. Contienen datos como el plan, el importe, la moneda y el ID de la transacción, pero ningún alias. Tu correo, teléfono, nombre o dirección IP nunca los guardamos."
+        },
+        {
+          "type": "note",
+          "text": "Así que eliminar tu cuenta no borra todo rastro. Un pago en una blockchain pública también se queda allí para siempre, borremos lo que borremos."
+        }
+      ]
+    },
+    {
+      "id": "esims-after",
+      "h2": "Tus eSIM después de eliminar la cuenta",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Una eSIM instalada está en tu teléfono, no en tu cuenta. Sigue funcionando hasta que se agote. Para quitarla del teléfono, consulta <a href=\"/guide/manage-esims\">Desactivar, eliminar y mover eSIM</a>."
+        }
+      ]
+    },
+    {
+      "id": "coming-back",
+      "h2": "Volver más adelante",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Puedes crear una cuenta nueva cuando quieras, con un alias y una frase nuevos. No pasa nada de la cuenta antigua: ni pedidos, ni saldo, ni llaves de acceso."
+        },
+        {
+          "type": "p",
+          "text": "Tu alias antiguo queda libre al eliminar la cuenta. Puede que vuelvas a conseguirlo, pero otra persona podría quedárselo antes."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "govuk-records",
+      "title": "GOV.UK: llevar una sociedad limitada, registros de la empresa y contabilidad",
+      "url": "https://www.gov.uk/running-a-limited-company/company-and-accounting-records"
+    }
+  ]
+}

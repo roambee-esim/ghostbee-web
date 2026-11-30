@@ -1,0 +1,252 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "जाँचें कि आपके फ़ोन पर असली GrapheneOS चल रहा है",
+  "summary": "Verified boot, स्टार्ट-अप स्क्रीन पर बूट की हैश, और दूसरे फ़ोन या attestation सेवा के साथ Auditor।",
+  "lede": "आख़िर तक आप अपनी बूट की हैश आधिकारिक सूची से मिला चुके होंगे, Auditor से पहली जाँच कर चुके होंगे, और जानेंगे कि ये दोनों जाँचें क्या नहीं बतातीं।",
+  "keywords": "verified boot, बूट की हैश, पीली सूचना, दूसरा OS, Auditor, Auditee, attestation, attestation.app, रिमोट जाँच, पेयरिंग, पहली बार में भरोसा, TOFU, असली, छेड़छाड़, अखंडता",
+  "sections": [
+    {
+      "id": "verified-boot",
+      "h2": "Verified boot किससे बचाता है, और किससे नहीं",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "हर बार फ़ोन शुरू होने पर verified boot फ़र्मवेयर और पूरे ऑपरेटिंग सिस्टम को चलाने से पहले जाँचता है। फ़र्मवेयर जाँचने वाली की फ़ैक्टरी में ही चिप में स्थायी रूप से डाल दी जाती है।",
+          "src": [
+            "gos-web-verify"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "GrapheneOS इंस्टॉल करने पर उसकी की फ़ोन के सिक्योर एलिमेंट में रखी जाती है। हर शुरुआत में फ़र्मवेयर का आख़िरी चरण इसी की से ऑपरेटिंग सिस्टम जाँचता है। सिक्योरिटी पैच लेवल पर आधारित एक रोलबैक इंडेक्स किसी को पुराना वर्ज़न इंस्टॉल करने से रोकता है।",
+          "src": [
+            "gos-web-verify"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Verified boot को पूरा काम करने के लिए लॉक बूटलोडर चाहिए। सिक्योर एलिमेंट की की सिर्फ़ फ़ोन अनलॉक होने पर बदली जा सकती है। अनलॉक करने से सिक्योर एलिमेंट मिट जाता है, फ़ैक्टरी रीसेट की तरह।",
+          "src": [
+            "gos-web-lock",
+            "gos-web-hash"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Verified boot और Auditor ऑपरेटिंग सिस्टम और फ़र्मवेयर जाँचते हैं। वे आपके इंस्टॉल किए ऐप नहीं जाँचते, और यह नहीं बता सकते कि कोई ऐप नुक़सानदेह नहीं है।"
+        }
+      ]
+    },
+    {
+      "id": "key-hash",
+      "h2": "स्टार्ट-अप की पीली सूचना और की हैश",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS मूल सिस्टम नहीं है, इसलिए शुरू होते समय फ़ोन एक पल के लिए पीली सूचना दिखाता है। इसमें एक ID होती है: फ़ोन जिस verified boot की का इस्तेमाल कर रहा है, उसकी हैश (SHA-256)।",
+          "src": [
+            "gos-web-hash"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "फ़ोन रीस्टार्ट करें और पीली सूचना देखें। अगर वह बहुत जल्दी निकल जाए, तो उसकी फ़ोटो ले लें।",
+            "<a href=\"https://grapheneos.org/install/web#verified-boot-key-hash\">verified boot की हैश की आधिकारिक सूची</a> खोलें और अपना मॉडल ढूँढें।",
+            "पूरी हैश अक्षर-दर-अक्षर मिलाएँ। यह आपके सटीक मॉडल की आधिकारिक हैश से मेल खानी चाहिए।"
+          ],
+          "src": [
+            "gos-web-hash"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "boot-key-notice",
+          "caption": "स्टार्ट-अप की पीली सूचना, verified boot की की ID के साथ"
+        },
+        {
+          "type": "warn",
+          "text": "हम हैश इस पेज पर कॉपी नहीं करते। हमेशा आधिकारिक सूची से मिलाएँ, ताकि किसी दूसरे पेज की ग़लती आपको कभी गुमराह न कर सके।"
+        },
+        {
+          "type": "p",
+          "text": "Verified boot के काम करने के लिए आपको हैश जाँचने की ज़रूरत नहीं। यह जाँच आपके लिए है: इंस्टॉल के बाद यह पुष्टि करती है कि फ़ोन GrapheneOS की की पर भरोसा करता है।",
+          "src": [
+            "gos-web-hash"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "auditor",
+      "h2": "Auditor: नतीजा दूसरे फ़ोन पर क्यों दिखता है",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Auditor GrapheneOS का ऐप है, जो हार्डवेयर-आधारित attestation से हार्डवेयर, फ़र्मवेयर और ऑपरेटिंग सिस्टम की जाँच करता है। यह GrapheneOS के साथ आता है।",
+          "src": [
+            "gos-web-attestation",
+            "attestation-tutorial"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Auditor का मक़सद किसी फ़ोन के बारे में जानना है, बिना इस भरोसे के कि वह फ़ोन सच बताएगा। इसलिए नतीजा कभी जाँचे जा रहे फ़ोन पर नहीं दिखता। उसे दूसरा Android फ़ोन दिखाता है, या attestation सेवा।",
+          "src": [
+            "gos-web-attestation"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "जिस फ़ोन की आप जाँच करते हैं, वह <strong>Auditee</strong> है। यह समर्थित मॉडल होना चाहिए।",
+            "जाँच करने वाला फ़ोन <strong>Auditor</strong> है। कैमरे वाला कोई भी Android 13 या नया फ़ोन चलेगा। जिन फ़ोन पर GrapheneOS नहीं है, उनके लिए Auditor Play Store पर भी है।"
+          ],
+          "src": [
+            "attestation-tutorial"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Auditor जाँचता है कि फ़ोन पर लॉक बूटलोडर के साथ सत्यापित ऑपरेटिंग सिस्टम चल रहा है, और किसी चीज़ से छेड़छाड़ नहीं हुई। यह सिस्टम, पैच या ऐप के पुराने वर्ज़न पर लौटने को भी पकड़ लेता है।",
+          "src": [
+            "attestation-about"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "auditor",
+          "caption": "Auditor की शुरुआती स्क्रीन, Auditor और Auditee के बीच चुनाव के साथ"
+        }
+      ]
+    },
+    {
+      "id": "pairing",
+      "h2": "पेयरिंग, और पहली जाँच किस पर भरोसा करती है",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "जाँच करने वाले फ़ोन पर Auditor खोलें और <strong>Auditor</strong> चुनें। यह एक QR कोड दिखाता है।",
+            "अपने GrapheneOS फ़ोन पर Auditor खोलें और <strong>Auditee</strong> चुनें। जाँच करने वाले फ़ोन का QR कोड स्कैन करें।",
+            "आगे बढ़ने के लिए जाँच करने वाले फ़ोन पर QR कोड टैप करें। फिर Auditee जो QR कोड दिखाए, उसे स्कैन करें।",
+            "जाँच करने वाले फ़ोन पर नतीजा पढ़ें।"
+          ],
+          "src": [
+            "attestation-tutorial"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "auditor-pairing",
+          "caption": "Auditor जाँच के दौरान दो फ़ोन: Auditee, Auditor से चैलेंज स्कैन करता है"
+        },
+        {
+          "type": "p",
+          "text": "पहली जाँच एक पेयरिंग बनाती है। Auditor फ़ोन के सुरक्षित हार्डवेयर में कीज़ बनाता है और उन्हें याद रखता है। बाद की जाँचें इसी पेयरिंग से मिलाई जाती हैं, जो पहली बार में भरोसे (trust on first use) का मॉडल है।",
+          "src": [
+            "gos-web-attestation",
+            "attestation-about"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "पहली जाँच ख़ुद Android के attestation रूट सर्टिफ़िकेट पर टिकी होती है। GrapheneOS इसकी जानी-पहचानी सीमाएँ बताता है। लीक हुई attestation की इस पहली जाँच को धोखा दे सकती है। जाँच को उसी मॉडल, OS और पैच लेवल वाले दूसरे फ़ोन पर भेज देना भी ऐसा कर सकता है। इस भेजने वाले मामले के लिए GrapheneOS वैकल्पिक सीरियल नंबर attestation की योजना बना रहा है।",
+          "src": [
+            "gos-web-attestation"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "इंस्टॉल के कुछ ही समय बाद पहली पेयरिंग कर लें, जब तक आपको पता है कि फ़ोन आपके हाथ से बाहर नहीं गया। सफल पेयर्ड नतीजा एक फ़िंगरप्रिंट और पहली या आख़िरी जाँच का समय दिखाता है।",
+          "src": [
+            "attestation-tutorial"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote",
+      "h2": "attestation सेवा से तय समय पर जाँच",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "दूसरे फ़ोन की जगह आप attestation.app की वैकल्पिक attestation सेवा इस्तेमाल कर सकते हैं। यह तय समय पर फ़ोन की जाँच करती है, और अगर फ़ोन समय पर मान्य नतीजे भेजना बंद कर दे तो आपको ईमेल कर सकती है।",
+          "src": [
+            "gos-web-attestation",
+            "attestation-tutorial"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "किसी दूसरे डिवाइस पर attestation.app पर अकाउंट बनाएँ।",
+            "अपने फ़ोन पर Auditor खोलें और <strong>Enable remote verification</strong> चुनें।",
+            "वेबसाइट पर दिखा अकाउंट QR कोड स्कैन करें।",
+            "अलर्ट के लिए ईमेल पता डालें, फिर पहला नतीजा देखने के लिए वेबसाइट रीलोड करें।"
+          ],
+          "src": [
+            "attestation-tutorial"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "इस सेवा के लिए अकाउंट चाहिए, और अलर्ट के लिए ईमेल पता। दूसरे फ़ोन वाली लोकल जाँच को इनमें से कुछ नहीं चाहिए।",
+          "src": [
+            "attestation-tutorial"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "when-again",
+      "h2": "दोबारा कब जाँचें",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "जब फ़ोन आपके नियंत्रण से बाहर रहा हो, जैसे रिपेयर शॉप में या बॉर्डर जाँच पर।",
+            "अगर शुरू होने के बाद फ़ोन अजीब बर्ताव करे, या पीली सूचना अलग दिखे।",
+            "अगर आपने फ़ोन पहले से इंस्टॉल GrapheneOS के साथ ख़रीदा है: <a href=\"/guide/preinstalled-and-back-to-stock\">GrapheneOS के साथ बिकने वाले फ़ोन</a> देखें।",
+            "कभी-कभी, आदत के तौर पर। उसी Auditor फ़ोन से लोकल जाँच जल्दी हो जाती है।"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-web-verify",
+      "title": "GrapheneOS वेब इंस्टॉलर: इंस्टॉलेशन की जाँच",
+      "url": "https://grapheneos.org/install/web#verifying-installation"
+    },
+    {
+      "id": "gos-web-hash",
+      "title": "GrapheneOS वेब इंस्टॉलर: verified boot की हैश",
+      "url": "https://grapheneos.org/install/web#verified-boot-key-hash"
+    },
+    {
+      "id": "gos-web-lock",
+      "title": "GrapheneOS वेब इंस्टॉलर: बूटलोडर लॉक करना",
+      "url": "https://grapheneos.org/install/web#locking-the-bootloader"
+    },
+    {
+      "id": "gos-web-attestation",
+      "title": "GrapheneOS वेब इंस्टॉलर: हार्डवेयर-आधारित attestation",
+      "url": "https://grapheneos.org/install/web#hardware-based-attestation"
+    },
+    {
+      "id": "attestation-tutorial",
+      "title": "attestation.app: Auditor ट्यूटोरियल",
+      "url": "https://attestation.app/tutorial"
+    },
+    {
+      "id": "attestation-about",
+      "title": "attestation.app: Auditor ऐप के बारे में",
+      "url": "https://attestation.app/about"
+    }
+  ]
+}

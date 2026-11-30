@@ -1,0 +1,271 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Verificação de sanções, reembolsos e impostos",
+  "summary": "Por que verificamos endereços de envio, o que significa um pagamento retido, como funcionam reembolsos em cripto e de crédito, e uma nota geral sobre impostos.",
+  "lede": "No fim, você sabe o que verificamos antes de entregar um pedido, como funciona um reembolso em cripto e onde tirar dúvidas sobre impostos.",
+  "keywords": "sanções, verificação de sanções, OFAC, lista SDN, endereço sancionado, pagamento retido, em verificação, reembolso, reembolso em cripto, endereço de reembolso, crédito não usado, reembolso de crédito, taxa de processamento, impostos, imposto sobre ganho de capital, CGT, HMRC, alienação, registros fiscais",
+  "sections": [
+    {
+      "id": "what-we-check",
+      "h2": "O que verificamos, e onde",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Em todo pagamento em cripto, lemos os endereços de onde ele veio. Comparamos esses endereços com os endereços cripto da lista de Specially Designated Nationals do Tesouro dos EUA (a lista SDN da OFAC).",
+          "src": [
+            "ghostbee-pay",
+            "ofac-562"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A verificação roda numa cópia local dessa lista, que baixamos da OFAC e atualizamos todo dia. Os endereços de onde você paga nunca são enviados a um serviço externo.",
+          "src": [
+            "ghostbee-pay"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A própria OFAC diz que sua lista de endereços cripto provavelmente não está completa. Nossa verificação cobre os endereços dessa única lista. Não é uma verificação contra todas as listas de sanções do mundo.",
+          "src": [
+            "ofac-562"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Você mesmo pode consultar um endereço no <a href=\"https://sanctionssearch.ofac.treas.gov/\">Sanctions List Search</a> da OFAC: digite-o no campo “ID #”. Só aparecem correspondências exatas.",
+          "src": [
+            "ofac-594",
+            "ofac-search"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Só oferecemos moedas cujos endereços de envio conseguimos ler. Além disso, nunca vendemos eSIM para destinos sob sanções."
+        }
+      ]
+    },
+    {
+      "id": "on-a-match",
+      "h2": "O que acontece quando um pagamento fica retido",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Se um endereço de envio estiver na lista, o pedido fica retido. O mesmo acontece se não conseguirmos ler os endereços de envio de um pagamento. Um pedido retido mostra <strong>Em verificação</strong>, e nenhum eSIM é emitido."
+        },
+        {
+          "type": "p",
+          "text": "Nossa equipe então analisa o pagamento. Se a análise não encontrar problema, ela libera o pagamento e o eSIM é entregue. Caso contrário, o pagamento é reembolsado ou tratado como a lei exige. Quando um endereço está na lista, buscamos orientação antes de devolver qualquer coisa."
+        },
+        {
+          "type": "shot",
+          "shot": "app-held-payment",
+          "caption": "Um pedido em verificação: o pagamento chegou e o eSIM aguarda a análise da equipe"
+        }
+      ]
+    },
+    {
+      "id": "refunds",
+      "h2": "Reembolsos em cripto",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "O reembolso de um pedido é pago na mesma moeda e na mesma rede em que você pagou. Ele vai para um endereço de reembolso que você informa no pedido dentro do app. Esse endereço não precisa ser o de onde você pagou.",
+          "src": [
+            "ghostbee-pay",
+            "refund-crypto"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Abra o pedido no app e escolha adicionar um endereço de reembolso.",
+            "Se o app pedir para confirmar que é você, digite sua frase de recuperação. Ele pede isso quando seu último login não é recente.",
+            "Digite um endereço para essa moeda nessa rede e salve. O app verifica o formato do endereço."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nossa equipe envia os reembolsos em cripto manualmente. Quando um reembolso já está sendo pago, o endereço não pode mais mudar. Um pedido pago com crédito é reembolsado no seu crédito, sem endereço.",
+          "src": [
+            "refund-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Os <a href=\"https://roambee.io/legal/terms#paying-with-crypto\">Termos de uso</a> descrevem seu direito de cancelamento antes da instalação do eSIM. A <a href=\"https://roambee.io/legal/refund#crypto-refunds\">Política de reembolso</a> cobre todo o resto sobre reembolsos em cripto.",
+          "src": [
+            "terms-crypto",
+            "refund-crypto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "credit-refunds",
+      "h2": "Reembolso de crédito não usado",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "O crédito não usado pode ser reembolsado por um tempo limitado depois de cada recarga. O app mostra quanto pode ser reembolsado e até quando.",
+          "src": [
+            "ghostbee-credit"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Você pede no app, em <strong>Crédito › Reembolsar crédito não usado</strong>. Nossa equipe cuida disso manualmente.",
+            "Só é reembolsada a parte de uma recarga que ainda não foi gasta. Os planos são pagos primeiro com a sua recarga mais antiga.",
+            "O reembolso só vai para um endereço de onde veio a recarga, e nunca para um endereço da lista de sanções."
+          ],
+          "src": [
+            "ghostbee-credit"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Se você excluir sua conta enquanto ela ainda tem crédito, abre mão desse crédito, e ele não pode ser reembolsado depois. Peça o reembolso antes."
+        }
+      ]
+    },
+    {
+      "id": "fees-and-rates",
+      "h2": "Taxas e variação de preço nos reembolsos",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Devolver moedas custa uma taxa de rede e nosso trabalho. Por isso, uma taxa de processamento é descontada da maioria dos reembolsos em cripto, inclusive na devolução de um excedente ou de um pagamento atrasado ou insuficiente. A Política de reembolso informa o valor e os casos sem taxa.",
+          "src": [
+            "refund-crypto",
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Os preços das moedas mudam entre o seu pagamento e o reembolso. A Política de reembolso explica como o valor reembolsado é calculado. Confirmamos o valor com você antes de enviar.",
+          "src": [
+            "refund-crypto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tax",
+      "h2": "Impostos: pagar com cripto pode ser uma alienação",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Esta é uma informação geral, não uma orientação fiscal. As regras de impostos variam de país para país, e um pagamento em cripto pode gerar uma obrigação fiscal onde quer que você more.",
+          "src": [
+            "btc-tax"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Tome o Reino Unido como exemplo. O HMRC trata o uso de cripto para pagar bens ou serviços como uma alienação, como uma venda. Se as moedas valem mais do que você pagou por elas, isso pode ser um ganho sujeito à Capital Gains Tax.",
+          "src": [
+            "hmrc-cgt"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Dever ou não imposto depende do total dos seus ganhos no ano fiscal e da isenção. O HMRC também pede que você guarde registros de cada alienação, como:",
+          "src": [
+            "hmrc-cgt"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "o tipo de token e a data da alienação;",
+            "quantos tokens você alienou e quantos ainda tem;",
+            "o valor deles em libras esterlinas na época."
+          ],
+          "src": [
+            "hmrc-cgt"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Cada pedido no app mostra a data, o valor e a transação. Anote se precisar deles para seus registros."
+        }
+      ]
+    },
+    {
+      "id": "where-to-ask",
+      "h2": "Onde perguntar",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Não podemos orientar você sobre impostos ou sobre a lei. Para o seu caso, procure um consultor fiscal qualificado ou a autoridade fiscal do seu país.",
+          "src": [
+            "hmrc-cgt"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Para o Reino Unido, o HMRC publica sua orientação detalhada no <a href=\"https://www.gov.uk/hmrc-internal-manuals/cryptoassets-manual\">Cryptoassets Manual</a>. Para dúvidas sobre um pedido ou reembolso, escreva para <a href=\"mailto:{{supportEmail}}\">{{supportEmail}}</a> com o número do pedido.",
+          "src": [
+            "hmrc-manual"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ofac-562",
+      "title": "FAQ 562 da OFAC: endereços de moeda digital na lista SDN",
+      "url": "https://ofac.treasury.gov/faqs/562"
+    },
+    {
+      "id": "ofac-594",
+      "title": "FAQ 594 da OFAC: pesquisar um endereço de moeda digital",
+      "url": "https://ofac.treasury.gov/faqs/594"
+    },
+    {
+      "id": "ofac-search",
+      "title": "OFAC Sanctions List Search",
+      "url": "https://sanctionssearch.ofac.treas.gov/"
+    },
+    {
+      "id": "ghostbee-pay",
+      "title": "Conta GhostBee: pagar com cripto",
+      "url": "https://ghostbee.io/guide/account#h-pay"
+    },
+    {
+      "id": "ghostbee-credit",
+      "title": "Conta GhostBee: crédito pré-pago",
+      "url": "https://ghostbee.io/guide/account#h-credit"
+    },
+    {
+      "id": "terms-crypto",
+      "title": "Termos de uso: pagar com cripto",
+      "url": "https://roambee.io/legal/terms#paying-with-crypto"
+    },
+    {
+      "id": "refund-crypto",
+      "title": "Política de reembolso: pagamentos em cripto",
+      "url": "https://roambee.io/legal/refund#crypto-refunds"
+    },
+    {
+      "id": "btc-tax",
+      "title": "FAQ do Bitcoin.org: E o Bitcoin e os impostos?",
+      "url": "https://bitcoin.org/en/faq#what-about-bitcoin-and-taxes"
+    },
+    {
+      "id": "hmrc-cgt",
+      "title": "GOV.UK (HMRC): verificar se você precisa pagar imposto ao vender criptoativos",
+      "url": "https://www.gov.uk/guidance/check-if-you-need-to-pay-tax-when-you-sell-cryptoassets"
+    },
+    {
+      "id": "hmrc-manual",
+      "title": "GOV.UK: HMRC Cryptoassets Manual",
+      "url": "https://www.gov.uk/hmrc-internal-manuals/cryptoassets-manual"
+    }
+  ]
+}

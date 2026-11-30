@@ -1,0 +1,240 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "流量用量、流量节省程序和共享网络",
+  "summary": "看看哪些应用在用你的套餐，减少后台浪费，并通过热点把数据共享给笔记本电脑。",
+  "lede": "读完后，你能看到流量去了哪里，限制应用的后台用量，并把 eSIM 的数据共享给另一台设备。",
+  "keywords": "流量用量, 移动数据, 应用的流量使用情况, 流量警告, 流量上限, 流量节省程序, 后台数据, 不受限制的数据流量, 热点, 网络共享, 共享数据, 笔记本电脑, 用移动数据更新, Nonstop",
+  "sections": [
+    {
+      "id": "see-usage",
+      "h2": "在哪里查看用量",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "打开 <strong>设置 › 网络和互联网 › SIM 卡</strong>。顶部显示这个周期的总用量。",
+            "点按 <strong>应用的流量使用情况</strong>，查看图表和应用列表。",
+            "用日期旁边的箭头选择其他周期。"
+          ],
+          "src": [
+            "pixel-usage"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "data-usage-sim",
+          "caption": "eSIM 的应用流量使用情况，显示周期和应用列表"
+        },
+        {
+          "type": "note",
+          "text": "手机会自己统计流量，而网络的统计方式可能不同。决定套餐是否用完的是供应商的数字。GhostBee 应用会在套餐流量用完时告诉你。",
+          "src": [
+            "pixel-usage"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "warning-limit",
+      "h2": "警告和上限",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Android 可以在你选定的用量时提醒你，也可以在达到上限时关闭移动数据。",
+          "src": [
+            "pixel-usage"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "打开 <strong>设置 › 网络和互联网 › SIM 卡 › 流量警告和上限</strong>。",
+            "开启 <strong>设置流量警告</strong> 并输入数值。达到时你会收到通知。",
+            "如果想硬性停止，开启 <strong>设置流量上限</strong> 并输入数值。达到时移动数据会关闭。"
+          ],
+          "src": [
+            "pixel-usage"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "把上限设得比套餐容量略低一点，因为手机的统计和供应商的统计可能有差异。"
+        }
+      ]
+    },
+    {
+      "id": "data-saver",
+      "h2": "流量节省程序和后台数据",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "流量节省程序会阻止大多数应用在后台使用移动数据。它们只能在 Wi-Fi 下使用后台数据。你正在使用的应用仍可使用移动数据。",
+          "src": [
+            "pixel-datasaver"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "打开 <strong>设置 › 网络和互联网 › 流量节省程序</strong> 并开启它。",
+            "在 <strong>不受限制的数据流量</strong> 中，只允许少数必须在后台运行的应用，比如聊天应用。"
+          ],
+          "src": [
+            "pixel-datasaver"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "network-permission",
+      "h2": "把 Network 权限当作省流量工具",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS 的 Network 权限会阻止应用使用任何网络，包括移动数据。对于从不需要联网的应用，这是不让它们消耗套餐的最简单办法。",
+          "src": [
+            "gos-network"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "<a href=\"/guide/network-and-sensors-permissions\">Network 和 Sensors 权限</a> 介绍了如何在安装时或之后关闭它。"
+        }
+      ]
+    },
+    {
+      "id": "updates-on-data",
+      "h2": "用移动数据更新",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS 的更新可能很大。更新程序的 <strong>Permitted networks</strong> 设置位于 <strong>设置 › 系统 › 系统更新</strong>，它决定在哪里下载更新。",
+          "src": [
+            "gos-updates"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Any</strong>（默认）：任何连接，包括你的 eSIM。",
+            "<strong>Non-roaming</strong>：移动连接标记为漫游时不下载。GhostBee eSIM 处于漫游状态，所以更新会等到连上 Wi-Fi。",
+            "<strong>Unmetered</strong>：不用移动数据，也不用标记为按流量计费的 Wi-Fi 网络。"
+          ],
+          "src": [
+            "gos-updates"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "不要长时间关闭更新。如果你暂停了移动数据下的更新，请定期连接 Wi-Fi，让安全更新照常到达。"
+        }
+      ]
+    },
+    {
+      "id": "hotspot",
+      "h2": "用热点共享数据",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "热点能让笔记本电脑或平板通过 Wi-Fi 使用你 eSIM 的数据。最多可以连接 10 台设备。",
+          "src": [
+            "pixel-hotspot"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "先关闭流量节省程序。它开启时，WLAN 热点无法使用。",
+            "打开 <strong>设置 › 网络和互联网 › 热点和网络共享 › WLAN 热点</strong>。",
+            "设置名称和一个长密码。保持 <strong>安全性</strong> 开启：千万不要选 <strong>无</strong>。",
+            "保持 <strong>自动关闭热点</strong> 开启。这样没有设备连接时热点会自动停止。",
+            "打开热点，再从另一台设备连接。"
+          ],
+          "src": [
+            "pixel-hotspot"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "hotspot-settings",
+          "caption": "WLAN 热点设置，已开启安全性和自动关闭"
+        },
+        {
+          "type": "note",
+          "text": "笔记本电脑的用量往往比手机大得多，比如它自己的更新。连接期间请留意用量。"
+        }
+      ]
+    },
+    {
+      "id": "tethering-allowed",
+      "h2": "你的套餐允许网络共享吗？",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "有些网络会限制网络共享或额外收费。GrapheneOS 去掉了让网络共享依赖运营商批准的运营商设置，但套餐条款仍然有效。",
+          "src": [
+            "pixel-hotspot",
+            "gos-carrier-support"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "依赖热点之前，先在 GhostBee 应用里查看套餐详情。Nonstop 套餐仅供个人使用：不得转售，不得用于服务器，也不得长期当作热点使用。"
+        }
+      ]
+    },
+    {
+      "id": "nonstop",
+      "h2": "Nonstop 套餐和每日额度",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nonstop 套餐每天提供一份全速额度。用完后，当天剩余时间数据会降速继续，第二天额度重新开始。"
+        },
+        {
+          "type": "p",
+          "text": "应用会显示每个套餐的确切额度和速度。Android 的流量警告按周期统计，而不是按天，所以它不会替你跟踪每日额度。"
+        },
+        {
+          "type": "p",
+          "text": "<a href=\"/guide/nonstop-and-auto-renew\">Nonstop 套餐、自动延期和自动续订</a> 介绍了 Nonstop 套餐如何用余额自动延期。"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "pixel-usage",
+      "title": "Pixel 手机帮助：减少和管理移动数据用量",
+      "url": "https://support.google.com/pixelphone/answer/2819524?hl=en"
+    },
+    {
+      "id": "pixel-datasaver",
+      "title": "Pixel 手机帮助：使用流量节省程序减少移动数据用量",
+      "url": "https://support.google.com/pixelphone/answer/7055392?hl=en"
+    },
+    {
+      "id": "pixel-hotspot",
+      "title": "Pixel 手机帮助：通过网络共享或热点共享移动网络连接",
+      "url": "https://support.google.com/pixelphone/answer/2812516?hl=en"
+    },
+    {
+      "id": "gos-network",
+      "title": "GrapheneOS 功能：Network 权限开关",
+      "url": "https://grapheneos.org/features#network-permission-toggle"
+    },
+    {
+      "id": "gos-updates",
+      "title": "GrapheneOS 使用指南：更新设置",
+      "url": "https://grapheneos.org/usage#updates-settings"
+    },
+    {
+      "id": "gos-carrier-support",
+      "title": "GrapheneOS 功能：广泛的运营商支持，且不给运营商过多权限",
+      "url": "https://grapheneos.org/features#broad-carrier-support"
+    }
+  ]
+}

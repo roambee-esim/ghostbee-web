@@ -1,0 +1,318 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Google Play في بيئة معزولة: متى وكيف",
+  "summary": "إذا احتاج تطبيق إلى Google Play، فثبّت Play كتطبيق عادي في الملف الشخصي الذي تختاره، واعرف ما يستطيع وما لا يستطيع فعله هناك.",
+  "lede": "في النهاية، تعرف هل تحتاج إلى Google Play أصلًا، وأين تثبّته، وأي الإعدادات تتحقق منها، وما الذي لا يفعله بعد على GrapheneOS.",
+  "keywords": "Google Play, خدمات Play, متجر Play, GMS, Play المعزول, تطبيقات البنوك, Play Integrity, الإثبات, إشعارات الدفع, FCM, الموقع, الملف الشخصي",
+  "sections": [
+    {
+      "id": "you-may-not-need-it",
+      "h2": "قد لا تحتاج إليه أصلًا",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "يأتي GrapheneOS دون تطبيقات Google وخدماتها، ولن يضمّها أبدًا. تعمل تطبيقات كثيرة جيدًا دون Google Play، وتفقد أخرى بضع ميزات فقط.",
+          "src": [
+            "gos-faq-google"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "لا تحتاج إلى Google Play من أجل GrapheneOS نفسه ولا من أجل شريحة eSIM ولا من أجل GhostBee. ثبّته فقط عندما لا يعمل تطبيق تحتاجه دونه.",
+          "src": [
+            "gos-usage-esim"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "what-sandboxed-means",
+      "h2": "ماذا تعني «معزول» هنا",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "في معظم هواتف Android، تكون خدمات Google Play جزءًا من النظام ولها صلاحيات مميزة واسعة. على GrapheneOS، تثبّت تطبيقات Google Play الرسمية كتطبيقات عادية. وتعلّمها طبقة توافق أن تعمل داخل بيئة التطبيقات المعزولة العادية، دون صلاحيات خاصة.",
+          "src": [
+            "gos-features-play"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "لا يستطيع Play قراءة بيانات التطبيقات الأخرى. ومثل أي تطبيق، يحتاج إلى موافقتك على كل إذن عادي.",
+            "لا يستخدم GrapheneOS خدمة Play أساسًا لخدماته، حتى عندما يكون Play مثبّتًا.",
+            "يمكن للتطبيقات في الملف الشخصي نفسه أن تختار استخدام Play. ولا تستطيع ذلك التطبيقات في ملفات أخرى."
+          ],
+          "src": [
+            "gos-features-play",
+            "gos-usage-limitations"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "معزول لا يعني صامتًا. تبقى خدمات Google Play والتطبيقات التي تستخدمها تتواصل مع خوادم Google، كما على الهواتف الأخرى. تحدّ البيئة المعزولة مما يصل إليه Play على هاتفك، لا مما ترسله أنت إلى Google عبره."
+        }
+      ]
+    },
+    {
+      "id": "which-profile",
+      "h2": "أين تثبّته: ملف المالك أم ملف منفصل",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "لا يتوفر Play إلا في الملف الشخصي الذي تثبّته فيه. وهذا يعطيك إعدادين شائعين.",
+          "src": [
+            "gos-features-play"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>ملف المالك فقط.</strong> أبسط إعداد. يكون Play هناك معزولًا كأي تطبيق آخر، لكن أي تطبيق في هذا الملف يمكنه اختيار استخدامه.",
+            "<strong>ملف منفصل لتطبيقات Play.</strong> تبقي معظم التطبيقات بعيدًا عن Play، وتضع التطبيقات التي تحتاجه في ملف خاص بها. يتطلب ذلك تبديلًا أكثر، لكنه يمنحك تحكمًا أكبر."
+          ],
+          "src": [
+            "gos-usage-installation"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "يقترح دليل استخدام GrapheneOS أن تستخدم أكثر ما يمكن دون Play، وأن تعامل التطبيقات التي تحتاجه كاستثناء. لمعرفة كيف تعمل الملفات الشخصية، راجع <a href=\"/guide/profiles-and-private-space\">ملفات المستخدمين وPrivate Space</a>.",
+          "src": [
+            "gos-usage-installation"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "لا يمكن إضافة شرائح eSIM إلا في ملف المالك. ولا علاقة لذلك بـGoogle Play: يعمل إعداد eSIM دونه."
+        }
+      ]
+    },
+    {
+      "id": "install",
+      "h2": "التثبيت من App Store في GrapheneOS",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "انتقل إلى الملف الشخصي الذي سيكون فيه Play.",
+            "افتح تطبيق <strong>App Store</strong> الذي يأتي مع GrapheneOS.",
+            "اختر <strong>Google Play services</strong> وثبّته. يثبّت ذلك أيضًا متجر Google Play، لأن الاثنين يعتمد كل منهما على الآخر.",
+            "تسجيل الدخول إلى حساب Google اختياري. تحتاج إليه لتثبيت التطبيقات من متجر Play أو للشراء داخل التطبيقات."
+          ],
+          "src": [
+            "gos-usage-installation",
+            "gos-features-repo"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-store-play",
+          "caption": "App Store في GrapheneOS مع Google Play services جاهز للتثبيت"
+        },
+        {
+          "type": "p",
+          "text": "يحدّث App Store أيضًا خدمات Google Play ومتجر Play. أما التطبيقات التي تثبّتها من متجر Play فيحدّثها متجر Play، بموافقتك عليه مصدرًا للتطبيقات.",
+          "src": [
+            "gos-usage-installation",
+            "gos-features-play"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "h2": "الإعدادات المهمة",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "يضيف GrapheneOS قائمة لطبقة التوافق في <strong>الإعدادات › التطبيقات › Sandboxed Google Play</strong>.",
+          "src": [
+            "gos-usage-configuration"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>إعادة توجيه الموقع.</strong> افتراضيًا، تحصل التطبيقات التي تطلب موقعك من Play عليه من خدمة الموقع في GrapheneOS بدلًا من ذلك. لا تحتاج إلى منح Play أي إذن موقع لكي يعمل ذلك.",
+            "<strong>استثناء من تحسين البطارية.</strong> امنحه لخدمات Google Play إذا احتاجت التطبيقات إلى إشعارات الدفع في الخلفية. لا يحتاج إليه تطبيق متجر Play.",
+            "<strong>أذونات أخرى.</strong> امنح Play فقط ما تحتاجه ميزة تستخدمها. مثلًا، مشاركة الموقع في Google Maps تعمل داخل خدمات Play وتحتاج لها إلى إذن الموقع «السماح كل الوقت» وإذن النشاط البدني."
+          ],
+          "src": [
+            "gos-usage-configuration",
+            "gos-usage-installation",
+            "gos-usage-location-sharing"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "sandboxed-play-settings",
+          "caption": "قائمة Sandboxed Google Play مع تفعيل إعادة توجيه الموقع"
+        },
+        {
+          "type": "tip",
+          "text": "يمكنك إيقاف إعادة التوجيه واستخدام خدمة الموقع الشبكية من Google نفسها. يقول دليل الاستخدام إن ذلك نادرًا ما يلزم، لأن لدى GrapheneOS ميزة موقع شبكية اختيارية خاصة به."
+        }
+      ]
+    },
+    {
+      "id": "banking-and-attestation",
+      "h2": "تطبيقات البنوك والدفع، والإثبات",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "تعتمد تطبيقات بنوك كثيرة على خدمات Play، فيكفي غالبًا تثبيت Play في الملف الشخصي نفسه. ويجري بعضها أيضًا فحوصًا لا يستطيع GrapheneOS اجتيازها وحده.",
+          "src": [
+            "gos-usage-banking"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "الفحص الشائع هو Play Integrity API من Google. يقبل أنظمة التشغيل التي تعتمدها Google، وGrapheneOS ليس منها. ولا يحاول GrapheneOS تزييف هذه الفحوص.",
+          "src": [
+            "gos-usage-banking",
+            "gos-attestation"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "هناك طريق آخر لمطوّري التطبيقات. يتيح الإثبات بالعتاد في Android لتطبيق ما أن يقبل GrapheneOS عبر مفاتيح توقيعه الرسمية. وينشر GrapheneOS دليلًا للمطوّرين الذين يريدون ذلك.",
+          "src": [
+            "gos-attestation"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "إذا رفض تطبيق بنكي العمل، فاطلب من البنك دعم GrapheneOS عبر الإثبات بالعتاد، وأرسل رابط دليل GrapheneOS.",
+            "إذا أوقفت <strong>Native code debugging</strong> في <strong>الإعدادات › الأمان والخصوصية › Exploit protection</strong>، فجرّب تشغيله من جديد. بعض تطبيقات البنوك لا تعمل دونه."
+          ],
+          "src": [
+            "gos-usage-banking",
+            "gos-attestation"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "قوائم تطبيقات البنوك التي تعمل يديرها متطوعون. يقول GrapheneOS إنه لا يضمن صحتها، فاعتبرها تلميحات وجرّب التطبيق بنفسك."
+        }
+      ]
+    },
+    {
+      "id": "notifications",
+      "h2": "الإشعارات مع Play ودونه",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "تعمل الإشعارات على GrapheneOS. ما يتغيّر هو طريقة حصول التطبيق عليها عندما لا يكون مفتوحًا.",
+          "src": [
+            "gos-faq-notifications"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "تحافظ بعض التطبيقات على اتصالها الخاص بخادمها، ويظهر ذلك إشعارًا دائمًا صامتًا. تعمل هذه دون Play.",
+            "تتحقق بعض التطبيقات من الجديد من حين لآخر عبر مجدول Android عادي. تعمل هذه أيضًا دون Play، مع بعض التأخير.",
+            "تستقبل تطبيقات كثيرة رسائل الخلفية فقط عبر خدمة الدفع من Google، Firebase Cloud Messaging (FCM). وتحتاج لذلك إلى Play في الملف الشخصي نفسه."
+          ],
+          "src": [
+            "gos-faq-notifications"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "إذا لم يعرض تطبيق الإشعارات إلا وهو مفتوح، فهو على الأرجح يعتمد على FCM. يحل ذلك عادةً تثبيت Play في ملفه مع استثناء البطارية.",
+          "src": [
+            "gos-faq-notifications",
+            "gos-usage-installation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "h2": "ما لا يزال لا يستطيع فعله",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "تحتاج بعض ميزات Play إلى صلاحيات مميزة في النظام، فلا تستطيع طبقة التوافق تقديمها. وتُضاف ميزات أخرى حالة بحالة. Android Auto مثلًا لا يعمل إلا عبر مفاتيحه الإضافية الخاصة.",
+          "src": [
+            "gos-usage-limitations"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "كل ما يتوقع أن يكون Play أساس النظام لا يعمل، لأن GrapheneOS لا يستخدمه هكذا أبدًا. وحيث يتيح Android اختيار مزوّد، مثل تحويل النص إلى كلام، يمكن أن يكون Play أحد الخيارات.",
+          "src": [
+            "gos-usage-limitations"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "ولا تغيّر البيئة المعزولة شيئًا في حسابك. إذا سجّلت الدخول إلى Google، يرى Google نشاط ذلك الحساب، كما على أي هاتف آخر."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-features-play",
+      "title": "ميزات GrapheneOS: Sandboxed Google Play",
+      "url": "https://grapheneos.org/features#sandboxed-google-play"
+    },
+    {
+      "id": "gos-usage-installation",
+      "title": "دليل استخدام GrapheneOS: Sandboxed Google Play، التثبيت",
+      "url": "https://grapheneos.org/usage#sandboxed-google-play-installation"
+    },
+    {
+      "id": "gos-usage-configuration",
+      "title": "دليل استخدام GrapheneOS: Sandboxed Google Play، الإعداد",
+      "url": "https://grapheneos.org/usage#sandboxed-google-play-configuration"
+    },
+    {
+      "id": "gos-usage-location-sharing",
+      "title": "دليل استخدام GrapheneOS: Sandboxed Google Play، مشاركة الموقع",
+      "url": "https://grapheneos.org/usage#sandboxed-google-play-location-sharing"
+    },
+    {
+      "id": "gos-usage-limitations",
+      "title": "دليل استخدام GrapheneOS: Sandboxed Google Play، الحدود",
+      "url": "https://grapheneos.org/usage#sandboxed-google-play-limitations"
+    },
+    {
+      "id": "gos-usage-banking",
+      "title": "دليل استخدام GrapheneOS: تطبيقات البنوك",
+      "url": "https://grapheneos.org/usage#banking-apps"
+    },
+    {
+      "id": "gos-attestation",
+      "title": "GrapheneOS: Attestation compatibility guide",
+      "url": "https://grapheneos.org/articles/attestation-compatibility-guide"
+    },
+    {
+      "id": "gos-faq-notifications",
+      "title": "الأسئلة الشائعة في GrapheneOS: هل تعمل الإشعارات جيدًا على GrapheneOS؟",
+      "url": "https://grapheneos.org/faq#notifications"
+    },
+    {
+      "id": "gos-faq-google",
+      "title": "الأسئلة الشائعة في GrapheneOS: هل سيدعم GrapheneOS خدمات Google؟",
+      "url": "https://grapheneos.org/faq#google-services"
+    },
+    {
+      "id": "gos-features-repo",
+      "title": "ميزات GrapheneOS: مستودع تطبيقات GrapheneOS",
+      "url": "https://grapheneos.org/features#grapheneos-app-repository"
+    },
+    {
+      "id": "gos-usage-esim",
+      "title": "دليل استخدام GrapheneOS: دعم eSIM",
+      "url": "https://grapheneos.org/usage#esim-support"
+    }
+  ]
+}

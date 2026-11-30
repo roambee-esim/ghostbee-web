@@ -1,0 +1,268 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "GrapheneOS-এ অ্যাপ কোথা থেকে নেবেন",
+  "summary": "GrapheneOS App Store, Play Store, Accrescent, Obtainium, F-Droid, IzzyOnDroid আর সরাসরি APK: প্রতিটি অ্যাপ কে সাইন করে, আর আপনি কাকে বিশ্বাস করছেন।",
+  "lede": "শেষে যেকোনো অ্যাপ উৎসের জন্য আপনি বলতে পারবেন কে অ্যাপ বানায় ও সাইন করে, কাকে বিশ্বাস করতে হয়, আর প্রতিটি আপডেটে Android আপনার হয়ে কী যাচাই করে।",
+  "keywords": "অ্যাপ স্টোর, Play Store, Accrescent, Obtainium, F-Droid, IzzyOnDroid, APK, সাইডলোড, সাইনিং কী, আপডেট, রিপোজিটরি, ওপেন সোর্স",
+  "sections": [
+    {
+      "id": "who-signs",
+      "h2": "আসল প্রশ্ন: অ্যাপটি কে সাইন করে",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "প্রতিটি Android অ্যাপ ইনস্টলের আগে একটি কী দিয়ে সাইন করা হয়। আপডেট এলে Android তার সাইনিং সার্টিফিকেট ইনস্টল করা অ্যাপের সার্টিফিকেটের সঙ্গে মেলায়, আর মিললে তবেই আপডেট হতে দেয়।",
+          "src": [
+            "android-app-signing"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "তাই প্রতিটি উৎসের জন্য জিজ্ঞেস করুন: ফাইলটি কে বানায়, সাইনিং কী কার কাছে, আর কে অ্যাপটি অন্য কিছু দিয়ে বদলে দিতে পারে। নিচে প্রতিটি উৎসের জন্য একই তিনটি বিষয় আছে: এটি কী, কে সাইন করে, আর আপনি কাকে বিশ্বাস করেন। এগুলো বর্ণনা করে; র‍্যাঙ্ক করে না।"
+        },
+        {
+          "type": "note",
+          "text": "এখানে নাম করা অ্যাপ আর স্টোর উদাহরণ, সুপারিশ নয়।"
+        }
+      ]
+    },
+    {
+      "id": "grapheneos-app-store",
+      "h2": "GrapheneOS App Store",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>এটি কী:</strong> GrapheneOS-এর সঙ্গে আসা অ্যাপ স্টোর ক্লায়েন্ট, প্রকল্পের নিজস্ব রিপোজিটরির জন্য।",
+            "<strong>এতে কী আছে:</strong> GrapheneOS-এর নিজস্ব অ্যাপ আর স্যান্ডবক্সড Google Play ফিচারের জন্য Google Play-এর একটি মিরর।",
+            "<strong>আপনি কাকে বিশ্বাস করেন:</strong> GrapheneOS প্রকল্পকে, যাকে আপনি অপারেটিং সিস্টেমের জন্য আগেই বিশ্বাস করেন।"
+          ],
+          "src": [
+            "gos-features-repo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "play-store",
+      "h2": "Google Play Store (স্যান্ডবক্সড Play-এর মাধ্যমে)",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>এটি কী:</strong> Google-এর স্টোর, একটি সাধারণ স্যান্ডবক্সড অ্যাপ হিসেবে ইনস্টল করা। এখান থেকে অ্যাপ ইনস্টল করতে Google অ্যাকাউন্ট লাগে।",
+            "<strong>কে সাইন করে:</strong> আগস্ট 2021-এর পরে বানানো অ্যাপের ক্ষেত্রে Google অ্যাপ সাইনিং কী রাখে এবং যে APK দেয় সেগুলো সাইন করে (Play App Signing)। ডেভেলপার কেবল আপলোড সাইন করেন।",
+            "<strong>আপনি কাকে বিশ্বাস করেন:</strong> ডেভেলপার আর Google-কে। Play Store অ্যাপ উৎস হিসেবে এবং প্রতিটি ইনস্টলের জন্য আপনার সম্মতি চায়।"
+          ],
+          "src": [
+            "android-app-signing",
+            "gos-usage-installation",
+            "gos-features-play"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "কোথায় ইনস্টল করবেন আর এটি কী অ্যাক্সেস করতে পারে, দেখুন <a href=\"/guide/sandboxed-google-play\">স্যান্ডবক্সড Google Play</a>-এ।"
+        }
+      ]
+    },
+    {
+      "id": "accrescent",
+      "h2": "Accrescent",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>এটি কী:</strong> নিরাপত্তা আর প্রাইভেসিতে জোর দেওয়া একটি আলাদা অ্যাপ স্টোর, Android 10 ও নতুনের জন্য, অ্যাকাউন্ট ছাড়া। এটি নিজেকে অ্যালফা সফটওয়্যার বলে।",
+            "<strong>কে সাইন করে:</strong> ডেভেলপারেরা নিজেদের সাইনিং কী নিজেদের কাছে রাখেন। Accrescent স্টোরের মেটাডেটা সাইন করে এবং বলে যে প্রথম ইনস্টলেও কী যাচাই করে।",
+            "<strong>আপনি কাকে বিশ্বাস করেন:</strong> ডেভেলপার আর Accrescent-এর মেটাডেটা সাইনিংকে।"
+          ],
+          "src": [
+            "accrescent-home"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Accrescent এখন ডেভেলপারদের কাছ থেকে নতুন অনুমতির আবেদন নিচ্ছে না। GhostBee সেখানে নেই।",
+          "src": [
+            "accrescent-new-app"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "obtainium",
+      "h2": "Obtainium (সরাসরি ডেভেলপারের রিলিজ থেকে)",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>এটি কী:</strong> একটি অ্যাপ যা ডেভেলপার যেখানে APK প্রকাশ করেন সেখান থেকেই সেগুলো ইনস্টল ও আপডেট করে। এটি হতে পারে GitHub, GitLab, Forgejo বা SourceHut-এর রিলিজ পেজ, একটি রিপোজিটরি, বা APK-এর লিংক দেওয়া কোনো ওয়েব পেজ।",
+            "<strong>কে সাইন করে:</strong> ডেভেলপার। Obtainium কিছুই বানায় বা সাইন করে না।",
+            "<strong>আপনি কাকে বিশ্বাস করেন:</strong> ডেভেলপার আর আপনার যোগ করা রিলিজ পেজকে। কিছু উৎস ওয়েব পেজ থেকে তথ্য বের করে পড়া হয়, যা সাইট বদলালে ভেঙে যেতে পারে।"
+          ],
+          "src": [
+            "obtainium"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "প্রথম ইনস্টলে Android-এর কাছে কী মেলানোর মতো কিছু থাকে না। ইনস্টলের আগে নিজে সাইনিং সার্টিফিকেট মিলিয়ে নিন, যেমন AppVerifier দিয়ে। দেখুন <a href=\"/guide/verify-an-apk\">APK পরীক্ষা</a>।",
+          "src": [
+            "android-app-signing",
+            "appverifier"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fdroid-izzyondroid",
+      "h2": "F-Droid আর IzzyOnDroid",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "F-Droid"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>এটি কী:</strong> ফ্রি ও ওপেন-সোর্স অ্যাপের একটি রিপোজিটরি, যা F-Droid ক্লায়েন্ট বা অন্য সামঞ্জস্যপূর্ণ ক্লায়েন্ট দিয়ে ব্যবহার করা হয়।",
+            "<strong>কে বানায় ও সাইন করে:</strong> F-Droid সোর্স থেকে অ্যাপ বানায়। ডিফল্টভাবে এটি প্রতিটি অ্যাপ সেই অ্যাপের জন্য রাখা একটি কী দিয়ে, একটি অফলাইন মেশিনে, সাইন করে। কোনো অ্যাপের বিল্ড রিপ্রোডিউসিবল হলে F-Droid তার বদলে ডেভেলপারের নিজের সাইন করা APK দিতে পারে।",
+            "<strong>আপনি কাকে বিশ্বাস করেন:</strong> F-Droid-এর বিল্ড ও সাইনিং প্রক্রিয়াকে, অথবা ডেভেলপারের সিগনেচারসহ অ্যাপের ক্ষেত্রে ডেভেলপারকে, সঙ্গে রিপোজিটরির সাইনিং কী-কে।"
+          ],
+          "src": [
+            "fdroid-security",
+            "fdroid-rb"
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "IzzyOnDroid"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>এটি কী:</strong> F-Droid ক্লায়েন্টের সঙ্গে চলা একটি রিপোজিটরি, যা ডেভেলপারদের নিজস্ব APK দেয়, বেশিরভাগই তাঁদের রিলিজ পেজ থেকে নেওয়া।",
+            "<strong>কে সাইন করে:</strong> ডেভেলপার। IzzyOnDroid অ্যাপ যোগ করার সময় সাইনিং কী লিখে রাখে এবং অন্য কী দিয়ে সাইন করা যেকোনো আপডেট বাদ দেয়।",
+            "<strong>আপনি কাকে বিশ্বাস করেন:</strong> ডেভেলপার আর IzzyOnDroid-এর পরীক্ষাগুলোকে, যার মধ্যে লাইব্রেরি ও ট্র্যাকার স্ক্যান আছে। কিছু অ্যাপে রিপ্রোডিউসিবল বিল্ডের ব্যাজ থাকে।"
+          ],
+          "src": [
+            "izzy-info"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "দুটি উৎস আলাদা কী দিয়ে সাইন করলে এক উৎসের অ্যাপ অন্য উৎসের অ্যাপকে এমনি এমনি আপডেট করতে পারে না। প্রতিটি অ্যাপের জন্য একটি উৎস বেছে নিয়ে সেটিতেই থাকুন।",
+          "src": [
+            "android-app-signing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "direct-apks",
+      "h2": "সরাসরি APK (যেমন GhostBee)",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>এটি কী:</strong> ডেভেলপারের নিজের ওয়েবসাইট থেকে ডাউনলোড করা APK ফাইল।",
+            "<strong>কে সাইন করে:</strong> ডেভেলপার।",
+            "<strong>আপনি কাকে বিশ্বাস করেন:</strong> ডেভেলপার আর ওয়েবসাইটকে। ফাইল আর সার্টিফিকেট আপনি নিজে মেলান, আর আপডেটও নিজে খোঁজেন, যদি না পেজটি Obtainium-এ যোগ করেন।"
+          ],
+          "src": [
+            "android-app-signing"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "GhostBee এভাবেই প্রকাশিত হয়: আমাদের সাইন করা APK হিসেবে, এর SHA-256 আর সার্টিফিকেট ফিঙ্গারপ্রিন্টসহ, <a href=\"/guide/download\">ডাউনলোড</a> পেজে।"
+        }
+      ]
+    },
+    {
+      "id": "updates-and-keys",
+      "h2": "আপডেট আর সাইনিং কী: Android আপনার হয়ে কী যাচাই করে",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "প্রথম ইনস্টলের পরে Android প্রতিটি আপডেটে আপনাকে রক্ষা করে: অন্য কী দিয়ে সাইন করা APK অ্যাপটির জায়গা নিতে পারে না। যে ডেভেলপার তাঁর কী হারান, তিনি একই অ্যাপের আপডেট আর প্রকাশ করতেই পারেন না।",
+          "src": [
+            "android-app-signing"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "প্রথম ইনস্টলটাই আসল মুহূর্ত। তখনই সার্টিফিকেট মেলান।",
+            "ডেভেলপার সৎ কি না, Android তা বলতে পারে না। মেলা কী কেবল প্রমাণ করে যে আপডেটটি আগের মতো একই কী-ধারকের কাছ থেকে এসেছে, এর বেশি কিছু নয়।",
+            "ইনস্টল করা অ্যাপকে এমন উৎসে নিতে চাইলে যা অন্য কী দিয়ে সাইন করে, আগে সেটি আনইনস্টল করতে হবে।"
+          ],
+          "src": [
+            "android-app-signing"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "android-app-signing",
+      "title": "Android Developers: Sign your app",
+      "url": "https://developer.android.com/studio/publish/app-signing"
+    },
+    {
+      "id": "gos-features-repo",
+      "title": "GrapheneOS ফিচার: GrapheneOS অ্যাপ রিপোজিটরি",
+      "url": "https://grapheneos.org/features#grapheneos-app-repository"
+    },
+    {
+      "id": "gos-features-play",
+      "title": "GrapheneOS ফিচার: Sandboxed Google Play",
+      "url": "https://grapheneos.org/features#sandboxed-google-play"
+    },
+    {
+      "id": "gos-usage-installation",
+      "title": "GrapheneOS ব্যবহার নির্দেশিকা: Sandboxed Google Play, ইনস্টলেশন",
+      "url": "https://grapheneos.org/usage#sandboxed-google-play-installation"
+    },
+    {
+      "id": "accrescent-home",
+      "title": "Accrescent",
+      "url": "https://accrescent.app/"
+    },
+    {
+      "id": "accrescent-new-app",
+      "title": "Accrescent ডকুমেন্টেশন: নতুন অ্যাপ প্রকাশ",
+      "url": "https://accrescent.app/docs/guide/getting-started/new-app/"
+    },
+    {
+      "id": "obtainium",
+      "title": "GitHub-এ Obtainium",
+      "url": "https://github.com/ImranR98/Obtainium"
+    },
+    {
+      "id": "appverifier",
+      "title": "GitHub-এ AppVerifier",
+      "url": "https://github.com/soupslurpr/AppVerifier"
+    },
+    {
+      "id": "fdroid-security",
+      "title": "F-Droid ডকুমেন্টেশন: Security Model",
+      "url": "https://f-droid.org/en/docs/Security_Model/"
+    },
+    {
+      "id": "fdroid-rb",
+      "title": "F-Droid ডকুমেন্টেশন: Reproducible Builds",
+      "url": "https://f-droid.org/en/docs/Reproducible_Builds/"
+    },
+    {
+      "id": "izzy-info",
+      "title": "IzzyOnDroid: এই রিপোজিটরির তথ্য",
+      "url": "https://apt.izzysoft.de/fdroid/index/info"
+    }
+  ]
+}

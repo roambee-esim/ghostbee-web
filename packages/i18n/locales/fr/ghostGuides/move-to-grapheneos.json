@@ -1,0 +1,243 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Passer d’un iPhone ou d’Android standard à GrapheneOS",
+  "summary": "Contacts, photos, codes de connexion, messageries et votre SIM : une liste de déménagement qui garde vos données dans des fichiers que vous contrôlez.",
+  "lede": "À la fin, vous avez la liste de ce qu’il faut déplacer, une façon de mettre chaque partie dans de simples fichiers, et un plan pour la première semaine sous GrapheneOS.",
+  "keywords": "changer, migrer, déménager, iPhone vers Android, transfert, contacts, vCard, photos, authentificateur, 2FA, passkeys, sauvegarde Signal, WhatsApp, transfert d’eSIM, application bancaire",
+  "sections": [
+    {
+      "id": "inventory",
+      "h2": "Avant d’effacer quoi que ce soit : l’inventaire",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Installer GrapheneOS efface le téléphone. Si vous venez d’un autre téléphone, gardez l’ancien en état de marche jusqu’à avoir tout vérifié sur le nouveau.",
+          "src": [
+            "gos-install-web"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Notez, sur papier ou dans un fichier sur votre ordinateur :"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Chaque application que vous utilisez chaque semaine, et si elle a un compte auquel vous pouvez vous reconnecter.",
+            "Chaque compte qui envoie un code de connexion à votre téléphone ou à une application d’authentification.",
+            "Les messageries que vous utilisez, et si vous voulez garder leur historique.",
+            "Votre numéro de téléphone, votre SIM ou eSIM, et votre opérateur.",
+            "Vos applications bancaires et de paiement."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contacts",
+      "h2": "Les contacts dans un fichier vCard",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Une vCard (<code>.vcf</code>) est un simple fichier que presque toutes les applications de contacts savent lire. Exportez vos contacts dans un fichier, puis importez ce fichier sous GrapheneOS.",
+          "src": [
+            "apple-icloud-contacts"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Depuis iCloud :</strong> ouvrez Contacts iCloud sur le web, sélectionnez tous les contacts et choisissez de les exporter en vCard. Ils se retrouvent tous dans un seul fichier.",
+            "<strong>Depuis un compte Google :</strong> l’outil d’export de Google, Google Takeout, peut télécharger vos contacts et d’autres données."
+          ],
+          "src": [
+            "apple-icloud-contacts",
+            "google-takeout"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Sous GrapheneOS, ouvrez l’application de contacts et importez le fichier. Vos contacts sont alors sur le téléphone, pas dans un compte cloud, sauf si vous en choisissez un."
+        }
+      ]
+    },
+    {
+      "id": "photos-and-files",
+      "h2": "Photos et fichiers",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Téléchargez d’abord vos photos et fichiers sur un ordinateur. Google Takeout couvre Google Photos ; pour iCloud, téléchargez-les depuis votre compte.",
+          "src": [
+            "google-takeout"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Copiez-les ensuite sur le nouveau téléphone. GrapheneOS prend en charge les moyens habituels : une clé USB branchée au téléphone, un câble USB vers un ordinateur, ou une application.",
+          "src": [
+            "gos-faq-file-transfer"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Reliez le téléphone à l’ordinateur avec un câble, et déverrouillez le téléphone.",
+            "Touchez la notification USB et choisissez <strong>Transfert de fichiers</strong>.",
+            "Copiez les fichiers dans les dossiers du téléphone, comme Pictures ou Documents."
+          ],
+          "src": [
+            "gos-faq-file-transfer"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Sur un Mac, il vous faut une application en plus, par exemple OpenMTP.",
+          "src": [
+            "gos-faq-file-transfer"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Le transfert de fichiers donne à l’ordinateur l’accès à tous vos fichiers de ce profil, sauf les données des applications. La FAQ de GrapheneOS propose comme alternatives une clé USB ou l’envoi des fichiers à vous-même dans une messagerie chiffrée de bout en bout.",
+          "src": [
+            "gos-faq-file-transfer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "codes-and-passkeys",
+      "h2": "Codes de connexion et passkeys : un par un",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Les codes d’authentification sont ce que l’on perd le plus souvent. N’effacez pas l’ancien téléphone avant que chaque compte fonctionne sur le nouveau."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Installez votre application d’authentification ou votre gestionnaire de mots de passe sous GrapheneOS.",
+            "Pour chaque compte, connectez-vous sur un ordinateur et ouvrez ses paramètres de sécurité.",
+            "Ajoutez le nouveau téléphone comme authentificateur, ou déplacez l’entrée si votre application propose un export sûr.",
+            "Connectez-vous une fois avec le code du nouveau téléphone. Ensuite seulement, retirez l’ancien téléphone de ce compte.",
+            "Enregistrez de nouveaux codes de secours quand le compte en propose, et gardez-les ailleurs que sur le téléphone."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Les passkeys enregistrées dans le trousseau iCloud ou le Gestionnaire de mots de passe de Google restent liées à ce compte. Sous GrapheneOS, vous utilisez à la place une application tierce de passkeys et ajoutez une nouvelle passkey sur chaque site. Voir <a href=\"/guide/passkey-providers\">Les passkeys sous GrapheneOS</a>."
+        }
+      ]
+    },
+    {
+      "id": "messengers",
+      "h2": "Messageries : ce qui se transfère et ce qui ne se transfère pas",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chaque messagerie a ses propres règles, et elles changent souvent. Consultez l’aide de la messagerie elle-même le jour du changement."
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Signal :</strong> un transfert direct entre deux téléphones ne marche qu’au sein d’une même plateforme. Pour passer d’un iPhone à un téléphone Android, Signal renvoie à ses Secure Backups facultatives. Elles sont chiffrées de bout en bout et restaurées avec une clé de récupération.",
+            "<strong>Autres messageries :</strong> certaines transfèrent l’historique entre plateformes, d’autres non. Ne comptez pas le garder avant d’avoir vérifié."
+          ],
+          "src": [
+            "signal-backups"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Certaines messageries n’envoient de notifications en arrière-plan que par le service push de Google. Voir <a href=\"/guide/sandboxed-google-play\">Google Play en bac à sable</a> si les notifications s’arrêtent quand l’application est fermée."
+        }
+      ]
+    },
+    {
+      "id": "number-and-esim",
+      "h2": "Votre numéro et votre SIM actuelle",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Une carte SIM physique se déplace toute seule : mettez-la dans le Pixel. Une eSIM de votre opérateur, c’est différent. Si elle peut être transférée, et comment, dépend de l’opérateur : demandez-lui avant d’effacer l’ancien téléphone."
+        },
+        {
+          "type": "p",
+          "text": "Supprimer une eSIM d’un téléphone l’enlève pour de bon, et l’ancien code d’activation ne la fera pas revenir. Ne supprimez pas l’eSIM de votre opérateur avant de savoir comment en obtenir une nouvelle. Voir <a href=\"/guide/how-esim-works\">Comment une eSIM arrive sur votre téléphone</a>."
+        },
+        {
+          "type": "p",
+          "text": "Garder votre numéro est un choix à part. Une eSIM GhostBee ne sert qu’aux données et n’a pas de numéro. Lisez <a href=\"/guide/keep-your-number\">Garder votre numéro</a> avant de changer quoi que ce soit chez votre opérateur."
+        }
+      ]
+    },
+    {
+      "id": "banking",
+      "h2": "Applications bancaires",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Certaines applications bancaires fonctionnent sous GrapheneOS, certaines ont besoin de Google Play en bac à sable, et d’autres refusent de démarrer à cause des contrôles d’intégrité de Google. Testez la vôtre avant d’en dépendre, et gardez un autre moyen de joindre votre banque, comme son site web.",
+          "src": [
+            "gos-usage-banking"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Certaines banques lient leur application à un seul appareil. Si c’est le cas de la vôtre, vérifiez comment la passer sur un nouveau téléphone tant que vous avez encore l’ancien."
+        }
+      ]
+    },
+    {
+      "id": "first-week",
+      "h2": "La première semaine sous GrapheneOS",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Gardez l’ancien téléphone chargé et intact, au cas où il manquerait quelque chose.",
+            "Ouvrez chaque application que vous utilisez et vérifiez qu’elle marche, notifications comprises.",
+            "Décidez quelles applications ont accès au réseau. Voir <a href=\"/guide/network-and-sensors-permissions\">Autorisations Réseau et Capteurs</a>.",
+            "Mettez en place une sauvegarde de ce que vous ne pouvez pas retélécharger. Voir <a href=\"/guide/backups\">Sauvegarder un téléphone GrapheneOS</a>.",
+            "Quand tout fonctionne, effacez l’ancien téléphone avec sa propre réinitialisation d’usine."
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-install-web",
+      "title": "Installateur web de GrapheneOS",
+      "url": "https://grapheneos.org/install/web"
+    },
+    {
+      "id": "apple-icloud-contacts",
+      "title": "Assistance Apple : importer, exporter ou imprimer des contacts sur iCloud.com",
+      "url": "https://support.apple.com/guide/icloud/mmfba748b2/icloud"
+    },
+    {
+      "id": "google-takeout",
+      "title": "Aide Compte Google : télécharger vos données Google",
+      "url": "https://support.google.com/accounts/answer/3024190"
+    },
+    {
+      "id": "gos-faq-file-transfer",
+      "title": "FAQ de GrapheneOS : comment transférer des fichiers vers un autre appareil ?",
+      "url": "https://grapheneos.org/faq#file-transfer"
+    },
+    {
+      "id": "signal-backups",
+      "title": "Assistance Signal : sauvegardes et transferts d’appareil sur Signal",
+      "url": "https://support.signal.org/hc/en-us/articles/10074659364122-Backups-and-Device-Transfers-on-Signal"
+    },
+    {
+      "id": "gos-usage-banking",
+      "title": "Guide d’utilisation de GrapheneOS : applications bancaires",
+      "url": "https://grapheneos.org/usage#banking-apps"
+    }
+  ]
+}

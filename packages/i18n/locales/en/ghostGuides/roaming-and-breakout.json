@@ -1,0 +1,215 @@
+{
+  "meta": {
+    "status": "draft",
+    "level": "intermediate",
+    "factsChecked": "2026-11-29",
+    "related": ["privacy", "what-the-network-sees", "vpn-and-private-dns", "hotel-wifi-vs-esim"]
+  },
+  "title": "Where your data exits: roaming, home routing and breakout",
+  "summary": "Why a travel eSIM's IP address can be in another country, what the exit network can see, and what a VPN changes.",
+  "lede": "By the end, you know which networks carry your data when you roam, and how to check where it exits.",
+  "keywords": "roaming, home routing, local breakout, internet breakout, IP address, IP country, exit country, gateway, PGW, visited network, home network, geo-blocking, VPN",
+  "sections": [
+    {
+      "id": "roaming-picture",
+      "h2": "Roaming in one picture",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A travel eSIM almost always roams. Three parts of the mobile world are involved, and they can be in three different countries."
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>The visited network</strong>: the local network whose masts your phone uses where you are.",
+            "<strong>The home network</strong>: the network that issued the eSIM profile. It recognises your subscription and lets the visited network serve you.",
+            "<strong>The internet exit</strong>: the gateway where your data leaves the mobile world for the internet. The specifications call it the packet data gateway (PGW)."
+          ],
+          "src": ["gsma-ir88"]
+        },
+        {
+          "type": "shot",
+          "shot": "routing-paths",
+          "kind": "diagram",
+          "caption": "Home routing and local breakout: the same phone, two different places where data reaches the internet"
+        }
+      ]
+    },
+    {
+      "id": "routing-types",
+      "h2": "Home routing and local breakout",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The GSMA's roaming guidelines describe a few ways to arrange this. Two matter here.",
+          "src": ["gsma-ir88"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Home routing</strong>: the visited network carries your data back to a gateway of the home network. It exits to the internet there, often in another country.",
+            "<strong>Local breakout</strong>: your data exits through a gateway in the visited network, close to where you are."
+          ],
+          "src": ["gsma-ir88"]
+        },
+        {
+          "type": "p",
+          "text": "Which arrangement applies is agreed between the networks in their roaming agreement. You don't choose it on the phone.",
+          "src": ["gsma-ir88"]
+        }
+      ]
+    },
+    {
+      "id": "exit-sees",
+      "h2": "What the exit network can see",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The network that runs the exit gateway is your internet provider for that session. It sees the IP addresses you connect to, how much data you use and when.",
+          "src": ["gos-cellular", "gos-dns-visited"]
+        },
+        {
+          "type": "p",
+          "text": "It also sees the names of most websites you visit, even with encrypted DNS. It can't read content protected by HTTPS or end-to-end encryption.",
+          "src": ["gos-dns-visited", "gos-cellular"]
+        },
+        {
+          "type": "p",
+          "text": "The visited network, where you are, still sees your phone's IMEI and the cells it uses. <a href=\"/guide/what-the-network-sees\">What a mobile network can see</a> explains those parts.",
+          "src": ["ghostbee-home"]
+        }
+      ]
+    },
+    {
+      "id": "exit-country",
+      "h2": "Why the exit country can differ from where you are",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Websites see the IP address of the exit gateway, not of the mast near you. With home routing, that address belongs to the home network, so websites may place you in its country.",
+          "src": ["gsma-ir88"]
+        },
+        {
+          "type": "p",
+          "text": "That is normal for a travel eSIM, and it can change with the network or the trip. It says nothing about who can see your traffic: every network on the path plays a part."
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "h2": "How to check where your traffic exits",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Turn off Wi-Fi, so that the phone uses the eSIM's data.",
+            "Open any IP lookup page in your browser.",
+            "Note the country and the network name (often shown as an AS number)."
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "ip-check-result",
+          "caption": "An IP lookup over mobile data, showing only the country and the network name"
+        },
+        {
+          "type": "note",
+          "text": "An IP lookup shows where the address is registered and which network owns it. It is an estimate, and it doesn't show the path your data took."
+        }
+      ]
+    },
+    {
+      "id": "ghostbee",
+      "h2": "GhostBee plans: what we can and can't control",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The exit is set by the network that issues the eSIM and its roaming partners. We choose the plans we sell, but we don't pick the gateway for each trip, and it can change."
+        },
+        {
+          "type": "p",
+          "text": "We don't list exit countries on this page until we have measured them on a phone for each region we sell. Until then, use the check above on your own plan."
+        },
+        {
+          "type": "warn",
+          "text": "A foreign exit doesn't change the laws that apply to you. The rules of the country you are in still apply to what you do there."
+        }
+      ]
+    },
+    {
+      "id": "vpn",
+      "h2": "What a VPN changes",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "With a VPN, the exit network sees an encrypted connection to the VPN server and little else. Websites see the VPN server's address instead of the exit gateway's.",
+          "src": ["gos-default-dns"]
+        },
+        {
+          "type": "p",
+          "text": "What the exit network saw before, the VPN provider now sees. GrapheneOS suggests turning on <strong>Block connections without VPN</strong> for app-based VPNs, and not using Private DNS at the same time.",
+          "src": ["gos-vpn"]
+        },
+        {
+          "type": "p",
+          "text": "The visited network still sees your IMEI and your cells. A VPN changes the internet side, not the radio side.",
+          "src": ["gos-cellular"]
+        }
+      ]
+    },
+    {
+      "id": "side-effects",
+      "h2": "Side effects: geo-blocking and banking",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Many websites guess your country from your IP address. With a foreign exit, you may see another country's language, prices or catalogue."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Streaming services may show a different catalogue, or none.",
+            "A bank or payment app may ask for an extra check, or refuse to sign you in from an unexpected country.",
+            "Some sites show more security checks to addresses shared by many users."
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "If a bank blocks you, try again on a trusted Wi-Fi network you know, or ask the bank how it handles customers abroad."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gsma-ir88",
+      "title": "GSMA IR.88, LTE and EPC Roaming Guidelines, version 21.0 (PDF)",
+      "url": "https://www.gsma.com/newsroom/wp-content/uploads/IR.88-v21.0.pdf"
+    },
+    {
+      "id": "gos-cellular",
+      "title": "GrapheneOS FAQ: cellular tracking, interception and silent SMS",
+      "url": "https://grapheneos.org/faq#cellular-tracking"
+    },
+    {
+      "id": "gos-dns-visited",
+      "title": "GrapheneOS FAQ: Does DNS-over-TLS (Private DNS) hide which sites are visited?",
+      "url": "https://grapheneos.org/faq#private-dns-visited"
+    },
+    {
+      "id": "gos-default-dns",
+      "title": "GrapheneOS FAQ: Which DNS servers are used by default?",
+      "url": "https://grapheneos.org/faq#default-dns"
+    },
+    {
+      "id": "gos-vpn",
+      "title": "GrapheneOS FAQ: What kind of VPN and Tor support is available?",
+      "url": "https://grapheneos.org/faq#vpn-support"
+    },
+    {
+      "id": "ghostbee-home",
+      "title": "GhostBee: what we keep, and what others still see",
+      "url": "https://ghostbee.io/"
+    }
+  ]
+}

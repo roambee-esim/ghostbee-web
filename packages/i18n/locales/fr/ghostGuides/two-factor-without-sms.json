@@ -1,0 +1,223 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "La double authentification sans SMS",
+  "summary": "Les applications d’authentification, les clés d’accès et les clés de sécurité matérielles fonctionnent sur un téléphone sans forfait voix. Les codes SMS non, et ce sont de toute façon l’option la plus faible.",
+  "lede": "À la fin, votre deuxième étape de connexion utilise une application d’authentification, une clé d’accès ou une clé de sécurité au lieu des SMS, avec des codes de secours sur papier.",
+  "keywords": "double authentification, 2FA, MFA, authentification multifacteur, code SMS, code à usage unique, OTP, TOTP, application d’authentification, clé d’accès, passkey, clé de sécurité, FIDO, WebAuthn, NFC, codes de secours, codes de récupération, hameçonnage, phishing, SIM swap, nouveau téléphone",
+  "sections": [
+    {
+      "id": "why-not-sms",
+      "h2": "Pourquoi les codes SMS sont de toute façon l’option la plus faible",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Une eSIM GhostBee sert uniquement aux données et n’a pas de numéro de téléphone, elle ne peut donc pas recevoir de codes SMS. C’est une perte moins grande qu’il n’y paraît.",
+          "src": [
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Le NIST, l’organisme de normalisation américain, classe les codes envoyés par SMS ou par appel comme authentificateur <em>restreint</em> : le seul de ses lignes directrices actuelles. Il demande aux services de vérifier d’abord les signaux d’alerte, comme un changement de SIM ou un numéro transféré chez un autre opérateur. Il leur demande aussi de proposer d’autres options.",
+          "src": [
+            "nist-63b"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Malgré tout, une deuxième étape vaut toujours mieux que rien. La CISA, l’agence américaine de cybersécurité, le dit clairement. Remplacez donc le SMS par quelque chose de plus solide au lieu de simplement le désactiver.",
+          "src": [
+            "cisa-mfa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "authenticator-apps",
+      "h2": "Les applications d’authentification (TOTP) sous GrapheneOS",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Une application d’authentification affiche un code court qui change toutes les 30 secondes. L’application et le service partagent un secret lors de la configuration, en général en scannant un code QR. Ensuite, l’application n’a besoin ni de réseau ni de numéro de téléphone. Cette méthode s’appelle TOTP (mot de passe à usage unique basé sur le temps).",
+          "src": [
+            "rfc-6238"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Installez une application d’authentification depuis une source de confiance. Il en existe beaucoup en open source ; toute application compatible TOTP convient.",
+            "Dans les paramètres de sécurité du service, choisissez l’option application d’authentification. Il affiche un code QR.",
+            "Scannez le code avec l’application, puis saisissez le code qu’elle affiche pour confirmer.",
+            "Enregistrez les codes de secours proposés par le service (voir plus bas), puis retirez le SMS comme option de connexion si le service le permet."
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Une application d’authentification fonctionne avec l’autorisation Network désactivée, car les codes viennent de l’horloge. Voir <a href=\"/guide/network-and-sensors-permissions\">Les autorisations Network et Sensors</a>.",
+          "src": [
+            "rfc-6238"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Les codes saisis peuvent quand même être hameçonnés : une fausse page de connexion peut en demander un et l’utiliser aussitôt. Selon le NIST, les codes à usage unique que vous tapez ne résistent pas à l’hameçonnage.",
+          "src": [
+            "nist-63b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "passkeys",
+      "h2": "Les clés d’accès",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Une clé d’accès remplace un mot de passe par une paire de clés. Vous approuvez chaque connexion avec votre verrouillage d’écran : empreinte, code ou schéma. La FIDO Alliance, qui rédige la norme, décrit les clés d’accès comme résistantes à l’hameçonnage.",
+          "src": [
+            "fido-passkeys"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Une clé d’accès peut être synchronisée entre vos appareils par un gestionnaire de mots de passe, ou liée à un seul appareil. Les applications qui peuvent stocker des clés d’accès sous GrapheneOS sont présentées dans <a href=\"/guide/passkey-providers\">Les clés d’accès sous GrapheneOS</a>.",
+          "src": [
+            "fido-passkeys"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Votre compte GhostBee n’utilise jamais de SMS. C’est un pseudo et une phrase de récupération, et une clé d’accès est facultative.",
+          "src": [
+            "ghostbee-account"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security-keys",
+      "h2": "Les clés de sécurité matérielles en NFC ou USB-C",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Une clé de sécurité matérielle est un petit appareil qui stocke des clés d’accès ou des clés de connexion sur sa propre puce. La FIDO Alliance considère les clés d’accès liées à une clé de sécurité comme son plus haut niveau d’assurance.",
+          "src": [
+            "fido-passkeys"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Les clés se connectent en USB ou en NFC. Avec un Pixel, cela veut dire le port USB-C, ou la clé posée contre le dos du téléphone, selon la clé.",
+          "src": [
+            "fido-passkeys"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Enregistrez 2 clés sur chaque compte important et gardez la seconde chez vous. Si vous en perdez une, l’autre vous permet toujours de vous connecter."
+        }
+      ]
+    },
+    {
+      "id": "backup-codes",
+      "h2": "Les codes de secours : imprimez-les",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Beaucoup de services vous donnent une liste de codes de secours à usage unique quand vous activez la double authentification. Ils servent le jour où vous perdez votre téléphone ou votre clé.",
+          "src": [
+            "nist-63b"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Imprimez-les ou recopiez-les, et gardez le papier en lieu sûr chez vous.",
+            "Barrez chaque code après l’avoir utilisé. Chacun ne fonctionne qu’une fois.",
+            "Ne les gardez pas uniquement sur le téléphone qu’ils protègent."
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Les codes de secours se saisissent comme les autres codes, donc un faux site peut aussi les hameçonner. Saisissez-les uniquement sur le vrai site.",
+          "src": [
+            "nist-63b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sms-only-services",
+      "h2": "Les services qui exigent le SMS",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Certaines banques et certains services n’acceptent encore que les codes SMS. C’est leur règle, et vous ne pouvez pas la changer depuis votre téléphone. Vous pouvez garder un numéro pour eux sans le porter sur votre téléphone GrapheneOS."
+        },
+        {
+          "type": "p",
+          "text": "<a href=\"/guide/keep-your-number\">Garder votre numéro</a> présente les options : votre SIM habituelle dans le même téléphone, ou le numéro dans un second appareil à la maison."
+        }
+      ]
+    },
+    {
+      "id": "new-phone",
+      "h2": "Transférer la double authentification vers un nouveau téléphone",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Avant d’effacer l’ancien téléphone, faites la liste des comptes qui utilisent votre application d’authentification.",
+            "Configurez l’application d’authentification sur le nouveau téléphone. Utilisez son export et import, ou connectez-vous à chaque compte et reconfigurez-la.",
+            "Testez un code depuis le nouveau téléphone pour chaque compte avant de supprimer quoi que ce soit sur l’ancien.",
+            "Ajoutez les clés d’accès du nouveau téléphone ou vos clés de sécurité là où vous en avez besoin, et vérifiez que vos codes de secours sont toujours à portée de main."
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "N’effacez pas l’ancien téléphone avant que chaque compte fonctionne depuis le nouveau. Sans les anciens codes, il vous faudrait les codes de secours ou la procédure de récupération du service."
+        },
+        {
+          "type": "p",
+          "text": "Vous venez d’un iPhone ou d’un Android d’origine ? <a href=\"/guide/move-to-grapheneos\">Passer à GrapheneOS</a> couvre le reste du changement."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghostbee-home",
+      "title": "GhostBee : ce qu’est GhostBee (données uniquement, pas de numéro de téléphone)",
+      "url": "https://ghostbee.io/"
+    },
+    {
+      "id": "ghostbee-account",
+      "title": "Guide GhostBee : votre compte (pseudo, phrase de récupération, clé d’accès facultative)",
+      "url": "https://ghostbee.io/guide/account"
+    },
+    {
+      "id": "nist-63b",
+      "title": "NIST SP 800-63B-4, Digital Identity Guidelines : authentification et gestion des authentificateurs (§3.1.2, §3.1.3.3, §3.2.9)",
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+    },
+    {
+      "id": "cisa-mfa",
+      "title": "CISA : More than a Password (authentification multifacteur)",
+      "url": "https://www.cisa.gov/mfa"
+    },
+    {
+      "id": "rfc-6238",
+      "title": "IETF RFC 6238 : TOTP, algorithme de mot de passe à usage unique basé sur le temps",
+      "url": "https://www.rfc-editor.org/rfc/rfc6238"
+    },
+    {
+      "id": "fido-passkeys",
+      "title": "FIDO Alliance : clés d’accès (passkeys)",
+      "url": "https://fidoalliance.org/passkeys/"
+    }
+  ]
+}

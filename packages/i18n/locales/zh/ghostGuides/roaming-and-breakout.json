@@ -1,0 +1,237 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "你的数据从哪里出去：漫游、归属地路由和本地分流",
+  "summary": "为什么旅行 eSIM 的 IP 地址可能在另一个国家，出口网络能看到什么，以及 VPN 会改变什么。",
+  "lede": "读完后，你会知道漫游时哪些网络在传送你的数据，以及如何查看数据从哪里进入互联网。",
+  "keywords": "漫游, 归属地路由, home routing, 本地分流, local breakout, 互联网出口, IP 地址, IP 所在国家, 出口国家, 网关, PGW, 拜访网络, 归属网络, 地区限制, VPN",
+  "sections": [
+    {
+      "id": "roaming-picture",
+      "h2": "一张图看懂漫游",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "旅行 eSIM 几乎总是在漫游。移动网络中有三个部分参与其中，它们可能分别位于三个不同的国家。"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>拜访网络</strong>：你所在地的本地网络，你的手机使用它的基站。",
+            "<strong>归属网络</strong>：签发 eSIM 配置文件的网络。它识别你的套餐，并允许拜访网络为你提供服务。",
+            "<strong>互联网出口</strong>：你的数据离开移动网络、进入互联网的网关。规范中称它为分组数据网关（PGW）。"
+          ],
+          "src": [
+            "gsma-ir88"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "routing-paths",
+          "kind": "diagram",
+          "caption": "归属地路由和本地分流：同一部手机，数据进入互联网的两个不同位置"
+        }
+      ]
+    },
+    {
+      "id": "routing-types",
+      "h2": "归属地路由和本地分流",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GSMA 的漫游指南描述了几种安排方式。这里有两种比较重要。",
+          "src": [
+            "gsma-ir88"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>归属地路由</strong>：拜访网络把你的数据送回归属网络的网关。数据在那里进入互联网，常常是在另一个国家。",
+            "<strong>本地分流</strong>：你的数据通过拜访网络中的网关进入互联网，离你所在的地方很近。"
+          ],
+          "src": [
+            "gsma-ir88"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "采用哪种方式，由网络之间在漫游协议中约定。你无法在手机上选择。",
+          "src": [
+            "gsma-ir88"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exit-sees",
+      "h2": "出口网络能看到什么",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "运营出口网关的网络，就是你这次会话的互联网服务商。它能看到你连接的 IP 地址、你用了多少流量以及在什么时间。",
+          "src": [
+            "gos-cellular",
+            "gos-dns-visited"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "即使使用加密 DNS，它也能看到你访问的大多数网站的名称。它无法读取受 HTTPS 或端到端加密保护的内容。",
+          "src": [
+            "gos-dns-visited",
+            "gos-cellular"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "你所在地的拜访网络仍然能看到手机的 IMEI 和它使用的基站。<a href=\"/guide/what-the-network-sees\">移动网络能看到什么</a>解释了这些部分。",
+          "src": [
+            "ghostbee-home"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exit-country",
+      "h2": "为什么出口国家可能和你所在的地方不同",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "网站看到的是出口网关的 IP 地址，而不是你附近基站的地址。采用归属地路由时，这个地址属于归属网络，所以网站可能认为你在该网络所在的国家。",
+          "src": [
+            "gsma-ir88"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "这对旅行 eSIM 来说很正常，也可能随网络或行程而变化。它并不说明谁能看到你的流量：路径上的每个网络都有各自的作用。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "h2": "如何查看你的流量从哪里出去",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "关闭 Wi-Fi，让手机使用 eSIM 的移动数据。",
+            "在浏览器中打开任意一个 IP 查询页面。",
+            "记下国家和网络名称（通常显示为 AS 号）。"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "ip-check-result",
+          "caption": "通过移动数据进行的 IP 查询，只显示国家和网络名称"
+        },
+        {
+          "type": "note",
+          "text": "IP 查询显示的是地址的注册地和所属网络。这只是估计，它不会显示你的数据走过的路径。"
+        }
+      ]
+    },
+    {
+      "id": "ghostbee",
+      "h2": "GhostBee 套餐：我们能控制什么，不能控制什么",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "出口由签发 eSIM 的网络及其漫游伙伴决定。我们选择所售的套餐，但不会为每次行程选择网关，而且网关可能变化。"
+        },
+        {
+          "type": "p",
+          "text": "在我们为所售的每个地区用手机实测之前，本页不列出出口国家。在此之前，请用上面的方法检查你自己的套餐。"
+        },
+        {
+          "type": "warn",
+          "text": "出口在国外并不会改变适用于你的法律。你在当地的行为，仍然受所在国家规则的约束。"
+        }
+      ]
+    },
+    {
+      "id": "vpn",
+      "h2": "VPN 会改变什么",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "使用 VPN 时，出口网络只能看到一条通往 VPN 服务器的加密连接，几乎看不到别的。网站看到的是 VPN 服务器的地址，而不是出口网关的地址。",
+          "src": [
+            "gos-default-dns"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "原来出口网络能看到的内容，现在由 VPN 服务商看到。GrapheneOS 建议对基于应用的 VPN 开启<strong>屏蔽未使用 VPN 的所有连接</strong>，并且不要同时使用私人 DNS。",
+          "src": [
+            "gos-vpn"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "拜访网络仍然能看到你的 IMEI 和你所用的基站。VPN 改变的是互联网这一侧，而不是无线电这一侧。",
+          "src": [
+            "gos-cellular"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "side-effects",
+      "h2": "副作用：地区限制和银行",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "很多网站根据你的 IP 地址推测你所在的国家。出口在国外时，你可能会看到另一个国家的语言、价格或内容目录。"
+        },
+        {
+          "type": "list",
+          "items": [
+            "流媒体服务可能显示不同的内容目录，或者什么都不显示。",
+            "银行或支付应用可能要求额外验证，或拒绝从意外国家登录。",
+            "有些网站会对很多用户共用的地址显示更多安全验证。"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "如果银行阻止你登录，可以在你熟悉、可信的 Wi-Fi 网络上再试一次，或者询问银行如何处理身在国外的客户。"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gsma-ir88",
+      "title": "GSMA IR.88，LTE and EPC Roaming Guidelines，21.0 版（PDF）",
+      "url": "https://www.gsma.com/newsroom/wp-content/uploads/IR.88-v21.0.pdf"
+    },
+    {
+      "id": "gos-cellular",
+      "title": "GrapheneOS 常见问题：蜂窝网络跟踪、窃听和静默短信",
+      "url": "https://grapheneos.org/faq#cellular-tracking"
+    },
+    {
+      "id": "gos-dns-visited",
+      "title": "GrapheneOS 常见问题：DNS-over-TLS（私人 DNS）能隐藏访问了哪些网站吗？",
+      "url": "https://grapheneos.org/faq#private-dns-visited"
+    },
+    {
+      "id": "gos-default-dns",
+      "title": "GrapheneOS 常见问题：默认使用哪些 DNS 服务器？",
+      "url": "https://grapheneos.org/faq#default-dns"
+    },
+    {
+      "id": "gos-vpn",
+      "title": "GrapheneOS 常见问题：有哪些 VPN 和 Tor 支持？",
+      "url": "https://grapheneos.org/faq#vpn-support"
+    },
+    {
+      "id": "ghostbee-home",
+      "title": "GhostBee：我们保存什么，别人仍能看到什么",
+      "url": "https://ghostbee.io/"
+    }
+  ]
+}

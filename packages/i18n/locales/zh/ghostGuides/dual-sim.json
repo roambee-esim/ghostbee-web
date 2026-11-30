@@ -1,0 +1,223 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "双卡：一部手机上同时用你的号码和 GhostBee 数据",
+  "summary": "常用 SIM 卡继续负责通话和短信，GhostBee 负责数据，同时把漫游费用控制住。",
+  "lede": "读完后，你的本地 SIM 卡负责通话和短信，GhostBee eSIM 负责数据，你也知道是哪些设置在决定这一切。",
+  "keywords": "双卡, 双卡双待, DSDS, 两张 SIM 卡, eSIM 和实体 SIM 卡, 本地 SIM 卡, 移动数据卡, 通话和短信, 漫游, 数据漫游, 自动切换数据, Backup Calling, 跨卡通话",
+  "sections": [
+    {
+      "id": "dsds",
+      "h2": "Pixel 上的双卡是什么意思",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Pixel 3a 及更新机型可以同时使用一张实体 SIM 卡和一张 eSIM。Google 称之为双卡双待（DSDS）：两张卡都保持待命，由你决定各自负责什么。",
+          "src": [
+            "pixel-dual"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "从 Pixel 7 开始，只要网络允许，可以同时启用两张 eSIM。所以你的本地套餐也可以是 eSIM。",
+          "src": [
+            "pixel-dual"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "GhostBee eSIM 只有数据。它没有自己的电话号码，所以不能接听电话，也收不到短信。这些仍由你的本地 SIM 卡负责。",
+          "src": [
+            "ghostbee-home"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "defaults",
+      "h2": "为数据、通话和短信选择 SIM 卡",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "打开 <strong>设置 › 网络和互联网 › SIM 卡</strong>。",
+            "在主 SIM 卡下，把 <strong>移动数据</strong> 设为 GhostBee eSIM。只有一张卡可以用于数据。",
+            "把 <strong>通话</strong> 和 <strong>短信</strong> 设为你的本地 SIM 卡。"
+          ],
+          "src": [
+            "pixel-dual"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "sims-preferences",
+          "caption": "SIM 卡页面：eSIM 用于移动数据，本地 SIM 卡用于通话和短信"
+        },
+        {
+          "type": "note",
+          "text": "在 Pixel 8 及更早机型上，通话期间数据会走正在通话的那张卡。如果那张卡关闭了数据漫游，数据可能会暂停，直到通话结束。",
+          "src": [
+            "pixel-dual"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roaming",
+      "h2": "漫游：GhostBee 打开，本地 SIM 卡关闭",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "在 <strong>SIM 卡</strong> 中打开 GhostBee eSIM，开启 <strong>漫游</strong>。GhostBee eSIM 需要数据漫游。",
+            "打开你的本地 SIM 卡，关闭 <strong>漫游</strong>，这样它在国外就不会使用移动数据。"
+          ],
+          "src": [
+            "ghostbee-esim"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "sims-data-roaming",
+          "caption": "你刚添加的 eSIM，已开启漫游"
+        },
+        {
+          "type": "p",
+          "text": "这个漫游开关只管数据。本地 SIM 卡的通话和短信仍会经过国外网络，按你本地运营商的价格计费。"
+        },
+        {
+          "type": "p",
+          "text": "如果你的本地 SIM 卡来自欧盟国家，并且你在欧盟境内旅行，通常适用“漫游如在家”：通话、短信和数据的价格和在国内一样。它也适用于冰岛、列支敦士登、挪威、乌克兰和摩尔多瓦，但不包括英国。",
+          "src": [
+            "eu-roaming"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "不在这些规则范围内时，出发前请查看本地运营商的漫游价格。有些套餐在国外连接听电话都要收费。"
+        }
+      ]
+    },
+    {
+      "id": "auto-switch",
+      "h2": "自动切换数据和 Backup Calling",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS 支持跨卡通话，Android 称之为 Backup Calling。它需要在 <strong>设置 › 网络和互联网 › SIM 卡</strong> 中开启 <strong>自动切换数据</strong>。",
+          "src": [
+            "gos-cross-sim"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Backup Calling 让你的本地 SIM 卡通过 GhostBee eSIM 的数据打电话，和 Wi-Fi 通话类似。本地 SIM 卡在国外没有信号时，这很有用。启用后，网络名称旁会显示 “Backup Calling”。",
+          "src": [
+            "gos-cross-sim"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "如果你的运营商没有这个选项，GrapheneOS 可以在 <strong>设置 › 网络和互联网 › SIM 卡 › SIM › Carrier settings overrides</strong> 中强制开启。不过只有运营商支持时它才有效。",
+          "src": [
+            "gos-carrier-overrides"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "在 Pixel 8a 及更新机型上，同一个开关还能让你在一张卡通话时接听另一张卡的来电。运营商需要为那张卡支持 Wi-Fi 通话。",
+          "src": [
+            "pixel-dual"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "auto-data-switch",
+          "caption": "SIM 卡页面，显示自动切换数据"
+        }
+      ]
+    },
+    {
+      "id": "home-sim-off",
+      "h2": "彻底关闭本地 SIM 卡",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "你可以暂时关闭本地 SIM 卡：在 <strong>SIM 卡</strong> 中打开它，关闭 <strong>使用 SIM 卡</strong>。它仍留在手机里，之后可以再打开。",
+          "src": [
+            "pixel-dual"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "关闭期间，没人能打通你的号码。电话和短信都收不到，包括短信登录验证码，Backup Calling 也无法使用。<a href=\"/guide/keep-your-number\">保留你的号码</a> 说明了这对你意味着什么。"
+        }
+      ]
+    },
+    {
+      "id": "messages",
+      "h2": "出国期间发到本地号码的短信",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "本地 SIM 卡开着时，只要它在国外有信号，发到你号码的短信就能收到。费用由你的运营商决定，请查看它的漫游条款。"
+        },
+        {
+          "type": "p",
+          "text": "通过数据工作的聊天应用会使用 GhostBee eSIM，与哪张卡负责短信无关。<a href=\"/guide/messengers-without-numbers\">不留号码也能聊天和通话</a> 里有例子。"
+        }
+      ]
+    },
+    {
+      "id": "battery-signal",
+      "h2": "电量和信号",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "两张卡都待机时，手机会为每张卡保持与网络的联系。如果你一段时间不需要本地号码，可以把它关掉。"
+        },
+        {
+          "type": "p",
+          "text": "每张卡都有自己的信号格。GhostBee eSIM 可能显示当地网络的名称而不是 GhostBee，漫游时这很正常。",
+          "src": [
+            "ghostbee-esim"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "pixel-dual",
+      "title": "Pixel 手机帮助：如何在 Google Pixel 手机上使用双 SIM 卡",
+      "url": "https://support.google.com/pixelphone/answer/9449293?hl=en"
+    },
+    {
+      "id": "gos-cross-sim",
+      "title": "GrapheneOS 使用指南：跨卡通话",
+      "url": "https://grapheneos.org/usage#cross-sim-calling"
+    },
+    {
+      "id": "gos-carrier-overrides",
+      "title": "GrapheneOS 使用指南：Carrier settings overrides",
+      "url": "https://grapheneos.org/usage#carrier-settings-overrides"
+    },
+    {
+      "id": "eu-roaming",
+      "title": "欧盟委员会：漫游（漫游如在家）",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/roaming"
+    },
+    {
+      "id": "ghostbee-esim",
+      "title": "GhostBee 指南：在 GrapheneOS 上使用 eSIM",
+      "url": "https://ghostbee.io/guide/esim"
+    },
+    {
+      "id": "ghostbee-home",
+      "title": "GhostBee：GhostBee 是什么（只有数据，没有电话号码）",
+      "url": "https://ghostbee.io/"
+    }
+  ]
+}

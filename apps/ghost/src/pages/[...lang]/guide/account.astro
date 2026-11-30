@@ -1,0 +1,39 @@
+---
+import Code from '../../../components/Code.astro';
+import Coins from '../../../components/Coins.astro';
+import GuideLayout from '../../../components/GuideLayout.astro';
+import Prose from '../../../components/Prose.astro';
+import Shot from '../../../components/Shot.astro';
+import { type GhostLocale, localeParams, tr as makeTr } from '../../../lib/i18n';
+import { RELEASE } from '../../../lib/release';
+
+export const getStaticPaths = () => localeParams();
+const { locale } = Astro.props as { locale: GhostLocale };
+const tr = makeTr(locale);
+const { t } = tr;
+const K = 'guide.account';
+---
+
+<GuideLayout locale={locale} step="account">
+  {/* Pre-release notice only until an APK is published (download/latest.json at build time). */}
+  {!RELEASE && <div class="callout" role="note"><p>{t(`${K}.status`)}</p></div>}
+  <Prose tr={tr} k={`${K}.handle`}>
+    <Code tr={tr} id="handle-rule" code="[a-z0-9_-]{3,24}" copy={false} />
+    <Shot tr={tr} id="app-handle" />
+  </Prose>
+  <Prose tr={tr} k={`${K}.phrase`}>
+    <Shot tr={tr} id="app-phrase" />
+  </Prose>
+  <Prose tr={tr} k={`${K}.passkey`} chip="optional">
+    <Shot tr={tr} id="app-passkey" />
+  </Prose>
+  <Prose tr={tr} k={`${K}.pay`}>
+    <Coins tr={tr} slot="lead" />
+    <div class="shots">
+      <Shot tr={tr} id="app-checkout" />
+      <Shot tr={tr} id="app-esim-code" />
+    </div>
+  </Prose>
+  <Prose tr={tr} k={`${K}.credit`} />
+  <Prose tr={tr} k={`${K}.sessions`} />
+</GuideLayout>

@@ -1,0 +1,157 @@
+{
+  "meta": {
+    "status": "published",
+    "level": "basic",
+    "factsChecked": "2026-11-29",
+    "related": ["account", "store-your-recovery-phrase", "sign-in-and-sessions", "threat-models"]
+  },
+  "title": "Choosing a handle",
+  "summary": "The rules for a GhostBee handle, and simple habits that keep it from pointing back to you.",
+  "metaTitle": "Choosing a GhostBee handle that doesn't point to you",
+  "metaDescription": "The rules for a GhostBee handle, patterns to avoid and how to make one at random, so your handle does not lead back to your name or your other accounts.",
+  "lede": "By the end, you have a handle that follows the rules and doesn't lead back to your name or your other accounts.",
+  "keywords": "handle, username, user name, sign-in name, account name, nickname, reserved, taken, change handle, random name",
+  "sections": [
+    {
+      "id": "the-rules",
+      "h2": "The rules",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Your handle is your sign-in name. GhostBee asks for no email, phone number or name, so the handle and your recovery phrase are the whole account."
+        },
+        {
+          "type": "list",
+          "items": [
+            "3 to 24 characters long.",
+            "Only small letters a–z, digits 0–9, the underscore (_) and the hyphen (-).",
+            "No spaces, no accents and no other alphabets.",
+            "Capital letters count as small ones: <code>Night_Owl</code> and <code>night_owl</code> are the same handle."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The app checks the rules while you type and tells you what to fix."
+        },
+        {
+          "type": "shot",
+          "shot": "app-handle",
+          "caption": "The GhostBee app: choosing a handle, with the rules shown under the field"
+        }
+      ]
+    },
+    {
+      "id": "what-unlinkable-means",
+      "h2": "What \"doesn't point back to you\" means",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Other users never see your handle. Our payments view for staff shows no handles either. The handle is still stored on our server with your orders. Treat it like a name you might one day see in the wrong place."
+        },
+        {
+          "type": "p",
+          "text": "A good handle tells a reader nothing. If someone saw it in a leak, a screenshot or over your shoulder, they couldn't search it and find you."
+        },
+        {
+          "type": "p",
+          "text": "The idea is the same one privacy guides give for any account: keep separate identities separate. A username you use elsewhere is one of the easiest ways to join two accounts together.",
+          "src": ["eff-separate"]
+        },
+        {
+          "type": "p",
+          "text": "GrapheneOS applies the same thinking on the phone: it suggests separate user profiles when you want identities that aren't tied to each other.",
+          "src": ["gos-identifiers"]
+        }
+      ]
+    },
+    {
+      "id": "patterns-to-avoid",
+      "h2": "Patterns to avoid",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Your name, initials or a nickname friends use.",
+            "Numbers from your life: a birth year, a birthday, a house number or digits of a phone number.",
+            "A username you use anywhere else: forums, games, social media, or the part of your email address before the @.",
+            "A small change to one of those, such as adding <code>_gb</code> or a digit at the end.",
+            "Your job, your city, your team or your car.",
+            "Any word from your recovery phrase. The phrase is secret, and the handle isn't."
+          ],
+          "src": ["eff-separate"]
+        },
+        {
+          "type": "tip",
+          "text": "Not sure whether you used a name before? Search for it in quotes. If it shows up next to anything of yours, pick another one."
+        }
+      ]
+    },
+    {
+      "id": "generate-one",
+      "h2": "Making one at random",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Names you invent yourself tend to carry pieces of you. Chance does better."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Open a word generator, for example the passphrase generator in a password manager. Examples, not recommendations.",
+            "Take two or three random words and join them with <code>_</code> or <code>-</code>, for example <code>copper_lantern_okra</code>.",
+            "If the handle is taken, add a few random digits rather than a number you know.",
+            "Write the handle down on the same paper as your recovery phrase. You need both to sign in."
+          ]
+        },
+        {
+          "type": "note",
+          "text": "The example above is only an example. Don't use a handle you saw on this page."
+        }
+      ]
+    },
+    {
+      "id": "reserved-and-taken",
+      "h2": "Reserved and taken handles",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Some handles nobody can take, so that no account can pose as staff or the system. Examples are <code>admin</code>, <code>support</code>, <code>ghostbee</code> and <code>grapheneos</code>. The app then shows \"This handle is reserved\"."
+        },
+        {
+          "type": "p",
+          "text": "If someone else already has the handle, the app says \"This handle is not available. Try another one.\" Your recovery phrase stays the same while you try another handle."
+        }
+      ]
+    },
+    {
+      "id": "change-later",
+      "h2": "Can I change it later?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "No. A handle can't be changed today. Take a minute over it at sign-up."
+        },
+        {
+          "type": "p",
+          "text": "To use a different handle, you create a new account. Credit, orders and passkeys don't move to the new account. When an account is deleted, its handle becomes free again, and someone else could choose it."
+        },
+        {
+          "type": "p",
+          "text": "Deleting an account is explained in <a href=\"/guide/delete-your-account\">Deleting your GhostBee account</a>."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "eff-separate",
+      "title": "EFF Surveillance Self-Defense: Protecting Yourself on Social Networks, Keep Separate Profiles Separate",
+      "url": "https://ssd.eff.org/module/protecting-yourself-social-networks#keep-separate-profiles-separate"
+    },
+    {
+      "id": "gos-identifiers",
+      "title": "GrapheneOS FAQ: What about non-hardware identifiers?",
+      "url": "https://grapheneos.org/faq#non-hardware-identifiers"
+    }
+  ]
+}

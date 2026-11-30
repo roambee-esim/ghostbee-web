@@ -1,0 +1,294 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "通过命令行安装",
+  "summary": "用终端安装 GrapheneOS：准备新版 fastboot，检查出厂镜像的签名，然后解锁、刷入并锁定。",
+  "lede": "读完后，你会知道命令行安装的每个阶段在做什么，从而能按官方命令操作，并发现失败的步骤。",
+  "keywords": "CLI, 命令行, 终端, fastboot, platform-tools, adb, PATH, ssh-keygen, 签名, allowed_signers, 出厂镜像, factory images, flash-all, tmpfs, TMPDIR, udev, fwupd, avb",
+  "sections": [
+    {
+      "id": "cli-or-web",
+      "h2": "什么时候选择命令行",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "大多数人应该使用<a href=\"/guide/web-installer-explained\">网页安装器</a>。它在浏览器中运行，甚至可以在另一部 Android 手机上使用。命令行安装需要一台运行官方支持的桌面系统的电脑。",
+          "src": [
+            "gos-cli-prereq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "如果你想亲眼看到并亲手运行每一步，或者你的浏览器不支持 WebUSB，就选择命令行。准备条件与网页安装器相同：2 GB 可用内存、32 GB 可用存储空间、一根好的数据线、不用集线器、不用虚拟机。",
+          "src": [
+            "gos-cli-prereq"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "本指南解释各个阶段，但不列出命令。请在安装当天按照<a href=\"https://grapheneos.org/install/cli\">官方命令行指南</a>运行命令，因为复制来的命令或密钥可能已经过时。GhostBee 与 GrapheneOS 项目没有关联。"
+        }
+      ]
+    },
+    {
+      "id": "fastboot",
+      "h2": "获取新版 fastboot",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "fastboot 是在 fastboot 模式下与手机通信的工具。官方指南要求 35.0.1 或更高版本。它所在的文件夹必须在你的 <code>PATH</code> 中，这样刷机脚本才能找到它。",
+          "src": [
+            "gos-cli-fastboot"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "问题常常出在系统软件包上。GrapheneOS 说，大多数发行版提供的是开发快照，会改动版本号，而且更新落后。Debian 和 Ubuntu 完全没有可用的软件包。Arch Linux 有一个。",
+          "src": [
+            "gos-cli-fastboot"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "对大多数人来说，官方推荐使用 Google 的独立 platform-tools。指南会说明如何下载它，用 SHA-256 校验和检查下载，解压，并把它加入当前终端的 <code>PATH</code>。",
+          "src": [
+            "gos-cli-fastboot"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "继续之前，先检查版本：",
+          "src": [
+            "gos-cli-version"
+          ]
+        },
+        {
+          "type": "code",
+          "code": "fastboot --version",
+          "label": "检查 fastboot 版本",
+          "command": true
+        },
+        {
+          "type": "p",
+          "text": "输出的第一行以 <code>fastboot version</code> 和一个版本号开头。它必须是 35.0.1 或更高。第二行显示这个 fastboot 安装在哪里，你可以借此确认它就是你刚加入的那一份。",
+          "src": [
+            "gos-cli-version"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "整个安装过程都使用同一个终端窗口。<code>PATH</code> 的修改只对这个窗口有效；换一个新窗口就得重新设置。",
+          "src": [
+            "gos-cli-terminal",
+            "gos-cli-fastboot"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "在 Windows 上，指南使用普通的 PowerShell 窗口，不用旧的命令提示符，也不用管理员身份的 PowerShell。",
+          "src": [
+            "gos-cli-terminal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "signature",
+      "h2": "检查出厂镜像的签名",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "HTTPS 保护下载过程中的传输。签名检查更进一步：它证明 zip 文件是由 GrapheneOS 的发布密钥签名的。它使用 OpenSSH 中的 <code>ssh-keygen -Y verify</code>，macOS 和 Windows 已经自带；在 Linux 上你可能需要安装 OpenSSH 客户端。",
+          "src": [
+            "gos-cli-openssh",
+            "gos-cli-images"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "你从官方发布服务器下载公钥文件 <code>allowed_signers</code>。指南还列出了发布同一密钥的其他官方位置，方便你对比。",
+            "你为自己的设备和版本下载出厂镜像 zip 及其 <code>.sig</code> 文件。",
+            "<code>ssh-keygen</code> 用签名和密钥检查 zip，签名者为 <code>contact@grapheneos.org</code>。"
+          ],
+          "src": [
+            "gos-cli-images"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "成功的结果是一行以下面内容开头的文字。请把整行（包括密钥指纹）与官方指南对比：",
+          "src": [
+            "gos-cli-images"
+          ]
+        },
+        {
+          "type": "code",
+          "code": "Good \"factory images\" signature for contact@grapheneos.org with ED25519 key SHA256:…",
+          "label": "成功结果的样式（指纹特意缩短）"
+        },
+        {
+          "type": "warn",
+          "text": "如果检查输出了其他内容，请停下。不要刷入未通过检查的文件。从官方发布服务器重新下载，再检查一次。"
+        },
+        {
+          "type": "p",
+          "text": "GrapheneOS 更换签名密钥时，会用旧密钥为新密钥签名。",
+          "src": [
+            "gos-cli-images"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unlock-flash-lock",
+      "h2": "解锁、刷入、锁定：这些命令在做什么",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "<strong>Fastboot 模式</strong>：手机启动时按住音量减键，直到出现红色三角形和“Fastboot Mode”。连接数据线。在 Linux 上，需要先安装 udev 规则。",
+            "<strong>解锁</strong>：一条 fastboot 命令请求手机解锁 Bootloader。你在手机上用音量键和电源键确认。这会清除所有数据。",
+            "<strong>刷入</strong>：你解压已验证的 zip，运行其中的 <code>flash-all</code> 脚本。它会刷入固件，重启进入 Bootloader，再刷入操作系统。完成之前不要碰手机。",
+            "<strong>锁定</strong>：一条 fastboot 命令重新锁定 Bootloader，你在手机上确认。这会再次清除数据，并开启完整的验证启动。"
+          ],
+          "src": [
+            "gos-cli-bootloader",
+            "gos-cli-nonroot",
+            "gos-cli-unlock",
+            "gos-cli-flash",
+            "gos-cli-lock"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "锁定很重要。Bootloader 锁定后，验证启动会发现对操作系统分区的改动，fastboot 也无法再刷入、格式化或擦除这些分区。",
+          "src": [
+            "gos-cli-lock"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "h2": "故障排查",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>保留输出内容。</strong>刷机失败时的输出文字会显示问题出在哪里。在 GrapheneOS 官方聊天群求助时，请附上它。",
+            "<strong>Linux 上 /tmp 空间不足。</strong>很多发行版把 <code>/tmp</code> 放在内存中，通常最多占一半内存，这可能不够刷机使用。指南会说明如何让脚本改用磁盘上的临时文件夹。",
+            "<strong>Linux 上提示“Device in use”。</strong>可能是 fwupd 占用了手机。按照指南的说明停止该服务，直到下次重启。",
+            "<strong>找不到 fastboot，或者版本太旧。</strong>在同一个终端中检查 <code>PATH</code>，然后再检查一次版本。",
+            "<strong>Windows 识别不到手机。</strong>当前的 Windows 10 和 11 自带驱动程序。过旧的版本可以从 Windows 更新的可选更新中获取。"
+          ],
+          "src": [
+            "gos-cli-troubleshooting",
+            "gos-cli-fwupd",
+            "gos-cli-fastboot",
+            "gos-cli-connect"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "afterwards",
+      "h2": "之后：验证启动和关闭 OEM 解锁",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "在 Bootloader 界面选中 <strong>Start</strong> 后启动手机。在首次设置的最后一个界面，保持 OEM 解锁选项为勾选状态：它会按照 GrapheneOS 的建议关闭 OEM 解锁。",
+          "src": [
+            "gos-cli-post"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "然后检查手机运行的是正版 GrapheneOS。即使你用来刷机的电脑已被入侵，验证启动和认证也能发现被替换的系统。<a href=\"/guide/verify-your-install\">验证指南</a>会说明怎么做。",
+          "src": [
+            "gos-cli-post"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-cli-prereq",
+      "title": "GrapheneOS 命令行安装：准备条件",
+      "url": "https://grapheneos.org/install/cli#prerequisites"
+    },
+    {
+      "id": "gos-cli-terminal",
+      "title": "GrapheneOS 命令行安装：打开终端",
+      "url": "https://grapheneos.org/install/cli#opening-terminal"
+    },
+    {
+      "id": "gos-cli-fastboot",
+      "title": "GrapheneOS 命令行安装：获取 fastboot",
+      "url": "https://grapheneos.org/install/cli#obtaining-fastboot"
+    },
+    {
+      "id": "gos-cli-version",
+      "title": "GrapheneOS 命令行安装：检查 fastboot 版本",
+      "url": "https://grapheneos.org/install/cli#checking-fastboot-version"
+    },
+    {
+      "id": "gos-cli-nonroot",
+      "title": "GrapheneOS 命令行安装：以非 root 用户刷机",
+      "url": "https://grapheneos.org/install/cli#flashing-as-non-root"
+    },
+    {
+      "id": "gos-cli-fwupd",
+      "title": "GrapheneOS 命令行安装：避开 Linux 发行版上的 fwupd 问题",
+      "url": "https://grapheneos.org/install/cli#working-around-fwupd-bugs-on-linux-distributions"
+    },
+    {
+      "id": "gos-cli-bootloader",
+      "title": "GrapheneOS 命令行安装：启动进入 Bootloader 界面",
+      "url": "https://grapheneos.org/install/cli#booting-into-the-bootloader-interface"
+    },
+    {
+      "id": "gos-cli-connect",
+      "title": "GrapheneOS 命令行安装：连接设备",
+      "url": "https://grapheneos.org/install/cli#connecting-device"
+    },
+    {
+      "id": "gos-cli-unlock",
+      "title": "GrapheneOS 命令行安装：解锁 Bootloader",
+      "url": "https://grapheneos.org/install/cli#unlocking-the-bootloader"
+    },
+    {
+      "id": "gos-cli-openssh",
+      "title": "GrapheneOS 命令行安装：获取 OpenSSH",
+      "url": "https://grapheneos.org/install/cli#obtaining-openssh"
+    },
+    {
+      "id": "gos-cli-images",
+      "title": "GrapheneOS 命令行安装：获取出厂镜像",
+      "url": "https://grapheneos.org/install/cli#obtaining-factory-images"
+    },
+    {
+      "id": "gos-cli-flash",
+      "title": "GrapheneOS 命令行安装：刷入出厂镜像",
+      "url": "https://grapheneos.org/install/cli#flashing-factory-images"
+    },
+    {
+      "id": "gos-cli-troubleshooting",
+      "title": "GrapheneOS 命令行安装：故障排查",
+      "url": "https://grapheneos.org/install/cli#troubleshooting"
+    },
+    {
+      "id": "gos-cli-lock",
+      "title": "GrapheneOS 命令行安装：锁定 Bootloader",
+      "url": "https://grapheneos.org/install/cli#locking-the-bootloader"
+    },
+    {
+      "id": "gos-cli-post",
+      "title": "GrapheneOS 命令行安装：安装之后",
+      "url": "https://grapheneos.org/install/cli#post-installation"
+    }
+  ]
+}

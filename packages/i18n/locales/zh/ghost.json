@@ -1,0 +1,1743 @@
+{
+  "site": {
+    "name": "GhostBee",
+    "tagline": "适用于 GrapheneOS 的 eSIM",
+    "wordmark": "ghostbee",
+    "homeLabel": "GhostBee，首页",
+    "skip": "跳到正文",
+    "status": "开发中：应用和套餐尚未上线。",
+    "statusLive": "开发中：应用为早期版本，套餐尚未上线。",
+    "earlyAccess": "v{{version}} · 抢先体验"
+  },
+  "nav": {
+    "label": "主导航",
+    "guide": "指南",
+    "esim": "eSIM",
+    "privacy": "隐私",
+    "download": "下载"
+  },
+  "footer": {
+    "licenses": "许可",
+    "about": "Ghost data：eSIM 流量套餐，账户不与你的身份绑定。",
+    "noTracking": "没有 Cookie。没有统计分析。没有第三方请求。",
+    "linksLabel": "网站",
+    "main": "roambee.io",
+    "contact": "联系我们",
+    "trademark": "GrapheneOS 是 GrapheneOS 项目的商标。GhostBee 与 GrapheneOS 项目没有关联，也未获得其认可。",
+    "company": "GhostBee 是 T&T 2026 Ltd（公司编号 17490180，71-75 Shelton Street, Covent Garden, London WC2H 9JQ, UK）的商号，该公司同时以 Roambee 名义经营。",
+    "cols": {
+      "guides": "指南",
+      "product": "产品",
+      "trust": "信任",
+      "legal": "法律",
+      "support": "支持"
+    },
+    "allGuides": "全部指南",
+    "product": {
+      "plans": "套餐与价格",
+      "nonstop": "Nonstop 套餐",
+      "credit": "预付余额",
+      "download": "下载应用",
+      "verify": "验证 APK",
+      "wizard": "设置向导"
+    },
+    "trust": {
+      "keep": "我们保存什么",
+      "faq": "隐私问答",
+      "security": "安全政策",
+      "report": "报告漏洞",
+      "fingerprint": "签名证书"
+    },
+    "legal": {
+      "terms": "条款",
+      "refund": "退款政策",
+      "privacy": "隐私声明",
+      "note": "我们的法律文本在 roambee.io 上，以英文版本为准。"
+    },
+    "support": {
+      "email": "邮件支持",
+      "phrase": "我们从不索要你的恢复短语。任何索要它的人都不是我们。"
+    },
+    "sys": {
+      "label": "系统状态",
+      "build": "构建",
+      "app": "应用",
+      "appNone": "尚未发布",
+      "cookies": "Cookie",
+      "trackers": "跟踪器",
+      "csp": "CSP",
+      "strict": "严格"
+    },
+    "contactLine": "联系我们：{{email}}"
+  },
+  "ui": {
+    "official": "官方说明",
+    "officialWins": "如果官方页面的说法不同，请以官方页面为准。",
+    "checked": "内容已于 {{date}} 在 grapheneos.org 核对。",
+    "stepOf": "第 {{n}} 步，共 {{total}} 步",
+    "prev": "上一步",
+    "next": "下一步",
+    "hub": "全部步骤",
+    "breadcrumb": "面包屑导航",
+    "copy": "复制",
+    "copied": "已复制",
+    "copyFailed": "请选中文字后复制",
+    "shotLabel": "截图",
+    "photoLabel": "照片",
+    "shotPending": "截图即将添加",
+    "photoPending": "照片即将添加",
+    "example": "示例",
+    "language": "语言",
+    "stepShort": "步骤",
+    "chip": {
+      "verified": "已核实",
+      "optional": "可选",
+      "warning": "警告",
+      "note": "提示",
+      "soon": "即将推出",
+      "source": "官方来源"
+    }
+  },
+  "home": {
+    "metaTitle": "GhostBee：适用于 GrapheneOS 的 eSIM",
+    "metaDescription": "适用于 GrapheneOS 的 Ghost data eSIM：一个用户名、一组恢复短语、加密货币。账户不与你的身份绑定，另附一份通俗易懂的指南，从选 Pixel 到装 eSIM。",
+    "hero": {
+      "eyebrow": "适用于 GrapheneOS 的 eSIM",
+      "title1": "Ghost data。",
+      "title2": "不绑定身份。",
+      "sub": "为运行 GrapheneOS 的 Pixel 手机提供 Ghost data：一个用户名、一组恢复短语、加密货币。仅此而已。",
+      "ctaGuide": "阅读指南",
+      "ctaApp": "获取应用",
+      "ctaWizard": "设置向导：GrapheneOS 和应用",
+      "bootLabel": "系统读数",
+      "boot": ["仅用户名，无邮箱", "付款: 加密货币", "追踪器: 0", "Cookie: 0"]
+    },
+    "what": {
+      "title": "GhostBee 是什么",
+      "lede": "GhostBee 提供 Ghost data：一款 eSIM，适合不想提供邮箱、手机号或姓名的人。选一个用户名，抄下恢复短语，用加密货币付款。专为运行 GrapheneOS 的 Pixel 手机打造。",
+      "items": [
+        {
+          "t": "无需邮箱，无需手机号",
+          "b": "你的账户就是你自己起的用户名和一组 12 个单词的恢复短语。我们从不问你是谁。"
+        },
+        {
+          "t": "仅支持加密货币",
+          "b": "支持多个网络上的 Bitcoin、USDT 和 USDC，以及 TRX 和 TON。不收银行卡，所以不会存有卡片信息。Monero 已在计划中。"
+        },
+        {
+          "t": "仅限流量",
+          "b": "eSIM 上的 Ghost 流量，本身没有电话号码。如果你有主 SIM 卡，它照常用于通话。"
+        },
+        {
+          "t": "为 GrapheneOS 打造",
+          "b": "一款不依赖 Google Play 服务的 Android 应用，外加一份分步指南，从选择 Pixel 到添加 eSIM。"
+        }
+      ]
+    },
+    "table": {
+      "label": "威胁评估",
+      "title": "我们保存什么，别人仍能看到什么",
+      "lede": "没有哪种 eSIM 能让你隐形。下面写清楚谁能看到什么。",
+      "keep": {
+        "title": "我们保存",
+        "rows": [
+          {
+            "d": "你的用户名",
+            "n": "用于登录。由你自己选，不必有任何含义。"
+          },
+          {
+            "d": "你的订单",
+            "n": "套餐、日期、价格和状态。按英国会计要求保存 6 年。"
+          },
+          {
+            "d": "加密货币交易 ID",
+            "n": "用于确认每笔付款和处理退款。这些信息本来就公开在区块链上。"
+          },
+          {
+            "d": "eSIM 的 ICCID",
+            "n": "eSIM 的序列号，用于交付 eSIM，并在出问题时提供帮助。"
+          }
+        ]
+      },
+      "never": {
+        "title": "我们从不索要",
+        "rows": [
+          {
+            "d": "邮箱地址",
+            "n": "注册时不要，以后也不要。"
+          },
+          {
+            "d": "手机号",
+            "n": "不用于登录，也不用于验证码。"
+          },
+          {
+            "d": "姓名",
+            "n": "账户上没有，订单上也没有。"
+          }
+        ]
+      },
+      "notStored": {
+        "title": "我们不存储",
+        "rows": [
+          {
+            "d": "IP 地址",
+            "n": "我们的托管服务商在传输网页时会看到它。我们不记录、不保存。"
+          },
+          {
+            "d": "设备",
+            "n": "不存设备 ID、型号或 User Agent。"
+          },
+          {
+            "d": "国家",
+            "n": "不从你的 IP 地址或手机获取位置。"
+          }
+        ]
+      },
+      "others": {
+        "title": "别人仍能看到",
+        "rows": [
+          {
+            "d": "移动网络",
+            "n": "你手机的 IMEI 和它连接的基站，因此能大致知道你在哪里。移动网络就是这样运作的，任何 SIM 卡都一样。"
+          },
+          {
+            "d": "eSIM 供应商",
+            "n": "eSIM 用了多少流量，以及接入了哪些网络。"
+          },
+          {
+            "d": "区块链",
+            "n": "你的付款记录在公链上，任何人都能查到。但查不到你是谁。"
+          }
+        ]
+      }
+    },
+    "paths": {
+      "title": "选择你的路线",
+      "new": {
+        "t": "第一次用 GrapheneOS",
+        "b": "选一台受支持的 Pixel，用官方网页安装器安装 GrapheneOS，完成设置，然后添加 eSIM。",
+        "cta": "从第 1 步开始"
+      },
+      "on": {
+        "t": "已经在用 GrapheneOS",
+        "b": "开启 eSIM 支持，获取 GhostBee 应用，再用激活码添加你的套餐。",
+        "cta": "前往 eSIM 步骤"
+      },
+      "wizard": "想要一个引导式流程？GhostBee 设置向导 (Beta) 会在需要时安装 GrapheneOS，然后安装你的应用和壁纸。",
+      "wizardCta": "打开设置向导"
+    },
+    "guide": {
+      "title": "分步指南",
+      "lede": "八个简短页面，用浅显的中文写成。每一步都链接到对应的 GrapheneOS 官方页面。"
+    },
+    "download": {
+      "title": "获取应用",
+      "status": "即将推出",
+      "body": "适用于 Android 的 GhostBee 应用将以签名 APK 的形式在这里提供，并附 Obtainium 订阅源。源代码将会公开。",
+      "verify": "安装前请核对以下内容",
+      "more": "如何核对下载的文件",
+      "bodyLive": "GhostBee 安卓应用，由我们签名的 APK。Obtainium 可以帮你保持更新。"
+    },
+    "plans": {
+      "perDay": "每天 {{price}} 起",
+      "from": "{{price}} 起",
+      "global": "一张 eSIM，可在许多国家使用流量。",
+      "regions": "区域套餐",
+      "nonstop": {
+        "t": "Nonstop",
+        "b": "每日流量，不会用完。"
+      },
+      "countries": {
+        "t": "国家",
+        "b": "单一国家的套餐：在应用中搜索你的国家。"
+      },
+      "title": "流量套餐",
+      "lede": "以 EUR 定价，用加密货币付款。",
+      "pending": "GhostBee 套餐上线后，价格会显示在这里。",
+      "caption": "GhostBee 流量套餐",
+      "colPlan": "套餐",
+      "colPrice": "价格",
+      "row_other": "{{gb}} GB，{{count}} 天",
+      "placeholder": "套餐待公布",
+      "soon": "即将推出",
+      "asOf": "价格截至 {{date}}。"
+    },
+    "faq": {
+      "title": "常见问题",
+      "what": {
+        "q": "GhostBee 是什么？",
+        "a": "GhostBee 提供 Ghost data：一款 eSIM，适合不想提供邮箱、手机号或姓名的人。选一个用户名，抄下恢复短语，用加密货币付款。专为运行 GrapheneOS 的 Pixel 手机打造。"
+      },
+      "phones": {
+        "q": "支持哪些手机？",
+        "a": "Android 7 或更高版本。专为 Pixel 上的 GrapheneOS 打造。GrapheneOS 是一款基于 Android 的免费开源操作系统，专注于隐私和安全。它运行在 Google Pixel 手机上，因为 Pixel 允许你安装其他操作系统，然后用该系统自己的密钥重新锁定手机。"
+      },
+      "pay": {
+        "q": "如何付款？",
+        "a": "GhostBee 只接受加密货币付款。我们接受多个网络上的 Bitcoin (BTC)、USDT 和 USDC，以及 TRX 和 TON。Monero (XMR) 已在计划中。价格以 EUR 计。应用会显示你所选币种的准确金额，付款在网络上确认后，你的 eSIM 就准备好了。"
+      },
+      "play": {
+        "q": "需要 Google Play 吗？",
+        "a": "在 GrapheneOS 上，eSIM 无需 Google Play 就能使用。打开一项设置，再用激活码添加 eSIM 即可。"
+      },
+      "anon": {
+        "q": "GhostBee 是匿名的吗？",
+        "a": "我们不这么说。你的账户不与你的身份绑定：没有邮箱、手机号或姓名。但移动网络能看到你的手机和它的大致位置，eSIM 供应商能看到你的流量使用情况，而且很多加密货币付款是公开的。你的隐私程度取决于所有这些因素的综合。"
+      },
+      "gos": {
+        "q": "GhostBee 与 GrapheneOS 有关联吗？",
+        "a": "没有。GhostBee 是一项可在 GrapheneOS 上使用的 eSIM 服务。GrapheneOS 是 GrapheneOS 项目的商标，该项目并未认可我们。"
+      }
+    }
+  },
+  "download": {
+    "sha": "APK SHA-256",
+    "cert": "签名证书 SHA-256 指纹",
+    "pending": "发布时显示在这里。",
+    "button": "下载 GhostBee {{version}}（APK，{{size}}）",
+    "version": "版本",
+    "releasedOn": "发布于 {{date}}",
+    "requires": "适用于",
+    "requiresValue": "Android 7 或更高版本。专为 Pixel 上的 GrapheneOS 打造。",
+    "verifyLink": "安装前先验证"
+  },
+  "guide": {
+    "hub": {
+      "metaTitle": "GrapheneOS 指南：从 Pixel 到 eSIM | GhostBee",
+      "metaDescription": "八个通俗易懂的步骤：选择 Pixel、安装 GrapheneOS、完成设置、添加 eSIM，并使用账户不与身份绑定的 GhostBee。",
+      "title": "指南：从 Pixel 到 eSIM",
+      "lede": "八个简短步骤，用我们自己的话写成。每一步都链接到该步骤的 GrapheneOS 官方页面；如果官方页面的说法不同，以官方页面为准。",
+      "paths": "第一次用 GrapheneOS？从第 1 步开始。已经在用？前往第 5 步。",
+      "listLabel": "指南步骤"
+    },
+    "categories": {
+      "phone": "你的 Pixel",
+      "install": "安装 GrapheneOS",
+      "esim": "eSIM",
+      "app": "GhostBee 应用"
+    },
+    "pixel": {
+      "nav": "选择 Pixel",
+      "summary": "为什么选 GrapheneOS、支持的型号、买哪款、支持期限。",
+      "metaTitle": "GrapheneOS 该用哪款 Pixel | GhostBee",
+      "metaDescription": "为什么 GrapheneOS 运行在 Pixel 手机上，支持哪些型号，该买哪款，以及为什么要避开运营商锁定的手机。",
+      "title": "为什么选 GrapheneOS，以及该买哪款 Pixel",
+      "lede": "GrapheneOS 是一款基于 Android 的免费开源操作系统，专注于隐私和安全。它运行在 Google Pixel 手机上，因为 Pixel 允许你安装其他操作系统，然后用该系统自己的密钥重新锁定手机。",
+      "why": {
+        "h": "为什么选 GrapheneOS",
+        "p": [
+          "它用起来和 Android 一样：同样类型的应用，同样的设置。在此基础上，它加强了对攻击的防护，为每个应用提供网络访问开关，还有能把应用隔开的用户资料。",
+          "你不需要 Google 账号。Google Play 是可选的；如果安装，它会作为普通应用运行，没有访问系统的特殊权限。"
+        ]
+      },
+      "buy": {
+        "h": "该买哪款",
+        "p": [
+          "买一台 <strong>Pixel 8 或更新的机型</strong>：Pixel 8、8 Pro 或 8a，或者 Pixel 9、Pixel 10 系列的任何一款。这些机型至少有 7 年支持，是买新手机的最佳选择。"
+        ]
+      },
+      "supported": {
+        "h": "支持的型号",
+        "p": ["GrapheneOS 支持以下设备："],
+        "list": [
+          "Pixel 10a",
+          "Pixel 10 Pro Fold",
+          "Pixel 10 Pro XL",
+          "Pixel 10 Pro",
+          "Pixel 10",
+          "Pixel 9a",
+          "Pixel 9 Pro Fold",
+          "Pixel 9 Pro XL",
+          "Pixel 9 Pro",
+          "Pixel 9",
+          "Pixel 8a",
+          "Pixel 8 Pro",
+          "Pixel 8",
+          "Pixel Fold",
+          "Pixel Tablet",
+          "Pixel 7a",
+          "Pixel 7 Pro",
+          "Pixel 7",
+          "Pixel 6a"
+        ]
+      },
+      "older": {
+        "h": "较旧的型号",
+        "list": [
+          "<strong>Pixel 7 和 7 Pro</strong>：支持到 2027 年 10 月。",
+          "<strong>Pixel 6a</strong>：支持到 2027 年 7 月。",
+          "<strong>Pixel 6 和 6 Pro</strong>：仅有延长支持。Google 自己的支持已于 2026 年 10 月结束，所以现在不要买。"
+        ],
+        "after": ["其他较旧型号的支持结束日期，请查看官方页面。"]
+      },
+      "carrier": {
+        "h": "避开运营商锁定的手机",
+        "p": [
+          "有些由运营商销售的 Pixel 禁用了 OEM 解锁，这样就无法安装 GrapheneOS。请购买无锁版手机。买二手手机时，付款前先确认 <strong>设置 › 系统 › 开发者选项 › OEM 解锁</strong> 可以打开。"
+        ]
+      }
+    },
+    "before": {
+      "nav": "开始之前",
+      "summary": "电脑、数据线、浏览器、备份和 OEM 解锁。",
+      "metaTitle": "安装 GrapheneOS 之前：检查清单 | GhostBee",
+      "metaDescription": "用网页安装器安装 GrapheneOS 需要准备什么：一台电脑、一根好的 USB-C 数据线、受支持的浏览器、备份，以及 OEM 解锁。",
+      "title": "开始之前",
+      "lede": "在电脑前一次就能装完。先把这些准备好，剩下的大多是等待。",
+      "need": {
+        "h": "你需要",
+        "list": [
+          "一台至少有 <strong>2 GB 可用内存</strong>（RAM）和 <strong>32 GB 可用存储空间</strong> 的电脑。",
+          "一根 <strong>USB-C 数据线</strong>，最好是手机原装的那根。",
+          "直接连接：<strong>不要用 USB 集线器</strong>，也<strong>不要用虚拟机</strong>。在电脑本身上运行浏览器。",
+          "<strong>受支持的操作系统和浏览器</strong>。官方页面列出了它们。安装器使用 WebUSB，基于 Chromium 的浏览器支持它，Firefox 和 Safari 不支持。",
+          "普通浏览器窗口，<strong>不要用无痕模式</strong>或其他隐私模式。"
+        ]
+      },
+      "backup": {
+        "h": "备份手机",
+        "p": [
+          "安装过程会清空手机两次：一次是解锁 Bootloader 时，另一次是重新锁定时。请先把想保留的东西都拷出来。"
+        ]
+      },
+      "devopts": {
+        "h": "打开开发者选项",
+        "steps": [
+          "打开 <strong>设置 › 关于手机</strong>。",
+          "连续点按 <strong>版本号</strong> 七次，直到手机提示你已处于开发者模式。如果要求输入 PIN 码，请输入。"
+        ]
+      },
+      "oem": {
+        "h": "打开 OEM 解锁",
+        "steps": [
+          "打开 <strong>设置 › 系统 › 开发者选项</strong>。",
+          "打开 <strong>OEM 解锁</strong> 并确认。"
+        ],
+        "note": "如果开关是灰色的，请连上网络并等一分钟。如果仍然是灰色，这台手机可能是运营商锁定的型号（见第 1 步）。"
+      }
+    },
+    "install": {
+      "nav": "安装",
+      "summary": "Bootloader、刷入、锁定和验证启动。",
+      "metaTitle": "用网页安装器安装 GrapheneOS | GhostBee",
+      "metaDescription": "用官方网页安装器一步步安装 GrapheneOS：Bootloader 模式、解锁、刷入、锁定 Bootloader，以及检查验证启动。",
+      "title": "用网页安装器安装 GrapheneOS",
+      "lede": "官方网页安装器在你的浏览器中运行，通过 USB 与手机通信。你在电脑上点按钮，在手机上确认，然后等待。请把官方页面开在本页旁边：按钮在那里。",
+      "diagram": "示意图：电脑在浏览器中运行安装器页面，一根 USB-C 数据线直接连到手机。",
+      "diagramComputer": "电脑：网页安装器",
+      "diagramCable": "USB-C，不用集线器",
+      "diagramPhone": "Pixel：Bootloader",
+      "stepsTitle": "分步操作",
+      "steps": [
+        {
+          "h": "打开网页安装器",
+          "b": "在电脑上用受支持的浏览器打开 <a href=\"https://grapheneos.org/install/web\">grapheneos.org/install/web</a>。"
+        },
+        {
+          "h": "让手机进入 Bootloader 模式",
+          "b": "先关机。然后按住 <strong>音量减小键</strong> 再开机，一直按住，直到出现 Bootloader 界面。用数据线把手机连到电脑。"
+        },
+        {
+          "h": "解锁 Bootloader",
+          "b": "在安装器中选择 <strong>Unlock bootloader</strong>。在手机上用音量键选择解锁，再按电源键确认。这会清空手机上的所有内容。"
+        },
+        {
+          "h": "下载系统版本",
+          "b": "选择 <strong>Download release</strong>。安装器会下载适合你机型的出厂镜像。"
+        },
+        {
+          "h": "刷入系统版本",
+          "b": "选择 <strong>Flash release</strong>。刷入过程中不要碰手机，也不要拔数据线：手机会自己重启几次。等到安装器提示完成。"
+        },
+        {
+          "h": "锁定 Bootloader",
+          "b": "选择 <strong>Lock bootloader</strong>，并在手机上用音量键和电源键确认。这会再次清空手机，并开启完整的验证启动，每次开机时都会检查操作系统。"
+        },
+        {
+          "h": "启动 GrapheneOS",
+          "b": "在 Bootloader 界面选中 <strong>Start</strong> 后，按电源键。第一次启动会稍慢一些。"
+        }
+      ],
+      "flashing": {
+        "warn": "刷入系统时，不要碰手机，不要拔线，也不要关闭浏览器标签页。"
+      },
+      "after": {
+        "h": "第一次启动之后",
+        "list": [
+          "完成设置向导。第 4 步会讲该怎么选。",
+          "重新关闭 <strong>OEM 解锁</strong>：像之前一样打开开发者选项，然后在 <strong>设置 › 系统 › 开发者选项</strong> 中关掉它。",
+          "检查验证启动密钥，见下文。"
+        ]
+      },
+      "verify": {
+        "h": "检查验证启动密钥",
+        "p": [
+          "每次开机时，手机都会提示它正在加载另一个操作系统，并显示一个 ID：验证启动密钥的哈希值。",
+          "把它与官方页面上你机型对应的哈希值对比。如果一致，说明手机运行的是由 GrapheneOS 项目签名的操作系统。"
+        ],
+        "note": "如果想用第二台手机做独立检查，请使用 Auditor 应用（第 4 步）。"
+      },
+      "cli": {
+        "p": [
+          "更喜欢用终端？官方有命令行安装指南：<a href=\"https://grapheneos.org/install/cli\">grapheneos.org/install/cli</a>。"
+        ]
+      }
+    },
+    "setup": {
+      "nav": "设置",
+      "summary": "设置向导、Auditor、用户资料、网络访问、Google Play、更新。",
+      "metaTitle": "GrapheneOS 初次设置与加固 | GhostBee",
+      "metaDescription": "使用 GrapheneOS 的第一个小时：设置向导、关闭 OEM 解锁、Auditor、网络权限、用户资料、可选的 Google Play 以及更新。",
+      "title": "初次设置与加固",
+      "lede": "GrapheneOS 开箱即注重隐私。在第一个小时里做几个选择，就能让它更贴合你的用法。",
+      "wizard": {
+        "h": "设置向导",
+        "list": [
+          "Wi-Fi 是可选的。你可以先跳过，以后再连。",
+          "除非需要，否则不要打开位置信息。应用仍然必须先请求权限。",
+          "设置一个强 PIN 码或密码短语。手机丢失时，它能保护你的数据。"
+        ]
+      },
+      "oem": {
+        "h": "关闭 OEM 解锁",
+        "p": [
+          "如果还没做：重新打开开发者选项（<strong>设置 › 关于手机</strong>，连续点按 <strong>版本号</strong> 七次），然后在 <strong>设置 › 系统 › 开发者选项</strong> 中关闭 <strong>OEM 解锁</strong>。"
+        ]
+      },
+      "auditor": {
+        "h": "用 Auditor 检查手机",
+        "p": [
+          "Auditor 是 GrapheneOS 自带的应用。它利用手机基于硬件的认证，确认操作系统是正版且未被修改，并且 Bootloader 已锁定。",
+          "它需要另一台同样运行 Auditor 的 Android 手机：一台显示二维码（QR），另一台扫描。以后可以再运行一次，确认没有任何变化。"
+        ]
+      },
+      "network": {
+        "h": "选择哪些应用可以上网",
+        "p": [
+          "GrapheneOS 增加了一项 <strong>Network</strong>（网络）权限。安装应用时，你可以拒绝它访问网络，之后也可以在该应用的 <strong>应用信息 › 权限</strong> 中更改。另外还有一项 <strong>Sensors</strong>（传感器）权限。"
+        ]
+      },
+      "profiles": {
+        "h": "用用户资料把应用隔开",
+        "p": [
+          "每个用户资料都有自己的应用、文件和账号。把不太信任的应用放进第二个用户资料，在 <strong>设置 › 系统 › 多用户</strong> 中设置。结束某个用户资料的会话后，其中的应用就会停止运行。"
+        ]
+      },
+      "play": {
+        "h": "Google Play：可选",
+        "p": [
+          "使用 GrapheneOS、eSIM 或 GhostBee，都不需要 Google Play。",
+          "有些应用需要 Google Play 服务。GrapheneOS 可以从自己的应用商店把它们安装为普通的沙盒应用，没有访问系统的特殊权限。代价是：这些应用会与 Google 通信，所以尽量把它们放在单独的用户资料里。"
+        ]
+      },
+      "updates": {
+        "h": "更新",
+        "p": [
+          "更新会在后台下载和安装。手机提示时重启即可。相关设置在 <strong>设置 › 系统 › 系统更新</strong>。"
+        ]
+      }
+    },
+    "esim": {
+      "nav": "添加 eSIM",
+      "summary": "eSIM 支持、激活码、双卡和故障排除。",
+      "metaTitle": "在 GrapheneOS 上使用 eSIM：开启并添加套餐 | GhostBee",
+      "metaDescription": "无需 Google Play 即可在 GrapheneOS 上使用 eSIM：开启 eSIM 支持，用激活码添加 eSIM，设置双卡，并解决卡在“正在检查网络信息…”的问题。",
+      "title": "在 GrapheneOS 上使用 eSIM",
+      "lede": "在 GrapheneOS 上，eSIM 无需 Google Play 就能使用。打开一项设置，再用激活码添加 eSIM 即可。",
+      "toggle": {
+        "h": "1. 开启 eSIM 支持",
+        "steps": [
+          "打开 <strong>设置 › 网络和互联网</strong>。",
+          "打开 <strong>eSIM support</strong>（eSIM 支持）。它默认是关闭的。",
+          "重启手机。eSIM 相关界面要在重启后才会出现。"
+        ],
+        "p": [
+          "这会启用手机自带的 Google 专有 eSIM 组件。它不需要沙盒化的 Google Play。只有当你的运营商使用 Google 的服务时，它才会连接 Google 的服务。"
+        ]
+      },
+      "code": {
+        "h": "2. 获取激活码",
+        "p": ["在 GhostBee 应用中打开你的 eSIM，复制它的激活码。激活码长这样："],
+        "note": "手机无法扫描自己屏幕上的二维码，所以只有一台手机时，请改为输入激活码。如果激活码显示在另一块屏幕上，比如电脑，你可以扫描它的二维码。"
+      },
+      "add": {
+        "h": "3. 添加 eSIM",
+        "steps": [
+          "打开 <strong>设置 › 网络和互联网 › SIM 卡</strong>，点按 <strong>添加</strong>（+）。",
+          "选择下载 eSIM。",
+          "eSIM 页面可能会请求相机权限：可以拒绝。选择 <strong>手动输入</strong>。",
+          "粘贴激活码并继续。等待下载完成。"
+        ]
+      },
+      "data": {
+        "h": "4. 用它上网",
+        "steps": [
+          "在 <strong>SIM 卡</strong> 中打开你刚添加的 eSIM，确认它已开启。它显示的可能是网络运营商的名称，而不是 GhostBee。",
+          "为你刚添加的 eSIM 打开 <strong>漫游</strong>。GhostBee eSIM 需要开启数据漫游。",
+          "如果你还有主 SIM 卡，请把你刚添加的 eSIM 设为 <strong>移动数据</strong> 卡，主 SIM 卡继续用于通话和短信。关闭主 SIM 卡的数据漫游，以免产生费用。"
+        ]
+      },
+      "pin": {
+        "h": "eSIM PIN 码",
+        "p": [
+          "如果你的 eSIM 设有 PIN 码，请保持 eSIM 支持开启，这样仍然可以在锁屏界面上停用该 eSIM。"
+        ]
+      },
+      "trouble": {
+        "h": "故障排除",
+        "items": [
+          {
+            "q": "卡在“正在检查网络信息…”",
+            "a": "打开电话应用，拨打下方的代码，进入测试菜单。启用 <strong>DSDS</strong>（双卡双待），然后再试一次添加 eSIM。"
+          },
+          {
+            "q": "没有添加 eSIM 的选项",
+            "a": "检查 <strong>eSIM support</strong> 是否已开启，然后重启手机。eSIM 只能在 <strong>机主</strong> 用户中添加，不能在其他用户或私密空间中添加：切换到机主用户，在那里打开 GhostBee 或输入代码。"
+          },
+          {
+            "q": "安装后没有移动数据",
+            "a": "检查你添加的 eSIM 是否已开启、是否设为移动数据卡，以及是否为它打开了漫游。然后打开再关闭飞行模式。"
+          },
+          {
+            "q": "激活码被拒绝",
+            "a": "粘贴完整的激活码，以 <code>LPA:1$</code> 开头，不要有空格。激活码只能使用一次：如果已经用过，请在应用中联系我们。"
+          }
+        ]
+      }
+    },
+    "account": {
+      "credit": {
+        "h": "预付余额",
+        "p": [
+          "你可以在应用中充值余额，之后直接用余额购买套餐，无需每次重新用加密货币付款。每次充值可以是 25 至 2,000 欧元之间的任意整数欧元金额，像购买套餐一样用加密货币支付。余额最高 2,500 欧元。",
+          "余额以欧元计，永不过期。用余额购买的套餐按其欧元价格扣款。",
+          "未使用的余额可在充值后 14 天内退还，且只退回到付款来源地址。如果你开启，Nonstop 套餐可以用余额自动续期：默认关闭，绝不用加密货币扣款。"
+        ]
+      },
+      "nav": "GhostBee 账户",
+      "summary": "用户名、恢复短语、通行密钥和加密货币付款。",
+      "metaTitle": "GhostBee 账户：用户名、恢复短语、通行密钥 | GhostBee",
+      "metaDescription": "GhostBee 是适用于 GrapheneOS 的 eSIM。GhostBee 账户如何运作：一个用户名、一组 12 个单词的恢复短语、可选的通行密钥，以及加密货币付款。无需邮箱、手机号或姓名。",
+      "title": "你的 GhostBee 账户",
+      "lede": "GhostBee 账户就是一个用户名加一组恢复短语。无需邮箱、手机号或姓名。",
+      "status": "应用尚未发布。本页介绍的是上线时账户将如何运作。",
+      "handle": {
+        "h": "用户名",
+        "p": [
+          "用户名就是你的登录名。长度为 3 到 24 个字符：小写字母 a–z、数字 0–9、下划线（_）和连字符（-）。大写和小写字母视为相同。",
+          "选一个不会指向你的名字：不要用你的真名，也不要用你在别处用过的用户名。"
+        ]
+      },
+      "phrase": {
+        "h": "恢复短语",
+        "p": [
+          "创建账户时，应用会在你的手机上生成一组由 12 个英文单词组成的恢复短语。它只显示一次。",
+          "请把它抄在纸上，放在安全的地方。加上你的用户名，就能在任何设备上登录。",
+          "我们不保存这组短语，只保存它的带密钥哈希值。所以我们无法再次显示给你，也无法帮你找回。如果你弄丢了它，又没有通行密钥，账户就无法恢复。"
+        ],
+        "warn": "任何拿到你的用户名和恢复短语的人，都能以你的身份登录。不要拍照，不要存在云笔记里，也绝不要发给任何人，包括我们。"
+      },
+      "passkey": {
+        "h": "通行密钥（可选）",
+        "p": [
+          "通行密钥让你无需输入恢复短语就能登录。GrapheneOS 不自带通行密钥提供程序，所以你需要一个能存储通行密钥的应用，比如支持通行密钥的密码管理器。Bitwarden、Proton Pass 和 KeePassDX 只是举例，并非推荐。",
+          "安装该应用，在 Android 设置中把它设为你的通行密钥提供程序，然后在 GhostBee 应用中添加通行密钥。你的用户名和恢复短语仍可作为备用登录方式。",
+          "有些密钥管理器会通过外部服务检查应用是否属于 ghostbee.io。例如，Bitwarden 会向 Google 的 Digital Asset Links API 查询 ghostbee.io。这是管理器自己的做法；GhostBee 应用不会联系 Google。"
+        ]
+      },
+      "pay": {
+        "coins": "支持的币种",
+        "coinsNote": "结账时，应用会显示你可以使用的所有币种和网络。",
+        "h": "用加密货币付款",
+        "p": [
+          "GhostBee 只接受加密货币付款。我们接受多个网络上的 Bitcoin (BTC)、USDT 和 USDC，以及 TRX 和 TON。Monero (XMR) 已在计划中。",
+          "价格以 EUR 计。应用会显示你所选币种的准确金额，付款在网络上确认后，你的 eSIM 就准备好了。",
+          "退款以同一币种支付到你在应用中填写的地址，金额按订单的 EUR 价值计算。"
+        ],
+        "note": "大多数区块链是公开的：任何人都能看到一笔交易，但看不到地址背后是谁。我们会把交易 ID 与订单一起保存。我们会用一份本地保存的制裁名单核对付款来源地址，绝不会把它们发送给外部服务。"
+      },
+      "sessions": {
+        "h": "会话和删除账户",
+        "list": [
+          "一次登录有效 30 天。你可以在应用中结束任何会话。",
+          "删除账户会移除你的用户名、恢复短语的哈希值、你的通行密钥和会话。订单按英国会计要求保留 6 年，但不再与任何账户关联。"
+        ]
+      }
+    },
+    "privacy": {
+      "nav": "隐私问答",
+      "summary": "网络、供应商和我们能看到什么。保存期限和删除。",
+      "metaTitle": "隐私问答：GhostBee 和移动网络能看到什么",
+      "metaDescription": "GhostBee 是适用于 GrapheneOS 的 eSIM。如实回答：GhostBee 保存什么，移动网络和 eSIM 供应商仍能看到什么，订单保存多久，以及如何删除账户。",
+      "title": "隐私问答",
+      "lede": "我们能看到什么，看不到什么，以及什么是任何人都无法对移动网络隐藏的。",
+      "faq": [
+        {
+          "q": "GhostBee 是匿名的吗？",
+          "a": "我们不这么说。你的账户不与你的身份绑定：没有邮箱、手机号或姓名。但移动网络能看到你的手机和它的大致位置，eSIM 供应商能看到你的流量使用情况，而且很多加密货币付款是公开的。你的隐私程度取决于所有这些因素的综合。"
+        },
+        {
+          "q": "你们保存什么？",
+          "a": "你的用户名；你的订单（套餐、日期、价格和状态）；每笔付款的加密货币交易 ID；以及 eSIM 的 ICCID，也就是它的序列号，以便我们交付 eSIM，并在出问题时提供帮助。"
+        },
+        {
+          "q": "你们记录 IP 地址吗？",
+          "a": "不记录。我们不存储 IP 地址、设备信息或你所在的国家。我们的托管服务商 Cloudflare 在传输网页和拦截滥用时会看到你的 IP 地址。我们不记录、不保存。"
+        },
+        {
+          "q": "通行密钥会联系 Google 吗？",
+          "a": "GhostBee 不会。有些通行密钥管理器会自己检查应用与 ghostbee.io 的关联：Bitwarden 会向 Google 的 Digital Asset Links API 查询 ghostbee.io。这个请求关于我们的网站，而不是关于你，是管理器自己的行为。用用户名和恢复短语登录不使用任何通行密钥管理器。"
+        },
+        {
+          "q": "移动网络能看到什么？",
+          "a": "和任何 SIM 卡一样：你手机的 IMEI（硬件 ID）、eSIM 的标识符、你连接的基站（由此可知你的大致位置），以及你用了多少流量。换一张 eSIM 不会改变你的 IMEI。"
+        },
+        {
+          "q": "eSIM 供应商能看到什么？",
+          "a": "eSIM 的标识符、它用了多少流量，以及它接入了哪些网络。我们不会把你的用户名给他们。"
+        },
+        {
+          "q": "他们能看到我在网上做什么吗？",
+          "a": "和所有移动数据一样，你的流量会经过移动网络。使用 HTTPS 的网站是加密的，但网络仍能看到你连接了哪些服务器。VPN 可以对网络隐藏这些信息；但这时由 VPN 服务商看到它们。"
+        },
+        {
+          "q": "本网站使用 Cookie 或统计分析吗？",
+          "a": "不使用。没有 Cookie，没有统计分析，没有广告，也没有第三方请求：字体和图片都来自本网站。关闭 JavaScript 后，页面也能正常使用。"
+        },
+        {
+          "q": "订单保存多久？",
+          "a": "6 年，因为英国会计规则要求这样做。如果你删除账户，订单会保留，但不再与任何账户关联。"
+        },
+        {
+          "q": "如何删除我的账户？",
+          "a": "在应用的“账户”中选择“删除账户”。你的用户名、恢复短语的哈希值、你的通行密钥和会话都会被移除。"
+        },
+        {
+          "q": "如果我弄丢了恢复短语怎么办？",
+          "a": "如果你有通行密钥，仍然可以登录。既没有恢复短语也没有通行密钥时，我们无法恢复账户，因为我们不知道你是谁。已经装在手机上的 eSIM 会继续正常使用。"
+        },
+        {
+          "q": "为什么要核对付款地址？",
+          "a": "我们必须遵守制裁法律。我们会把付款来源地址与本地保存的一份 OFAC 制裁名单进行比对。不会向外部服务发送任何内容。如有匹配，会暂扣并交由我们的工作人员审核。"
+        },
+        {
+          "q": "GhostBee 与 GrapheneOS 有关联吗？",
+          "a": "没有。GhostBee 是一项可在 GrapheneOS 上使用的 eSIM 服务。GrapheneOS 是 GrapheneOS 项目的商标，该项目并未认可我们。"
+        },
+        {
+          "q": "应用是开源的吗？",
+          "a": "应用发布时，其源代码将会公开。服务器端不公开。"
+        }
+      ]
+    },
+    "download": {
+      "nav": "下载",
+      "summary": "APK、校验值、Obtainium 和源代码。",
+      "metaTitle": "下载 GhostBee 应用 | GhostBee",
+      "metaDescription": "GhostBee 是适用于 GrapheneOS 的 eSIM。如何获取 GhostBee Android 应用：附带 SHA-256 和签名证书指纹的签名 APK、Obtainium，以及公开的源代码。",
+      "title": "下载应用",
+      "lede": "适用于 Android 的 GhostBee 应用尚未发布。下面介绍你将如何获取它，以及如何核对它。",
+      "status": "即将推出",
+      "apk": {
+        "h": "签名 APK",
+        "p": [
+          "该应用（包名 <code>io.ghostbee.app</code>）将以由我们签名的 APK 形式在这里提供。安装前，请核对下面的两个值。"
+        ]
+      },
+      "check": {
+        "h": "核对文件",
+        "p": ["把你下载的文件的 SHA-256 与上面的值对比。在电脑上："],
+        "linux": "Linux",
+        "mac": "macOS",
+        "windows": "Windows",
+        "cert": "每个版本的签名证书都相同；如果更新使用了不同的密钥签名，Android 会拒绝安装。",
+        "apksigner": "apksigner 显示的是同一个指纹，但为小写且没有冒号："
+      },
+      "obtainium": {
+        "h": "Obtainium",
+        "p": [
+          "Obtainium 直接从应用的发布地址安装和更新应用。用我们发布时会在这里公布的地址添加 GhostBee，它就会提醒你有新版本。",
+          "Obtainium 在首次安装时不会检查是谁签署了应用。添加 GhostBee 后，请将 Obtainium 或 AppVerifier 显示的签名证书 SHA-256 指纹与本页的指纹对比。此后，Android 只会安装用同一密钥签署的更新。"
+        ]
+      },
+      "source": {
+        "h": "源代码",
+        "p": [
+          "应用发布时，其源代码将发布在一个公开的代码仓库中，任何人都能查看它做了什么。服务器端不开源。"
+        ]
+      },
+      "perms": {
+        "h": "应用需要哪些权限",
+        "list": [
+          "两项权限：互联网和“安装更新”。只有在你点按“更新”并已在设置中允许后，应用才会使用第二项。",
+          "没有 Google Play 服务，没有 Firebase，没有统计分析，没有崩溃报告，也没有推送通知。",
+          "应用每天最多检查一次新版本，方法是读取 ghostbee.io/download/latest.json（可以在设置中关闭）。安装更新前，它会检查文件大小、SHA-256 和我们的签名密钥。"
+        ]
+      },
+      "stores": {
+        "p": [
+          "我们也希望在适合 GrapheneOS 用户的应用商店中提供这款应用。如果实现了，我们会在这里说明。"
+        ]
+      },
+      "ledeLive": "GhostBee {{version}} 安卓版已推出，是由我们签名的 APK。安装前请先检查。",
+      "metaDescriptionLive": "GhostBee 是适用于 GrapheneOS 的 eSIM。下载 GhostBee 安卓应用：签名的 APK，附 SHA-256 和签名证书指纹、Obtainium 来源，以及检查文件的方法。",
+      "apkLive": {
+        "p": [
+          "该应用（包名 <code>io.ghostbee.app</code>）是由我们签名的 APK。安装前，请核对下面的两个值。"
+        ]
+      },
+      "obtainiumLive": {
+        "h": "Obtainium",
+        "p": [
+          "Obtainium 直接从应用发布的地方安装和更新应用。本页面就是它的来源：页面只链接当前的 APK，文件名中含有版本号。"
+        ],
+        "urlLabel": "来源网址（本页面）",
+        "jsonLabel": "或者发布文件（JSON）",
+        "steps": [
+          "在 Obtainium 中，点按 <strong>Add app</strong>。",
+          "把上面的来源网址粘贴到 <strong>App source URL</strong>。如果 Obtainium 没有自动选择来源，请把 <strong>Override source</strong> 设为 <strong>HTML</strong>。",
+          "为了让 Obtainium 显示真实的版本号，请在 <strong>Version string extraction regular expression</strong> 中输入 <code>ghostbee-(\\d+\\.\\d+\\.\\d+)\\.apk</code>，并在 <strong>Match group to use</strong> 中输入 <code>1</code>。不设置的话，Obtainium 仍能发现更新，但版本号会显示为一串代码。",
+          "点按 <strong>Add</strong>，然后从 Obtainium 安装 GhostBee。"
+        ],
+        "after": [
+          "发布文件也可以作为来源。它列出版本、大小、SHA-256、签名证书和 APK 链接，你自己的脚本也能读取它。"
+        ],
+        "note": "Obtainium 在首次安装时不会检查是谁签署了应用。安装前，请将 Obtainium 或 AppVerifier 显示的签名证书 SHA-256 指纹与本页的指纹对比。此后，Android 只会安装用同一密钥签署的更新。"
+      }
+    }
+  },
+  "shots": {
+    "about-build-number": "设置 › 关于手机，显示版本号",
+    "dev-oem-unlocking": "开发者选项，OEM 解锁已打开",
+    "bootloader-screen": "Bootloader 界面（按住音量减小键再开机）",
+    "unlock-confirm": "手机上的 Bootloader 解锁确认界面",
+    "boot-key-notice": "显示验证启动密钥哈希值的开机提示",
+    "auditor": "检查成功后的 Auditor",
+    "network-permission": "某个应用的权限，显示网络权限",
+    "users": "设置 › 系统 › 多用户",
+    "system-update": "设置 › 系统 › 系统更新",
+    "esim-support": "设置 › 网络和互联网，eSIM 支持已打开",
+    "sims-add": "设置 › 网络和互联网 › SIM 卡，显示“添加”",
+    "esim-manual": "扫描界面，显示手动输入代码的选项",
+    "esim-code-entry": "激活码已粘贴到代码输入框中",
+    "sims-data-roaming": "你刚添加的 eSIM，漫游已打开",
+    "dsds-toggle": "测试菜单，显示 DSDS",
+    "app-handle": "GhostBee 应用：选择用户名",
+    "app-phrase": "GhostBee 应用：只显示一次的恢复短语",
+    "app-passkey": "GhostBee 应用：添加通行密钥",
+    "app-checkout": "GhostBee 应用：用加密货币付款",
+    "app-esim-code": "GhostBee 应用：带“复制”按钮的激活码",
+    "obtainium-add": "Obtainium：添加 GhostBee"
+  },
+  "notFound": {
+    "metaTitle": "找不到页面 | GhostBee",
+    "title": "信号丢失",
+    "body": "这个地址没有页面。",
+    "home": "回到首页"
+  },
+  "visualizer": {
+    "metaTitle": "一步步看懂 GrapheneOS 安装（图解指南）| GhostBee",
+    "metaDescription": "用动画演示 GrapheneOS 官方网页安装器的每一步：准备工作、Bootloader 模式、连接数据线、解锁、刷入、锁定和验证启动。",
+    "kicker": "图解指南",
+    "title": "一步步看安装过程",
+    "lede": "一台笔记本电脑、一根 USB-C 数据线和一部 Pixel：先看清每一步会发生什么，再跟着官方安装器操作。",
+    "disclaimer": "本页只演示步骤。它不会连接你的手机，也不会安装任何东西：这些由官方安装器完成。GhostBee 与 GrapheneOS 项目没有任何关联。",
+    "official": {
+      "label": "官方安装器",
+      "open": "打开官方安装器",
+      "newTab": "（在新标签页中打开）",
+      "verify": "官方页面：验证安装"
+    },
+    "ours": {
+      "label": "或使用我们的开源安装器",
+      "open": "打开 GhostBee 设置向导 (Beta)"
+    },
+    "fullscreen": {
+      "start": "开始",
+      "startLead": "全屏播放图解指南。按 Esc 退出。",
+      "exit": "退出全屏"
+    },
+    "textGuide": "更喜欢看文字？文字版指南步骤相同。",
+    "textGuideLink": "阅读安装指南",
+    "controls": {
+      "label": "场景控制",
+      "prev": "上一步",
+      "next": "下一步",
+      "rail": "跳到某个场景",
+      "live": "第 {{n}} 步，共 {{total}} 步：{{title}}",
+      "liveZero": "开始之前：{{title}}",
+      "checklist": "清单模式",
+      "hint": "方向键、按钮或滑动"
+    },
+    "checklist": {
+      "title": "清单",
+      "lede": "在另一个标签页打开官方安装器，边做边勾选每一项。",
+      "saved": "勾选只保存在当前浏览器标签页中，不会发送到任何地方。",
+      "reset": "清除勾选"
+    },
+    "screen": {
+      "settings": "设置",
+      "aboutPhone": "关于手机",
+      "model": "型号",
+      "android": "Android 版本",
+      "buildNumber": "版本号",
+      "developer": "您现在处于开发者模式！",
+      "system": "系统",
+      "devOptions": "开发者选项",
+      "oem": "OEM 解锁",
+      "oemSub": "允许解锁引导加载程序",
+      "usbDebug": "USB 调试",
+      "wipes": "清空所有数据",
+      "handsOff": "请勿触碰"
+    },
+    "scenes": [
+      {
+        "nav": "准备工作",
+        "h": "你需要准备什么",
+        "p": "开始前把所有东西准备好。安装一次完成，大部分时间只是等待。",
+        "items": [
+          "一部受支持的 Pixel，且不是运营商定制版：运营商版本可能无法解锁。",
+          "一台电脑，至少有 2 GB 可用内存和 32 GB 可用存储空间。",
+          "手机附带的 USB-C 数据线，或另一根质量好的数据线。",
+          "基于 Chromium 的浏览器，例如 Chrome、Edge 或 Brave（关闭 Shields），使用普通窗口，不要用无痕模式。",
+          "直接连接：不用 USB 集线器，也不用虚拟机。"
+        ],
+        "alt": "插图：笔记本电脑在检查可用内存、存储空间和浏览器。Pixel 屏幕朝下放着，露出摄像头横条，旁边放着还没插上的 USB-C 数据线。"
+      },
+      {
+        "nav": "开发者选项",
+        "h": "打开开发者选项和 OEM 解锁",
+        "p": "在手机上打开 <strong>设置 › 关于手机</strong>，连续点按 <strong>版本号</strong> 七次。然后打开 <strong>设置 › 系统 › 开发者选项</strong>，打开 <strong>OEM 解锁</strong>。",
+        "items": ["点按版本号，直到手机提示你已处于开发者模式。", "在开发者选项中打开 OEM 解锁。"],
+        "note": "开关是灰色的？连上互联网，等一分钟。如果仍然是灰色，这部手机可能是运营商版本。",
+        "alt": "插图：手指点按版本号七次，手机提示你已处于开发者模式。接着在开发者选项里，OEM 解锁开关滑到打开。"
+      },
+      {
+        "nav": "Bootloader 模式",
+        "h": "让手机进入 Bootloader 模式",
+        "p": "关机。按住 <strong>音量减</strong> 键的同时开机，一直按住，直到出现 Bootloader 界面：一个红色警告标志和 <strong>Fastboot Mode</strong>。先不要选择 Start。",
+        "items": ["关机，然后按住音量减键开机。", "确认屏幕上显示 Fastboot Mode。"],
+        "alt": "插图：手机屏幕变黑，音量减键和电源键亮起，然后出现带警告标志和 Fastboot Mode 字样的 Bootloader 界面。这是我们画的示意图，不是真实界面。"
+      },
+      {
+        "nav": "连接",
+        "h": "连接数据线",
+        "p": "把手机直接连到电脑上。不要用集线器，也不要用台式机机箱前面板的接口。在 Linux 上，如果刚设置好 udev 规则，请拔下数据线再重新插上。",
+        "items": ["把手机直接连到电脑，不用集线器。"],
+        "alt": "插图：USB-C 数据线插入笔记本电脑和手机。一道光脉冲沿数据线传过去，两端同时闪亮，笔记本电脑显示检测到 fastboot 模式的设备。"
+      },
+      {
+        "nav": "官方安装器",
+        "h": "打开官方安装器",
+        "p": "在电脑上用受支持的浏览器打开 <strong>grapheneos.org/install/web</strong>。真正的按钮在那个页面上。可以把本页留在另一个标签页里对照着看。",
+        "items": ["在电脑上打开 grapheneos.org/install/web。"],
+        "alt": "插图：笔记本电脑显示一个浏览器窗口，地址是 grapheneos.org/install/web，页面上有几个按钮。这只是示意草图，不是真实页面。"
+      },
+      {
+        "nav": "解锁",
+        "h": "解锁 Bootloader",
+        "p": "在安装器中选择 <strong>Unlock bootloader</strong>。如果浏览器询问使用哪个设备，选择你的手机。在手机上用音量键移到接受解锁的选项，再按电源键确认。",
+        "warn": "解锁会清空手机上的所有内容。",
+        "items": [
+          "在安装器中选择 Unlock bootloader。",
+          "在手机上用音量键选择接受，再按电源键确认。"
+        ],
+        "alt": "插图：在笔记本电脑上选择 Unlock bootloader。手机要求确认，音量键把选项移到接受，电源键确认。一条警告提示所有数据都会被清空。"
+      },
+      {
+        "nav": "下载并刷入",
+        "h": "下载并刷入系统版本",
+        "p": "选择 <strong>Download release</strong>，然后选择 <strong>Flash release</strong>。安装器会自动写入固件和系统，并让手机重启几次。如果提示，请选择 <strong>Reconnect device</strong>。",
+        "warn": "在安装器显示完成之前，不要碰手机，不要拔线，也不要关闭标签页。",
+        "note": "需要多久？通常总共 10 到 30 分钟。下载文件超过 1 GB，所以速度主要取决于你的网络；刷入本身通常只需几分钟。官方页面没有给出固定时间。",
+        "items": ["选择 Download release。", "选择 Flash release，然后等待。完成前什么都不要碰。"],
+        "alt": "插图：红色代码雨落满笔记本电脑屏幕，进度条不断增长，手机自动重启几次。进度条满了以后，代码变成绿色。"
+      },
+      {
+        "nav": "锁定",
+        "h": "锁定 Bootloader",
+        "p": "选择 <strong>Lock bootloader</strong>，然后在手机上用音量键和电源键确认。锁定会开启完整的验证启动，并阻止 fastboot 刷写或清除手机。",
+        "warn": "锁定会再次清空手机。",
+        "items": ["选择 Lock bootloader。", "在手机上用音量键和电源键确认。"],
+        "alt": "插图：在笔记本电脑上选择 Lock bootloader。手机要求确认，音量键和电源键亮起，一把挂锁合上。"
+      },
+      {
+        "nav": "首次启动",
+        "h": "启动、关闭 OEM 解锁并验证",
+        "p": "在选中 <strong>Start</strong> 的状态下按电源键。手机每次启动都会显示一条黄色提示，说明它正在加载另一个操作系统，并显示一个 ID：验证启动密钥的哈希值。把它和官方页面上你的机型对应的值进行比较。设置向导的最后一个界面有一个关闭 OEM 解锁的开关，默认是打开的：保持打开即可。",
+        "note": "想要独立的检查？Auditor 应用可以从第二部 Android 设备上验证这部手机（基于硬件的认证）。",
+        "items": [
+          "按电源键启动手机。",
+          "把启动密钥哈希值和官方给出的你的机型的值进行比较。",
+          "设置结束时，保持 OEM 解锁为关闭状态。",
+          "可选：用 Auditor 应用检查手机。"
+        ],
+        "alt": "插图：手机启动后显示一条黄色提示，ID 由占位方块组成，不是真实的哈希值。笔记本电脑上显示绿色对勾：验证启动、密钥哈希和已关闭的 OEM 解锁。"
+      },
+      {
+        "nav": "安装之后",
+        "h": "安装之后",
+        "p": "GrapheneOS 已安装好。添加你的 eSIM，获取 GhostBee 应用，然后挑选其余的应用。",
+        "items": ["添加 eSIM。", "获取 GhostBee 应用。", "挑选你的应用。"],
+        "alt": "插图：数据线已拔下。手机上显示 GhostBee 的蜜蜂标志和一枚 eSIM 芯片。"
+      }
+    ],
+    "next": {
+      "esim": "添加 eSIM",
+      "download": "获取 GhostBee 应用",
+      "apps": "挑选你的应用",
+      "appsTeaser": "接着，用你信任的应用装好这部手机：从我们的应用套件里挑选。"
+    },
+    "card": {
+      "kicker": "图解指南",
+      "h": "一步步看安装过程",
+      "p": "动画演示：数据线、Bootloader、刷入和锁定。先看一遍，再跟着做。",
+      "cta": "打开图解指南"
+    }
+  },
+  "installer": {
+    "name": "GhostBee Pixel 安装器",
+    "meta": {
+      "title": "GhostBee Pixel 安装器：在浏览器中安装 GrapheneOS",
+      "description": "适用于受支持 Pixel 的非官方开源 GrapheneOS 浏览器安装器。它下载官方版本，并在写入任何内容之前检查签名。"
+    },
+    "hero": {
+      "kicker": "非官方 · 开源 · MIT",
+      "h": "在浏览器中安装 GrapheneOS",
+      "lede": "用 USB 数据线连接受支持的 Pixel。安装器会解锁 bootloader，下载官方版本，检查签名并写入手机。每个会清除数据的步骤都需要你确认。",
+      "unofficial": "非官方。与 GrapheneOS 无关联，也未获其认可。直接从 releases.grapheneos.org 下载官方 GrapheneOS 版本。",
+      "recommend": "我们推荐使用官方 GrapheneOS 网页安装器。只有在你更喜欢我们的安装器时才使用它。",
+      "official": "打开官方安装器",
+      "start": "打开 GhostBee 安装器",
+      "guide": "阅读分步指南",
+      "noscript": "安装器需要 JavaScript。如果无法启用，请使用官方 GrapheneOS 安装器。",
+      "wizard": "启动 GhostBee 设置向导",
+      "wizardNote": "向导会先询问你的 Pixel 上是否已装有 GrapheneOS。如果已装有，就直接进入应用和壁纸。如果没有，就先安装它，然后继续安装应用。"
+    },
+    "needs": {
+      "h": "你需要准备",
+      "list": [
+        "一台购买时即为无锁版的受支持 Google Pixel（Verizon 等运营商版本无法解锁）。",
+        "一台装有 Chrome、Edge、Brave（关闭 Shields）或 Chromium 的电脑。Firefox 和 Safari 无法与 USB 设备通信。",
+        "至少 2 GB 可用内存和 32 GB 可用磁盘空间。不要使用隐私或无痕窗口。",
+        "一根质量好的 USB-C 数据线，直接插在电脑上（不要用集线器）。",
+        "手机电量充足（50 % 以上），并预留大约 20 到 40 分钟。",
+        "一份备份：解锁、安装和锁定都会清除手机上的所有内容。"
+      ]
+    },
+    "checks": {
+      "h": "安装器会检查什么",
+      "list": [
+        "手机型号在官方安装器的受支持设备列表中。",
+        "该版本是你手机当前的稳定版，绝不会早于本网站构建时我们看到的最新版本。",
+        "签名（SSHSIG、Ed25519）与安装器内置的 GrapheneOS 出厂镜像密钥一致。",
+        "镜像是为你这台手机的型号制作的（<code>android-info.txt</code> 中的 <code>require board</code>）。",
+        "只有在完整安装且没有错误之后，才会提供锁定选项。"
+      ],
+      "note": "这些检查在你的浏览器中进行。它们不能代替手机上的最终检查：请将验证启动密钥哈希与 grapheneos.org 上的哈希进行比对，并使用 Auditor。"
+    },
+    "open": {
+      "h": "开源",
+      "p": "安装器引擎采用 MIT 许可。它使用官方安装器的逻辑，以及逐字节相同的 fastboot.js 版本。代码将发布在 GitHub 上的 GhostBee 组织下，并附上与官方安装器所有差异的列表。",
+      "licenses": "许可证和声明"
+    },
+    "gate": {
+      "title": "开始之前",
+      "intro": "这是由 GhostBee（T&T 2026 Ltd）制作的非官方安装器。它会把新的操作系统写入你的手机，并清除手机上的所有数据。",
+      "recommendH": "我们推荐使用官方 GrapheneOS 安装器",
+      "recommendP": "它由 GrapheneOS 项目制作，功能相同。在那里你只需要信任 GrapheneOS；在这里你还需要信任我们的代码。",
+      "officialBtn": "使用官方安装器（新标签页）",
+      "readH": "请阅读",
+      "terms": "安装器使用条款",
+      "privacy": "安装器隐私政策",
+      "newTab": "在新标签页中打开",
+      "acceptTerms": "我已阅读并接受安装器使用条款。",
+      "acceptPrivacy": "我已阅读安装器隐私政策。",
+      "continue": "继续使用 GhostBee 安装器",
+      "cancel": "返回指南",
+      "hint": "勾选两个复选框后即可继续。你的选择只保存在这个浏览器标签页中。"
+    },
+    "app": {
+      "label": "GhostBee Pixel 安装器",
+      "unofficial": "非官方",
+      "official": "官方安装器",
+      "exit": "退出",
+      "exitBusy": "请稍候：手机正忙。现在离开可能导致手机没有可用的系统。",
+      "log": "日志",
+      "logShow": "显示日志",
+      "logHide": "隐藏日志",
+      "logEmpty": "实际执行的步骤会在这里实时显示。",
+      "back": "上一步",
+      "next": "下一步",
+      "stepOf": "第 {{n}} 步，共 {{total}} 步",
+      "keys": "使用 ← 和 → 在步骤之间切换。",
+      "dontUnplug": "不要拔下手机、关闭此标签页或让电脑进入睡眠。",
+      "busy": "处理中…",
+      "progress": "进度",
+      "error": "已停止：{{message}}",
+      "retry": "重试",
+      "useOfficial": "如果问题反复出现，请使用官方安装器。"
+    },
+    "steps": {
+      "check": {
+        "nav": "检查",
+        "h": "检查这台电脑",
+        "p": "安装器会检查你的浏览器，并询问我们的网站当前是否允许运行。",
+        "webusb": "浏览器可以与 USB 设备通信（WebUSB）",
+        "secure": "安全连接（HTTPS）",
+        "ed25519": "浏览器可以检查 Ed25519 签名",
+        "status": "安装器与官方安装器保持同步",
+        "quota": "浏览器存储空间似乎不足。下载大约需要 2 GB；请释放磁盘空间，并且不要使用隐私窗口。",
+        "ok": "所有检查均已通过。",
+        "noWebusb": "此浏览器无法与 USB 设备通信。请在电脑上使用 Chrome、Edge、Brave 或 Chromium，或在 Android 手机上使用 Chrome（不要使用桌面模式）。",
+        "noEd25519": "此浏览器版本太旧，无法检查签名。请将 Chrome、Edge 或 Brave 更新到 137 或更高版本。",
+        "off": "GhostBee 安装器暂时不可用，请使用官方安装器。当官方安装器发生变化时，它会自动关闭，直到我们审查完这些变化。",
+        "checking": "正在检查…"
+      },
+      "connect": {
+        "nav": "连接",
+        "h": "让手机进入 Fastboot Mode",
+        "steps": [
+          "先开启 OEM 解锁：设置 → 关于手机 → 点按版本号 7 次，然后进入设置 → 系统 → 开发者选项 → OEM 解锁。此操作需要手机连接互联网。",
+          "将手机关机。按住音量减小键，再按电源键。一直按住音量减小键，直到看到红色三角形和 “Fastboot Mode” 字样。",
+          "不要再按电源键：手机必须保持在 Fastboot Mode。",
+          "连接数据线，然后点按 “连接手机”，并在浏览器窗口中选择这台手机。"
+        ],
+        "tablet": "Pixel Tablet：请先将其从底座上取下。",
+        "btn": "连接手机",
+        "found": "已连接：{{name}}（{{product}}）",
+        "lockedState": "Bootloader：已锁定",
+        "unlockedState": "Bootloader：已解锁"
+      },
+      "unlock": {
+        "nav": "解锁",
+        "h": "解锁 bootloader",
+        "p": "解锁后安装器才能写入新系统。这会清除手机上的所有内容。",
+        "btn": "解锁 bootloader",
+        "onPhone": "现在请看手机：按音量键，直到显示 “Unlock the bootloader”，然后按电源键。之后点按 “再次检查”。",
+        "check": "再次检查",
+        "already": "Bootloader 已解锁。你可以继续。",
+        "confirmTitle": "清除手机数据并解锁？",
+        "confirmBody": "解锁 bootloader 会清除手机上的所有数据：照片、应用、账号，全部内容。此操作无法撤销。",
+        "confirmTick": "我已备份，或者我不需要这台手机上的数据。",
+        "confirmYes": "清除并解锁",
+        "cannot": "这台手机无法解锁。可能是 OEM 解锁未开启（请在开发者选项中开启，需要联网），或者这是禁止解锁的运营商版本。没有做任何更改。"
+      },
+      "download": {
+        "nav": "下载",
+        "h": "下载并检查版本",
+        "p": "安装器会找到适合你手机的当前稳定版，并直接从 releases.grapheneos.org 下载它（大约 2 GB）及其签名。然后检查签名，并确认镜像适用于这台手机。",
+        "btn": "下载并检查",
+        "release": "适用于 {{name}} 的版本 {{version}}",
+        "downloading": "正在下载",
+        "hashing": "正在检查签名",
+        "verified": "签名和手机型号已验证。尚未向手机写入任何内容。"
+      },
+      "install": {
+        "nav": "安装",
+        "h": "安装 GrapheneOS",
+        "p": "安装器会再检查一次签名，然后将版本写入手机。手机会多次重启进入 Fastboot Mode。整个过程大约需要 10 分钟。",
+        "btn": "安装",
+        "confirmTitle": "安装并清除手机数据？",
+        "confirmBody": "安装会替换操作系统，并清除手机上的所有数据。在安装器提示完成之前，请保持数据线连接。",
+        "confirmTick": "我明白这台手机上的所有数据都将被清除。",
+        "confirmYes": "清除并安装",
+        "reconnect": "手机已重启。请点按 “重新连接”，然后再次选择这台手机。",
+        "reconnectBtn": "重新连接",
+        "done": "安装完成，没有错误。"
+      },
+      "lock": {
+        "nav": "锁定",
+        "h": "锁定 bootloader",
+        "p": "锁定后会开启完整的验证启动，保护手机不被篡改。这会再次清除手机数据（这是新系统，所以不会丢失任何内容）。",
+        "notReady": "只有在本次会话中、在这台手机上完整安装且没有错误之后，才能锁定。",
+        "btn": "锁定 bootloader",
+        "confirmTitle": "锁定 bootloader？",
+        "confirmBody": "手机将再次被清除数据。只有在安装没有错误地完成后才能锁定：在没有可用系统的手机上锁定，可能导致手机无法启动。",
+        "confirmTick": "安装器提示安装已完成，没有错误。",
+        "confirmYes": "锁定 bootloader",
+        "onPhone": "现在请看手机：按音量键，直到显示 “Lock the bootloader”，然后按电源键。",
+        "done": "已开始锁定。请在手机上确认。",
+        "skip": "你可以暂时跳过这一步，但我们建议锁定。"
+      },
+      "finish": {
+        "nav": "完成",
+        "h": "启动 GrapheneOS",
+        "steps": [
+          "在手机上选中 “Start” 后按电源键。每次启动时，手机都会显示黄色提示，说明它运行的是其他操作系统：这是正常的。",
+          "首次设置时，最后一个页面有一个 OEM 解锁开关。保持默认设置即可关闭 OEM 解锁。以后你可以在设置 → 系统 → 开发者选项中找到它。",
+          "请自行检查安装：将手机上显示的验证启动密钥哈希与官方页面上的哈希进行比对，并使用 Auditor 应用。"
+        ],
+        "verify": "在 grapheneos.org 上验证安装",
+        "auditor": "Auditor 应用教程",
+        "notLocked": "Bootloader 仍处于解锁状态。你可以稍后在全新安装之后，使用本安装器或官方安装器进行锁定。",
+        "appsH": "下一步：安装你的应用",
+        "appsP": "在 GhostBee App Kit 中，你可以选择应用并一起安装。推荐使用 Obtainium：这样应用会直接从开发者那里更新。你也可以用同一根 USB 数据线从这台电脑直接安装：先在手机上开启 USB 调试，完成后再将其关闭。",
+        "appsBtn": "下一步：安装你的应用",
+        "esim": "设置 GhostBee eSIM"
+      }
+    },
+    "log": {
+      "connect": {
+        "run": "连接手机（通过 WebUSB 使用 fastboot）",
+        "ok": "已连接：{{name}}（{{product}}）"
+      },
+      "unlocked": {
+        "yes": "bootloader 已解锁",
+        "no": "bootloader 已锁定"
+      },
+      "ability": {
+        "ok": "允许解锁（get_unlock_ability: 1）",
+        "unknown": "未报告是否可解锁，由手机决定"
+      },
+      "unlock": {
+        "run": "flashing unlock：请在手机上确认",
+        "ok": "已发送解锁请求",
+        "already": "bootloader 已解锁，已跳过"
+      },
+      "release": {
+        "run": "查找 {{product}} 的当前稳定版",
+        "ok": "版本 {{version}}（稳定版，最低 {{min}}）"
+      },
+      "download": {
+        "run": "下载出厂镜像 {{file}}",
+        "ok": "已下载 {{file}}（{{size}}）"
+      },
+      "sigdl": {
+        "run": "下载签名 {{file}}",
+        "ok": "已下载 {{file}}"
+      },
+      "hash": {
+        "run": "计算 {{file}} 的 SHA-512",
+        "ok": "SHA-512 {{short}}"
+      },
+      "sig": {
+        "run": "检查签名",
+        "ok": "签名已验证（SSHSIG ed25519，密钥 {{key}}，命名空间 \"{{namespace}}\"）"
+      },
+      "board": {
+        "run": "检查 android-info.txt",
+        "ok": "board 匹配（{{board}} = {{product}}）"
+      },
+      "recheck": {
+        "run": "写入前再次检查签名"
+      },
+      "snapshot": {
+        "run": "检查是否有待处理的 OTA 更新",
+        "cancelled": "已取消待处理的 OTA 更新（{{status}}）",
+        "none": "没有待处理的 OTA 更新"
+      },
+      "flash": {
+        "run": "刷写 {{file}}（会清除数据）",
+        "step": "{{action}} {{item}}",
+        "reconnect": "手机已重启，等待重新连接",
+        "ok": "安装完成：{{file}}"
+      },
+      "lock": {
+        "run": "flashing lock：请在手机上确认",
+        "ok": "已发送锁定请求"
+      },
+      "status": {
+        "ok": "安装器状态：已启用（检查于 {{date}}）",
+        "off": "安装器状态：已关闭（{{reason}}）"
+      },
+      "env": {
+        "ok": "浏览器：WebUSB、HTTPS 和 Ed25519 可用",
+        "bad": "浏览器检查失败"
+      },
+      "action": {
+        "load": "加载",
+        "unpack": "解包",
+        "flash": "写入",
+        "wipe": "清除",
+        "reboot": "重启"
+      },
+      "error": "{{message}}",
+      "usb": {
+        "released": "已释放 fastboot USB 连接，可以进行 USB 调试"
+      }
+    },
+    "err": {
+      "env": {
+        "noWebUsb": "此浏览器无法与 USB 设备通信。",
+        "noEd25519": "此浏览器无法检查 Ed25519 签名。请更新浏览器。",
+        "insecureContext": "此页面未使用安全连接。",
+        "quota": "浏览器存储空间不足。请释放磁盘空间，并且不要使用隐私窗口。",
+        "usbBlocked": "此浏览器的 USB 访问被阻止（设置、扩展程序或策略）。在 Brave 中，请为此网站关闭 Shields。"
+      },
+      "status": {
+        "unavailable": "安装器暂时不可用。请使用官方安装器。",
+        "noMinimum": "网站构建时，我们无法确认这台手机的当前版本。请使用官方安装器。"
+      },
+      "device": {
+        "notConnected": "未连接手机。",
+        "notSelected": "未选择手机。手机是否处于 Fastboot Mode 并已连接？",
+        "unsupported": "不支持这台手机（{{product}}）。",
+        "changed": "连接的是另一台手机。请从 “连接” 重新开始。",
+        "locked": "Bootloader 已锁定。请先解锁。",
+        "cannotUnlock": "这台手机无法解锁（OEM 解锁未开启或为运营商版本）。",
+        "unlockRejected": "Bootloader 未解锁。请重试，并在手机上确认。",
+        "lockRejected": "Bootloader 未锁定。请重试，并在手机上确认。",
+        "busy": "另一个程序正在使用手机（通常是 adb 或 Android Studio）。请关闭它，然后重试。在装有 Android 工具的 Mac 或 PC 上，运行“adb kill-server”。"
+      },
+      "release": {
+        "metadata": "版本信息看起来有误，因此没有下载任何内容。",
+        "belowMinimum": "服务器提供的版本（{{version}}）低于允许的版本（{{min}}）。没有下载任何内容。",
+        "tooOld": "提供的版本太旧。没有下载任何内容。",
+        "future": "提供的版本日期在未来。没有下载任何内容。",
+        "origin": "有文件并非来自 releases.grapheneos.org。已停止。",
+        "download": "下载失败。请检查网络连接后重试。"
+      },
+      "sig": {
+        "armor": "签名文件无效。没有向手机写入任何内容。",
+        "format": "签名文件无效。没有向手机写入任何内容。",
+        "version": "未知的签名版本。没有向手机写入任何内容。",
+        "key": "镜像未使用 GrapheneOS 密钥签名。没有向手机写入任何内容。",
+        "namespace": "该签名不是出厂镜像的签名。没有向手机写入任何内容。",
+        "hash": "签名哈希不符合预期。没有向手机写入任何内容。",
+        "algorithm": "签名类型不符合预期。没有向手机写入任何内容。",
+        "invalid": "签名与镜像不匹配。没有向手机写入任何内容。"
+      },
+      "zip": {
+        "format": "镜像文件已损坏。没有向手机写入任何内容。",
+        "layout": "镜像文件的结构不符合预期。没有向手机写入任何内容。",
+        "boardMissing": "镜像没有说明适用于哪台手机。没有向手机写入任何内容。",
+        "boardMismatch": "该镜像适用于另一台手机（{{board}}）。没有向手机写入任何内容。"
+      },
+      "state": {
+        "notConfirmed": "请先确认这一步。",
+        "notVerified": "这一步暂时不可用。",
+        "busy": "请等待当前步骤完成。",
+        "lockNotAllowed": "只有在这台手机上完整安装且没有错误之后，才能锁定。"
+      },
+      "flash": {
+        "failed": "安装因错误而停止。不要锁定 bootloader。请重新连接并再次安装。"
+      },
+      "io": {
+        "failed": "出现问题：{{message}}"
+      }
+    },
+    "off": {
+      "missing": "缺少状态文件",
+      "schema": "无法读取状态文件",
+      "stale": "状态已超过 7 天",
+      "engineMismatch": "状态来自其他版本",
+      "upstreamChanged": "官方安装器已变更",
+      "upstreamUnreachable": "未能检查官方安装器",
+      "keyChanged": "签名密钥已变更",
+      "keyUnreachable": "未能检查签名密钥",
+      "manual": "已由我们关闭"
+    },
+    "beta": {
+      "badge": "测试版",
+      "note": "尚未在每款 Pixel 机型上测试。官方安装器是最安全的选择。"
+    }
+  },
+  "legal": {
+    "binding": "本英文版本为具有约束力的版本。",
+    "convenience": "这是为方便阅读而提供的译文。具有约束力的是英文版本。",
+    "englishLink": "阅读具有约束力的英文版本",
+    "updated": "最后更新：{{date}}",
+    "draft": "版本 1.0",
+    "toc": "目录",
+    "installerTerms": {
+      "title": "安装器使用条款",
+      "description": "免费开源的 GhostBee Pixel 安装器的使用条款：它做什么、你的责任、刷机的风险以及我们的责任范围。",
+      "sections": [
+        {
+          "h": "1. 关于本条款",
+          "p": [
+            "本条款适用于位于 ghostbee.io/install 的 GhostBee Pixel 安装器（“安装器”）。安装器由 T&T 2026 Ltd 提供，该公司以 Roambee 和 GhostBee 的名义经营，在英格兰和威尔士注册（公司编号 17490180），地址为 71-75 Shelton Street, Covent Garden, London WC2H 9JQ, United Kingdom（“我们”）。",
+            "勾选复选框并使用安装器，即表示你同意本条款。如果你不同意，请不要使用安装器。你可以改用 grapheneos.org/install/web 上的官方 GrapheneOS 网页安装器，我们也推荐这样做。"
+          ]
+        },
+        {
+          "h": "2. 安装器的功能",
+          "p": [
+            "安装器是在你的网页浏览器中运行的免费开源工具。它通过 WebUSB 与处于 Fastboot Mode 的受支持 Google Pixel 通信。根据你的指示，它可以解锁 bootloader，直接从 releases.grapheneos.org 下载官方 GrapheneOS 出厂镜像及其签名，使用安装器内置的 GrapheneOS 公钥检查该签名，检查镜像是否适用于你的设备，将镜像写入你的设备，并锁定 bootloader。",
+            "我们不托管、不修改、也不重新分发 GrapheneOS 镜像。最终安装在你手机上的软件是官方 GrapheneOS 版本，由 GrapheneOS 项目根据其自己的条款提供。"
+          ]
+        },
+        {
+          "h": "3. 与 GrapheneOS 无关联",
+          "p": [
+            "GrapheneOS 是一个独立的开源项目。“GrapheneOS” 是其所有者的商标。我们与 GrapheneOS 项目没有关联，也未获其认可或赞助，该项目不为本安装器提供支持。请不要向 GrapheneOS 社区寻求有关我们安装器的帮助，而应联系我们（第 12 条）。",
+            "如果我们的说明与 grapheneos.org 上的官方说明不同，以官方说明为准。"
+          ]
+        },
+        {
+          "h": "4. 免费",
+          "p": [
+            "安装器是免费的。你不需要账号，也不需要向我们购买任何东西即可使用。使用安装器不属于向我们进行的任何购买的一部分。"
+          ]
+        },
+        {
+          "h": "5. 你的责任",
+          "p": ["在使用安装器之前和使用期间，你同意："],
+          "list": [
+            "只在你拥有或有权修改的设备上使用；",
+            "使用受支持列表中、未被运营商锁定的设备；",
+            "先备份数据：解锁、安装和锁定 bootloader 都会清除设备上的所有数据；",
+            "为设备充电（我们建议 50 % 以上），并使用质量好的 USB 数据线直接连接电脑，不要通过集线器；",
+            "在有足够可用内存和存储空间的电脑上使用受支持的浏览器；",
+            "在安装器工作时，不要断开设备、关闭页面或让电脑进入睡眠；",
+            "阅读并按照安装器和设备上的提示操作；",
+            "安装后，在 grapheneos.org 上检查验证启动密钥哈希，如有需要，也可以使用 Auditor 应用检查；",
+            "遵守适用于你的法律。"
+          ]
+        },
+        {
+          "h": "6. 你应了解的风险",
+          "p": [
+            "更换手机的操作系统存在风险。设备上的所有数据都将被清除。安装中断或失败可能导致设备无法启动，直到重新安装为止。在没有可用系统的设备上锁定 bootloader 可能导致设备无法使用；因此，安装器只会在同一会话中完整安装且没有错误之后才提供锁定选项。更换操作系统可能会影响制造商或销售商的保修，具体取决于其条款。某些应用和服务在 GrapheneOS 上的运行方式可能有所不同。"
+          ]
+        },
+        {
+          "h": "7. 可用性和变更",
+          "p": [
+            "我们可能随时更改、暂停或撤回安装器，例如在官方安装器发生变化时。在这种情况下，安装器会自动关闭，直到我们审查完这些变化。我们可能会更新本条款；顶部的日期显示当前版本。你在某次会话中接受的版本适用于你在该次会话中的使用。"
+          ]
+        },
+        {
+          "h": "8. 我们对损失或损害的责任",
+          "p": [
+            "本条款中的任何内容均不限制或排除我们因自身过失导致的死亡或人身伤害、欺诈或欺诈性虚假陈述所承担的责任，也不限制或排除根据英格兰和威尔士法律不能被限制或排除的任何其他责任。",
+            "如果你以消费者身份使用安装器，你享有法定权利。Consumer Rights Act 2015 第 3 章中关于数字内容的法定权利，适用于有偿提供的数字内容，或与付费商品、服务或数字内容一起免费提供的数字内容（第 33 条）。安装器通常是免费提供的，且不随任何购买一起提供，因此我们认为这些权利不适用于它。如果这些权利确实适用，本条款中的任何内容均不排除或限制这些权利；并且，如果我们提供的数字内容因我们未尽合理的注意和技能而损坏了你的设备或其他数字内容，我们将按照该法第 46 条的要求修复损坏或向你支付赔偿。",
+            "对于因我们违反本条款或未尽合理的注意和技能而给你造成的、可预见的损失或损害，我们承担责任。如果损失或损害显然会发生，或者在你开始使用安装器时你我双方都知道它可能发生，则该损失或损害属于可预见的。对于不可预见的损失或损害，我们不承担责任。",
+            "对于以下原因造成的损失或损害，我们不承担责任：你未按照安装器或设备上的说明操作；使用不受支持或被运营商锁定的设备；由你的电脑、数据线、浏览器、电源或网络造成的中断；我们无法控制的 GrapheneOS 软件本身或 GrapheneOS 服务器；或者本可以通过在使用安装器之前进行备份来避免的数据丢失。",
+            "安装器供家庭和个人使用。如果你将其用于商业用途，我们对你的利润损失、业务损失、业务中断或商业机会损失不承担任何责任，并且我们对商业用户的总责任以 £100 为限，法律不允许此类限制的情况除外。",
+            "除上述内容外，在法律允许的范围内，安装器按“原样”提供。我们不保证它没有错误、始终可用或与你的设备兼容。这不影响你的法定权利。"
+          ]
+        },
+        {
+          "h": "9. 开源许可证",
+          "p": [
+            "安装器的代码采用 MIT 许可证，并将发布在 GitHub 上的 GhostBee 组织下。它包含他人根据其各自许可证提供的软件：GrapheneOS 网页安装器逻辑（MIT）、fastboot.js（MIT）、zip.js（BSD-3-Clause）、pako（MIT 和 Zlib）以及 @noble/hashes（MIT）。这些许可证列在源代码中以及 ghostbee.io/installer/LICENSE.txt 上。本条款适用于我们在 ghostbee.io 上托管的安装器；许可证适用于代码本身。"
+          ]
+        },
+        {
+          "h": "10. 你的隐私",
+          "p": ["安装器在你的浏览器中运行。我们不会收到关于你设备的信息。请阅读安装器隐私政策。"]
+        },
+        {
+          "h": "11. 法律和法院",
+          "p": [
+            "本条款受英格兰和威尔士法律管辖。你可以在英格兰和威尔士的法院提起法律诉讼。如果你居住在苏格兰，也可以在苏格兰提起诉讼；如果你居住在北爱尔兰，也可以在北爱尔兰提起诉讼。如果你居住在其他国家/地区，你仍受该国强制性消费者法律的保护。"
+          ]
+        },
+        {
+          "h": "12. 联系和投诉",
+          "p": [
+            "问题或投诉：support@roambee.io。安全问题：security@roambee.io。邮寄地址：T&T 2026 Ltd, 71-75 Shelton Street, Covent Garden, London WC2H 9JQ, United Kingdom。",
+            "本条款以英文撰写。译文仅为方便阅读而提供；如有不一致，以英文版本为准。"
+          ]
+        }
+      ]
+    },
+    "installerPrivacy": {
+      "title": "安装器隐私政策",
+      "description": "GhostBee Pixel 安装器如何处理数据：它在你的浏览器中运行，文件直接从 releases.grapheneos.org 下载，不使用 cookie，不进行统计分析。",
+      "sections": [
+        {
+          "h": "1. 我们是谁",
+          "p": [
+            "数据控制者是 T&T 2026 Ltd，该公司以 Roambee 和 GhostBee 的名义经营，地址为 71-75 Shelton Street, Covent Garden, London WC2H 9JQ, United Kingdom，公司编号 17490180，已在英国信息专员办公室（Information Commissioner's Office）注册，注册号 ZC289986。联系方式：support@roambee.io。",
+            "本政策适用于位于 ghostbee.io/install 的 GhostBee Pixel 安装器及其法律页面。"
+          ]
+        },
+        {
+          "h": "2. 简要说明",
+          "list": [
+            "安装器在你的浏览器中运行。关于你手机的信息保留在你的电脑上。",
+            "GrapheneOS 文件由你的浏览器直接从 releases.grapheneos.org 下载，不经过我们。",
+            "无需账号，不使用 cookie，不进行统计分析，没有广告，不做跟踪。",
+            "我们的服务器不保留请求日志。"
+          ]
+        },
+        {
+          "h": "3. 在你的浏览器中发生了什么",
+          "p": [
+            "为了安装 GrapheneOS，安装器会通过 USB 从你的手机读取技术数值，例如型号代号、bootloader 是否已锁定、当前活动槽位以及是否允许解锁。这些数值只在你的浏览器内存中用于执行安装，绝不会发送给我们。",
+            "下载的出厂镜像（大约 2 GB）只在当前会话中保存在你的浏览器内存里。我们不会将其保存到浏览器的永久存储中。关闭标签页后它就会消失。你在安装器旁边看到的日志也只保留在你的浏览器中。"
+          ]
+        },
+        {
+          "h": "4. 会话存储",
+          "p": [
+            "页面会在你浏览器的会话存储中记录你已接受安装器使用条款并阅读了本政策（以及该版本的日期），这样在标签页打开期间我们不会再次询问。其他 GhostBee 页面也可能以同样的方式保存清单中的勾选状态。会话存储会在你关闭标签页时清除，并且绝不会发送给我们。这种存储对于你所要求的服务是严格必需的，因此根据 Privacy and Electronic Communications Regulations，无需征得同意。"
+          ]
+        },
+        {
+          "h": "5. 显示页面所需的数据",
+          "p": [
+            "当你的浏览器加载 ghostbee.io 时，我们的托管服务提供商 Cloudflare, Inc. 会处理你的 IP 地址和请求的技术细节，以便提供页面并保护其免受攻击。Cloudflare 是我们的数据处理者。我们已为本网站关闭请求日志记录，我们的代码不会读取或存储你的 IP 地址。Cloudflare 可能在英国境外处理数据；这受 UK International Data Transfer Addendum 或 EU-US Data Privacy Framework 的 UK Extension 保障。我们的合法依据是我们在运营安全网站方面的正当利益。"
+          ]
+        },
+        {
+          "h": "6. GrapheneOS 服务器",
+          "p": [
+            "你的浏览器会直接连接 releases.grapheneos.org，以获取版本信息、出厂镜像及其签名。与任何网络服务器一样，它会收到你的 IP 地址和请求细节。GrapheneOS 项目是一个独立组织，适用其自己的隐私做法。指向 grapheneos.org 和 attestation.app 的链接会在新标签页中打开这些网站；在那里适用它们自己的政策。"
+          ]
+        },
+        {
+          "h": "7. USB 权限",
+          "p": [
+            "在安装器使用手机之前，你的浏览器会要求你选择这台手机。你可以随时在浏览器的网站设置中撤销此权限。"
+          ]
+        },
+        {
+          "h": "8. 如果你给我们写信",
+          "p": [
+            "如果你给我们发送电子邮件，我们会使用你的电子邮件地址和邮件内容来回复你（合法依据：我们在提供支持方面的正当利益）。我们会将往来邮件保留最多 24 个月，然后删除。"
+          ]
+        },
+        {
+          "h": "9. 你的权利",
+          "p": [
+            "根据英国数据保护法，你有权访问、更正和删除你的个人数据，有权限制或反对对其的使用，并享有数据可携权。由于安装器几乎不收集任何数据，这些权利主要涉及你发给我们的电子邮件。如需行使这些权利，请写信至 support@roambee.io。你也可以向信息专员办公室（Information Commissioner's Office）投诉（ico.org.uk，0303 123 1113）。"
+          ]
+        },
+        {
+          "h": "10. 变更",
+          "p": [
+            "如果安装器处理数据的方式发生变化，我们将更新本政策。顶部的日期显示当前版本。",
+            "本政策以英文撰写。译文仅为方便阅读而提供；如有不一致，以英文版本为准。"
+          ]
+        }
+      ]
+    }
+  },
+  "browserSupport": {
+    "label": "浏览器检查",
+    "h": {
+      "installer": "不支持此浏览器",
+      "appkit": "此浏览器无法使用 USB 安装"
+    },
+    "lead": {
+      "installer": "GhostBee 安装器通过 USB 与你的 Pixel 通信，并在浏览器中检查 GrapheneOS 签名。此浏览器做不到，所以安装器不会打开：",
+      "appkit": "通过 USB 安装需要能与 USB 设备通信的浏览器。此浏览器不能，所以 USB 方式已关闭："
+    },
+    "reason": {
+      "insecure": "此页面不是通过安全连接（HTTPS）打开的。",
+      "noWebusb": "没有 WebUSB：此浏览器无法与 USB 设备通信。Firefox 和 Safari 都没有它，iPhone 和 iPad 上的任何浏览器也没有。",
+      "usbBlocked": "这里的 USB 访问被浏览器设置、扩展程序或策略阻止了。在 Brave 中，请为此网站关闭 Shields。在工作电脑上，可能是管理员禁用了 USB。",
+      "noEd25519": "此浏览器无法检查 Ed25519 签名，而安装器需要它来验证 GrapheneOS 下载。请将 Chrome 或 Edge 更新到 137 或更高版本。"
+    },
+    "obtainium": "Obtainium 不需要 USB，可在任何浏览器中使用，直接在你的 GrapheneOS 手机上操作。它本来就是推荐的方式。",
+    "supportedH": "支持的浏览器",
+    "supported": {
+      "installer": "Windows、macOS、Linux 或 ChromeOS 上的 Chrome 或 Microsoft Edge 137 及以上版本，或最新版 Brave（为此网站关闭 Shields）。也可以用另一部 Android 手机上的 Chrome 或 Vanadium，配一根 USB-C 线。Opera、Vivaldi 等其他基于 Chromium 的浏览器通常可用，但我们没有测试过。",
+      "appkit": "Windows、macOS、Linux 或 ChromeOS 上的 Chrome、Microsoft Edge 或 Brave，或另一部 Android 手机上的 Chrome 或 Vanadium，配一根 USB-C 线。Opera、Vivaldi 等其他基于 Chromium 的浏览器通常可用，但我们没有测试过。"
+    },
+    "notSupported": "不支持：Firefox、Safari，以及 iPhone 和 iPad 上的所有浏览器（没有 WebUSB）。",
+    "copyLead": "请在支持的浏览器中打开此页面",
+    "copy": "复制链接",
+    "official": "官方 GrapheneOS 安装器",
+    "officialNote": "官方网页安装器同样需要上述浏览器之一。如果没有，官方指南也介绍了命令行安装方法。",
+    "soft": {
+      "fullscreen": {
+        "installer": "此浏览器不支持全屏：安装器会改为占满窗口。",
+        "appkit": "此浏览器不支持全屏：App Kit 会改为占满窗口。"
+      },
+      "wakeLock": "此浏览器无法保持屏幕常亮：请设置电脑在安装期间不要进入睡眠。"
+    }
+  },
+  "donate": {
+    "metaTitle": "用加密货币捐款支持 GhostBee",
+    "metaDescription": "GhostBee 的安装器、指南和应用都是免费的。如果它们为你节省了时间，你可以发送一笔小额加密货币捐赠。无需账户，无需姓名，没有跟踪。",
+    "label": "捐赠",
+    "title": "支持 GhostBee",
+    "lede": "GhostBee 的安装器、指南和应用都是免费的，以后也会一直免费。你不欠我们任何东西——但如果这为你节省了时间，一笔小小的捐赠对我们意义重大，也能帮助我们让这些工具保持开源和更新。",
+    "private": "无需账户，无需姓名，没有跟踪——只有一个地址。",
+    "card": {
+      "label": "自愿",
+      "h": "一切都已设置好。愿意帮助我们继续下去吗？",
+      "donate": "捐赠",
+      "later": "以后再说",
+      "page": "打开捐赠页面"
+    },
+    "addressesH": "捐赠地址",
+    "addressesLede": "选择你的钱包支持的网络。小额捐赠同样欢迎。",
+    "assets": "资产",
+    "networks": "网络",
+    "address": "地址",
+    "check": "粘贴后请核对前 6 个和后 6 个字符。",
+    "onlyOn": "只能通过 {{network}} 发送。",
+    "evmNote": "五个网络共用一个地址。只能通过所列网络之一发送。",
+    "memo": "备注（memo）",
+    "memoNote": "请务必添加备注 {{memo}}。这个 TON 地址是共用的，备注能让我们知道这是一笔捐赠。",
+    "qr": "{{network}} 地址的二维码",
+    "qrTon": "带备注 {{memo}} 的 TON 地址二维码",
+    "copyAll": "复制所有地址",
+    "copyAllHint": "纯文本，可存入笔记或密码管理器。",
+    "fine": {
+      "h": "须知",
+      "items": [
+        "捐赠是自愿的，不予退款。",
+        "T&T 2026 Ltd 是一家公司，不是慈善机构。",
+        "捐赠用于开源安装器、指南和应用。",
+        "我们不会询问你的姓名，也不会把捐赠与任何人关联。",
+        "只能通过所示网络发送。通过其他网络发送的资产可能会丢失。",
+        "你的钱包会收取网络手续费。",
+        "小额捐赠同样欢迎。"
+      ]
+    },
+    "footer": "捐赠"
+  },
+  "wallpapers": {
+    "meta": {
+      "title": "GhostBee 壁纸：176 张免费的 GrapheneOS 深色壁纸",
+      "description": "176 张 GhostBee 风格的免费深色壁纸，为 OLED 屏幕设计：纯黑，顶部为时钟留白，提供手机和平板尺寸。无需账号，不跟踪。",
+      "breadcrumb": "壁纸"
+    },
+    "kicker": "壁纸",
+    "h1": "给安静的手机配一张壁纸",
+    "lede": "176 张 GhostBee 风格的深色壁纸。纯黑适合 OLED 屏幕，顶部给锁屏时钟留白，底部给手势栏留白。免费，无需账号，不跟踪。",
+    "stats": {
+      "count": "{{n}} 张壁纸",
+      "families": "{{n}} 个系列",
+      "phone": "手机：1440 × 3120",
+      "tablet": "其中 {{n}} 张也有折叠屏和平板版：2560 × 1600"
+    },
+    "filter": {
+      "label": "系列",
+      "all": "全部",
+      "shown": "显示 {{n}} 张"
+    },
+    "families": {
+      "rain": {
+        "name": "代码雨",
+        "desc": "落下的十六进制代码带着红色字头，还有竖排的终端日志。",
+        "alt": "代码雨壁纸：一列列暗淡的字符落在黑色上，最前面的字符发出红光。"
+      },
+      "hud": {
+        "name": "HUD",
+        "desc": "带细环、刻度和低调读数的瞄准十字线。",
+        "alt": "HUD 壁纸：黑底上一个细线圆形十字线，带刻度和红色弧线，底部有小读数。"
+      },
+      "hex": {
+        "name": "六边形网格",
+        "desc": "蜂巢图案和六边形地面，几个格子亮着。",
+        "alt": "六边形网格壁纸：黑底上渐隐的蜂巢图案，几个格子发出红光。"
+      },
+      "radar": {
+        "name": "雷达",
+        "desc": "扫描、距离环和几个目标。",
+        "alt": "雷达壁纸：黑底上的距离环，一道红色扫描和几个小目标。"
+      },
+      "topo": {
+        "name": "等高线",
+        "desc": "一个并不存在的地方的等高线。",
+        "alt": "等高线壁纸：黑底上细细的地形线，其中一条为红色，并标出一个山顶。"
+      },
+      "circuit": {
+        "name": "电路",
+        "desc": "电路走线、焊盘和一块芯片，还有几路活跃信号。",
+        "alt": "电路壁纸：黑底上暗灰色的走线，几条红色走线在发光。"
+      },
+      "glitch": {
+        "name": "故障风",
+        "desc": "字标、蜜蜂和眼睛，被切成错位的条带。",
+        "alt": "故障风壁纸：GhostBee 字标或标志被切成错位的水平条带，带红色偏移。"
+      },
+      "stars": {
+        "name": "星座",
+        "desc": "星空、虚构的星座和一颗红星。",
+        "alt": "星座壁纸：深色星空中细线连起几颗星，还有一颗发光的红星。"
+      },
+      "bokeh": {
+        "name": "散景",
+        "desc": "失焦的红色光点，配一个清晰的细节。",
+        "alt": "散景壁纸：黑底上柔和、失焦的红色光点。"
+      },
+      "mono": {
+        "name": "极简",
+        "desc": "纯几何：一个圆环、一条线、一只眼、一道地平线。",
+        "alt": "极简壁纸：黑底上一个细线几何图形，带一点红色。"
+      },
+      "glitch-rgb": {
+        "name": "RGB 分离",
+        "desc": "颜色通道被拉开，数据错位色块和像素拖影。",
+        "alt": "RGB 分离故障风壁纸：黑底上的 GhostBee 字标或标志，带红色和暗色的色边、错位色块和竖向拖影。"
+      },
+      "glitch-scan": {
+        "name": "录像带",
+        "desc": "CRT 扫描线、跟踪撕裂、磁带噪点和屏幕显示。",
+        "alt": "录像带故障风壁纸：黑底上的 GhostBee 字标、标志或测试卡，带扫描线、波浪状撕裂和磁带噪点，以及小小的 PLAY 或 REC 标签。"
+      },
+      "terminal": {
+        "name": "终端",
+        "desc": "密集的日志、十六进制和进程列，还有一个红色光标。",
+        "alt": "终端壁纸：黑底上暗淡的等宽日志行，少数为红色，还有一个红色方块光标。"
+      },
+      "wire": {
+        "name": "线框",
+        "desc": "线框地形、山脊、隧道和地球。",
+        "alt": "线框壁纸：黑底上的白色细网格线，组成地形、隧道或地球，带一条红线或一轮红日。"
+      },
+      "eye": {
+        "name": "眼睛",
+        "desc": "近看红色的眼睛：虹膜、光圈和安静的圆环。",
+        "alt": "眼睛壁纸：黑底上用细线画出的红色虹膜或光圈，带柔和的红光。"
+      },
+      "honeycomb": {
+        "name": "蜂巢",
+        "desc": "细线蜂巢格、一个亮起的格子和一点蜂蜜。",
+        "alt": "蜂巢壁纸：黑底上细灰线组成的六边形图案，几个格子亮起红色或琥珀色。"
+      },
+      "noise": {
+        "name": "颗粒",
+        "desc": "胶片颗粒下极暗的光：光束、日食、地平线。",
+        "alt": "颗粒壁纸：黑底上极暗的红光，覆盖细腻的胶片颗粒。"
+      }
+    },
+    "online": "Online 系列：用绿色代替红色。",
+    "variant": "第 {{n}} 张",
+    "card": {
+      "open": "打开 {{id}}",
+      "phone": "手机",
+      "tablet": "平板",
+      "onlineChip": "Online"
+    },
+    "zip": "下载整个系列（ZIP，{{size}}）",
+    "viewer": {
+      "label": "壁纸预览",
+      "close": "关闭",
+      "prev": "上一张",
+      "next": "下一张",
+      "clock": "显示锁屏时钟",
+      "preview": "在手机框里预览。你的手机会裁切中间部分以适配屏幕。",
+      "phone": "下载手机版",
+      "phoneMeta": "1440 × 3120 · {{size}}",
+      "tablet": "下载折叠屏 / 平板版",
+      "tabletMeta": "2560 × 1600 · {{size}}",
+      "noTablet": "这张只有手机版。",
+      "series": "系列：{{name}}",
+      "count": "第 {{n}} 张，共 {{total}} 张"
+    },
+    "how": {
+      "h": "在 GrapheneOS 上设置",
+      "intro": "只需一分钟。不同 Android 版本的菜单名称可能略有不同。",
+      "steps": [
+        "点“下载”。文件会保存到“下载”文件夹。",
+        "长按主屏幕上的空白处，然后点“壁纸和样式”。",
+        "点“更多壁纸”，再点“我的照片”，从“下载”中选择文件。",
+        "可以移动或缩放，点“设置壁纸”，然后选择主屏幕、锁定屏幕或两者。"
+      ],
+      "altH": "用相册应用",
+      "alt": "如果你用相册应用（例如 App Kit 里的一款），在其中打开图片，点 ⋮，再点“设为壁纸”。",
+      "note": "一切都在你的手机上完成。本页面不设置 Cookie，也不从其他网站加载任何内容。"
+    },
+    "live": {
+      "h": "动态壁纸",
+      "p": "动态壁纸将随 GhostBee 应用更新推出：代码雨、雷达、眼睛和在线脉冲。"
+    },
+    "license": "可在你自己的设备上免费使用。请勿出售，也请勿当作自己的作品。",
+    "footer": "壁纸",
+    "finish": {
+      "h": "换上你的风格",
+      "p": "176 张适合 OLED 屏幕的 GhostBee 深色壁纸，免费。",
+      "btn": "挑一张壁纸"
+    }
+  }
+}

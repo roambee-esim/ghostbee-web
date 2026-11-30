@@ -1,0 +1,199 @@
+{
+  "meta": {
+    "status": "published",
+    "level": "basic",
+    "factsChecked": "2026-11-29",
+    "related": ["passkey-providers", "keep-your-number", "move-to-grapheneos", "account"]
+  },
+  "title": "Two-factor sign-in without SMS",
+  "summary": "Authenticator apps, passkeys and hardware security keys work on a data-only phone. SMS codes don't, and they are the weakest option anyway.",
+  "lede": "By the end, your second sign-in step uses an authenticator app, a passkey or a security key instead of SMS, with backup codes on paper.",
+  "keywords": "two-factor, 2FA, MFA, multi-factor, SMS code, one-time code, OTP, TOTP, authenticator app, passkey, security key, FIDO, WebAuthn, NFC, backup codes, recovery codes, phishing, SIM swap, new phone",
+  "sections": [
+    {
+      "id": "why-not-sms",
+      "h2": "Why SMS codes are the weakest option anyway",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A GhostBee eSIM is data only and has no phone number, so it can't receive SMS codes. That is less of a loss than it sounds.",
+          "src": ["ghostbee-home"]
+        },
+        {
+          "type": "p",
+          "text": "NIST, the US standards body, treats codes sent by SMS or voice call as a <em>restricted</em> authenticator: the only one in its current guidelines. It asks services to check for warning signs first, such as a SIM change or a number moved to another carrier. It also asks them to offer other options.",
+          "src": ["nist-63b"]
+        },
+        {
+          "type": "p",
+          "text": "Even so, any second step is better than none. CISA, the US cybersecurity agency, says so plainly. So replace SMS with something stronger; don't just turn it off.",
+          "src": ["cisa-mfa"]
+        }
+      ]
+    },
+    {
+      "id": "authenticator-apps",
+      "h2": "Authenticator (TOTP) apps on GrapheneOS",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "An authenticator app shows a short code that changes every 30 seconds. The app and the service share a secret when you set it up, usually by scanning a QR code. After that, the app needs no network and no phone number. The method is called TOTP (time-based one-time password).",
+          "src": ["rfc-6238"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Install an authenticator app from a source you trust. Many open-source ones exist; any app that supports TOTP works.",
+            "In the service's security settings, choose the authenticator app option. It shows a QR code.",
+            "Scan the code with the app, then type the code the app shows to confirm.",
+            "Save the backup codes the service offers (see below), then remove SMS as a sign-in option if the service lets you."
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "An authenticator app works with the Network permission off, because the codes come from the clock. See <a href=\"/guide/network-and-sensors-permissions\">Network and Sensors permissions</a>.",
+          "src": ["rfc-6238"]
+        },
+        {
+          "type": "note",
+          "text": "Typed codes can still be phished: a fake sign-in page can ask for one and use it at once. NIST says one-time codes that you type are not phishing-resistant.",
+          "src": ["nist-63b"]
+        }
+      ]
+    },
+    {
+      "id": "passkeys",
+      "h2": "Passkeys",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A passkey replaces a password with a key pair. You approve each sign-in with your screen lock: fingerprint, PIN or pattern. The FIDO Alliance, which writes the standard, describes passkeys as phishing-resistant.",
+          "src": ["fido-passkeys"]
+        },
+        {
+          "type": "p",
+          "text": "A passkey can be synced across your devices by a password manager, or bound to one device. Which apps can store passkeys on GrapheneOS is covered in <a href=\"/guide/passkey-providers\">Passkeys on GrapheneOS</a>.",
+          "src": ["fido-passkeys"]
+        },
+        {
+          "type": "p",
+          "text": "Your GhostBee account itself never uses SMS. It is a handle and a recovery phrase, and a passkey is optional.",
+          "src": ["ghostbee-account"]
+        }
+      ]
+    },
+    {
+      "id": "security-keys",
+      "h2": "Hardware security keys over NFC or USB-C",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A hardware security key is a small device that stores passkeys or sign-in keys on its own chip. The FIDO Alliance calls device-bound passkeys on a security key its highest level of assurance.",
+          "src": ["fido-passkeys"]
+        },
+        {
+          "type": "p",
+          "text": "Keys connect over USB or NFC. With a Pixel, that means the USB-C port or holding the key to the back of the phone, depending on the key.",
+          "src": ["fido-passkeys"]
+        },
+        {
+          "type": "tip",
+          "text": "Register 2 keys with each important account and keep the second one at home. If you lose one, the other still gets you in."
+        }
+      ]
+    },
+    {
+      "id": "backup-codes",
+      "h2": "Backup codes: print them",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Many services give you a list of one-time backup codes when you turn on two-factor sign-in. They are meant for the day your phone or key is lost.",
+          "src": ["nist-63b"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Print them or write them down, and keep the paper somewhere safe at home.",
+            "Cross out each code once you use it. Each one works only once.",
+            "Don't keep them only on the phone they protect."
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Backup codes are typed in like other codes, so a fake site can phish them too. Enter them only on the real site.",
+          "src": ["nist-63b"]
+        }
+      ]
+    },
+    {
+      "id": "sms-only-services",
+      "h2": "Services that insist on SMS",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Some banks and services still accept only SMS codes. That is their rule, and you can't change it from your phone. You can keep a number for them without carrying it on your GrapheneOS phone."
+        },
+        {
+          "type": "p",
+          "text": "<a href=\"/guide/keep-your-number\">Keeping your number</a> covers the options: your home SIM in the same phone, or the number in a second device at home."
+        }
+      ]
+    },
+    {
+      "id": "new-phone",
+      "h2": "Moving two-factor sign-in to a new phone",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Before you wipe the old phone, make a list of the accounts that use your authenticator app.",
+            "Set up the authenticator on the new phone. Either use the app's own export and import, or sign in to each account and set the authenticator up again.",
+            "Test one code from the new phone for every account before you remove anything from the old one.",
+            "Add the new phone's passkeys or your security keys where you need them, and check that your backup codes are still at hand."
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Don't wipe the old phone until each account works from the new one. Without the old codes, you would need backup codes or the service's recovery process."
+        },
+        {
+          "type": "p",
+          "text": "Coming from an iPhone or stock Android? <a href=\"/guide/move-to-grapheneos\">Moving to GrapheneOS</a> covers the rest of the move."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghostbee-home",
+      "title": "GhostBee: what GhostBee is (data only, no phone number)",
+      "url": "https://ghostbee.io/"
+    },
+    {
+      "id": "ghostbee-account",
+      "title": "GhostBee guide: Your account (handle, recovery phrase, optional passkey)",
+      "url": "https://ghostbee.io/guide/account"
+    },
+    {
+      "id": "nist-63b",
+      "title": "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management (§3.1.2, §3.1.3.3, §3.2.9)",
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+    },
+    {
+      "id": "cisa-mfa",
+      "title": "CISA: More than a Password (multifactor authentication)",
+      "url": "https://www.cisa.gov/mfa"
+    },
+    {
+      "id": "rfc-6238",
+      "title": "IETF RFC 6238: TOTP, Time-Based One-Time Password Algorithm",
+      "url": "https://www.rfc-editor.org/rfc/rfc6238"
+    },
+    {
+      "id": "fido-passkeys",
+      "title": "FIDO Alliance: Passkeys",
+      "url": "https://fidoalliance.org/passkeys/"
+    }
+  ]
+}

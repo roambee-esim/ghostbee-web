@@ -1,0 +1,237 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Où vos données sortent : roaming, routage domestique et breakout",
+  "summary": "Pourquoi l’adresse IP d’une eSIM de voyage peut se trouver dans un autre pays, ce que voit le réseau de sortie et ce que change un VPN.",
+  "lede": "À la fin, vous savez quels réseaux transportent vos données en roaming, et comment vérifier où elles sortent.",
+  "keywords": "roaming, itinérance, routage domestique, home routing, local breakout, breakout internet, adresse IP, pays de l’IP, pays de sortie, passerelle, PGW, réseau visité, réseau d’origine, géoblocage, VPN",
+  "sections": [
+    {
+      "id": "roaming-picture",
+      "h2": "Le roaming en une image",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Une eSIM de voyage est presque toujours en roaming. Trois parties du monde mobile entrent en jeu, et elles peuvent se trouver dans trois pays différents."
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Le réseau visité</strong> : le réseau local dont votre téléphone utilise les antennes là où vous êtes.",
+            "<strong>Le réseau d’origine</strong> : le réseau qui a émis le profil eSIM. Il reconnaît votre abonnement et autorise le réseau visité à vous servir.",
+            "<strong>La sortie internet</strong> : la passerelle où vos données quittent le monde mobile pour internet. Les spécifications l’appellent passerelle de données par paquets (PGW)."
+          ],
+          "src": [
+            "gsma-ir88"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "routing-paths",
+          "kind": "diagram",
+          "caption": "Routage domestique et local breakout : le même téléphone, deux endroits différents où les données atteignent internet"
+        }
+      ]
+    },
+    {
+      "id": "routing-types",
+      "h2": "Routage domestique et local breakout",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Les recommandations de roaming de la GSMA décrivent plusieurs façons d’organiser cela. Deux comptent ici.",
+          "src": [
+            "gsma-ir88"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Routage domestique</strong> : le réseau visité ramène vos données vers une passerelle du réseau d’origine. Elles sortent vers internet à cet endroit, souvent dans un autre pays.",
+            "<strong>Local breakout</strong> : vos données sortent par une passerelle du réseau visité, près de l’endroit où vous êtes."
+          ],
+          "src": [
+            "gsma-ir88"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Les réseaux fixent la formule dans leur accord de roaming. Vous ne la choisissez pas sur le téléphone.",
+          "src": [
+            "gsma-ir88"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exit-sees",
+      "h2": "Ce que le réseau de sortie peut voir",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Le réseau qui gère la passerelle de sortie est votre fournisseur d’accès pour cette session. Il voit les adresses IP auxquelles vous vous connectez, la quantité de données utilisée et à quel moment.",
+          "src": [
+            "gos-cellular",
+            "gos-dns-visited"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Il voit aussi le nom de la plupart des sites que vous visitez, même avec un DNS chiffré. Il ne peut pas lire un contenu protégé par HTTPS ou par un chiffrement de bout en bout.",
+          "src": [
+            "gos-dns-visited",
+            "gos-cellular"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Le réseau visité, là où vous êtes, voit toujours l’IMEI de votre téléphone et les cellules qu’il utilise. <a href=\"/guide/what-the-network-sees\">Ce qu’un réseau mobile peut voir</a> explique ces éléments.",
+          "src": [
+            "ghostbee-home"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exit-country",
+      "h2": "Pourquoi le pays de sortie peut différer de l’endroit où vous êtes",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Les sites voient l’adresse IP de la passerelle de sortie, pas celle de l’antenne proche de vous. Avec le routage domestique, cette adresse appartient au réseau d’origine, donc les sites peuvent vous situer dans son pays.",
+          "src": [
+            "gsma-ir88"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "C’est normal pour une eSIM de voyage, et cela peut changer selon le réseau ou le voyage. Cela ne dit rien sur qui peut voir votre trafic : chaque réseau sur le trajet joue un rôle."
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "h2": "Comment vérifier où votre trafic sort",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Désactivez le Wi-Fi, pour que le téléphone utilise les données de l’eSIM.",
+            "Ouvrez n’importe quelle page de recherche d’adresse IP dans votre navigateur.",
+            "Notez le pays et le nom du réseau (souvent affiché sous forme de numéro AS)."
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "ip-check-result",
+          "caption": "Une recherche d’adresse IP en données mobiles, qui n’affiche que le pays et le nom du réseau"
+        },
+        {
+          "type": "note",
+          "text": "Une recherche d’adresse IP montre où l’adresse est enregistrée et à quel réseau elle appartient. C’est une estimation, et elle ne montre pas le trajet de vos données."
+        }
+      ]
+    },
+    {
+      "id": "ghostbee",
+      "h2": "Forfaits GhostBee : ce que nous contrôlons et ce que nous ne contrôlons pas",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "La sortie est fixée par le réseau qui émet l’eSIM et par ses partenaires de roaming. Nous choisissons les forfaits que nous vendons, mais pas la passerelle de chaque voyage, et elle peut changer."
+        },
+        {
+          "type": "p",
+          "text": "Nous n’indiquons pas de pays de sortie sur cette page tant que nous ne les avons pas mesurés sur un téléphone pour chaque région vendue. D’ici là, faites la vérification ci-dessus avec votre propre forfait."
+        },
+        {
+          "type": "warn",
+          "text": "Une sortie à l’étranger ne change pas les lois qui s’appliquent à vous. Les règles du pays où vous êtes s’appliquent toujours à ce que vous y faites."
+        }
+      ]
+    },
+    {
+      "id": "vpn",
+      "h2": "Ce que change un VPN",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Avec un VPN, le réseau de sortie voit une connexion chiffrée vers le serveur VPN, et peu d’autres choses. Les sites voient l’adresse du serveur VPN au lieu de celle de la passerelle de sortie.",
+          "src": [
+            "gos-default-dns"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ce que le réseau de sortie voyait avant, le fournisseur du VPN le voit désormais. GrapheneOS conseille d’activer <strong>Bloquer les connexions sans VPN</strong> pour les VPN sous forme d’app, et de ne pas utiliser le DNS privé en même temps.",
+          "src": [
+            "gos-vpn"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Le réseau visité voit toujours votre IMEI et vos cellules. Un VPN change le côté internet, pas le côté radio.",
+          "src": [
+            "gos-cellular"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "side-effects",
+      "h2": "Effets secondaires : géoblocage et banque",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Beaucoup de sites devinent votre pays à partir de votre adresse IP. Avec une sortie à l’étranger, vous pouvez voir la langue, les prix ou le catalogue d’un autre pays."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Les services de streaming peuvent afficher un autre catalogue, ou aucun.",
+            "Une app de banque ou de paiement peut demander une vérification de plus, ou refuser la connexion depuis un pays inattendu.",
+            "Certains sites affichent plus de contrôles de sécurité pour les adresses partagées par beaucoup d’utilisateurs."
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Si une banque vous bloque, réessayez sur un réseau Wi-Fi de confiance que vous connaissez, ou demandez à la banque comment elle gère les clients à l’étranger."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gsma-ir88",
+      "title": "GSMA IR.88, LTE and EPC Roaming Guidelines, version 21.0 (PDF)",
+      "url": "https://www.gsma.com/newsroom/wp-content/uploads/IR.88-v21.0.pdf"
+    },
+    {
+      "id": "gos-cellular",
+      "title": "FAQ de GrapheneOS : que fait GrapheneOS contre le pistage, l’interception et les SMS silencieux sur le réseau mobile ?",
+      "url": "https://grapheneos.org/faq#cellular-tracking"
+    },
+    {
+      "id": "gos-dns-visited",
+      "title": "FAQ de GrapheneOS : DNS-over-TLS (DNS privé) cache-t-il les sites visités ?",
+      "url": "https://grapheneos.org/faq#private-dns-visited"
+    },
+    {
+      "id": "gos-default-dns",
+      "title": "FAQ de GrapheneOS : quels serveurs DNS sont utilisés par défaut ?",
+      "url": "https://grapheneos.org/faq#default-dns"
+    },
+    {
+      "id": "gos-vpn",
+      "title": "FAQ de GrapheneOS : quelle prise en charge des VPN et de Tor est disponible ?",
+      "url": "https://grapheneos.org/faq#vpn-support"
+    },
+    {
+      "id": "ghostbee-home",
+      "title": "GhostBee : ce que nous gardons, et ce que d’autres voient encore",
+      "url": "https://ghostbee.io/"
+    }
+  ]
+}

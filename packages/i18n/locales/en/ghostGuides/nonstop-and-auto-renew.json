@@ -1,0 +1,176 @@
+{
+  "meta": {
+    "status": "published",
+    "level": "intermediate",
+    "factsChecked": "2026-11-29",
+    "related": [
+      "credit-and-top-ups",
+      "data-usage-and-hotspot",
+      "manage-esims",
+      "esim"
+    ]
+  },
+  "title": "Nonstop plans, auto-extend and auto-renew",
+  "summary": "Daily Nonstop data, and the two opt-in options that pay from credit, never in crypto: how they work, their limits, and how to stop them.",
+  "lede": "By the end, you know how a Nonstop plan works, and you can turn auto-extend or auto-renew on and off with no surprises.",
+  "keywords": "Nonstop, daily plan, daily data, fair use, reduced speed, throttle, auto-extend, auto-renew, renew, extend, add days, automatic, credit, pause",
+  "sections": [
+    {
+      "id": "nonstop",
+      "h2": "Nonstop in one paragraph",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A Nonstop plan gives you a daily allowance of full-speed data for each plan day. Once you have used it, data keeps working for the rest of that day at a reduced speed. The next plan day starts with a full allowance again.",
+          "src": [
+            "terms-nonstop"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The app shows each destination's daily allowance and the reduced speed before you pay. That speed is a maximum, not a promise: it depends on the network and where you are.",
+          "src": [
+            "terms-nonstop"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nonstop is for personal use on one phone. Sharing it through hotspot with your own devices is fine. Reselling data, running servers or using it as a permanent hotspot isn't.",
+          "src": [
+            "terms-nonstop"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "days",
+      "h2": "Choosing the number of days",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "When you buy a Nonstop plan, you choose one of the lengths offered for that destination. The app shows the total price and the price per day for each length."
+        },
+        {
+          "type": "p",
+          "text": "The app has no button to add days by hand. If you want more days later, turn on auto-extend before the plan ends, or buy a new Nonstop plan."
+        },
+        {
+          "type": "shot",
+          "shot": "app-nonstop-days",
+          "caption": "The GhostBee app: choosing the number of days for a Nonstop plan, with the price per day"
+        }
+      ]
+    },
+    {
+      "id": "auto-extend",
+      "h2": "Auto-extend for Nonstop",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Auto-extend adds days to a Nonstop eSIM from your credit before the plan ends. It is <strong>off</strong> until you turn it on, for each eSIM."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Open <strong>My eSIMs</strong> and choose the Nonstop eSIM.",
+            "Under <strong>Auto-extend from credit</strong>, choose the <strong>Days per extension</strong>. The app shows the price.",
+            "Turn the switch on. If your last sign-in was more than 10 minutes ago, the app asks for your phrase first."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "About 6 hours before the plan ends, GhostBee adds the chosen days to the same eSIM. It pays today's Nonstop price from your credit. This happens only while the eSIM is in use, and one extension at a time."
+        },
+        {
+          "type": "note",
+          "text": "Some eSIMs can't get more days from the network. The app then says so, and you buy a new Nonstop plan when the current one ends."
+        },
+        {
+          "type": "shot",
+          "shot": "app-auto-extend-toggle",
+          "caption": "The GhostBee app: the auto-extend switch on a Nonstop eSIM, turned off, as it is by default"
+        }
+      ]
+    },
+    {
+      "id": "auto-renew",
+      "h2": "Auto-renew for data plans",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Auto-renew buys the same data plan again from your credit. It is also <strong>off</strong> until you turn it on, for each eSIM. You choose when it renews:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>When data runs out</strong>: once the plan's data is used up.",
+            "<strong>Before it expires</strong>: shortly before the plan's last day ends.",
+            "<strong>Whichever first</strong>: at the first of the two."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The renewal is the same plan at today's price. Where the network allows it, the data and days are added to the eSIM you already have. Otherwise the renewal comes as a new eSIM, and the app shows \"New eSIM to install\"."
+        },
+        {
+          "type": "p",
+          "text": "Turning auto-renew on also needs a sign-in from the last 10 minutes."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "h2": "Limits that protect your credit",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "One renewal for each time a plan runs out or ends. A second check of the same moment doesn't buy again.",
+            "At most 3 auto-renewals per eSIM in 30 days. After that, auto-renew pauses until you turn it on again.",
+            "Auto-extend adds one extension at a time to an eSIM.",
+            "Nothing is ever charged in crypto. Both options use only your credit."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "short-credit",
+      "h2": "When credit runs short",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "If your credit doesn't cover the next renewal or extension, nothing is bought. The option shows as paused, with the reason."
+        },
+        {
+          "type": "p",
+          "text": "Top up, and it starts again by itself once the top-up is credited. You don't need to turn it on again."
+        },
+        {
+          "type": "p",
+          "text": "If the plan or the length is no longer sold, the option also pauses. Then you choose a new plan or length and turn it on again."
+        }
+      ]
+    },
+    {
+      "id": "turn-off",
+      "h2": "Turning it off",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Open the eSIM in <strong>My eSIMs</strong> and turn the switch off. This works at any time and never asks for your phrase. Anything already bought stays on the eSIM."
+        },
+        {
+          "type": "p",
+          "text": "When you delete your account, these settings are deleted with it, so nothing renews afterwards."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "terms-nonstop",
+      "title": "Roambee Terms of Use: Nonstop daily plans",
+      "url": "https://roambee.io/legal/terms#nonstop-daily-plans"
+    }
+  ]
+}

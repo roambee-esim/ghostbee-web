@@ -1,0 +1,223 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Dual-SIM: deine Nummer und GhostBee-Daten auf einem Telefon",
+  "summary": "Behalte deine gewohnte SIM für Anrufe und SMS, nutze GhostBee für Daten und halte die Roaming-Kosten im Griff.",
+  "lede": "Am Ende übernimmt deine Heimat-SIM Anrufe und SMS, die GhostBee eSIM die Daten, und du weißt, welche Einstellungen das steuern.",
+  "keywords": "Dual-SIM, DSDS, zwei SIMs, eSIM und SIM-Karte, Heimat-SIM, SIM für mobile Daten, Anrufe und SMS, Roaming, Datenroaming, automatischer Datenwechsel, Backup Calling, Cross-SIM-Anrufe",
+  "sections": [
+    {
+      "id": "dsds",
+      "h2": "Was Dual-SIM auf einem Pixel bedeutet",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ein Pixel 3a oder neuer kann eine SIM-Karte und eine eSIM gleichzeitig nutzen. Google nennt das Dual SIM, Dual Standby (DSDS): Beide SIMs bleiben bereit, und du legst fest, welche was übernimmt.",
+          "src": [
+            "pixel-dual"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ab dem Pixel 7 können zwei eSIMs gleichzeitig aktiv sein, wenn die Netze es erlauben. Dein Heimattarif kann also auch eine eSIM sein.",
+          "src": [
+            "pixel-dual"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Eine GhostBee eSIM ist nur für Daten. Sie hat keine eigene Telefonnummer und kann daher keine Anrufe oder SMS empfangen. Das übernimmt deine Heimat-SIM.",
+          "src": [
+            "ghostbee-home"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "defaults",
+      "h2": "Die SIM für Daten, Anrufe und SMS wählen",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Öffne <strong>Einstellungen › Netzwerk & Internet › SIMs</strong>.",
+            "Stelle unter deinen primären SIMs <strong>Mobile Daten</strong> auf die GhostBee eSIM. Nur eine SIM kann die Daten-SIM sein.",
+            "Stelle <strong>Anrufe</strong> und <strong>SMS</strong> auf deine Heimat-SIM."
+          ],
+          "src": [
+            "pixel-dual"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "sims-preferences",
+          "caption": "SIMs, mit der eSIM für mobile Daten und der Heimat-SIM für Anrufe und SMS"
+        },
+        {
+          "type": "note",
+          "text": "Auf dem Pixel 8 und älter laufen Daten während eines Anrufs über die SIM, mit der du telefonierst. Ist dort Datenroaming aus, können die Daten bis zum Ende des Anrufs pausieren.",
+          "src": [
+            "pixel-dual"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roaming",
+      "h2": "Roaming: an für GhostBee, aus für die Heimat-SIM",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Öffne die GhostBee eSIM unter <strong>SIMs</strong> und schalte <strong>Roaming</strong> ein. GhostBee eSIMs brauchen Datenroaming.",
+            "Öffne deine Heimat-SIM und schalte <strong>Roaming</strong> aus, damit sie im Ausland keine mobilen Daten nutzen kann."
+          ],
+          "src": [
+            "ghostbee-esim"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "sims-data-roaming",
+          "caption": "Die gerade hinzugefügte eSIM, mit eingeschaltetem Roaming"
+        },
+        {
+          "type": "p",
+          "text": "Der Roaming-Schalter gilt für Daten. Anrufe und SMS der Heimat-SIM laufen trotzdem über ein ausländisches Netz, und es gelten die Preise deines Heimatanbieters."
+        },
+        {
+          "type": "p",
+          "text": "Ist deine Heimat-SIM aus einem EU-Land und reist du in der EU, gilt meist Roam Like at Home: Anrufe, SMS und Daten kosten so viel wie zu Hause. Das gilt auch für Island, Liechtenstein, Norwegen, die Ukraine und Moldau, aber nicht für das Vereinigte Königreich.",
+          "src": [
+            "eu-roaming"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Außerhalb dieser Regeln prüfe vor der Reise die Roaming-Preise deines Heimatanbieters. Bei manchen Tarifen kostet sogar ein angenommener Anruf im Ausland Geld."
+        }
+      ]
+    },
+    {
+      "id": "auto-switch",
+      "h2": "Automatischer Datenwechsel und Backup Calling",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS unterstützt Cross-SIM-Anrufe, die Android Backup Calling nennt. Dafür muss <strong>Automatischer Datenwechsel</strong> in <strong>Einstellungen › Netzwerk & Internet › SIMs</strong> an sein.",
+          "src": [
+            "gos-cross-sim"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Mit Backup Calling telefoniert deine Heimat-SIM über die Daten der GhostBee eSIM, ähnlich wie bei WLAN-Anrufen. Das hilft, wenn die Heimat-SIM im Ausland kein Netz hat. Ist es aktiv, steht „Backup Calling“ neben dem Netznamen.",
+          "src": [
+            "gos-cross-sim"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Fehlt die Option für deinen Anbieter, kann GrapheneOS sie in <strong>Einstellungen › Netzwerk & Internet › SIMs › SIM › Carrier settings overrides</strong> erzwingen. Sie funktioniert trotzdem nur, wenn der Anbieter sie unterstützt.",
+          "src": [
+            "gos-carrier-overrides"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Auf dem Pixel 8a und neuer lässt dich derselbe Schalter auch einen Anruf auf einer SIM annehmen, während du auf der anderen telefonierst. Der Anbieter muss dafür WLAN-Anrufe für diese SIM unterstützen.",
+          "src": [
+            "pixel-dual"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "auto-data-switch",
+          "caption": "SIMs, mit Automatischer Datenwechsel"
+        }
+      ]
+    },
+    {
+      "id": "home-sim-off",
+      "h2": "Die Heimat-SIM ganz ausschalten",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Du kannst die Heimat-SIM eine Weile ausschalten: Öffne sie unter <strong>SIMs</strong> und schalte <strong>SIM verwenden</strong> aus. Sie bleibt auf dem Telefon, und du kannst sie später wieder einschalten.",
+          "src": [
+            "pixel-dual"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Solange sie aus ist, erreicht niemand deine Nummer. Anrufe und SMS kommen nicht an, auch keine Anmeldecodes per SMS, und Backup Calling funktioniert nicht. <a href=\"/guide/keep-your-number\">Die eigene Nummer behalten</a> erklärt, was das für dich bedeutet."
+        }
+      ]
+    },
+    {
+      "id": "messages",
+      "h2": "Nachrichten an deine Heimatnummer im Ausland",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ist die Heimat-SIM an, kommen SMS an deine Nummer an, solange sie im Ausland Netz hat. Was das kostet, entscheidet dein Anbieter, also prüfe seine Roaming-Bedingungen."
+        },
+        {
+          "type": "p",
+          "text": "Messenger, die über Daten laufen, nutzen die GhostBee eSIM, egal welche SIM für SMS zuständig ist. <a href=\"/guide/messengers-without-numbers\">Nachrichten ohne Telefonnummer</a> nennt Beispiele."
+        }
+      ]
+    },
+    {
+      "id": "battery-signal",
+      "h2": "Akku und Empfang",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Mit zwei SIMs in Bereitschaft hält das Telefon für jede den Kontakt zum Netz. Brauchst du die Heimatnummer eine Weile nicht, kannst du sie ausschalten."
+        },
+        {
+          "type": "p",
+          "text": "Jede SIM zeigt ihre eigenen Empfangsbalken. Die GhostBee eSIM zeigt vielleicht den Namen des lokalen Netzes statt GhostBee, was beim Roaming normal ist.",
+          "src": [
+            "ghostbee-esim"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "pixel-dual",
+      "title": "Pixel-Hilfe: Zwei SIM-Karten auf dem Google Pixel verwenden",
+      "url": "https://support.google.com/pixelphone/answer/9449293?hl=en"
+    },
+    {
+      "id": "gos-cross-sim",
+      "title": "GrapheneOS-Anleitung: Cross-SIM-Anrufe",
+      "url": "https://grapheneos.org/usage#cross-sim-calling"
+    },
+    {
+      "id": "gos-carrier-overrides",
+      "title": "GrapheneOS-Anleitung: Carrier settings overrides",
+      "url": "https://grapheneos.org/usage#carrier-settings-overrides"
+    },
+    {
+      "id": "eu-roaming",
+      "title": "Europäische Kommission: Roaming (Roam like at home)",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/roaming"
+    },
+    {
+      "id": "ghostbee-esim",
+      "title": "GhostBee-Anleitung: eSIM unter GrapheneOS",
+      "url": "https://ghostbee.io/guide/esim"
+    },
+    {
+      "id": "ghostbee-home",
+      "title": "GhostBee: was GhostBee ist (nur Daten, keine Telefonnummer)",
+      "url": "https://ghostbee.io/"
+    }
+  ]
+}

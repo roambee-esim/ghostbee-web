@@ -1,0 +1,183 @@
+---
+/**
+ * The GhostBee Pixel installer part of the setup wizard (the `os` step of AppKit.astro). Markup
+ * for every installer sub-step; behaviour in app.ts, which drives the engine
+ * (packages/ghostbee-installer). The wizard owns fullscreen, the step rail, Back / Next and the
+ * one live log; this part keeps its own sub-step rail, the "don't unplug" banner and the
+ * confirm dialog for destructive steps. Strings the script needs are passed as JSON in
+ * `data-i18n` (the CSP and scripts/check-dist.mjs allow no inline script, not even a data block).
+ * Illustrations reuse the visualizer's scenes (Scene.astro).
+ */
+import type { Tr } from '../../lib/i18n';
+import { OFFICIAL_INSTALLER, STEPS } from './links';
+import Scene from './Scene.astro';
+
+interface Props {
+  tr: Tr;
+}
+const { tr } = Astro.props;
+const { t, list } = tr;
+const K = 'installer.steps';
+const nf = new Intl.NumberFormat(tr.intl);
+const steps = [...STEPS];
+
+/** Flattened `installer.*` strings the client needs (log lines, errors, dynamic labels). */
+function flat(prefix: string, v: unknown, out: Record<string, string>) {
+  if (typeof v === 'string') out[prefix] = v;
+  else if (v && typeof v === 'object' && !Array.isArray(v)) {
+    for (const [k, x] of Object.entries(v)) flat(prefix ? `${prefix}.${k}` : k, x, out);
+  }
+}
+const all = t('installer', { returnObjects: true }) as unknown as Record<string, unknown>;
+const strings: Record<string, string> = {};
+for (const k of ['app', 'steps', 'log', 'err', 'off']) flat(k, all[k], strings);
+const data = JSON.stringify({ s: strings, dir: tr.dir, intl: tr.intl });
+const SCENES: Partial<Record<(typeof STEPS)[number], { scene: number; phoneOnly?: boolean }>> = {
+  check: { scene: 1 },
+  connect: { scene: 3 },
+  unlock: { scene: 5, phoneOnly: true },
+  install: { scene: 6, phoneOnly: true },
+  lock: { scene: 7, phoneOnly: true },
+};
+---
+
+<div class="ins" id="ins-app" data-fx="off" role="region" aria-labelledby="ins-name" data-i18n={data}>
+  <header class="ins__bar">
+    <p class="ins__name" id="ins-name">
+      <img src="/brand/ghost-mark-512.png" width="24" height="24" alt="" decoding="async" />
+      <span>{t('installer.name')}</span>
+      <span class="ins__chip">{t('installer.app.unofficial')}</span>
+      <span class="ins__chip ins__chip--beta" title={t('installer.beta.note')}>{t('installer.beta.badge')}</span>
+    </p>
+    <a class="ins__official" href={OFFICIAL_INSTALLER} target="_blank" rel="noopener noreferrer">
+      {t('installer.app.official')}<span aria-hidden="true"> ↗</span><span class="sr-only"> ({t('installer.gate.newTab')})</span>
+    </a>
+  </header>
+
+  <p class="ins__warn" role="alert" data-ins="warn" hidden>
+    <span class="ins__warn-dot" aria-hidden="true"></span>{t('installer.app.dontUnplug')}
+  </p>
+  <p class="ins__note" role="status" data-ins="note" hidden></p>
+
+  <nav class="ins__rail" aria-label={t('installer.app.label')}>
+    <ol>
+      {steps.map((id, i) => (
+        <li>
+          <button type="button" data-goto={i} disabled={i > 0}>
+            <span class="ins__rail-n" dir="ltr">{nf.format(i + 1)}</span>
+            <span class="ins__rail-t">{t(`${K}.${id}.nav`)}</span>
+          </button>
+        </li>
+      ))}
+    </ol>
+  </nav>
+
+  <div class="ins__steps">
+      {steps.map((id, i) => (
+        <section class="ins-step" data-step={id} aria-labelledby={`ins-h-${id}`} hidden={i > 0}>
+          <p class="ins-step__n">{t('installer.app.stepOf', { n: nf.format(i + 1), total: nf.format(steps.length) })}</p>
+          <h2 id={`ins-h-${id}`} tabindex="-1">{t(`${K}.${id}.h`)}</h2>
+          <div class="ins-step__grid">
+            <div class="ins-step__text">
+              {tr.has(`${K}.${id}.p`) && <p>{t(`${K}.${id}.p`)}</p>}
+
+              {id === 'check' && (
+                <>
+                  <ul class="ins-checks" data-ins="checks">
+                    {['webusb', 'secure', 'ed25519', 'status'].map((c) => (
+                      <li data-check={c} data-state="pending">
+                        <span class="ins-checks__i" aria-hidden="true"></span>
+                        <span>{t(`${K}.check.${c}`)}</span>
+                        <span class="sr-only" data-check-state>{t(`${K}.check.checking`)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p class="ins-out" data-out="check" hidden></p>
+                </>
+              )}
+
+              {id === 'connect' && (
+                <>
+                  <ol class="ins-list">{list(`${K}.connect.steps`).map((x) => <li>{x}</li>)}</ol>
+                  <p class="ins-small">{t(`${K}.connect.tablet`)}</p>
+                  <div class="ins-act"><button type="button" class="btn btn--eye" data-act="connect">{t(`${K}.connect.btn`)}</button></div>
+                  <p class="ins-out" data-out="connect" hidden></p>
+                </>
+              )}
+
+              {id === 'unlock' && (
+                <>
+                  <div class="ins-act">
+                    <button type="button" class="btn btn--eye" data-act="unlock">{t(`${K}.unlock.btn`)}</button>
+                    <button type="button" class="btn" data-act="refresh" hidden>{t(`${K}.unlock.check`)}</button>
+                  </div>
+                  <p class="ins-out" data-out="unlock" hidden></p>
+                </>
+              )}
+
+              {id === 'download' && (
+                <>
+                  <div class="ins-act"><button type="button" class="btn btn--eye" data-act="download">{t(`${K}.download.btn`)}</button></div>
+                  <div class="ins-prog" data-prog="download" hidden>
+                    <label for="ins-p-dl">{t(`${K}.download.downloading`)}</label>
+                    <progress id="ins-p-dl" max="1" value="0"></progress>
+                  </div>
+                  <div class="ins-prog" data-prog="hash" hidden>
+                    <label for="ins-p-hash">{t(`${K}.download.hashing`)}</label>
+                    <progress id="ins-p-hash" max="1" value="0"></progress>
+                  </div>
+                  <p class="ins-out" data-out="download" hidden></p>
+                </>
+              )}
+
+              {id === 'install' && (
+                <>
+                  <div class="ins-act">
+                    <button type="button" class="btn btn--eye" data-act="flash">{t(`${K}.install.btn`)}</button>
+                    <button type="button" class="btn" data-act="reconnect" hidden>{t(`${K}.install.reconnectBtn`)}</button>
+                  </div>
+                  <div class="ins-prog" data-prog="hash2" hidden>
+                    <label for="ins-p-hash2">{t(`${K}.download.hashing`)}</label>
+                    <progress id="ins-p-hash2" max="1" value="0"></progress>
+                  </div>
+                  <div class="ins-prog" data-prog="flash" hidden>
+                    <label for="ins-p-flash" data-prog-label>{t('installer.app.progress')}</label>
+                    <progress id="ins-p-flash" max="1" value="0"></progress>
+                  </div>
+                  <p class="ins-out" data-out="install" hidden></p>
+                </>
+              )}
+
+              {id === 'lock' && (
+                <>
+                  <p class="ins-small" data-ins="lock-not-ready">{t(`${K}.lock.notReady`)}</p>
+                  <div class="ins-act"><button type="button" class="btn btn--eye" data-act="lock" disabled>{t(`${K}.lock.btn`)}</button></div>
+                  <p class="ins-small">{t(`${K}.lock.skip`)}</p>
+                  <p class="ins-out" data-out="lock" hidden></p>
+                </>
+              )}
+
+              <div class="ins-err" role="alert" data-err={id} hidden>
+                <p data-err-msg></p>
+                <p class="ins-small">{t('installer.app.useOfficial')} <a href={OFFICIAL_INSTALLER} target="_blank" rel="noopener noreferrer">{t('installer.app.official')}<span aria-hidden="true"> ↗</span></a></p>
+              </div>
+            </div>
+            {SCENES[id] && <Scene tr={tr} scene={SCENES[id]!.scene} phoneOnly={SCENES[id]!.phoneOnly} />}
+          </div>
+        </section>
+      ))}
+  </div>
+
+  <dialog class="ins-confirm hud" id="ins-confirm" aria-labelledby="ins-confirm-h" aria-describedby="ins-confirm-b">
+    <h2 id="ins-confirm-h" data-c="title"></h2>
+    <p id="ins-confirm-b" data-c="body"></p>
+    <label class="ins-check">
+      <input type="checkbox" data-c="tick" />
+      <span data-c="tickLabel"></span>
+    </label>
+    <div class="ins-gate__act">
+      <button type="button" class="btn btn--eye" data-c="yes" disabled></button>
+      <button type="button" class="btn" data-c="no">{t('installer.app.back')}</button>
+    </div>
+  </dialog>
+</div>

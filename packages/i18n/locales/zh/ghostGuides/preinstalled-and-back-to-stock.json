@@ -1,0 +1,208 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "预装 GrapheneOS 出售的手机，以及恢复原厂系统",
+  "summary": "如果 GrapheneOS 是别人装的，请检查并重置手机。如果你要卖掉或退还手机，请用正确的方法恢复原厂系统。",
+  "lede": "读完后，你能通过哈希检查、恢复出厂设置和 Auditor 把一台预装的手机变成自己的，并能把手机干净地恢复到原厂系统。",
+  "keywords": "预装, 预装 GrapheneOS, 带 GrapheneOS 购买, 卖家, 转售商, 恢复出厂设置, 恢复模式, Recovery Mode, 清除数据, 恢复原厂系统, 原生 Android, stock, flash.android.com, 移除非原厂密钥, avb custom key, 卖手机, 退还手机, 删除 eSIM",
+  "sections": [
+    {
+      "id": "what-the-project-says",
+      "h2": "可以买预装版吗？项目的说法",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "有些公司出售已经装好 GrapheneOS 的手机。GrapheneOS 的许可证允许这样做，前提是卖家清楚说明它不是 GrapheneOS，也与该项目没有官方关联。",
+          "src": ["gos-faq-preinstalled"]
+        },
+        {
+          "type": "p",
+          "text": "该项目与这些卖家都没有关联，也不为其中任何一家背书。它的官方建议是买一台受支持的手机，自己安装 GrapheneOS，并表示这样可能也更便宜。",
+          "src": ["gos-faq-preinstalled"]
+        },
+        {
+          "type": "p",
+          "text": "如果你还是买了，先确认它没有到支持期结束，也没有快到期：这个型号应在推荐列表上。然后在往手机里放任何东西之前，按顺序完成下面三项检查。",
+          "src": ["gos-faq-preinstalled", "gos-faq-recommended"]
+        },
+        {
+          "type": "note",
+          "text": "GhostBee 不卖手机，与 GrapheneOS 项目或任何卖家都没有关联。"
+        }
+      ]
+    },
+    {
+      "id": "check-hash",
+      "h2": "先检查启动密钥哈希",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "重启手机，读取开机时黄色提示上的 ID。将它与你的具体型号的官方验证启动密钥哈希比对。如果不一致，手机运行的就不是正版 GrapheneOS：不要使用。",
+          "src": ["gos-faq-preinstalled", "gos-web-hash"]
+        },
+        {
+          "type": "p",
+          "text": "<a href=\"/guide/verify-your-install\">验证指南</a>会一步步带你完成比对。我们链接到官方列表，而不是复制它。"
+        }
+      ]
+    },
+    {
+      "id": "factory-reset",
+      "h2": "在恢复模式下恢复出厂设置",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "哈希一致后，GrapheneOS 常见问题建议在恢复模式下将手机恢复出厂设置，以确保没有人动过手脚。这会清除手机上的所有内容，所以请在添加任何数据之前进行。",
+          "src": ["gos-faq-preinstalled"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "关机。同时按住音量减键和电源键，直到出现 fastboot 模式界面。",
+            "按音量键，直到显示 <strong>Recovery Mode</strong>，然后按电源键选择它。",
+            "在恢复模式中，用音量键移到恢复出厂设置选项，然后按电源键选择。确认重置。",
+            "清除完成后，选择重启手机的选项，然后完成首次设置。"
+          ],
+          "src": ["google-fastboot-reset"]
+        },
+        {
+          "type": "shot",
+          "shot": "recovery-factory-reset",
+          "caption": "运行 GrapheneOS 的 Pixel 上的恢复模式菜单，带有恢复出厂设置选项"
+        },
+        {
+          "type": "note",
+          "text": "这些步骤参照 Google 针对 Pixel 手机的说明。GrapheneOS 恢复模式菜单中的选项名称可能略有不同；请选择清除数据或恢复出厂设置的选项。",
+          "src": ["google-fastboot-reset"]
+        }
+      ]
+    },
+    {
+      "id": "auditor",
+      "h2": "设置 Auditor",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "重置后，常见问题建议设置 Auditor，可以用第二台手机，也可以用远程认证服务。第一次配对会成为之后每次检查的参照。",
+          "src": ["gos-faq-preinstalled", "gos-web-attestation"]
+        },
+        {
+          "type": "p",
+          "text": "Auditor 验证硬件、固件和操作系统。它不检查应用，所以请在重置之后再安装你的应用，并从你信任的来源安装。",
+          "src": ["gos-web-attestation"]
+        }
+      ]
+    },
+    {
+      "id": "back-to-stock",
+      "h2": "恢复原厂系统：移除自定义启动密钥",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "安装 GrapheneOS 会在手机上添加它自己的验证启动密钥。只在上面刷入原厂系统，还不足以回到干净的出厂状态：你还需要清除这把额外的密钥。",
+          "src": ["gos-web-stock"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "备份你想保留的所有内容。恢复原厂系统会清除手机。",
+            "让手机进入 fastboot 模式，并确认引导加载程序已解锁。解锁会清除手机；请参阅<a href=\"/guide/web-installer-explained\">网页安装器指南</a>。",
+            "在官方 GrapheneOS 网页安装器中，使用移除非原厂密钥的按钮。如果用命令行，官方指南里有对应的 fastboot 命令。",
+            "用 <a href=\"https://flash.android.com/back-to-public\">Google 的 Android Flash Tool</a> 刷入原厂系统，之后锁定引导加载程序。"
+          ],
+          "src": ["gos-web-stock", "gos-cli-stock", "google-flash-tool"]
+        },
+        {
+          "type": "warn",
+          "text": "请按这个顺序操作。在引导加载程序解锁时，并在刷入并锁定原厂系统之前，移除自定义密钥。"
+        }
+      ]
+    },
+    {
+      "id": "before-you-sell",
+      "h2": "出售之前：删除 eSIM 并清除手机",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "eSIM 配置文件存放在手机里单独的芯片上，与你的文件分开。请在清除手机之前，亲自删除每个不再需要的 eSIM。<a href=\"/guide/manage-esims\">eSIM 管理指南</a>会告诉你在哪里操作。"
+        },
+        {
+          "type": "p",
+          "text": "删除时请保持联网。删除 eSIM 后，手机会向运营商的服务器发送通知，这需要网络连接。如果发不出去，服务器可能仍把该配置文件视为有效，在运营商签发新的配置文件之前，同一个二维码可能无法再次使用。",
+          "src": ["gsma-sgp22"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "如果是 GhostBee eSIM，请在删除前通过应用联系我们，这样如果你需要在另一部手机上使用这些流量，我们可以帮忙。",
+            "然后按上面的方法恢复原厂系统；如果买家想要 GrapheneOS，就恢复出厂设置。"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "GrapheneOS 没有 Factory Reset Protection，所以你在 GrapheneOS 上重置过的手机不会继续与你绑定。恢复原厂系统后，如果你添加过 Google 账号，请在交出手机前将其移除。",
+          "src": ["gos-faq-frp", "google-frp"]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-faq-preinstalled",
+      "title": "GrapheneOS 常见问题：可以购买预装 GrapheneOS 的设备吗？",
+      "url": "https://grapheneos.org/faq#preinstalled-devices"
+    },
+    {
+      "id": "gos-faq-recommended",
+      "title": "GrapheneOS 常见问题：推荐哪些设备？",
+      "url": "https://grapheneos.org/faq#recommended-devices"
+    },
+    {
+      "id": "gos-web-hash",
+      "title": "GrapheneOS 网页安装程序：验证启动密钥哈希",
+      "url": "https://grapheneos.org/install/web#verified-boot-key-hash"
+    },
+    {
+      "id": "google-fastboot-reset",
+      "title": "Pixel 手机帮助：使用 Fastboot 模式手动重置 Pixel 手机",
+      "url": "https://support.google.com/pixelphone/answer/16493042"
+    },
+    {
+      "id": "gos-web-attestation",
+      "title": "GrapheneOS 网页安装程序：基于硬件的认证",
+      "url": "https://grapheneos.org/install/web#hardware-based-attestation"
+    },
+    {
+      "id": "gos-web-stock",
+      "title": "GrapheneOS 网页安装程序：用原厂系统替换 GrapheneOS",
+      "url": "https://grapheneos.org/install/web#replacing-grapheneos-with-the-stock-os"
+    },
+    {
+      "id": "gos-cli-stock",
+      "title": "GrapheneOS 命令行安装：用原厂系统替换 GrapheneOS",
+      "url": "https://grapheneos.org/install/cli#replacing-grapheneos-with-the-stock-os"
+    },
+    {
+      "id": "google-flash-tool",
+      "title": "Google Android Flash Tool：恢复到公开（原厂）版本",
+      "url": "https://flash.android.com/back-to-public"
+    },
+    {
+      "id": "gsma-sgp22",
+      "title": "GSMA SGP.22, RSP Technical Specification, version 2.6 (PDF)",
+      "url": "https://www.gsma.com/solutions-and-impact/technologies/esim/wp-content/uploads/2024/09/SGP.22-v2.6.pdf"
+    },
+    {
+      "id": "gos-faq-frp",
+      "title": "GrapheneOS 常见问题：GrapheneOS 提供 Factory Reset Protection 吗？",
+      "url": "https://grapheneos.org/faq#anti-theft"
+    },
+    {
+      "id": "google-frp",
+      "title": "Pixel 手机帮助：防止他人未经许可使用你的设备",
+      "url": "https://support.google.com/pixelphone/answer/6172890"
+    }
+  ]
+}

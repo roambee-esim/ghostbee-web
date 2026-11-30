@@ -1,0 +1,187 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Storage Scopes 和 Contact Scopes",
+  "summary": "让应用以为自己能访问你的文件或联系人，而它到底能看到什么，由你说了算。",
+  "metaDescription": "GrapheneOS 的 Storage Scopes 和 Contact Scopes：应用坚持要文件或联系人权限时，只给它你挑选的文件和联系人，别的一概不给。",
+  "lede": "读完后，对于坚持要访问文件或联系人的应用，你可以只给它你选定的文件和联系人，别的一概不给。",
+  "keywords": "Storage Scopes, Contact Scopes, 文件权限, 照片权限, 媒体访问, 所有文件访问权限, 通讯录权限, 通讯录, 聊天应用联系人, 共享存储, 文件选择器, 隐私",
+  "sections": [
+    {
+      "id": "how-storage-works",
+      "h2": "Android 的存储访问是怎么回事",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "每个应用都有自己的私有存储。其他应用读不到它，应用使用它不需要任何权限，卸载应用时它会被删除。",
+          "src": ["gos-usage-storage"]
+        },
+        {
+          "type": "p",
+          "text": "你的照片、下载内容和文档放在共享存储里，只要你允许，所有应用都能访问。即使没有任何权限，现代应用也能在那里保存新文件，并修改或删除它自己创建的文件。要看到其他应用的文件，它需要权限，比如媒体访问或 <strong>All files access</strong>。",
+          "src": ["gos-usage-storage"]
+        },
+        {
+          "type": "p",
+          "text": "另外还有系统的文件选择器。你选一个文件或文件夹，应用就只拿到这一项，完全不需要权限。",
+          "src": ["gos-usage-storage"]
+        }
+      ]
+    },
+    {
+      "id": "storage-scopes",
+      "h2": "Storage Scopes：按你的条件给访问权",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "有些应用在你授予存储权限之前拒绝工作。启用 <strong>Storage Scopes</strong> 后，GrapheneOS 会告诉应用它已获得所请求的全部存储权限。实际上它一个也没有。",
+          "src": ["gos-usage-storage-scopes", "gos-features-storage-scopes"]
+        },
+        {
+          "type": "p",
+          "text": "应用仍然可以保存文件，也能看到自己创建的文件。除非你添加，否则它看不到其他应用的文件。你可以通过系统文件选择器添加单个文件或整个文件夹。",
+          "src": ["gos-usage-storage-scopes"]
+        },
+        {
+          "type": "warn",
+          "text": "只有在应用没有任何存储权限时，才能打开 Storage Scopes。如果你以前授予过，先在 <strong>应用信息 › 权限</strong> 里收回。",
+          "src": ["gos-usage-storage-scopes"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "长按应用图标，打开 <strong>应用信息 › 权限</strong>。",
+            "打开应用请求的存储权限（照片、媒体或文件），选择 <strong>Storage Scopes</strong>。",
+            "要让应用看到已有文件，就把它们添加为 scope：选一个文件，或者选一个文件夹，包含其中的全部内容。"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "storage-scopes-toggle",
+          "caption": "应用的存储权限页面，带有 Storage Scopes 选项"
+        },
+        {
+          "type": "p",
+          "text": "使用旧版存储模式的老应用，在 Storage Scopes 下会切换到新模式。请求 <strong>All files access</strong> 的应用写入更自由，比如能在顶层建文件夹，但不会多得任何读取权。",
+          "src": ["gos-usage-storage-scopes"]
+        }
+      ]
+    },
+    {
+      "id": "contact-scopes",
+      "h2": "Contact Scopes：默认是空的通讯录",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "普通的通讯录权限是全有或全无：应用可以读取和修改手机上的每一个联系人。很多聊天应用没有它就不启动。",
+          "src": ["gos-usage-contact-scopes"]
+        },
+        {
+          "type": "p",
+          "text": "启用 <strong>Contact Scopes</strong> 后，应用以为自己有通讯录权限，但看到的是一个空列表。然后你只添加它该看到的内容：",
+          "src": ["gos-usage-contact-scopes", "gos-features-contact-scopes"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>一个号码或邮箱地址</strong>：应用得到这一项和联系人的姓名。每个号码和地址都要单独添加。",
+            "<strong>一个联系人</strong>：这个联系人的全部信息，照片除外。",
+            "<strong>一个群组</strong>（通讯录里的标签）：该群组里的所有人。"
+          ],
+          "src": ["gos-usage-contact-scopes"]
+        },
+        {
+          "type": "p",
+          "text": "应用永远看不到联系人保存在哪个账号下。这个账号名通常就是你的邮箱地址。",
+          "src": ["gos-usage-contact-scopes"]
+        },
+        {
+          "type": "shot",
+          "shot": "contact-scopes-add",
+          "caption": "某个应用的 Contact Scopes，可选择添加号码、联系人或群组"
+        }
+      ]
+    },
+    {
+      "id": "no-writing",
+      "h2": "写入被禁止",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "启用 Contact Scopes 后，应用完全不能修改你的联系人。它不能编辑信息，也不能添加或删除联系人。你的通讯录保持你自己整理的样子。",
+          "src": ["gos-usage-contact-scopes"]
+        }
+      ]
+    },
+    {
+      "id": "typical-setups",
+      "h2": "常见设置",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>想要你通讯录的聊天应用</strong>：打开 Contact Scopes，只添加你在那里聊天的人，或者你为这个应用建的一个群组。",
+            "<strong>为了发一张图片而要你照片的应用</strong>：打开 Storage Scopes，只添加你用来分享的那个文件夹。",
+            "<strong>只需要保存文件的应用</strong>，比如扫描或录音应用：打开 Storage Scopes、不添加任何内容，往往就够了。"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "这些只是例子，不是规定。目标每次都一样：应用能用，而且只看到你选的内容。"
+        }
+      ]
+    },
+    {
+      "id": "when-it-complains",
+      "h2": "应用还是不满意时",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>应用找不到它以前创建的文件。</strong>卸载后重新安装，使用 Storage Scopes 的应用会失去对旧文件的访问。把它们重新添加为 scope。",
+            "<strong>应用里少了一个文件。</strong>检查你添加的是这个文件或它所在的文件夹，而不是旁边的文件夹。",
+            "<strong>聊天应用里一个人也没有。</strong>这说明 Contact Scopes 在起作用。添加应用应该知道的联系人。"
+          ],
+          "src": ["gos-usage-storage-scopes", "gos-usage-contact-scopes"]
+        },
+        {
+          "type": "p",
+          "text": "如果某个应用确实需要完整权限，可以关掉 scope 再授予。不妨考虑给这个应用单独建一个用户资料：这样它只能看到那个资料里的文件和联系人。请看 <a href=\"/guide/profiles-and-private-space\">用户资料和私密空间</a>。"
+        },
+        {
+          "type": "note",
+          "text": "这些页面上的名称在不同 GrapheneOS 版本之间有过变化。如果这里的名称和你的手机对不上，就在应用的权限页面上找 Scopes 这个词。"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-usage-storage",
+      "title": "GrapheneOS 使用指南：存储访问",
+      "url": "https://grapheneos.org/usage#storage-access"
+    },
+    {
+      "id": "gos-usage-storage-scopes",
+      "title": "GrapheneOS 使用指南：Storage Scopes",
+      "url": "https://grapheneos.org/usage#storage-scopes"
+    },
+    {
+      "id": "gos-usage-contact-scopes",
+      "title": "GrapheneOS 使用指南：Contact Scopes",
+      "url": "https://grapheneos.org/usage#contact-scopes"
+    },
+    {
+      "id": "gos-features-storage-scopes",
+      "title": "GrapheneOS 功能介绍：Storage Scopes",
+      "url": "https://grapheneos.org/features#storage-scopes"
+    },
+    {
+      "id": "gos-features-contact-scopes",
+      "title": "GrapheneOS 功能介绍：Contact Scopes",
+      "url": "https://grapheneos.org/features#contact-scopes"
+    }
+  ]
+}

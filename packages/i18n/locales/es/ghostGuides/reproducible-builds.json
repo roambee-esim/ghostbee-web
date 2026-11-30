@@ -1,0 +1,174 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Compilaciones reproducibles, explicadas",
+  "summary": "Qué significa que cualquiera pueda recompilar una app desde su código fuente y obtener el mismo archivo, quién lo comprueba hoy y dónde está GhostBee.",
+  "lede": "Al final, sabes qué prueba una compilación reproducible, por qué las firmas la complican, qué fuentes de apps la comprueban y qué ofrece GhostBee y qué todavía no.",
+  "keywords": "compilaciones reproducibles, compilación determinista, recompilar, código fuente, verificar, F-Droid, IzzyOnDroid, rbtlog, firma de APK, compilación de GrapheneOS, cadena de suministro",
+  "sections": [
+    {
+      "id": "the-idea",
+      "h2": "La idea en una imagen",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Una compilación es reproducible cuando cualquiera puede tomar el mismo código fuente, entorno de compilación y pasos, y obtener un archivo idéntico al publicado, bit a bit. Los dos archivos se comparan por sus hashes.",
+          "src": [
+            "rb-definition"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "reproducible-flow",
+          "kind": "diagram",
+          "caption": "La misma fuente, herramientas y pasos, compilados por dos personas distintas, dan dos archivos con el mismo hash"
+        },
+        {
+          "type": "p",
+          "text": "Por qué importa: el código abierto te deja leer qué debe hacer una app. Una compilación reproducible te deja comprobar que la app que instalas se hizo de verdad con ese código, sin nada añadido por el camino."
+        }
+      ]
+    },
+    {
+      "id": "signatures",
+      "h2": "Por qué las firmas complican lo de «idéntico»",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Una app de Android se firma con la clave privada del desarrollador, y la firma forma parte del APK. Nadie más tiene esa clave, así que nadie más puede producir exactamente el archivo firmado.",
+          "src": [
+            "android-app-signing"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Los verificadores lo resuelven de dos formas. Comparan todo menos la firma. O, como hace F-Droid, copian la firma del desarrollador en su propia compilación sin firmar y comprueban que sigue siendo válida. Con las firmas de APK modernas, eso solo funciona si el resto del archivo coincide byte a byte.",
+          "src": [
+            "fdroid-rb"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grapheneos",
+      "h2": "Las compilaciones de GrapheneOS y la reproducibilidad",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "La documentación de compilación de GrapheneOS explica cómo reproducir una compilación anterior. Fijas la fecha y el número de compilación de esa versión, y la compilas como compilación oficial.",
+          "src": [
+            "gos-build-rb"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "También señala el límite. La firma de la versión se hace después de compilar y sustituye firmas y datos de verificación, así que solo quien tenga las mismas claves privadas puede reproducir esas partes. Para comparar con una versión oficial, comparas todo menos las firmas.",
+          "src": [
+            "gos-build-rb"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "app-stores",
+      "h2": "Fuentes de apps que comprueban la reproducibilidad",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>F-Droid</strong> recompila una app desde el código fuente y la compara con el APK del desarrollador copiando la firma. Publica el APK firmado por el desarrollador solo si coinciden, y se salta una versión que no coincide.",
+            "<strong>IzzyOnDroid</strong> no compila apps por sí mismo. Unos compiladores de verificación aparte recompilan las apps y las comparan con el APK del desarrollador. Una app que pasa recibe una insignia; una que falla no es necesariamente dañina, porque una compilación puede diferir por motivos inofensivos."
+          ],
+          "src": [
+            "fdroid-rb",
+            "izzy-rb"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "En ambos casos, una comprobación cubre las versiones que se recompilaron. No dice nada de las versiones que nadie recompiló.",
+          "src": [
+            "fdroid-rb",
+            "izzy-rb"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ghostbee-today",
+      "h2": "GhostBee hoy",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "No afirmamos que la app de GhostBee sea reproducible. Nadie la ha recompilado aún de forma independiente con el mismo resultado que nuestra versión, así que decimos «todavía no»."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Lo que publicamos: el APK, su SHA-256 y la huella de nuestro certificado de firma en la página <a href=\"/guide/download\">Descarga</a>.",
+            "Lo que planeamos: el código fuente de la app en un repositorio público al lanzarla. El servidor no es de código abierto.",
+            "Lo que eso te da: puedes leer qué hace la app y comprobar que tu archivo es el que firmamos. Todavía no prueba que nuestro APK se compilara con ese código."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Mientras tanto, <a href=\"/guide/verify-an-apk\">comprobar el APK</a> es la verificación que puedes hacer. La página de descarga también indica qué pide la app a Android."
+        }
+      ]
+    },
+    {
+      "id": "check-it-yourself",
+      "h2": "Cómo podrías comprobar una app por tu cuenta",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Para una app cuyo desarrollador documenta una compilación reproducible, el trabajo es así. Los pasos exactos los da el desarrollador, no nosotros."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Consigue el código fuente en la versión exacta de la publicación.",
+            "Prepara el entorno de compilación que describe el desarrollador: las mismas herramientas y versiones.",
+            "Compila la app sin firmarla.",
+            "Compara tu archivo con el APK publicado sin la firma, o usa una herramienta que copie la firma y la verifique.",
+            "Cualquier diferencia significa que las compilaciones no coinciden. Puede ser inofensiva, como una marca de tiempo, pero la afirmación no está probada hasta que coincidan."
+          ],
+          "src": [
+            "rb-definition",
+            "fdroid-rb",
+            "izzy-rb"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "rb-definition",
+      "title": "Reproducible Builds: definiciones",
+      "url": "https://reproducible-builds.org/docs/definition/"
+    },
+    {
+      "id": "android-app-signing",
+      "title": "Android Developers: Sign your app",
+      "url": "https://developer.android.com/studio/publish/app-signing"
+    },
+    {
+      "id": "fdroid-rb",
+      "title": "Documentación de F-Droid: Reproducible Builds",
+      "url": "https://f-droid.org/en/docs/Reproducible_Builds/"
+    },
+    {
+      "id": "gos-build-rb",
+      "title": "Documentación de compilación de GrapheneOS: Reproducible builds",
+      "url": "https://grapheneos.org/build#reproducible-builds"
+    },
+    {
+      "id": "izzy-rb",
+      "title": "IzzyOnDroid: Reproducible Builds",
+      "url": "https://izzyondroid.org/about/security/ReproducibleBuilds/"
+    }
+  ]
+}

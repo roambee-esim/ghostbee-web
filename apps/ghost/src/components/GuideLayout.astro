@@ -1,0 +1,90 @@
+---
+/** A guide page: breadcrumb, `STEP 03 / 08`, title + lede, content, side step list, pager, source. */
+import Base from '../layouts/Base.astro';
+import { GUIDE, type GuideStep, stepOf } from '../lib/guide';
+import { CHECKED, type GhostLocale, longDate, tr as makeTr } from '../lib/i18n';
+import Official from './Official.astro';
+import StepList from './StepList.astro';
+
+interface Props {
+  locale: GhostLocale;
+  step: GuideStep['key'];
+  /** Override the catalog lede / meta description (the download page once an APK is released). */
+  lede?: string;
+  description?: string;
+}
+const { locale, step, lede, description } = Astro.props;
+const tr = makeTr(locale);
+const { t, href } = tr;
+const { n, step: s, prev, next } = stepOf(step);
+const nf = new Intl.NumberFormat(tr.intl, { minimumIntegerDigits: 2 });
+const nav =
+  step === 'esim'
+    ? 'esim'
+    : step === 'privacy'
+      ? 'privacy'
+      : step === 'download'
+        ? 'download'
+        : 'guide';
+---
+
+<Base
+  locale={locale}
+  path={s.path}
+  title={t(`guide.${step}.metaTitle`)}
+  description={description ?? t(`guide.${step}.metaDescription`)}
+  nav={nav}
+  seo={{
+    kind: 'guide',
+    crumbs: [
+      { name: t('nav.guide'), path: '/guide' },
+      { name: t(`guide.${step}.nav`), path: s.path },
+    ],
+    modified: CHECKED.toISOString().slice(0, 10),
+    app: step === 'download',
+  }}
+>
+  <div class="rail" aria-hidden="true"><span class="rail__fill"></span></div>
+  <div class="wrap">
+    <nav class="crumbs" aria-label={t('ui.breadcrumb')}>
+      <ol>
+        <li><a href={href('/')}>{t('site.name')}</a></li>
+        <li><a href={href('/guide')}>{t('nav.guide')}</a></li>
+        <li><span aria-current="page">{t(`guide.${step}.nav`)}</span></li>
+      </ol>
+    </nav>
+    <header class="page-head" data-n={nf.format(n)}>
+      <p class="counter">
+        <span class="sr-only">{t('ui.stepOf', { n, total: GUIDE.length })}</span>
+        <span aria-hidden="true">{t('ui.stepShort')} <b>{nf.format(n)}</b> / {nf.format(GUIDE.length)}</span>
+      </p>
+      <h1>{t(`guide.${step}.title`)}</h1>
+      <p class="lede">{lede ?? t(`guide.${step}.lede`)}</p>
+      {s.official && <p class="checked">{t('ui.checked', { date: longDate(locale, CHECKED) })}</p>}
+    </header>
+    <div class="guide">
+      <div class:list={['prose', { 'prose--tight': step === 'account' }]}>
+        <slot />
+        {s.official && <Official tr={tr} href={s.official} />}
+      </div>
+      <aside class="guide__side" aria-label={t('guide.hub.listLabel')} data-md="skip">
+        <p class="label">{t('nav.guide')}</p>
+        <StepList tr={tr} current={step} compact />
+      </aside>
+    </div>
+    <nav class="pager" aria-label={t('ui.hub')}>
+      {prev && (
+        <a href={href(prev.path)} class="pager__prev lock" rel="prev">
+          <span class="pager__dir"><span class="arrow" aria-hidden="true">←</span> {t('ui.prev')}</span>
+          <span class="pager__t">{t(`guide.${prev.key}.nav`)}</span>
+        </a>
+      )}
+      {next && (
+        <a href={href(next.path)} class="pager__next lock" rel="next">
+          <span class="pager__dir">{t('ui.next')} <span class="arrow" aria-hidden="true">→</span></span>
+          <span class="pager__t">{t(`guide.${next.key}.nav`)}</span>
+        </a>
+      )}
+    </nav>
+  </div>
+</Base>

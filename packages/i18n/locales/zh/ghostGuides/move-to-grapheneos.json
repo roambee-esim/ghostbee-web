@@ -1,0 +1,243 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "从 iPhone 或原生 Android 迁移",
+  "summary": "联系人、照片、登录验证码、通讯应用和 SIM 卡：一份搬家清单，让你的数据留在你自己掌控的文件里。",
+  "lede": "读完后，你会有一份要迁移的清单、把每一部分变成普通文件的方法，以及在 GrapheneOS 上第一周的计划。",
+  "keywords": "换机, 迁移, 搬家, iPhone 转 Android, 传输, 联系人, vCard, 照片, 验证器, 两步验证, 通行密钥, Signal 备份, WhatsApp, eSIM 转移, 银行应用",
+  "sections": [
+    {
+      "id": "inventory",
+      "h2": "在清除任何东西之前：盘点",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "安装 GrapheneOS 会清空手机。如果你是从另一部手机换过来，在新手机上全部检查完之前，让旧手机保持可用。",
+          "src": [
+            "gos-install-web"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "写在纸上或电脑里的文件中："
+        },
+        {
+          "type": "list",
+          "items": [
+            "你每周都用的每个应用，以及它是否有可以重新登录的账号。",
+            "每个会把登录验证码发到你手机或验证器应用的账号。",
+            "你用哪些通讯应用，以及是否想保留聊天记录。",
+            "你的电话号码、你的 SIM 卡或 eSIM，以及你的运营商。",
+            "你的银行和支付应用。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contacts",
+      "h2": "把联系人导出为 vCard 文件",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "vCard（<code>.vcf</code>）是一种几乎所有通讯录应用都能读取的普通文件。把联系人导出成一个文件，再在 GrapheneOS 上导入这个文件。",
+          "src": [
+            "apple-icloud-contacts"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>从 iCloud：</strong>在网页上打开 iCloud 通讯录，选择所有联系人，然后选择导出为 vCard。所有联系人都会放进一个文件。",
+            "<strong>从 Google 账号：</strong>Google 自己的导出工具 Google Takeout 可以下载你的联系人和其他数据。"
+          ],
+          "src": [
+            "apple-icloud-contacts",
+            "google-takeout"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "在 GrapheneOS 上打开通讯录应用并导入该文件。之后你的联系人保存在手机上，而不是云端账号里，除非你自己选择一个。"
+        }
+      ]
+    },
+    {
+      "id": "photos-and-files",
+      "h2": "照片和文件",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "先把照片和文件下载到电脑上。Google Takeout 包括 Google 相册；iCloud 的照片请从你的账号下载。",
+          "src": [
+            "google-takeout"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "再把它们复制到新手机。GrapheneOS 支持常用方式：插在手机上的 U 盘、连接电脑的 USB 线，或者一个应用。",
+          "src": [
+            "gos-faq-file-transfer"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "用数据线把手机连到电脑，并解锁手机。",
+            "点按 USB 通知，选择<strong>文件传输</strong>。",
+            "把文件复制到手机的文件夹里，例如 Pictures 或 Documents。"
+          ],
+          "src": [
+            "gos-faq-file-transfer"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "在 Mac 上需要额外的应用，例如 OpenMTP。",
+          "src": [
+            "gos-faq-file-transfer"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "文件传输会让电脑访问该配置文件中的所有文件，应用数据除外。GrapheneOS 常见问题建议的替代方式是用 U 盘，或在端到端加密的通讯应用里把文件发给自己。",
+          "src": [
+            "gos-faq-file-transfer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "codes-and-passkeys",
+      "h2": "登录验证码和通行密钥：逐个迁移",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "验证器验证码是人们最常丢失的部分。在每个账号都能在新手机上使用之前，不要清除旧手机。"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "在 GrapheneOS 上安装你的验证器或密码管理器。",
+            "对每个账号，在电脑上登录并打开它的安全设置。",
+            "把新手机添加为验证器；如果你的应用支持安全导出，也可以迁移条目。",
+            "用新手机的验证码登录一次。之后再从该账号中移除旧手机。",
+            "如果账号提供新的备用码，就保存下来，并且不要放在手机上。"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "存储在 iCloud 钥匙串或 Google 密码管理工具中的通行密钥会留在那个账号里。在 GrapheneOS 上，你改用第三方通行密钥应用，并为每个网站添加新的通行密钥。见<a href=\"/guide/passkey-providers\">GrapheneOS 上的通行密钥</a>。"
+        }
+      ]
+    },
+    {
+      "id": "messengers",
+      "h2": "通讯应用：哪些能迁移，哪些不能",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "每个通讯应用都有自己的规则，而且经常变化。迁移当天请查看该应用自己的帮助页面。"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Signal：</strong>两部手机之间的直接传输只能在同一平台内进行。从 iPhone 换到 Android 手机时，Signal 建议使用它可选的 Secure Backups。它们采用端到端加密，用恢复密钥还原。",
+            "<strong>其他通讯应用：</strong>有的能跨平台迁移聊天记录，有的不能。确认之前不要指望能保留。"
+          ],
+          "src": [
+            "signal-backups"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "有些通讯应用只通过 Google 的推送服务发送后台通知。如果应用关闭后通知就停了，见<a href=\"/guide/sandboxed-google-play\">沙盒化 Google Play</a>。"
+        }
+      ]
+    },
+    {
+      "id": "number-and-esim",
+      "h2": "你的电话号码和现在的 SIM 卡",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "实体 SIM 卡直接搬过去就行：插进 Pixel。运营商的 eSIM 则不同。能否迁移、如何迁移取决于运营商，所以在清除旧手机之前先问清楚。"
+        },
+        {
+          "type": "p",
+          "text": "从手机上删除 eSIM 会将它永久移除，旧的激活码也无法找回。在知道如何拿到新的之前，不要删除运营商的 eSIM。见<a href=\"/guide/how-esim-works\">eSIM 如何到达你的手机</a>。"
+        },
+        {
+          "type": "p",
+          "text": "是否保留号码是另一项决定。GhostBee eSIM 只用于数据，没有号码。在运营商那里做任何改动之前，先阅读<a href=\"/guide/keep-your-number\">保留你的号码</a>。"
+        }
+      ]
+    },
+    {
+      "id": "banking",
+      "h2": "银行应用",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "有些银行应用能在 GrapheneOS 上运行，有些需要沙盒化 Google Play，还有些会因为 Google 的完整性检查而拒绝运行。在依赖它之前先测试，并保留另一种联系银行的方式，例如它的网站。",
+          "src": [
+            "gos-usage-banking"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "有些银行把应用绑定在一台设备上。如果你的银行是这样，请趁旧手机还在时确认如何把它转到新手机。"
+        }
+      ]
+    },
+    {
+      "id": "first-week",
+      "h2": "在 GrapheneOS 上的第一周",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "让旧手机保持充电、不要动它，以防漏掉什么。",
+            "打开你用的每个应用，检查它是否正常工作，包括通知。",
+            "决定哪些应用应该有网络访问权限。见<a href=\"/guide/network-and-sensors-permissions\">网络和传感器权限</a>。",
+            "为无法重新下载的东西设置备份。见<a href=\"/guide/backups\">备份 GrapheneOS 手机</a>。",
+            "一切正常后，用旧手机自己的恢复出厂设置将它清除。"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-install-web",
+      "title": "GrapheneOS 网页安装程序",
+      "url": "https://grapheneos.org/install/web"
+    },
+    {
+      "id": "apple-icloud-contacts",
+      "title": "Apple 支持：在 iCloud.com 上导入、导出或打印联系人",
+      "url": "https://support.apple.com/guide/icloud/mmfba748b2/icloud"
+    },
+    {
+      "id": "google-takeout",
+      "title": "Google 账号帮助：如何下载你的 Google 数据",
+      "url": "https://support.google.com/accounts/answer/3024190"
+    },
+    {
+      "id": "gos-faq-file-transfer",
+      "title": "GrapheneOS 常见问题：如何把文件传到另一台设备？",
+      "url": "https://grapheneos.org/faq#file-transfer"
+    },
+    {
+      "id": "signal-backups",
+      "title": "Signal 支持：Signal 的备份和设备转移",
+      "url": "https://support.signal.org/hc/en-us/articles/10074659364122-Backups-and-Device-Transfers-on-Signal"
+    },
+    {
+      "id": "gos-usage-banking",
+      "title": "GrapheneOS 使用指南：银行应用",
+      "url": "https://grapheneos.org/usage#banking-apps"
+    }
+  ]
+}

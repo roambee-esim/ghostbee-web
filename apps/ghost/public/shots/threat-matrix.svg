@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" width="560" height="400" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" fill="#E8E6E1">
+  <title>Likelihood against impact</title>
+  <defs>
+    <marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A9ADB3"/></marker>
+  </defs>
+  <rect width="560" height="400" fill="#0D0F12"/>
+  <path d="M8 24V8h16M536 8h16v16M552 376v16h-16M24 392H8v-16" fill="none" stroke="#3A3F47" stroke-width="1.5"/>
+  <text x="24" y="34" font-size="12" letter-spacing="1.5" fill="#FF4438">THREAT MODEL</text>
+
+  <!-- grid -->
+  <g fill="#14171B" stroke="#3A3F47" stroke-width="1.5">
+    <rect x="76" y="60" width="230" height="134"/>
+    <rect x="306" y="60" width="230" height="134"/>
+    <rect x="76" y="194" width="230" height="134"/>
+    <rect x="306" y="194" width="230" height="134"/>
+  </g>
+  <rect x="76" y="60" width="230" height="134" fill="none" stroke="#FF4438" stroke-width="2"/>
+  <rect x="306" y="194" width="230" height="134" fill="none" stroke="#A9ADB3" stroke-width="2"/>
+
+  <!-- axes -->
+  <g fill="none" stroke="#A9ADB3" stroke-width="1.5">
+    <path d="M60 328V56" marker-end="url(#h)"/>
+    <path d="M76 344h464" marker-end="url(#h)"/>
+  </g>
+  <text x="30" y="194" font-size="12" letter-spacing="1.5" text-anchor="middle" fill="#A9ADB3" transform="rotate(-90 30 194)">IMPACT</text>
+  <text x="306" y="374" font-size="12" letter-spacing="1.5" text-anchor="middle" fill="#A9ADB3">LIKELIHOOD</text>
+  <g font-size="12" fill="#8B9198">
+    <text x="76" y="362">low</text>
+    <text x="520" y="362" text-anchor="end">high</text>
+    <text x="54" y="326" text-anchor="end">low</text>
+    <text x="54" y="72" text-anchor="end">high</text>
+  </g>
+
+  <!-- targeted: less likely, high impact -->
+  <circle cx="98" cy="88" r="5" fill="#FF4438"/>
+  <text x="112" y="93" font-size="15" font-weight="700" fill="#FF4438">TARGETED</text>
+  <g font-size="12" fill="#A9ADB3">
+    <text x="92" y="122">someone is after you</text>
+    <text x="92" y="140">journalist, activist,</text>
+    <text x="92" y="158">abuse, legal dispute</text>
+    <text x="92" y="182" fill="#E8E6E1">→ specialist help</text>
+  </g>
+
+  <!-- everyday: likely, lower impact -->
+  <circle cx="328" cy="222" r="5" fill="#A9ADB3"/>
+  <text x="342" y="227" font-size="15" font-weight="700">EVERYDAY</text>
+  <g font-size="12" fill="#A9ADB3">
+    <text x="322" y="256">ad networks,</text>
+    <text x="322" y="274">data brokers, profiles</text>
+    <text x="322" y="292">from email or number</text>
+    <text x="322" y="316" fill="#E8E6E1">→ small steps help</text>
+  </g>
+</svg>

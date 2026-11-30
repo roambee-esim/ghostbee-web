@@ -1,0 +1,153 @@
+{
+  "meta": {
+    "status": "published",
+    "level": "basic",
+    "factsChecked": "2026-11-29",
+    "related": ["account", "store-your-recovery-phrase", "passkey-providers", "delete-your-account", "locked-phone-protections"]
+  },
+  "title": "Signing in, sessions and devices",
+  "summary": "Passkey or phrase sign-in, the short security check, how long a session lasts, ending sessions, and what to do if you lose your phone.",
+  "lede": "By the end, you know how each sign-in works, how to end sessions, and what to do first if your phone is lost.",
+  "keywords": "sign in, log in, login, session, sign out, log out, devices, proof of work, security check, CAPTCHA, recent sign-in, confirm it's you, lost phone, stolen phone",
+  "sections": [
+    {
+      "id": "two-ways-in",
+      "h2": "Two ways in",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>Sign in with a passkey.</strong> You don't type anything. Your passkey provider offers the GhostBee passkey and you confirm it. See <a href=\"/guide/passkey-providers\">Passkeys on GrapheneOS</a>.",
+            "<strong>Restore with recovery phrase.</strong> You type your handle and your 12 words. This always works, on any phone."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "With the phrase, the words stay on your phone. The app sends only a one-way proof made from your handle and the phrase. If the handle or the phrase is wrong, the app gives one short answer and doesn't say which part was wrong."
+        }
+      ]
+    },
+    {
+      "id": "security-check",
+      "h2": "The short security check",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Before you create an account, sign in with the phrase, check out or top up credit, the app shows <strong>Security check</strong>. Your phone solves a small maths puzzle and sends the answer with the request."
+        },
+        {
+          "type": "p",
+          "text": "This is called proof of work. Each answer costs your phone a few seconds, which adds up fast for anyone sending thousands of fake requests. The server checks the answer in an instant, and no outside service is asked.",
+          "src": ["altcha-how"]
+        },
+        {
+          "type": "p",
+          "text": "We use it instead of a CAPTCHA. You don't pick pictures, nothing about you or your device is sent, and it works the same on every network. How long it takes depends on your phone."
+        },
+        {
+          "type": "p",
+          "text": "Each answer is valid once, for one action, and only for a few minutes. If you leave the screen and come back later, the app simply solves a new one."
+        },
+        {
+          "type": "shot",
+          "shot": "app-pow-wait",
+          "caption": "The GhostBee app during the security check, with a progress line"
+        }
+      ]
+    },
+    {
+      "id": "sessions",
+      "h2": "How long a session lasts",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A sign-in lasts 30 days. After that, the app asks you to sign in again with a passkey or your phrase."
+        },
+        {
+          "type": "p",
+          "text": "Each sign-in on a phone is one session. Under <strong>Account › Sessions</strong> the app shows when this phone signed in, with which method, and the day the session ends."
+        },
+        {
+          "type": "p",
+          "text": "We keep a session's exact times only until it expires. Account and passkey dates are kept to the day."
+        }
+      ]
+    },
+    {
+      "id": "end-sessions",
+      "h2": "Seeing and ending sessions",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<strong>Account › Sessions</strong> also shows how many other sessions you have, for example on an old phone."
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Sign out on this phone</strong> ends only this session. To sign in again, you need your handle and phrase, or a passkey.",
+            "<strong>Sign out everywhere</strong>, under <strong>Sign out and delete</strong>, ends every session, this phone included."
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-sessions",
+          "caption": "The GhostBee app: Account, Sessions, with this phone's session and the count of other sessions"
+        }
+      ]
+    },
+    {
+      "id": "recent-sign-in",
+      "h2": "Actions that ask you to confirm it's you",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Some actions need a sign-in from the last 10 minutes. If yours is older, the app shows <strong>Confirm it's you</strong> and asks for your recovery phrase."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Adding or removing a passkey.",
+            "Saving a refund address for an order.",
+            "Turning on auto-renew or auto-extend.",
+            "Asking for a refund of unused credit.",
+            "Deleting the account."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "This way, someone holding an old session can't add their own passkey, send your refunds elsewhere or delete your account. Turning auto-renew or auto-extend off never needs it."
+        }
+      ]
+    },
+    {
+      "id": "lost-phone",
+      "h2": "If you lose your phone",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "On another phone, install GhostBee and sign in with your handle and recovery phrase.",
+            "Open <strong>Account</strong>, then <strong>Sign out and delete › Sign out everywhere</strong>. This ends the lost phone's session too. Then sign in again.",
+            "Under <strong>Passkeys</strong>, remove any passkey that lived only on the lost phone.",
+            "If your paper copy of the phrase was with the phone, create a new phrase under <strong>New recovery phrase</strong>."
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Until you sign out everywhere, someone who can open the lost phone could use the app. They could see your orders and activation codes, and buy plans from your credit. They can't do the actions in the list above without your phrase."
+        },
+        {
+          "type": "p",
+          "text": "A screen lock is the first line of defence. See <a href=\"/guide/locked-phone-protections\">Protecting the phone while it's locked</a>."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "altcha-how",
+      "title": "ALTCHA docs: How ALTCHA works",
+      "url": "https://altcha.org/docs/how-it-works/"
+    }
+  ]
+}

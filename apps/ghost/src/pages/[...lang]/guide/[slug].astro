@@ -1,0 +1,163 @@
+---
+/**
+ * A library guide (docs/plans/ghost-guides.md §4): breadcrumb, category label, title + lede, level /
+ * reading time / "Facts checked on", a build-time table of contents, the sections, the sources box,
+ * the "last checked" line, prev / next in category order and related guides. Content comes from
+ * `@ghostbee/i18n` ghostGuides files via src/lib/library.ts; one page per built guide and site
+ * locale (untranslated locales show the EN text, marked `lang="en"`, with a note). No JS needed:
+ * the reading rail is CSS (scroll-driven animation), the TOC is links.
+ */
+import Chip from '../../../components/Chip.astro';
+import Blocks from '../../../components/library/Blocks.astro';
+import GuideCard from '../../../components/library/GuideCard.astro';
+import Base from '../../../layouts/Base.astro';
+import { shortUrl } from '../../../lib/guide';
+import { DEFAULT, type GhostLocale, localeDir, longDate, tr as makeTr } from '../../../lib/i18n';
+import {
+  type EnGuideFile,
+  guideBySlug,
+  guideIndexing,
+  guideText,
+  libraryPaths,
+  minutes,
+  neighbours,
+  plain,
+  relatedOf,
+  rich,
+  ui,
+} from '../../../lib/library';
+import '../../../styles/library.css';
+
+export const getStaticPaths = () => libraryPaths();
+const { locale, slug } = Astro.props as { locale: GhostLocale; slug: string };
+const tr = makeTr(locale);
+const { t, href } = tr;
+const u = ui(locale);
+const g = guideBySlug(slug)!;
+const en = g.en as EnGuideFile;
+const { text, fallback } = guideText(g, locale);
+const textLocale = fallback ? DEFAULT : locale;
+const textDir = localeDir(textLocale);
+const r = (s: string) => rich(s, locale, textDir);
+const path = `/guide/${slug}`;
+const title = plain(text.title);
+const checked = longDate(locale, new Date(`${en.meta.factsChecked}T12:00:00Z`));
+const catName = u(`categories.${g.cat}.name`);
+const catHref = `${href('/guide')}#lib-${g.cat}`;
+const { prev, next } = neighbours(slug);
+const titleOf = (x: NonNullable<typeof prev>) => plain(guideText(x, locale).text.title);
+const related = relatedOf(g);
+const { noindex, hreflangLocales } = guideIndexing(g, locale);
+const toc = text.sections.map((s) => ({ id: `sec-${s.id}`, h: plain(s.h2) }));
+---
+
+<Base
+  locale={locale}
+  path={path}
+  title={u('page.metaTitle', { title: text.metaTitle ? plain(text.metaTitle) : title })}
+  description={plain(text.metaDescription ?? text.summary)}
+  nav="guide"
+  noindex={noindex}
+  hreflangLocales={hreflangLocales}
+  seo={{
+    kind: 'guide',
+    crumbs: [
+      { name: t('nav.guide'), path: '/guide' },
+      { name: catName, path: `/guide#lib-${g.cat}` },
+      { name: title, path },
+    ],
+    modified: en.meta.factsChecked,
+  }}
+>
+  <div class="rail" aria-hidden="true"><span class="rail__fill"></span></div>
+  <div class="wrap libguide">
+    <nav class="crumbs" aria-label={t('ui.breadcrumb')}>
+      <ol>
+        <li><a href={href('/')}>{t('site.name')}</a></li>
+        <li><a href={href('/guide')}>{t('nav.guide')}</a></li>
+        <li><a href={catHref}>{catName}</a></li>
+        <li><span aria-current="page" lang={fallback ? 'en' : undefined}>{title}</span></li>
+      </ol>
+    </nav>
+    <header class="page-head" data-n={g.id}>
+      <p class="counter"><a href={catHref}>{catName}</a> <span aria-hidden="true">·</span> <span>{u('page.guideLabel', { id: g.id })}</span></p>
+      <h1 lang={fallback ? 'en' : undefined} dir={fallback ? textDir : undefined} set:html={r(text.title)} />
+      <p class="lede" lang={fallback ? 'en' : undefined} dir={fallback ? textDir : undefined} set:html={r(text.lede)} />
+      <ul class="libmeta">
+        <li><span class="chip chip--level">{u(`levels.${en.meta.level}`)}</span></li>
+        <li>{u('page.minutes', { count: minutes(g) })}</li>
+        <li><time datetime={en.meta.factsChecked}>{u('page.factsChecked', { date: checked })}</time></li>
+      </ul>
+      {fallback && <p class="callout libnote" role="note">{u('page.inEnglish')}</p>}
+      {en.meta.status === 'draft' && <p class="callout callout--warn libnote" role="note">{u('page.draft')}</p>}
+    </header>
+
+    <details class="libtoc libtoc--narrow">
+      <summary>{u('page.toc')}</summary>
+      <ol>{toc.map((x) => <li><a href={`#${x.id}`} lang={fallback ? 'en' : undefined}>{x.h}</a></li>)}</ol>
+    </details>
+
+    <div class="guide">
+      <article class="prose" lang={fallback ? 'en' : undefined} dir={fallback ? textDir : undefined}>
+        {text.sections.map((s) => <Blocks tr={tr} section={s} sources={text.sources} textDir={textDir} />)}
+
+        <aside class="official hud libsources" aria-labelledby="sources-h" id="sources">
+          <Chip tr={tr} kind="source" />
+          <h2 class="official__t" id="sources-h">{u('page.sources')}</h2>
+          <ol>
+            {text.sources.map((s) => (
+              <li id={`src-${s.id}`}>
+                <span class="libsources__t">{s.title}</span>
+                <a href={s.url} rel="noopener noreferrer" dir="ltr">{shortUrl(s.url)}</a>
+              </li>
+            ))}
+          </ol>
+          <p>{u('page.sourcesNote')}</p>
+        </aside>
+        <p class="checked libchecked">
+          {u('page.checkedLine', { date: checked })}
+          {en.meta.grapheneosBuild && <Fragment> {u('page.checkedBuild', { build: en.meta.grapheneosBuild })}</Fragment>}
+        </p>
+      </article>
+      <aside class="guide__side libtoc--wide" aria-label={u('page.toc')} data-md="skip">
+        <p class="label">{u('page.toc')}</p>
+        <ol class="libtoc__list">{toc.map((x) => <li><a href={`#${x.id}`} lang={fallback ? 'en' : undefined}>{x.h}</a></li>)}</ol>
+      </aside>
+    </div>
+
+    {related.length > 0 && (
+      <section class="librel" aria-labelledby="related-h">
+        <h2 id="related-h" class="label">{u('page.related')}</h2>
+        <ul class="libcards">
+          {related.map((x) =>
+            x.kind === 'library' ? (
+              <li><GuideCard locale={locale} guide={x.guide} /></li>
+            ) : (
+              <li>
+                <a class="libcard lock" href={href(x.path)}>
+                  <span class="libcard__t">{t(`guide.${x.key}.nav`)}</span>
+                  <span class="libcard__s">{t(`guide.${x.key}.summary`)}</span>
+                </a>
+              </li>
+            ),
+          )}
+        </ul>
+      </section>
+    )}
+
+    <nav class="pager" aria-label={u('page.hub')}>
+      {prev && (
+        <a href={href(`/guide/${prev.slug}`)} class="pager__prev lock" rel="prev">
+          <span class="pager__dir"><span class="arrow" aria-hidden="true">←</span> {u('page.prev')}</span>
+          <span class="pager__t">{titleOf(prev)}</span>
+        </a>
+      )}
+      {next && (
+        <a href={href(`/guide/${next.slug}`)} class="pager__next lock" rel="next">
+          <span class="pager__dir">{u('page.next')} <span class="arrow" aria-hidden="true">→</span></span>
+          <span class="pager__t">{titleOf(next)}</span>
+        </a>
+      )}
+    </nav>
+  </div>
+</Base>

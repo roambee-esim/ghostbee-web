@@ -1,0 +1,321 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "VPN、始终开启的 VPN 和私人 DNS",
+  "summary": "使用移动数据时 VPN 什么情况下有用，怎样设置才不会有流量绕过它泄露，以及为什么不要把它和私人 DNS 一起用。",
+  "lede": "读完后，你会知道有无 VPN 时谁能看到你的流量，你已把 VPN 设置为阻止泄露，也会知道私人 DNS 能隐藏什么、不能隐藏什么。",
+  "keywords": "VPN, 始终开启的 VPN, 屏蔽未使用 VPN 的所有连接, kill switch, 泄露, WireGuard, Mullvad, Tor, 私人 DNS, DNS over TLS, DoT, DNS, SNI, 连接检查, 强制门户, 登录页面, 用户资料",
+  "sections": [
+    {
+      "id": "what-a-vpn-changes",
+      "h2": "VPN 对 GhostBee eSIM 有什么改变",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "没有 VPN 时，承载你数据的移动网络能看到你连接了哪些服务器。HTTPS 能隐藏你发送和接收的内容，但隐藏不了它去往哪里。GrapheneOS 常见问题把移动网络视为不可信的网络。",
+          "src": [
+            "gos-faq-cellular",
+            "gos-faq-private-dns-visited"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "有了 VPN，网络只能看到一条通往 VPN 服务器的加密连接，看不到后面的任何网站。原来网络能看到的内容，现在由 VPN 提供商看到。你只是转移了信任，并没有消除它。",
+          "src": [
+            "ghostbee-privacy"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "VPN 不会让你的手机对移动网络隐身。要联网，手机必须向网络表明身份，网络也大致知道手机在哪里。只有飞行模式能阻止这一点。",
+          "src": [
+            "gos-faq-cellular"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "built-in-or-app",
+      "h2": "内置 VPN 还是 VPN 应用",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Android 在 <strong>设置 › 网络和互联网 › VPN</strong> 中内置了对 IKEv2/IPSec VPN 的支持。大多数 VPN 服务则提供自己的应用。",
+          "src": [
+            "gos-faq-vpn"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "GrapheneOS 常见问题写道：“我们唯一能推荐的应用是官方 WireGuard 应用和官方 Mullvad 应用。”它也更推荐这两个应用，而不是内置的 IPSec 支持。这是他们的推荐。GhostBee 没有 VPN 合作伙伴，也不做自己的推荐。",
+          "src": [
+            "gos-faq-vpn"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Tor 是另一种工具，由 Tor Project 开发。它提供 Android 版 Tor Browser，以及一个仍处于测试阶段的 Android 版 VPN 式应用。",
+          "src": [
+            "tor-download"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "always-on",
+      "h2": "始终开启和“屏蔽未使用 VPN 的所有连接”",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<strong>始终开启的 VPN</strong> 会在手机开机时启动 VPN 并保持运行，需要时自动重新连接。<strong>屏蔽未使用 VPN 的所有连接</strong> 会在 VPN 断开时停止所有流量，这样就不会有数据绕过它发出。",
+          "src": [
+            "android-vpn",
+            "gos-faq-vpn"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "先设置好 VPN，可以在它的应用里，也可以在 <strong>设置 › 网络和互联网 › VPN</strong> 中。",
+            "在 <strong>设置 › 网络和互联网 › VPN</strong> 中，点按你的 VPN 旁边的设置图标。",
+            "开启 <strong>始终开启的 VPN</strong>。",
+            "如果用的是 VPN 应用，还要开启 <strong>屏蔽未使用 VPN 的所有连接</strong>。"
+          ],
+          "src": [
+            "gos-faq-vpn",
+            "android-vpn"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "对于 VPN 应用，GrapheneOS 常见问题指出，需要这个屏蔽开关，才能在应用的 VPN 没有运行时防止泄露。VPN 连接期间手机没有网络，Android 会提醒你这一点。",
+          "src": [
+            "gos-faq-vpn",
+            "android-vpn"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "vpn-always-on",
+          "caption": "某个 VPN 的设置，已开启“始终开启的 VPN”和“屏蔽未使用 VPN 的所有连接”"
+        }
+      ]
+    },
+    {
+      "id": "leak-fixes",
+      "h2": "GrapheneOS 对泄露的修复",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "即使开启了屏蔽开关，标准 Android 仍有漏洞。GrapheneOS 堵上了其中几个：",
+          "src": [
+            "gos-features-vpn-leaks"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "VPN 应用重启时，可能漏到网络 DNS 服务器的 DNS 查询。",
+            "多播数据包，否则应用可以用它绕过 VPN 发送数据。",
+            "一个系统调用，进程可以借它指定网络接口并跳过 VPN。"
+          ],
+          "src": [
+            "gos-features-vpn-leaks"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "GrapheneOS 表示这项工作尚未完成，仍在不断发现较小的问题。把 VPN 当作有力的保护，而不是完美的保护。",
+          "src": [
+            "gos-features-vpn-leaks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-dns",
+      "h2": "私人 DNS：能隐藏什么，不能隐藏什么",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "默认情况下，手机使用你所在网络的 DNS 服务器。根据 GrapheneOS 常见问题，这也是让你和其他人看起来一样的最好方式。",
+          "src": [
+            "gos-faq-dns"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "<strong>私人 DNS</strong> 位于 <strong>设置 › 网络和互联网 › 私人 DNS</strong>，它会把每一次 DNS 查询发送到你指定的服务器，并用 DNS-over-TLS 加密。你要输入的是主机名，而不是 IP 地址，因为手机会用这个名称核对服务器的证书。",
+          "src": [
+            "gos-faq-custom-dns",
+            "gos-faq-private-dns-ip"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "它能对网络隐藏你的查询，但隐藏不了你访问了哪些网站。网络仍能看到每台服务器的 IP 地址。如今的加密连接在开头还会以明文发送网站名称（即 SNI）。私人 DNS 也不保护你的其他连接。",
+          "src": [
+            "gos-faq-private-dns-visited",
+            "gos-faq-private-dns-other"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "不要把私人 DNS 和 VPN 一起使用。GrapheneOS 常见问题不建议这样做。私人 DNS 是整部手机共用的一个设置，而每个用户资料都有自己的 VPN。使用 VPN 时，请用 VPN 自己的 DNS。",
+          "src": [
+            "gos-faq-vpn",
+            "gos-faq-custom-dns"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "private-dns",
+          "caption": "私人 DNS 设置及其主机名输入框"
+        }
+      ]
+    },
+    {
+      "id": "connectivity-checks",
+      "h2": "连接检查：GrapheneOS、标准或关闭",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "手机会向服务器请求一个空响应，以此检查每一条连接以及其上的 VPN。它就是这样发现连接断开或 Wi-Fi 登录页面的。检查时不会发送任何关于你的数据。",
+          "src": [
+            "gos-faq-connections"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "在 <strong>设置 › 网络和互联网 › Internet connectivity check</strong> 中，你可以选择：",
+          "src": [
+            "gos-faq-connections"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>GrapheneOS server</strong>：默认选项。",
+            "<strong>Standard (Google) server</strong>：与数十亿部其他 Android 手机相同的检查，让你混在其中。",
+            "<strong>Off</strong>：不做检查。这样手机就无法自行处理 Wi-Fi 登录页面，也无法离开没有互联网的网络。"
+          ],
+          "src": [
+            "gos-faq-connections"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "开启私人 DNS 后，手机还会发送一次 DNS-over-TLS 测试查询。即使检查设为 Off，它也会发生；只有关闭私人 DNS 才能停止它。",
+          "src": [
+            "gos-faq-connections"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "connectivity-check",
+          "caption": "Internet connectivity check 设置及其三个选项"
+        }
+      ]
+    },
+    {
+      "id": "per-profile",
+      "h2": "每个用户资料一个 VPN",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "每个用户资料、私密空间和工作资料都有各自的 VPN 设置。你可以在主资料中用一个 VPN，在第二个资料中用另一个，在第三个资料中不用。GrapheneOS 还会阻止一个资料中的应用通过另一个资料的 VPN 发送数据包。",
+          "src": [
+            "gos-features-vpn-leaks"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "在每个需要 VPN 的资料中都要设置它，并开启始终开启和屏蔽开关。参见 <a href=\"/guide/profiles-and-private-space\">用户资料和私密空间</a>。"
+        }
+      ]
+    },
+    {
+      "id": "choosing-a-provider",
+      "h2": "选择提供商：要检查什么",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "它的应用是否支持 Android 的始终开启模式和屏蔽开关？",
+            "它说自己会记录什么？有人核实过这一说法吗？",
+            "你能用什么方式付款？注册时它要求提供哪些信息？",
+            "连接时，应用使用哪个 DNS？"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "这些问题只是起点，不是排名。没有任何 VPN 能改变移动网络对你手机本身的了解，也没有任何 VPN 能保护你已允许分享数据的应用。"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-faq-vpn",
+      "title": "GrapheneOS 常见问题：有哪些 VPN 和 Tor 支持？",
+      "url": "https://grapheneos.org/faq#vpn-support"
+    },
+    {
+      "id": "gos-faq-dns",
+      "title": "GrapheneOS 常见问题：默认使用哪些 DNS 服务器？",
+      "url": "https://grapheneos.org/faq#default-dns"
+    },
+    {
+      "id": "gos-faq-custom-dns",
+      "title": "GrapheneOS 常见问题：如何使用自定义 DNS 服务器？",
+      "url": "https://grapheneos.org/faq#custom-dns"
+    },
+    {
+      "id": "gos-faq-private-dns-ip",
+      "title": "GrapheneOS 常见问题：为什么私人 DNS 不接受 IP 地址？",
+      "url": "https://grapheneos.org/faq#private-dns-ip"
+    },
+    {
+      "id": "gos-faq-private-dns-other",
+      "title": "GrapheneOS 常见问题：DNS-over-TLS（私人 DNS）能保护其他连接吗？",
+      "url": "https://grapheneos.org/faq#private-dns-other"
+    },
+    {
+      "id": "gos-faq-private-dns-visited",
+      "title": "GrapheneOS 常见问题：DNS-over-TLS（私人 DNS）能隐藏访问了哪些网站吗？",
+      "url": "https://grapheneos.org/faq#private-dns-visited"
+    },
+    {
+      "id": "gos-faq-connections",
+      "title": "GrapheneOS 常见问题：系统和自带应用默认会建立哪些连接？",
+      "url": "https://grapheneos.org/faq#default-connections"
+    },
+    {
+      "id": "gos-faq-cellular",
+      "title": "GrapheneOS 常见问题：蜂窝网络跟踪、窃听和静默短信",
+      "url": "https://grapheneos.org/faq#cellular-tracking"
+    },
+    {
+      "id": "gos-features-vpn-leaks",
+      "title": "GrapheneOS 功能介绍：改进的 VPN 泄露阻止",
+      "url": "https://grapheneos.org/features#improved-vpn-leak-blocking"
+    },
+    {
+      "id": "android-vpn",
+      "title": "Android Developers：VPN，始终开启的 VPN",
+      "url": "https://developer.android.com/develop/connectivity/vpn#always-on"
+    },
+    {
+      "id": "tor-download",
+      "title": "Tor Project：下载",
+      "url": "https://www.torproject.org/download/"
+    },
+    {
+      "id": "ghostbee-privacy",
+      "title": "GhostBee 指南：隐私",
+      "url": "https://ghostbee.io/guide/privacy"
+    }
+  ]
+}

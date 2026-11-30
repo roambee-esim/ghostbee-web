@@ -1,0 +1,294 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Installer en ligne de commande",
+  "summary": "La voie du terminal vers GrapheneOS : un fastboot à jour, une vérification de la signature des images d’usine, puis déverrouiller, flasher et verrouiller.",
+  "lede": "À la fin, vous savez ce que fait chaque étape de l’installation en ligne de commande, pour suivre les commandes officielles et repérer une étape qui a échoué.",
+  "keywords": "CLI, ligne de commande, terminal, fastboot, platform-tools, adb, PATH, ssh-keygen, signature, allowed_signers, images d’usine, factory images, flash-all, tmpfs, TMPDIR, udev, fwupd, avb",
+  "sections": [
+    {
+      "id": "cli-or-web",
+      "h2": "Quand choisir la ligne de commande",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "La plupart des gens devraient utiliser l’<a href=\"/guide/web-installer-explained\">installateur web</a>. Il fonctionne dans un navigateur, même sur un autre téléphone Android. L’installation en ligne de commande demande un ordinateur avec l’un des systèmes de bureau officiellement pris en charge.",
+          "src": [
+            "gos-cli-prereq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Choisissez la ligne de commande si vous voulez voir et lancer chaque étape vous-même, ou si votre navigateur ne gère pas WebUSB. Les prérequis sont les mêmes que pour l’installateur web : 2 Go de mémoire libre, 32 Go de stockage libre, un bon câble, pas de hub et pas de machine virtuelle.",
+          "src": [
+            "gos-cli-prereq"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Ce guide explique les étapes. Il ne donne pas les commandes. Lancez-les depuis le <a href=\"https://grapheneos.org/install/cli\">guide officiel en ligne de commande</a> le jour de l’installation, car une commande ou une clé copiée peut devenir obsolète. GhostBee n’est pas affilié au projet GrapheneOS."
+        }
+      ]
+    },
+    {
+      "id": "fastboot",
+      "h2": "Obtenir un fastboot à jour",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "fastboot est l’outil qui communique avec le téléphone en mode fastboot. Le guide officiel exige la version 35.0.1 ou plus récente. Le dossier qui le contient doit être dans votre <code>PATH</code>, pour que le script de flash le trouve.",
+          "src": [
+            "gos-cli-fastboot"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Les paquets du système posent souvent problème. Selon GrapheneOS, la plupart des distributions livrent des versions de développement, changent les numéros de version et prennent du retard. Debian et Ubuntu n’ont aucun paquet utilisable. Arch Linux en a un.",
+          "src": [
+            "gos-cli-fastboot"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Pour la plupart des gens, le guide officiel recommande les platform-tools autonomes de Google. Il montre comment les télécharger, vérifier le téléchargement avec une somme de contrôle SHA-256, les décompresser et les ajouter au <code>PATH</code> du terminal en cours.",
+          "src": [
+            "gos-cli-fastboot"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Vérifiez ensuite la version avant de continuer :",
+          "src": [
+            "gos-cli-version"
+          ]
+        },
+        {
+          "type": "code",
+          "code": "fastboot --version",
+          "label": "Vérifier la version de fastboot",
+          "command": true
+        },
+        {
+          "type": "p",
+          "text": "La première ligne de la sortie commence par <code>fastboot version</code> et un numéro. Il doit être 35.0.1 ou plus. La deuxième ligne indique où ce fastboot est installé, pour confirmer que c’est bien la copie que vous venez d’ajouter.",
+          "src": [
+            "gos-cli-version"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Utilisez la même fenêtre de terminal pour toute l’installation. Le changement de <code>PATH</code> ne vaut que pour cette fenêtre ; dans une nouvelle, il faudrait le refaire.",
+          "src": [
+            "gos-cli-terminal",
+            "gos-cli-fastboot"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Sous Windows, le guide utilise une fenêtre PowerShell normale, pas l’ancienne invite de commandes ni un PowerShell administrateur.",
+          "src": [
+            "gos-cli-terminal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "signature",
+      "h2": "Vérifier la signature des images d’usine",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "HTTPS protège le téléchargement pendant le transfert. La vérification de signature va plus loin : elle prouve que le fichier zip a été signé par la clé de publication de GrapheneOS. Elle utilise <code>ssh-keygen -Y verify</code> d’OpenSSH, déjà inclus dans macOS et Windows ; sous Linux, il faut parfois installer le client OpenSSH.",
+          "src": [
+            "gos-cli-openssh",
+            "gos-cli-images"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Vous téléchargez le fichier de clé publique, <code>allowed_signers</code>, depuis le serveur de publication officiel. Le guide cite d’autres endroits officiels qui publient la même clé, pour que vous puissiez comparer.",
+            "Vous téléchargez le zip des images d’usine et son fichier <code>.sig</code> pour votre appareil et votre version.",
+            "<code>ssh-keygen</code> vérifie le zip avec la signature et la clé, pour le signataire <code>contact@grapheneos.org</code>."
+          ],
+          "src": [
+            "gos-cli-images"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Un bon résultat est une ligne qui commence ainsi. Comparez la ligne entière, empreinte de la clé comprise, avec le guide officiel :",
+          "src": [
+            "gos-cli-images"
+          ]
+        },
+        {
+          "type": "code",
+          "code": "Good \"factory images\" signature for contact@grapheneos.org with ED25519 key SHA256:…",
+          "label": "Forme d’un bon résultat (empreinte raccourcie exprès)"
+        },
+        {
+          "type": "warn",
+          "text": "Si la vérification affiche autre chose, arrêtez-vous. Ne flashez pas un fichier qui a échoué à la vérification. Téléchargez-le à nouveau depuis le serveur de publication officiel et refaites la vérification."
+        },
+        {
+          "type": "p",
+          "text": "Quand GrapheneOS remplace sa clé de signature, il signe la nouvelle clé avec l’ancienne.",
+          "src": [
+            "gos-cli-images"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unlock-flash-lock",
+      "h2": "Déverrouiller, flasher, verrouiller : ce que font les commandes",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "<strong>Mode fastboot</strong> : maintenez volume bas pendant le démarrage du téléphone, jusqu’à voir le triangle rouge et « Fastboot Mode ». Branchez le câble. Sous Linux, les règles udev doivent être installées avant.",
+            "<strong>Déverrouiller</strong> : une commande fastboot demande au téléphone de déverrouiller le bootloader. Vous confirmez sur le téléphone avec les boutons de volume et marche/arrêt. Toutes les données sont effacées.",
+            "<strong>Flasher</strong> : vous décompressez le zip vérifié et lancez son script <code>flash-all</code>. Il flashe le firmware, redémarre dans le bootloader et flashe le système d’exploitation. Ne touchez pas au téléphone avant la fin.",
+            "<strong>Verrouiller</strong> : une commande fastboot verrouille à nouveau le bootloader, ce que vous confirmez sur le téléphone. Les données sont effacées une nouvelle fois et le démarrage vérifié devient complet."
+          ],
+          "src": [
+            "gos-cli-bootloader",
+            "gos-cli-nonroot",
+            "gos-cli-unlock",
+            "gos-cli-flash",
+            "gos-cli-lock"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Le verrouillage compte. Avec le bootloader verrouillé, le démarrage vérifié détecte les modifications des partitions du système d’exploitation, et fastboot ne peut plus les flasher, les formater ni les effacer.",
+          "src": [
+            "gos-cli-lock"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "h2": "Dépannage",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>Gardez la sortie.</strong> Le texte d’un flash qui a échoué montre où il a coincé. Joignez-le quand vous demandez de l’aide dans le chat officiel de GrapheneOS.",
+            "<strong>Pas assez d’espace dans /tmp sous Linux.</strong> Beaucoup de distributions gardent <code>/tmp</code> en mémoire, souvent limité à la moitié de celle-ci, ce qui peut être trop petit pour flasher. Le guide montre comment faire pointer le script vers un dossier temporaire sur le disque.",
+            "<strong>« Device in use » sous Linux.</strong> fwupd a peut-être pris le téléphone. Arrêtez le service jusqu’au prochain redémarrage, comme le guide le montre.",
+            "<strong>fastboot introuvable, ou version ancienne.</strong> Vérifiez le <code>PATH</code> dans le même terminal, puis relancez la vérification de version.",
+            "<strong>Windows ne voit pas le téléphone.</strong> Les versions à jour de Windows 10 et 11 incluent un pilote. Les versions anciennes peuvent l’obtenir dans les mises à jour facultatives de Windows Update."
+          ],
+          "src": [
+            "gos-cli-troubleshooting",
+            "gos-cli-fwupd",
+            "gos-cli-fastboot",
+            "gos-cli-connect"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "afterwards",
+      "h2": "Ensuite : démarrage vérifié et déverrouillage OEM désactivé",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Démarrez le téléphone avec <strong>Start</strong> sélectionné sur l’écran du bootloader. Sur le dernier écran de la première configuration, laissez cochée l’option sur le déverrouillage OEM : elle désactive le déverrouillage OEM, comme GrapheneOS le recommande.",
+          "src": [
+            "gos-cli-post"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Vérifiez ensuite que le téléphone exécute un GrapheneOS authentique. Même si l’ordinateur utilisé pour flasher était compromis, le démarrage vérifié et l’attestation peuvent détecter un système remplacé. Le <a href=\"/guide/verify-your-install\">guide de vérification</a> montre comment faire.",
+          "src": [
+            "gos-cli-post"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-cli-prereq",
+      "title": "Installation GrapheneOS en ligne de commande : prérequis",
+      "url": "https://grapheneos.org/install/cli#prerequisites"
+    },
+    {
+      "id": "gos-cli-terminal",
+      "title": "Installation GrapheneOS en ligne de commande : ouvrir un terminal",
+      "url": "https://grapheneos.org/install/cli#opening-terminal"
+    },
+    {
+      "id": "gos-cli-fastboot",
+      "title": "Installation GrapheneOS en ligne de commande : obtenir fastboot",
+      "url": "https://grapheneos.org/install/cli#obtaining-fastboot"
+    },
+    {
+      "id": "gos-cli-version",
+      "title": "Installation GrapheneOS en ligne de commande : vérifier la version de fastboot",
+      "url": "https://grapheneos.org/install/cli#checking-fastboot-version"
+    },
+    {
+      "id": "gos-cli-nonroot",
+      "title": "Installation GrapheneOS en ligne de commande : flasher sans être root",
+      "url": "https://grapheneos.org/install/cli#flashing-as-non-root"
+    },
+    {
+      "id": "gos-cli-fwupd",
+      "title": "Installation GrapheneOS en ligne de commande : éviter les bugs de fwupd sur les distributions Linux",
+      "url": "https://grapheneos.org/install/cli#working-around-fwupd-bugs-on-linux-distributions"
+    },
+    {
+      "id": "gos-cli-bootloader",
+      "title": "Installation GrapheneOS en ligne de commande : démarrer dans l’interface du bootloader",
+      "url": "https://grapheneos.org/install/cli#booting-into-the-bootloader-interface"
+    },
+    {
+      "id": "gos-cli-connect",
+      "title": "Installation GrapheneOS en ligne de commande : connecter l’appareil",
+      "url": "https://grapheneos.org/install/cli#connecting-device"
+    },
+    {
+      "id": "gos-cli-unlock",
+      "title": "Installation GrapheneOS en ligne de commande : déverrouiller le bootloader",
+      "url": "https://grapheneos.org/install/cli#unlocking-the-bootloader"
+    },
+    {
+      "id": "gos-cli-openssh",
+      "title": "Installation GrapheneOS en ligne de commande : obtenir OpenSSH",
+      "url": "https://grapheneos.org/install/cli#obtaining-openssh"
+    },
+    {
+      "id": "gos-cli-images",
+      "title": "Installation GrapheneOS en ligne de commande : obtenir les images d’usine",
+      "url": "https://grapheneos.org/install/cli#obtaining-factory-images"
+    },
+    {
+      "id": "gos-cli-flash",
+      "title": "Installation GrapheneOS en ligne de commande : flasher les images d’usine",
+      "url": "https://grapheneos.org/install/cli#flashing-factory-images"
+    },
+    {
+      "id": "gos-cli-troubleshooting",
+      "title": "Installation GrapheneOS en ligne de commande : dépannage",
+      "url": "https://grapheneos.org/install/cli#troubleshooting"
+    },
+    {
+      "id": "gos-cli-lock",
+      "title": "Installation GrapheneOS en ligne de commande : verrouiller le bootloader",
+      "url": "https://grapheneos.org/install/cli#locking-the-bootloader"
+    },
+    {
+      "id": "gos-cli-post",
+      "title": "Installation GrapheneOS en ligne de commande : après l’installation",
+      "url": "https://grapheneos.org/install/cli#post-installation"
+    }
+  ]
+}

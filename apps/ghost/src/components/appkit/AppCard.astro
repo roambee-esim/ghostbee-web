@@ -1,0 +1,155 @@
+---
+/**
+ * One App Kit card: official logo (vendored), name, developer, official site + source links,
+ * APK size ("≈ 74.2 MB · checked 21 Nov 2026"), why use it, since, licence and Google Play
+ * badges, signing certificate(s) in a <details>. The checkbox is the selection; every card with
+ * the same app (recommended tile + catalog card) is kept in sync by appkit.ts (`data-pick`).
+ * `variant="rec"`: the compact "Recommended by GhostBee" tile with our one-line reason.
+ */
+import type { Tr } from '../../lib/i18n';
+import { apkSize } from '../../lib/release';
+import type { KitApp } from './catalog';
+import type { AppsTr } from './i18n';
+import { indexText } from './search';
+import { GHOSTBEE_ID } from './selection';
+
+interface Props {
+  app: KitApp;
+  tr: Tr;
+  atr: AppsTr;
+  variant?: 'rec' | 'full';
+  /** The EN category label (search works in English too). */
+  categoryEn: string;
+}
+const { app, tr, atr, variant = 'full', categoryEn } = Astro.props;
+const { t } = atr;
+const k = `apps.${app.key}`;
+const isEn = tr.locale === 'en';
+// EN: the catalog's own text. Other locales: a translation when there is one, else the EN text
+// marked lang="en".
+const whyOwn = !isEn && atr.own(`${k}.why`);
+const why = whyOwn ? t(`${k}.why`) : app.why;
+const rec = atr.has(`${k}.rec`) ? t(`${k}.rec`) : (app.recommendWhy ?? app.description ?? '');
+const recOwn = atr.own(`${k}.rec`);
+const cat = t(`categories.${app.category}`);
+const dateFmt = (d: string) =>
+  new Intl.DateTimeFormat(tr.intl, { dateStyle: 'medium', timeZone: 'UTC' }).format(
+    new Date(`${d}T12:00:00Z`),
+  );
+const size = app.size ? t('card.size', { size: `⁨${apkSize(tr, app.size)}⁩` }) : null;
+const sizeNote = app.size && app.date ? t('card.sizeChecked', { date: dateFmt(app.date) }) : null;
+const ghost = app.id === GHOSTBEE_ID;
+const inputId = `ak-${variant}-${app.slug}`;
+const q = indexText({
+  name: app.name,
+  developer: app.developer,
+  id: app.id,
+  category: app.category,
+  categoryLabels: [cat, categoryEn],
+  tags: app.tags ?? [],
+  text: why,
+});
+const client = {
+  id: app.id,
+  slug: app.slug,
+  name: app.name,
+  developer: app.developer,
+  category: app.category,
+  certs: app.certs,
+  apkPath: app.apkPath,
+  sourceHost: app.sourceHost,
+  version: app.version,
+  size: app.size,
+  sizeExact: app.sizeExact,
+  certVerified: app.certVerified !== false,
+  accrescent: app.accrescent ?? null,
+  presets: app.presets ?? [],
+  recommended: !!app.recommended,
+  recommendOrder: app.recommendOrder ?? null,
+  obtainium: app.obtainium,
+};
+const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
+---
+
+<li
+  class:list={['akc', `akc--${variant}`, { 'akc--ghost': ghost }]}
+  data-card={app.id}
+  data-cat={app.category}
+  data-q={q}
+  data-name={app.name}
+  data-app={variant === 'full' ? JSON.stringify(client) : undefined}
+>
+  <div class="akc__top">
+    <input
+      class="akc__check"
+      type="checkbox"
+      id={inputId}
+      data-pick={app.id}
+      checked={ghost}
+      aria-describedby={`${inputId}-d`}
+    />
+    <label class="akc__label" for={inputId}>
+      <span class="akc__logo">
+        {app.logoFile ? (
+          <img src={app.logoFile} width="48" height="48" alt="" loading="lazy" decoding="async" />
+        ) : (
+          <span class="akc__mono" aria-hidden="true">{app.name.slice(0, 1)}</span>
+        )}
+      </span>
+      <span class="akc__id">
+        <span class="akc__name" translate="no">{app.name}</span>
+        <span class="akc__dev">{t('card.by', { developer: app.developer })}</span>
+      </span>
+      <span class="sr-only">{t('card.select', { name: app.name })}</span>
+      <span class="akc__box" aria-hidden="true"></span>
+    </label>
+  </div>
+
+  {variant === 'rec' ? (
+    <p class="akc__why" id={`${inputId}-d`} lang={recOwn || isEn ? undefined : 'en'}>
+      <span class="sr-only">{t('rec.whyLabel')}: </span>{rec}
+    </p>
+  ) : (
+    <>
+      <p class="akc__why" id={`${inputId}-d`} lang={whyOwn || isEn ? undefined : 'en'}>{why}</p>
+      <ul class="akc__chips" aria-label={app.name}>
+        {app.recommended && <li class="akc__chip akc__chip--rec">{t('rec.badge')}</li>}
+        {app.accrescent && <li class="akc__chip akc__chip--acc">{t('card.accrescent')}</li>}
+        <li class="akc__chip">{cat}</li>
+        <li class:list={['akc__chip', `akc__chip--lic-${app.license.kind}`]}>
+          {t(`card.license.${app.license.kind}`)}{app.license.spdx && <span class="akc__spdx" dir="ltr" translate="no"> {app.license.spdx}</span>}
+        </li>
+        <li class:list={['akc__chip', `akc__chip--play-${app.play}`]}>{t(`card.play.${app.play}`)}</li>
+        {app.since && <li class="akc__chip akc__chip--dim">{t('card.since', { year: String(app.since) })}</li>}
+      </ul>
+      <p class="akc__meta">
+        <span class="akc__size">
+          {size ?? (ghost ? t('card.sizeSoon') : t('card.sizeUnknown'))}{sizeNote && <span class="akc__date"> · {sizeNote}</span>}
+        </span>
+      </p>
+      <p class="akc__links">
+        <a href={app.site} rel="noopener noreferrer" target="_blank" translate="no">
+          {t('card.site')}<span class="sr-only">: {app.name}</span> <span class="akc__host" dir="ltr">{host(app.site)}</span>
+        </a>
+        {app.source && app.source !== app.site && (
+          <a href={app.source} rel="noopener noreferrer" target="_blank">
+            {t('card.source')}<span class="sr-only">: {app.name}</span>
+          </a>
+        )}
+      </p>
+      <details class="akc__cert">
+        <summary>{t(app.certs.length > 1 ? 'card.certMany' : 'card.cert')}</summary>
+        {app.certs.map((c) => (
+          <code class="akc__fp" dir="ltr" translate="no">{c}</code>
+        ))}
+        {app.certVerified === false && <p class="akc__warn">{t('card.unverified')}</p>}
+        {app.risks && (
+          <p class="akc__risk" lang={isEn ? undefined : 'en'}><strong>{t('card.risks')}:</strong> {app.risks}</p>
+        )}
+        {app.exodus && (
+          <p><a href={app.exodus} rel="noopener noreferrer" target="_blank">{t('card.exodus')}</a></p>
+        )}
+      </details>
+    </>
+  )}
+</li>

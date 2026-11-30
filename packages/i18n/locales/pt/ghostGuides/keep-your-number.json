@@ -1,0 +1,250 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Manter seu número e as chamadas de emergência",
+  "summary": "Formas de manter um número para o banco e a família sem levá-lo para todo lado, e o que um eSIM só de dados significa para chamadas de emergência.",
+  "lede": "No fim, você sabe quais contas precisam do seu número, onde guardá-lo, como protegê-lo e como vai fazer uma chamada de emergência.",
+  "keywords": "número de telefone, manter o número, chip principal, segundo celular, dois chips, reciclagem de números, PIN do chip, bloqueio do chip, PUK, portabilidade, SIM swap, bloqueio da conta, chamada de emergência, 112, 999, 911, sem chip, só dados, Backup Calling, chamadas entre chips",
+  "sections": [
+    {
+      "id": "inventory",
+      "h2": "Você precisa mesmo do número? Faça um inventário",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Um eSIM GhostBee é só de dados e não tem número de telefone. Antes de decidir onde fica seu número antigo, liste o que ainda depende dele.",
+          "src": [
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Bancos e apps de pagamento que enviam códigos por SMS ou ligam para confirmar pagamentos.",
+            "Contas que usam o número para a verificação em duas etapas ou para recuperar a conta.",
+            "Apps de mensagem cadastrados com o número, como o Signal.",
+            "Pessoas e serviços que ligam ou mandam mensagem para você: família, médicos, trabalho, empresas de entrega."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Mude primeiro o que puder. <a href=\"/guide/two-factor-without-sms\">Verificação em duas etapas sem SMS</a> cobre a parte do login. O que sobrar decide qual opção abaixo serve para você."
+        }
+      ]
+    },
+    {
+      "id": "home-sim-same-phone",
+      "h2": "Opção A: o chip principal no mesmo telefone",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Seu Pixel pode ter seu chip principal e o eSIM GhostBee ao mesmo tempo. Seu número continua funcionando para chamadas e SMS, e o GhostBee cuida dos dados. <a href=\"/guide/dual-sim\">Dois chips</a> mostra como configurar.",
+          "src": [
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "No exterior, o GrapheneOS também pode fazer chamadas pelo seu chip principal usando os dados do outro chip, como nas chamadas por Wi-Fi. Isso se chama Backup Calling (chamadas entre chips). É preciso ativar <strong>Troca automática de dados</strong> em <strong>Configurações › Rede e internet › Chips</strong>, e sua operadora precisa oferecer suporte.",
+          "src": [
+            "gos-cross-sim",
+            "gos-carrier"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Com o chip principal no telefone, sua operadora continua vendo esse telefone na rede dela, como antes. Se você quer o número longe do telefone, veja a opção B."
+        }
+      ]
+    },
+    {
+      "id": "second-device",
+      "h2": "Opção B: o número em um plano barato em um segundo aparelho",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Passe o número para um plano barato e coloque esse chip em um segundo celular simples que fica em casa. Você olha quando um banco manda um código, e leva só o telefone com GrapheneOS e os dados GhostBee."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Mantenha o plano ativo. Pergunte à sua operadora por quanto tempo um número pode ficar sem uso antes de ser cancelado.",
+            "Coloque também um PIN do chip nesse telefone (veja abaixo).",
+            "Diga às pessoas importantes como falar com você enquanto estiver fora, por exemplo em um app de mensagem <a href=\"/guide/messengers-without-numbers\">deste guia</a>."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "number-recycling",
+      "h2": "Reciclagem de números: por que deixar um número expirar é arriscado",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Quando você abre mão de um número, a operadora pode depois entregá-lo a um novo cliente. O novo dono passa a receber os SMS e as chamadas que eram para você, incluindo códigos de login.",
+          "src": [
+            "princeton-recycling"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Pesquisadores de Princeton estudaram isso nos EUA em 2021. Dos 259 números que 2 grandes operadoras ofereciam a novos clientes, 171 ainda estavam ligados a contas em sites populares. Um novo dono poderia ter assumido essas contas.",
+          "src": [
+            "princeton-recycling"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Por isso, antes de deixar um número, tire-o de todas as contas que o usam e mude antes essas contas para outro método de login. O Signal também aconselha manter a posse do número com que você se cadastrou.",
+          "src": [
+            "princeton-recycling",
+            "signal-protect"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sim-pin-and-port-out",
+      "h2": "PIN do chip e proteção contra portabilidade",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Um PIN do chip impede que alguém que pegue seu chip use seu número em outro telefone. O telefone pede o PIN sempre que liga, e sempre que o chip vai para outro telefone.",
+          "src": [
+            "google-theft"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Abra <strong>Configurações › Segurança e privacidade › Mais segurança e privacidade</strong>.",
+            "Abra <strong>SIM lock</strong> e ative <strong>Lock SIM</strong>.",
+            "Digite o PIN atual da sua operadora e depois troque por um que só você saiba."
+          ],
+          "src": [
+            "google-theft"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "sim-pin-setting",
+          "caption": "As configurações de SIM lock, com Lock SIM ativado"
+        },
+        {
+          "type": "warn",
+          "text": "Se você esquecer o PIN do chip, precisa do código PUK do chip, que a operadora fornece, para entrar de novo. Encontre o PUK antes de trocar o PIN. Se você bloquear um eSIM com PIN, o GrapheneOS aconselha deixar o suporte a eSIM ativado. Assim você ainda consegue desativar esse eSIM pela tela de bloqueio.",
+          "src": [
+            "gos-esim"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Um PIN do chip não impede que alguém convença sua operadora a passar seu número para o chip dessa pessoa ou para outra operadora. Peça à sua operadora um PIN da conta e um bloqueio de troca de chip e de portabilidade do número.",
+          "src": [
+            "fcc-sim-swap"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nos EUA, a FCC aprovou regras sobre isso em novembro de 2023. As operadoras precisam oferecer um bloqueio gratuito contra troca de chip e portabilidade, e avisar os clientes sobre esses pedidos. Em outros lugares, pergunte à sua operadora o que ela oferece.",
+          "src": [
+            "fcc-sim-swap"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emergency-calls",
+      "h2": "Chamadas de emergência",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "O GhostBee é só de dados. Não é um plano de voz, e não dizemos que ele faz chamadas de emergência.",
+          "src": [
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Na UE, o 112 é gratuito e funciona em telefones fixos e celulares em todos os Estados-membros.",
+            "No Reino Unido, a Ofcom diz que chamadas para o 999 e o 112 são gratuitas, funcionam sem crédito e passam por outra rede se a sua estiver fora do ar.",
+            "Em muitos países, um telefone consegue ligar para números de emergência mesmo sem um chip funcionando. Isso varia por país e rede, e não é garantido."
+          ],
+          "src": [
+            "eu-112",
+            "ofcom-emergency"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Onde for importante, tenha um jeito de fazer uma chamada comum: seu chip principal no telefone (opção A), um chip local ou um segundo telefone. Não conte com um eSIM só de dados nem com chamadas por app em emergências."
+        }
+      ]
+    },
+    {
+      "id": "calls-over-internet",
+      "h2": "Chamadas e mensagens pela internet",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Para chamadas e mensagens do dia a dia, os apps funcionam com seus dados GhostBee. <a href=\"/guide/messengers-without-numbers\">Mensagens e chamadas sem informar um número</a> compara o que cada um pede no cadastro e o que mostra para os outros."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghostbee-home",
+      "title": "GhostBee: o que é o GhostBee (só dados, sem número de telefone)",
+      "url": "https://ghostbee.io/"
+    },
+    {
+      "id": "gos-cross-sim",
+      "title": "Guia de uso do GrapheneOS: chamadas entre chips",
+      "url": "https://grapheneos.org/usage#cross-sim-calling"
+    },
+    {
+      "id": "gos-carrier",
+      "title": "Guia de uso do GrapheneOS: funções da operadora",
+      "url": "https://grapheneos.org/usage#carrier-functionality"
+    },
+    {
+      "id": "princeton-recycling",
+      "title": "Lee e Narayanan, \"Security and Privacy Risks of Number Recycling at Mobile Carriers in the United States\", eCrime 2021",
+      "url": "https://recyclednumbers.cs.princeton.edu/"
+    },
+    {
+      "id": "signal-protect",
+      "title": "Suporte do Signal: como se proteger no Signal",
+      "url": "https://support.signal.org/hc/en-us/articles/9932632052378-How-to-protect-yourself-on-Signal"
+    },
+    {
+      "id": "google-theft",
+      "title": "Ajuda do Pixel: proteger seus dados pessoais contra roubo (PIN do chip)",
+      "url": "https://support.google.com/pixelphone/answer/15146908"
+    },
+    {
+      "id": "gos-esim",
+      "title": "Guia de uso do GrapheneOS: eSIM support",
+      "url": "https://grapheneos.org/usage#esim-support"
+    },
+    {
+      "id": "fcc-sim-swap",
+      "title": "FCC: proteção dos consumidores contra fraude de SIM swap e de portabilidade, Report and Order FCC-23-95 (novembro de 2023)",
+      "url": "https://www.fcc.gov/document/fcc-adopts-rules-protect-consumers-cell-phone-accounts-0"
+    },
+    {
+      "id": "eu-112",
+      "title": "Comissão Europeia: 112, o número europeu de emergência",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/112"
+    },
+    {
+      "id": "ofcom-emergency",
+      "title": "Ofcom: continue conectado com tempo ruim (ligar para o 999 e o 112)",
+      "url": "https://www.ofcom.org.uk/phones-and-broadband/vulnerable-customers/stay-connected-in-severe-weather"
+    }
+  ]
+}

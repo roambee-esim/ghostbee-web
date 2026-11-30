@@ -1,0 +1,177 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Avant de partir : une liste à cocher",
+  "summary": "Ce qu’il faut faire chez vous, en Wi-Fi, pour que votre téléphone soit à jour et que votre eSIM marche à l’atterrissage.",
+  "metaDescription": "La liste de la semaine avant le départ : mettez GrapheneOS à jour, installez l’eSIM chez vous et laissez-la éteinte, enregistrez des cartes hors ligne.",
+  "lede": "À la fin, votre téléphone est à jour, votre eSIM est installée mais désactivée, et vous avez ce qu’il faut pour vous connecter sans aide à l’arrivée.",
+  "keywords": "voyage, liste, avant le vol, séjour, installer l’eSIM à l’avance, itinérance, cartes hors ligne, mise à jour, USB-C, chargeur, phrase de récupération, assistance",
+  "sections": [
+    {
+      "id": "a-week-before",
+      "h2": "Une semaine avant : mettez à jour le téléphone et vérifiez le forfait",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Installez toute mise à jour système en attente chez vous, là où un redémarrage ne gêne pas. GrapheneOS cherche les mises à jour tout seul ; vous pouvez aussi lancer une vérification dans <strong>Paramètres › Système › Mise à jour du système</strong>.",
+          "src": [
+            "gos-updates-settings"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Dans le même menu, <strong>Permitted networks</strong> peut empêcher le téléchargement des mises à jour sur les données mobiles ou en itinérance. Réglez-le avant de partir si vos données sont limitées.",
+          "src": [
+            "gos-updates-settings"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Dans l’application GhostBee, vérifiez que votre forfait couvre chaque pays de votre trajet, y compris les escales où vous voulez des données."
+        }
+      ]
+    },
+    {
+      "id": "install-at-home",
+      "h2": "Achetez et installez l’eSIM chez vous, puis laissez-la désactivée",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ajouter une eSIM demande une connexion Internet : faites-le chez vous, en Wi-Fi. Activez d’abord <strong>Paramètres › Réseau et Internet › eSIM support</strong> si ce n’est pas déjà fait. Toutes les étapes sont dans <a href=\"/guide/esim\">L’eSIM sous GrapheneOS</a>.",
+          "src": [
+            "gos-usage-esim"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Les jours d’un forfait de données comptent à partir de l’activation : la première connexion de l’eSIM à un réseau à destination. L’installer chez vous ne les fait pas démarrer."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Installez l’eSIM avec le code d’activation de l’application GhostBee.",
+            "Ouvrez <strong>Paramètres › Réseau et Internet › SIM</strong>, sélectionnez la nouvelle eSIM et désactivez-la.",
+            "Vérifiez que l’application l’affiche comme installée."
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Laissez l’eSIM désactivée jusqu’à l’arrivée. Si elle est activée et trouve un réseau utilisable en route, elle peut s’activer trop tôt."
+        },
+        {
+          "type": "note",
+          "text": "Pour un forfait Nonstop, vérifiez avant l’installation comment ses jours sont comptés, sur l’écran du forfait dans l’application."
+        }
+      ]
+    },
+    {
+      "id": "credit",
+      "h2": "Rechargez du crédit si vous pensez prolonger",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Si vous risquez d’avoir besoin de plus de données ou de jours pendant le voyage, rechargez du crédit prépayé avant de partir. Vous payez alors avec ce crédit dans l’application, sans nouveau paiement en crypto en route. Voir <a href=\"/guide/credit-and-top-ups\">Crédit prépayé et recharges</a>."
+        }
+      ]
+    },
+    {
+      "id": "phrase-at-home",
+      "h2": "La phrase de récupération reste chez vous, pas dans votre sac",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Votre phrase de récupération a sa place sur papier ou sur métal, dans un endroit sûr chez vous. Ne la transportez pas avec votre téléphone, et ne la prenez pas en photo pour le voyage. Si vous perdez le téléphone, la phrase restée chez vous permet de vous reconnecter sur un autre appareil. Voir <a href=\"/guide/store-your-recovery-phrase\">Conserver votre phrase de récupération</a>."
+        },
+        {
+          "type": "p",
+          "text": "Assurez-vous de connaître votre pseudo sans le chercher dans le téléphone."
+        }
+      ]
+    },
+    {
+      "id": "offline",
+      "h2": "Cartes hors ligne, billets et adresses",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Téléchargez les cartes hors ligne des lieux où vous allez, tant que vous êtes en Wi-Fi.",
+            "Enregistrez billets, cartes d’embarquement et confirmations de réservation sous forme de fichiers sur le téléphone.",
+            "Notez l’adresse de votre première nuit, au cas où le téléphone ne se connecterait pas tout de suite."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home-sim",
+      "h2": "Votre SIM habituelle : itinérance désactivée, décidez pour les appels",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Si vous gardez votre SIM habituelle dans le téléphone, désactivez son <strong>Itinérance</strong> pour éviter les données en itinérance coûteuses. Vos données passent alors par l’eSIM GhostBee, qui n’a pas de numéro de téléphone."
+        },
+        {
+          "type": "p",
+          "text": "Décidez si votre SIM habituelle reste active pour les appels et les SMS. Votre opérateur peut facturer les appels à l’étranger. Voir <a href=\"/guide/dual-sim\">Double SIM</a> pour savoir comment les deux lignes fonctionnent ensemble."
+        }
+      ]
+    },
+    {
+      "id": "charging",
+      "h2": "Chargeur, câble et réglage USB-C",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Emportez votre propre chargeur et votre câble. Avec le réglage USB-C par défaut de GrapheneOS, <strong>Charging-only when locked</strong>, un téléphone verrouillé se recharge sur n’importe quelle prise mais bloque les nouvelles connexions de données. Vous n’avez rien à changer pour les chargeurs publics.",
+          "src": [
+            "gos-usage-usb"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Le réglage se trouve dans <strong>Paramètres › Sécurité et confidentialité › Exploit protection › USB-C port</strong>.",
+          "src": [
+            "gos-usage-usb"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "support",
+      "h2": "Notez comment nous joindre",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "En cas de problème, écrivez à <a href=\"mailto:{{supportEmail}}\">{{supportEmail}}</a> en indiquant votre numéro de commande. L’e-mail fonctionne sur n’importe quel Wi-Fi. Notez l’adresse et votre numéro de commande ailleurs que dans l’application GhostBee."
+        },
+        {
+          "type": "warn",
+          "text": "Nous ne demandons jamais votre phrase de récupération. Ne l’envoyez à personne, pas même à nous."
+        },
+        {
+          "type": "p",
+          "text": "Pour les premières minutes après l’atterrissage, voir <a href=\"/guide/on-arrival\">À l’arrivée</a>."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-updates-settings",
+      "title": "Guide d’utilisation de GrapheneOS : paramètres des mises à jour",
+      "url": "https://grapheneos.org/usage#updates-settings"
+    },
+    {
+      "id": "gos-usage-esim",
+      "title": "Guide d’utilisation de GrapheneOS : prise en charge de l’eSIM",
+      "url": "https://grapheneos.org/usage#esim-support"
+    },
+    {
+      "id": "gos-usage-usb",
+      "title": "Guide d’utilisation de GrapheneOS : USB-C port and pogo pins control",
+      "url": "https://grapheneos.org/usage#usb-c-port-and-pogo-pins-control"
+    }
+  ]
+}

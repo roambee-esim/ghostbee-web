@@ -1,0 +1,257 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Börse oder eigene Wallet?",
+  "summary": "Was sich ändert, wenn du von einem Börsenkonto oder aus einer Wallet zahlst, die du selbst kontrollierst: wer die Schlüssel hält, wer Daten speichert und wohin eine Erstattung gehen kann.",
+  "lede": "Am Ende weißt du, wer in jedem Fall deine Coins hält, was jede Seite erfährt und welche Erstattungsadresse du uns gibst.",
+  "keywords": "Börse, verwahrt, nicht verwahrt, Selbstverwahrung, eigene Wallet, Wallet-App, Hot Wallet, Cold Wallet, private Schlüssel, Seed-Phrase, Wiederherstellungsphrase, KYC, Identität, Steuermeldung, CARF, Erstattungsadresse, Auszahlung",
+  "sections": [
+    {
+      "id": "custody",
+      "h2": "Verwahrung in einem Satz",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Wer die privaten Schlüssel hält, kontrolliert die Coins. Auf einer Börse hält die Börse sie für dich (Verwahrung). In deiner eigenen Wallet hältst du sie selbst (Selbstverwahrung).",
+          "src": [
+            "btc-self-custody",
+            "btc-keys"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "custody-diagram",
+          "kind": "diagram",
+          "caption": "Zwei Wege zur selben GhostBee-Adresse: von einer Börse, die die Schlüssel für dich hält, und aus einer Wallet, in der du die Schlüssel hältst"
+        }
+      ]
+    },
+    {
+      "id": "from-an-exchange",
+      "h2": "Von einer Börse bezahlen",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Von einer Börse zu zahlen ist oft der einfachste Weg: Du hast die Coins schon dort, und ihre App übernimmt das Senden. Das Netzwerk wählst und die Adresse prüfst du trotzdem selbst."
+        },
+        {
+          "type": "p",
+          "text": "Die Börse weiß, wer du bist, und speichert die Auszahlung: Adresse, Betrag und Zeitpunkt. Im Vereinigten Königreich zum Beispiel musst du jedem Krypto-Dienst, den du nutzt, deinen vollen Namen, dein Geburtsdatum, deine Adresse und deine Steuernummer angeben. Diese Dienste melden an HMRC, nach Regeln, zu denen ein internationales Abkommen über den Datenaustausch zwischen Ländern gehört.",
+          "src": [
+            "hmrc-carf"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Solange Coins auf einer Börse liegen, hängst du von diesem Unternehmen ab. Börsen können gehackt werden, pleitegehen oder Auszahlungen einfrieren. Die britische Aufsicht FCA warnt, dass es bei Krypto keinen Schutz gibt, wenn etwas schiefgeht.",
+          "src": [
+            "btc-online",
+            "fca-crypto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "own-wallet",
+      "h2": "Aus deiner eigenen Wallet bezahlen",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "In deiner eigenen Wallet steht kein Unternehmen zwischen dir und deinen Coins: Keine Börse kann sie verlieren oder eine Auszahlung aufhalten. Dafür sind die Fehler deine. Eine bestätigte Transaktion lässt sich nicht rückgängig machen, und niemand kann einen verlorenen Schlüssel für dich wiederherstellen.",
+          "src": [
+            "btc-self-custody",
+            "btc-wrong-address"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Selbstverwahrung ändert nichts an den Regeln eines Stablecoins. Tether und Circle können eine Adresse sperren, sodass ihre Token dort (USDT oder USDC) sich nicht mehr bewegen lassen, egal wer die Schlüssel hält.",
+          "src": [
+            "tether-terms",
+            "circle-terms"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Eine Wallet-App auf einem Handy ist eine „Hot Wallet“: Ihre Schlüssel liegen auf einem Gerät, das online ist. Bewahre dort nur kleine Beträge zum Ausgeben auf, wie Bargeld in der Tasche.",
+          "src": [
+            "btc-hot-cold",
+            "btc-everyday"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wallet-apps",
+      "h2": "Eine Wallet-App auf GrapheneOS auswählen",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Wir empfehlen keine Wallet-Apps. Diese Fragen kannst du zu jeder stellen:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Unterstützt sie die Coin <em>und</em> das Netzwerk, mit dem du zahlst?",
+            "Für TON-Zahlungen: Kann sie einer Überweisung einen Kommentar (Memo) hinzufügen?",
+            "Zeigt sie die Netzwerkgebühr, bevor du bestätigst?",
+            "Bekommst du sie über den eigenen Veröffentlichungskanal des Entwicklers, und kannst du prüfen, dass sie echt ist?",
+            "Kannst du die Wallet mit einer Wiederherstellungsphrase sichern, die du aufschreibst?"
+          ],
+          "src": [
+            "ton-deposits",
+            "btc-fee",
+            "btc-backup"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seed-phrases",
+      "h2": "Die Phrase deiner Wallet ist nicht deine GhostBee-Phrase",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Die meisten Wallets geben dir beim Erstellen eine Wiederherstellungsphrase (Seed-Phrase). Wer sie hat, kann die Coins in dieser Wallet nehmen.",
+          "src": [
+            "btc-recovery-phrase"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Deine GhostBee-Wiederherstellungsphrase ist etwas anderes. Sie meldet dich bei deinem GhostBee-Konto an und enthält keine Coins. Verwende nie die eine anstelle der anderen."
+        },
+        {
+          "type": "warn",
+          "text": "Schreib jede Phrase auf Papier oder präge sie in Metall, und bewahre sie offline auf. Speichere sie nicht als Foto, in einem Cloud-Dienst oder in einem Passwortmanager. Niemand Seriöses, auch nicht der GhostBee-Support, wird dich je danach fragen.",
+          "src": [
+            "btc-backup",
+            "btc-recovery-phrase"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refund-addresses",
+      "h2": "Erstattungsadressen und Börsen",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Eine Erstattung für eine Bestellung geht an eine Adresse, die du in der App angibst. Sie wird in derselben Coin und im selben Netzwerk gezahlt, mit dem du bezahlt hast. Es muss nicht die Adresse sein, von der du gezahlt hast.",
+          "src": [
+            "ghostbee-pay",
+            "refund-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Gibst du eine Einzahlungsadresse einer Börse an, prüfe, ob die Börse diese Coin in diesem Netzwerk annimmt. Einzahlungsadressen von Börsen können ablaufen, und eine Einzahlung an eine veraltete Adresse kann verloren gehen.",
+          "src": [
+            "kraken-recovery"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Ungenutztes Guthaben wird nur an die Adresse erstattet, von der die Aufladung kam. Lädst du von einer Börse auf, ist das meist eine Börsenadresse, die dir die Coins vielleicht nicht gutschreibt. Damit diese Möglichkeit offen bleibt, lade aus einer Wallet auf, die du kontrollierst.",
+          "src": [
+            "ghostbee-credit"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "btc-self-custody",
+      "title": "Bitcoin.org FAQ: Was ist Selbstverwahrung?",
+      "url": "https://bitcoin.org/en/faq#what-is-self-custody"
+    },
+    {
+      "id": "btc-keys",
+      "title": "Bitcoin.org FAQ: Warum sagt man „not your keys, not your coins“?",
+      "url": "https://bitcoin.org/en/faq#not-your-keys-not-your-coins"
+    },
+    {
+      "id": "btc-hot-cold",
+      "title": "Bitcoin.org FAQ: Hot Wallet und Cold Wallet",
+      "url": "https://bitcoin.org/en/faq#hot-wallet-vs-cold-wallet"
+    },
+    {
+      "id": "btc-wrong-address",
+      "title": "Bitcoin.org FAQ: Was passiert, wenn ich Bitcoins an die falsche Adresse sende?",
+      "url": "https://bitcoin.org/en/faq#what-happens-if-i-send-bitcoins-to-the-wrong-address"
+    },
+    {
+      "id": "btc-recovery-phrase",
+      "title": "Bitcoin.org FAQ: Was ist eine Wiederherstellungsphrase (Seed-Phrase)?",
+      "url": "https://bitcoin.org/en/faq#what-is-a-recovery-phrase"
+    },
+    {
+      "id": "btc-backup",
+      "title": "Bitcoin.org FAQ: Wie sichere ich meine Wallet?",
+      "url": "https://bitcoin.org/en/faq#how-do-i-back-up-my-wallet"
+    },
+    {
+      "id": "btc-fee",
+      "title": "Bitcoin.org FAQ: Wie hoch wird die Transaktionsgebühr sein?",
+      "url": "https://bitcoin.org/en/faq#how-much-will-the-transaction-fee-be"
+    },
+    {
+      "id": "btc-online",
+      "title": "Bitcoin.org: Wallet schützen, Vorsicht bei Online-Diensten",
+      "url": "https://bitcoin.org/en/secure-your-wallet#online"
+    },
+    {
+      "id": "btc-everyday",
+      "title": "Bitcoin.org: Wallet schützen, kleine Beträge für den Alltag",
+      "url": "https://bitcoin.org/en/secure-your-wallet#everyday"
+    },
+    {
+      "id": "hmrc-carf",
+      "title": "GOV.UK (HMRC): Angaben für britische Krypto-Dienstleister",
+      "url": "https://www.gov.uk/guidance/information-youll-need-to-give-to-uk-cryptoasset-service-providers"
+    },
+    {
+      "id": "fca-crypto",
+      "title": "FCA InvestSmart: Krypto-Grundlagen",
+      "url": "https://www.fca.org.uk/investsmart/crypto-basics"
+    },
+    {
+      "id": "ton-deposits",
+      "title": "TON-Dokumentation: Abwicklung von Gram-Zahlungen",
+      "url": "https://docs.ton.org/applications/payments/gram"
+    },
+    {
+      "id": "kraken-recovery",
+      "title": "Kraken-Support: Wiederherstellung von Krypto-Einzahlungen",
+      "url": "https://support.kraken.com/articles/crypto-assets-deposit-recovery"
+    },
+    {
+      "id": "ghostbee-pay",
+      "title": "GhostBee-Konto: mit Krypto bezahlen",
+      "url": "https://ghostbee.io/guide/account#h-pay"
+    },
+    {
+      "id": "ghostbee-credit",
+      "title": "GhostBee-Konto: Prepaid-Guthaben",
+      "url": "https://ghostbee.io/guide/account#h-credit"
+    },
+    {
+      "id": "refund-crypto",
+      "title": "Erstattungsrichtlinie: Krypto-Zahlungen",
+      "url": "https://roambee.io/legal/refund#crypto-refunds"
+    },
+    {
+      "id": "tether-terms",
+      "title": "Tether: Nutzungsbedingungen",
+      "url": "https://tether.to/en/legal/"
+    },
+    {
+      "id": "circle-terms",
+      "title": "Circle: USDC-Bedingungen",
+      "url": "https://www.circle.com/legal/usdc-terms"
+    }
+  ]
+}

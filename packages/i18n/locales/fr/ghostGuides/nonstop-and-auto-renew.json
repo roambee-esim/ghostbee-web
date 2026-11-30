@@ -1,0 +1,169 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Forfaits Nonstop, prolongation et renouvellement automatiques",
+  "summary": "Les données quotidiennes Nonstop, et les deux options facultatives qui paient avec le crédit, jamais en crypto : leur fonctionnement, leurs limites et comment les arrêter.",
+  "lede": "À la fin, vous savez comment fonctionne un forfait Nonstop, et vous pouvez activer ou désactiver la prolongation ou le renouvellement automatique sans surprise.",
+  "keywords": "Nonstop, forfait journalier, données quotidiennes, usage raisonnable, débit réduit, bridage, prolongation automatique, renouvellement automatique, renouveler, prolonger, ajouter des jours, automatique, crédit, pause",
+  "sections": [
+    {
+      "id": "nonstop",
+      "h2": "Nonstop en un paragraphe",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Un forfait Nonstop vous donne, pour chaque jour du forfait, un quota quotidien de données à pleine vitesse. Une fois utilisé, les données continuent de fonctionner le reste de la journée à débit réduit. Le jour suivant du forfait recommence avec un quota complet.",
+          "src": [
+            "terms-nonstop"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "L’app affiche, avant le paiement, le quota quotidien et le débit réduit de chaque destination. Ce débit est un maximum, pas une promesse : il dépend du réseau et de l’endroit où vous êtes.",
+          "src": [
+            "terms-nonstop"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nonstop est destiné à un usage personnel sur un seul téléphone. Le partage de connexion avec vos propres appareils est permis. Revendre des données, faire tourner des serveurs ou l’utiliser comme point d’accès permanent ne l’est pas.",
+          "src": [
+            "terms-nonstop"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "days",
+      "h2": "Choisir le nombre de jours",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Quand vous achetez un forfait Nonstop, vous choisissez l’une des durées proposées pour cette destination. L’app affiche le prix total et le prix par jour pour chaque durée."
+        },
+        {
+          "type": "p",
+          "text": "L’app n’a pas de bouton pour ajouter des jours à la main. Si vous voulez plus de jours plus tard, activez la prolongation automatique avant la fin du forfait, ou achetez un nouveau forfait Nonstop."
+        },
+        {
+          "type": "shot",
+          "shot": "app-nonstop-days",
+          "caption": "L’app GhostBee : choix du nombre de jours d’un forfait Nonstop, avec le prix par jour"
+        }
+      ]
+    },
+    {
+      "id": "auto-extend",
+      "h2": "Prolongation automatique pour Nonstop",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "La prolongation automatique ajoute des jours à une eSIM Nonstop avec votre crédit avant la fin du forfait. Elle est <strong>désactivée</strong> tant que vous ne l’activez pas, eSIM par eSIM."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Ouvrez <strong>Mes eSIM</strong> et choisissez l’eSIM Nonstop.",
+            "Sous <strong>Prolonger automatiquement avec le crédit</strong>, choisissez les <strong>Jours par prolongation</strong>. L’app affiche le prix.",
+            "Activez l’interrupteur. Si votre dernière connexion date de plus de 10 minutes, l’app demande d’abord votre phrase."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Environ 6 heures avant la fin du forfait, GhostBee ajoute les jours choisis à la même eSIM. Il paie le prix Nonstop du jour avec votre crédit. Cela n’a lieu que tant que l’eSIM est utilisée, et une prolongation à la fois."
+        },
+        {
+          "type": "note",
+          "text": "Certaines eSIM ne peuvent pas recevoir de jours supplémentaires du réseau. L’app vous le dit alors, et vous achetez un nouveau forfait Nonstop à la fin de l’actuel."
+        },
+        {
+          "type": "shot",
+          "shot": "app-auto-extend-toggle",
+          "caption": "L’app GhostBee : l’interrupteur de prolongation automatique d’une eSIM Nonstop, désactivé, comme par défaut"
+        }
+      ]
+    },
+    {
+      "id": "auto-renew",
+      "h2": "Renouvellement automatique pour les forfaits de données",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Le renouvellement automatique rachète le même forfait de données avec votre crédit. Lui aussi est <strong>désactivé</strong> tant que vous ne l’activez pas, eSIM par eSIM. Vous choisissez quand il renouvelle :"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Quand les données sont épuisées</strong> : une fois les données du forfait utilisées.",
+            "<strong>Avant l’expiration</strong> : peu avant la fin du dernier jour du forfait.",
+            "<strong>Le premier des deux</strong> : au premier de ces deux moments."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Le renouvellement est le même forfait au prix du jour. Si le réseau le permet, les données et les jours sont ajoutés à l’eSIM que vous avez déjà. Sinon, le renouvellement arrive sous forme de nouvelle eSIM, et l’app affiche « Nouvelle eSIM à installer »."
+        },
+        {
+          "type": "p",
+          "text": "Activer le renouvellement automatique demande aussi une connexion datant de moins de 10 minutes."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "h2": "Des limites qui protègent votre crédit",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Un renouvellement par fois où un forfait s’épuise ou se termine. Une deuxième vérification du même moment ne rachète rien.",
+            "Au plus 3 renouvellements automatiques par eSIM en 30 jours. Ensuite, le renouvellement automatique se met en pause jusqu’à ce que vous le réactiviez.",
+            "La prolongation automatique ajoute une seule prolongation à la fois à une eSIM.",
+            "Rien n’est jamais débité en crypto. Les deux options n’utilisent que votre crédit."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "short-credit",
+      "h2": "Quand le crédit ne suffit pas",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Si votre crédit ne couvre pas le prochain renouvellement ou la prochaine prolongation, rien n’est acheté. L’option apparaît en pause, avec la raison."
+        },
+        {
+          "type": "p",
+          "text": "Rechargez, et elle reprend d’elle-même dès que la recharge est créditée. Vous n’avez pas besoin de la réactiver."
+        },
+        {
+          "type": "p",
+          "text": "Si le forfait ou la durée n’est plus vendu, l’option se met aussi en pause. Vous choisissez alors un nouveau forfait ou une nouvelle durée et la réactivez."
+        }
+      ]
+    },
+    {
+      "id": "turn-off",
+      "h2": "La désactiver",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ouvrez l’eSIM dans <strong>Mes eSIM</strong> et désactivez l’interrupteur. Cela marche à tout moment et ne demande jamais votre phrase. Ce qui est déjà acheté reste sur l’eSIM."
+        },
+        {
+          "type": "p",
+          "text": "Quand vous supprimez votre compte, ces réglages sont supprimés avec lui, et plus rien n’est renouvelé ensuite."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "terms-nonstop",
+      "title": "Conditions d’utilisation de Roambee : forfaits journaliers Nonstop",
+      "url": "https://roambee.io/legal/terms#nonstop-daily-plans"
+    }
+  ]
+}

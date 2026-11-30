@@ -1,0 +1,38 @@
+---
+/**
+ * "Want to help us keep going?": an optional, easy-to-skip donation card for the very end of a
+ * wizard (Pixel installer Finish, App Kit Finish), AFTER everything else: it never blocks Finish
+ * and is not a dialog. "Donate" expands the addresses in place (without JS it is a link to
+ * /donate); "Maybe later" hides the card for this visit (sessionStorage only, nothing is sent).
+ * No countdowns, no nagging, no tracking.
+ */
+import type { Tr } from '../../lib/i18n';
+import DonateNetworks from './DonateNetworks.astro';
+import './donate.css';
+
+interface Props {
+  tr: Tr;
+  /** Unique id prefix (e.g. `ins-donate`, `ak-donate`). */
+  id: string;
+}
+const { tr, id } = Astro.props;
+const { t, href } = tr;
+---
+
+<section class="dn-card hud" id={id} data-donate-card aria-labelledby={`${id}-title`}>
+  <p class="label">{t('donate.card.label')}</p>
+  <h3 class="dn-card__h" id={`${id}-title`}>{t('donate.card.h')}</h3>
+  <p class="dn-card__b">{t('donate.lede')}</p>
+  <p class="dn-card__p">{t('donate.private')}</p>
+  <div class="dn-card__act">
+    <a class="btn btn--eye" href={href('/donate')} data-donate-link>{t('donate.card.donate')}</a>
+    <button type="button" class="btn btn--eye" data-donate-open aria-expanded="false" aria-controls={`${id}-panel`} hidden>{t('donate.card.donate')}</button>
+    <button type="button" class="btn" data-donate-later hidden>{t('donate.card.later')}</button>
+  </div>
+  <div class="dn-card__panel" id={`${id}-panel`} data-donate-panel hidden>
+    <DonateNetworks tr={tr} id={`${id}-n`} level={3} />
+    <p class="dn-card__more"><a href={href('/donate')}>{t('donate.card.page')} <span class="arrow" aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+<script src="./donate.ts"></script>

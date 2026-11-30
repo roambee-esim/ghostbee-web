@@ -1,0 +1,245 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Eine APK vor der Installation prüfen",
+  "summary": "Der Datei-Hash und das Signaturzertifikat, wie du beides mit apksigner oder AppVerifier prüfst, und warum es auf die erste Installation ankommt.",
+  "lede": "Am Ende kannst du prüfen, ob eine APK die Datei ist, die ihr Herausgeber veröffentlicht hat, und ob sie mit seinem Schlüssel signiert ist, am Computer oder am Telefon.",
+  "keywords": "APK, prüfen, Prüfsumme, SHA-256, Hash, sha256sum, shasum, certutil, apksigner, Signaturzertifikat, Fingerabdruck, AppVerifier, Obtainium, Sideload",
+  "sections": [
+    {
+      "id": "two-checks",
+      "h2": "Die zwei Prüfungen: Datei-Hash und Signaturzertifikat",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Herausgeber geben für eine APK meist zwei Werte an. Sie beantworten verschiedene Fragen."
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Der SHA-256-Hash der Datei.</strong> Ein kurzer Fingerabdruck der ganzen Datei. Ändert sich ein Byte, ändert sich der Hash. Stimmt er überein, hast du genau die Datei, die der Herausgeber veröffentlicht hat.",
+            "<strong>Der SHA-256-Fingerabdruck des Signaturzertifikats.</strong> Ein Fingerabdruck des Schlüssels, der die App signiert hat. Er bleibt bei jeder Version gleich, also zeigt eine Übereinstimmung, wer signiert hat."
+          ],
+          "src": [
+            "android-app-signing"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Ein passender Hash beweist, dass du die Datei hast, die der Herausgeber veröffentlicht hat. Er beweist nicht, dass die App gut ist. Das hängt vom Herausgeber ab."
+        }
+      ]
+    },
+    {
+      "id": "first-install",
+      "h2": "Warum es auf die erste Installation ankommt",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Wenn du ein Update installierst, vergleicht Android das Signaturzertifikat der neuen APK mit dem der installierten App. Passen sie nicht, lehnt Android das Update ab.",
+          "src": [
+            "android-app-signing"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Bei der ersten Installation gibt es nichts zum Vergleichen. Android akzeptiert jeden Schlüssel, mit dem die APK kommt. Prüf das Zertifikat also einmal, vor der ersten Installation. Danach prüft Android es bei jedem Update für dich."
+        },
+        {
+          "type": "warn",
+          "text": "Werkzeuge, die Apps von Release-Seiten installieren, etwa Obtainium, gehen auch von dem aus, was die Seite liefert. Prüf das Zertifikat auch dort bei der ersten Installation.",
+          "src": [
+            "obtainium"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-a-computer",
+      "h2": "Am Computer: erst der Hash, dann das Zertifikat",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Öffne ein Terminal im Ordner mit der APK. Ersetze <code>app.apk</code> durch den Dateinamen. Jeder Befehl gibt den SHA-256-Hash der Datei aus.",
+          "src": [
+            "ms-certutil"
+          ]
+        },
+        {
+          "type": "code",
+          "code": "sha256sum app.apk",
+          "label": "Linux",
+          "command": true
+        },
+        {
+          "type": "code",
+          "code": "shasum -a 256 app.apk",
+          "label": "macOS",
+          "command": true
+        },
+        {
+          "type": "code",
+          "code": "certutil -hashfile app.apk SHA256",
+          "label": "Windows",
+          "command": true
+        },
+        {
+          "type": "p",
+          "text": "Vergleiche das Ergebnis mit dem Wert des Herausgebers, alle 64 Zeichen. Groß- oder Kleinschreibung spielt keine Rolle."
+        },
+        {
+          "type": "p",
+          "text": "Für das Zertifikat nimmst du <code>apksigner</code>. Es gehört zu den Android SDK Build Tools.",
+          "src": [
+            "apksigner"
+          ]
+        },
+        {
+          "type": "code",
+          "code": "apksigner verify --print-certs app.apk",
+          "label": "Linux, macOS, Windows",
+          "command": true
+        },
+        {
+          "type": "code",
+          "code": "V3.0 Signer: certificate DN: CN=…\nV3.0 Signer: certificate SHA-256 digest: 0123…cdef\nV3.0 Signer: certificate SHA-1 digest: …\nV3.0 Signer: certificate MD5 digest: …",
+          "label": "Beispielausgabe (gekürzt, keine echten Werte)"
+        },
+        {
+          "type": "p",
+          "text": "Vergleiche die Zeile <strong>SHA-256 digest</strong> mit dem Zertifikats-Fingerabdruck des Herausgebers. apksigner gibt ihn in Kleinbuchstaben ohne Doppelpunkte aus; Herausgeber schreiben ihn oft in Großbuchstaben mit Doppelpunkten. Die Zeichen sind dieselben. Je nach apksigner-Version beginnt die Zeile mit dem Signaturschema (etwa <code>V3.0 Signer</code>) oder mit <code>Signer #1</code>."
+        },
+        {
+          "type": "p",
+          "text": "Ist die Signatur beschädigt, gibt apksigner statt des Zertifikats einen Fehler aus. Installiere diese Datei nicht.",
+          "src": [
+            "apksigner"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-the-phone",
+      "h2": "Am Telefon: AppVerifier",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "AppVerifier zeigt den Paketnamen einer App und den Hash ihres Signaturzertifikats. Es vergleicht sie mit Werten, die du einfügst, oder mit seiner eigenen Liste. Es ist ein Beispiel, keine Empfehlung.",
+          "src": [
+            "appverifier"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Kopiere den Paketnamen und den Zertifikats-Fingerabdruck des Herausgebers.",
+            "Öffne in AppVerifier die App, die du prüfen willst, und füge die Werte ein.",
+            "Mach nur weiter, wenn AppVerifier eine Übereinstimmung zeigt."
+          ],
+          "src": [
+            "appverifier"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "appverifier-match",
+          "caption": "AppVerifier zeigt übereinstimmenden Paketnamen und Zertifikat"
+        },
+        {
+          "type": "warn",
+          "text": "Die Dokumentation von AppVerifier sagt, dass man AppVerifier nicht mit sich selbst prüfen soll. Prüf AppVerifier mit apksigner am Computer, oder lade es aus einer Quelle, der du schon vertraust.",
+          "src": [
+            "appverifier"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "where-to-compare",
+      "h2": "Womit du vergleichst, und warum zwei Stellen besser sind als eine",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nimm die erwarteten Werte vom Herausgeber, nicht von der Seite, die den Download angeboten hat, wenn die beiden verschieden sind. Gute Stellen sind die eigene Website des Herausgebers, sein Quellcode-Repository und seine Versionshinweise."
+        },
+        {
+          "type": "p",
+          "text": "Wenn zwei Stellen des Herausgebers denselben Fingerabdruck zeigen, müsste jemand beide ändern, um dich zu täuschen. Das ist schwerer, als eine zu ändern."
+        }
+      ]
+    },
+    {
+      "id": "ghostbee",
+      "h2": "Praxisbeispiel: die GhostBee-APK",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Öffne die Seite <a href=\"/guide/download\">Download</a>. Sie zeigt den SHA-256 der APK und den SHA-256-Fingerabdruck unseres Signaturzertifikats, beim Bau der Website aus dem Release übernommen.",
+            "Lade die APK herunter und führe den Hash-Befehl für deinen Computer aus. Vergleiche das Ergebnis mit dem APK-SHA-256 auf der Seite.",
+            "Führe <code>apksigner verify --print-certs</code> für die Datei aus und vergleiche den SHA-256 digest mit dem Zertifikats-Fingerabdruck auf der Seite.",
+            "Am Telefon kannst du den Paketnamen <code>io.ghostbee.app</code> und denselben Fingerabdruck in AppVerifier prüfen.",
+            "Installiere. Spätere Updates müssen mit demselben Schlüssel signiert sein, sonst lehnt Android sie ab."
+          ],
+          "src": [
+            "apksigner",
+            "android-app-signing"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Wir tippen die Werte nicht in diese Anleitung, damit sie hier nicht veralten. Der Info-Bildschirm der App zeigt den Fingerabdruck auch, aber das ist keine Prüfung: Eine veränderte App könnte jeden Wert anzeigen."
+        }
+      ]
+    },
+    {
+      "id": "red-flags",
+      "h2": "Warnzeichen",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Der Hash stimmt nicht. Lade die Datei noch einmal von der Website des Herausgebers. Stimmt er immer noch nicht, installiere nicht.",
+            "Das Zertifikat passt nicht zum Fingerabdruck des Herausgebers, auch wenn der Hash zu einem Wert auf der Download-Seite passt.",
+            "apksigner meldet einen Fehler, oder die Datei ist nicht signiert.",
+            "Ein Update scheitert an einem Signaturkonflikt. Android lehnt einen Schlüssel ab, der sich von dem installierten unterscheidet. Deinstalliere die App nicht, um es zu erzwingen.",
+            "Die Download-Seite zeigt gar keine Werte, und der Herausgeber veröffentlicht auch anderswo keine."
+          ],
+          "src": [
+            "apksigner",
+            "android-app-signing"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "android-app-signing",
+      "title": "Android Developers: Sign your app (Hinweise zur Signatur)",
+      "url": "https://developer.android.com/studio/publish/app-signing"
+    },
+    {
+      "id": "apksigner",
+      "title": "Android Developers: apksigner",
+      "url": "https://developer.android.com/tools/apksigner"
+    },
+    {
+      "id": "ms-certutil",
+      "title": "Microsoft Learn: certutil",
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/certutil"
+    },
+    {
+      "id": "appverifier",
+      "title": "AppVerifier auf GitHub",
+      "url": "https://github.com/soupslurpr/AppVerifier"
+    },
+    {
+      "id": "obtainium",
+      "title": "Obtainium auf GitHub",
+      "url": "https://github.com/ImranR98/Obtainium"
+    }
+  ]
+}

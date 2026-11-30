@@ -1,0 +1,160 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Notes par pays : enregistrement et restrictions",
+  "summary": "Où les téléphones étrangers doivent être enregistrés, ce que cela veut dire pour une eSIM de données en roaming, avec la page du régulateur pour chaque pays.",
+  "lede": "À la fin, vous savez si les pays listés exigent l’enregistrement des téléphones, et où lire les règles du régulateur avant de partir.",
+  "keywords": "enregistrement IMEI, enregistrement du téléphone, enregistrement de l’appareil, téléphone étranger, roaming, itinérance, SIM locale, Türkiye, Turquie, BTK, Pakistan, PTA, DIRBS, Népal, NTA, MDMS, régulateur",
+  "sections": [
+    {
+      "id": "roaming-vs-local",
+      "h2": "Roaming ou SIM locale : pourquoi les règles diffèrent",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Certains pays tiennent un registre des téléphones selon leur IMEI. Les téléphones non enregistrés peuvent être coupés des réseaux locaux. Ces systèmes visent surtout les téléphones qui utilisent une SIM locale.",
+          "src": [
+            "pta-dirbs",
+            "nta-mdms"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Une eSIM GhostBee est un forfait étranger en roaming sur un réseau local. Plusieurs régulateurs traitent les téléphones en roaming autrement que ceux avec une SIM locale, mais tous ne le disent pas clairement."
+        }
+      ]
+    },
+    {
+      "id": "how-to-read",
+      "h2": "Comment lire ces notes",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Chaque entrée renvoie à la page du régulateur lui-même et donne la date de notre dernière lecture.",
+            "Nous décrivons seulement ce que dit cette page. Nous ne résumons pas la loi, et ce n’est pas un conseil juridique.",
+            "Les règles changent. Ouvrez la page du régulateur avant de voyager, surtout pour un long séjour.",
+            "Un pays n’apparaît ici que si nous avons trouvé une source du régulateur. Un pays absent veut dire que nous ne l’avons pas encore vérifié, pas qu’il n’y a pas de règles."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "turkiye",
+      "h2": "Türkiye",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Le régulateur, la BTK, indique que les téléphones apportés de l’étranger peuvent être utilisés sans enregistrement pendant 120 jours à partir de la date d’entrée dans le pays. Ensuite, les téléphones non enregistrés sont coupés des réseaux.",
+          "src": [
+            "btk-mcks",
+            "btk-notice"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Les pages de la BTK que nous avons lues ne disent pas comment cela s’applique à un téléphone qui n’utilise qu’une eSIM étrangère en roaming. Si vous comptez rester plus de 120 jours, interrogez d’abord la BTK ou lisez ses pages.",
+          "src": [
+            "btk-mcks"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Vérifié le 2026-11-29."
+        }
+      ]
+    },
+    {
+      "id": "pakistan",
+      "h2": "Pakistan",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Le régulateur, la PTA, gère un registre des appareils appelé DIRBS. Sa FAQ indique que les utilisateurs de services de roaming peuvent continuer à utiliser leur téléphone sans enregistrement. L’enregistrement est nécessaire si vous insérez une SIM locale.",
+          "src": [
+            "pta-dirbs"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Pour les visiteurs qui utilisent une SIM locale, la PTA décrit un enregistrement temporaire d’un appareil pour 120 jours au plus.",
+          "src": [
+            "pta-dirbs"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Vérifié le 2026-11-29."
+        }
+      ]
+    },
+    {
+      "id": "nepal",
+      "h2": "Népal",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Le régulateur, la NTA, gère un Mobile Device Management System (MDMS). Ses règlements indiquent qu’en règle générale, ils ne s’appliquent pas aux téléphones des abonnés de réseaux étrangers en roaming au Népal.",
+          "src": [
+            "nta-mdms"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Les mêmes règlements prévoient une exception : un téléphone en roaming soupçonné de menacer la sécurité nationale ou de servir à une activité criminelle peut quand même être localisé ou bloqué.",
+          "src": [
+            "nta-mdms"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Vérifié le 2026-11-29."
+        }
+      ]
+    },
+    {
+      "id": "not-sold",
+      "h2": "Pays où GhostBee ne vend pas",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nous ne vendons pas de forfaits pour les destinations sous sanctions. Si un pays n’apparaît pas dans l’app, il n’existe pas de forfait GhostBee pour lui."
+        }
+      ]
+    },
+    {
+      "id": "corrections",
+      "h2": "Proposer une correction",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Si la page d’un régulateur dit autre chose que ces notes, écrivez à <a href=\"mailto:{{supportEmail}}\">{{supportEmail}}</a> avec le lien. Nous vérifions, puis nous mettons à jour l’entrée et sa date."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "btk-mcks",
+      "title": "BTK (Autorité des technologies de l’information et de la communication, Türkiye) : système central d’enregistrement des appareils (en turc)",
+      "url": "https://tuketici.btk.gov.tr/merkezi-cihaz-kayit-sistemi"
+    },
+    {
+      "id": "btk-notice",
+      "title": "BTK : enregistrement des appareils apportés de l’étranger par les voyageurs, note d’information (PDF, en turc)",
+      "url": "https://www.btk.gov.tr/s3/web-btk-site/7708c26c-5161-4919-8b3d-daa31d4ac8fb/2026/03/4a580ce9-d7ea-4aae-aba3-2956b82a9eb6.pdf"
+    },
+    {
+      "id": "pta-dirbs",
+      "title": "PTA (Autorité des télécommunications du Pakistan) : questions fréquentes sur DIRBS",
+      "url": "https://dirbs.pta.gov.pk/faqs"
+    },
+    {
+      "id": "nta-mdms",
+      "title": "NTA (Autorité des télécommunications du Népal) : Mobile Device Management System Bylaws, 2075 (PDF)",
+      "url": "https://nta.gov.np/uploads/contents/MDMS_Bylaw_2075.pdf"
+    }
+  ]
+}

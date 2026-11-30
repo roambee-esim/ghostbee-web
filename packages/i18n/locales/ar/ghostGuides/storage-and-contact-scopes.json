@@ -1,0 +1,187 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Storage Scopes وContact Scopes",
+  "summary": "اجعل التطبيق يظن أن لديه وصولًا إلى ملفاتك أو جهات اتصالك، بينما تقرر أنت بالضبط ما يراه.",
+  "metaDescription": "Storage Scopes وContact Scopes في GrapheneOS: أعطِ التطبيق الذي يصرّ على الوصول إلى الملفات أو جهات الاتصال ما تختاره أنت فقط، ولا شيء غيره.",
+  "lede": "في النهاية تستطيع أن تعطي التطبيق الذي يصرّ على الوصول إلى الملفات أو جهات الاتصال الملفاتِ وجهاتِ الاتصال التي تختارها فقط، ولا شيء غيرها.",
+  "keywords": "Storage Scopes, Contact Scopes, إذن الملفات, إذن الصور, الوصول إلى الوسائط, الوصول إلى كل الملفات, إذن جهات الاتصال, دفتر العناوين, جهات اتصال تطبيق المراسلة, التخزين المشترك, منتقي الملفات, الخصوصية",
+  "sections": [
+    {
+      "id": "how-storage-works",
+      "h2": "كيف يعمل الوصول إلى التخزين في Android",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "لكل تطبيق تخزينه الخاص. لا تستطيع التطبيقات الأخرى قراءته، ولا يحتاج التطبيق إلى إذن لاستخدامه، ويُحذف عند إلغاء تثبيت التطبيق.",
+          "src": ["gos-usage-storage"]
+        },
+        {
+          "type": "p",
+          "text": "صورك وتنزيلاتك ومستنداتك موجودة في التخزين المشترك، الذي تصل إليه كل التطبيقات إن سمحت لها. وحتى دون أي إذن، يستطيع التطبيق الحديث أن يحفظ ملفات جديدة هناك وأن يغيّر أو يحذف الملفات التي أنشأها بنفسه. ولكي يرى ملفات التطبيقات الأخرى يحتاج إلى إذن، مثل الوصول إلى الوسائط أو <strong>All files access</strong>.",
+          "src": ["gos-usage-storage"]
+        },
+        {
+          "type": "p",
+          "text": "وهناك أيضًا منتقي الملفات في النظام. تختار ملفًا أو مجلدًا واحدًا، فيحصل التطبيق عليه وحده، دون أي إذن.",
+          "src": ["gos-usage-storage"]
+        }
+      ]
+    },
+    {
+      "id": "storage-scopes",
+      "h2": "Storage Scopes: وصول بشروطك",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "بعض التطبيقات ترفض العمل حتى تمنحها إذن تخزين. ومع <strong>Storage Scopes</strong> يخبر GrapheneOS التطبيق بأن لديه كل أذونات التخزين التي طلبها. وفي الحقيقة ليس لديه أيٌّ منها.",
+          "src": ["gos-usage-storage-scopes", "gos-features-storage-scopes"]
+        },
+        {
+          "type": "p",
+          "text": "يبقى التطبيق قادرًا على حفظ الملفات ورؤية الملفات التي أنشأها. ولا يرى ملفات التطبيقات الأخرى إلا إذا أضفتها. يمكنك إضافة ملف واحد أو مجلد كامل عبر منتقي الملفات في النظام.",
+          "src": ["gos-usage-storage-scopes"]
+        },
+        {
+          "type": "warn",
+          "text": "لا يمكنك تفعيل Storage Scopes إلا والتطبيق بلا أي إذن تخزين. وإذا منحته إذنًا من قبل، فاسحبه أولًا من <strong>معلومات التطبيق › الأذونات</strong>.",
+          "src": ["gos-usage-storage-scopes"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "اضغط مطولًا على أيقونة التطبيق وافتح <strong>معلومات التطبيق › الأذونات</strong>.",
+            "افتح إذن التخزين الذي يطلبه التطبيق (الصور أو الوسائط أو الملفات) واختر <strong>Storage Scopes</strong>.",
+            "لكي يرى التطبيق ملفات موجودة، أضفها كـ scopes: اختر ملفًا، أو مجلدًا ليشمل كل ما فيه."
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "storage-scopes-toggle",
+          "caption": "شاشة إذن التخزين لتطبيق ما، مع خيار Storage Scopes"
+        },
+        {
+          "type": "p",
+          "text": "التطبيقات القديمة التي تستخدم نموذج التخزين القديم تنتقل إلى النموذج الحديث مع Storage Scopes. والتطبيق الذي يطلب <strong>All files access</strong> يحصل على حرية أكبر في الكتابة، مثل إنشاء مجلد في المستوى الأعلى. ولا يحصل على أي حق إضافي في القراءة.",
+          "src": ["gos-usage-storage-scopes"]
+        }
+      ]
+    },
+    {
+      "id": "contact-scopes",
+      "h2": "Contact Scopes: دفتر عناوين فارغ تلقائيًا",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "إذن جهات الاتصال العادي إما كل شيء أو لا شيء: يستطيع التطبيق قراءة كل جهة اتصال على الهاتف وتغييرها. وكثير من تطبيقات المراسلة لا تعمل دونه.",
+          "src": ["gos-usage-contact-scopes"]
+        },
+        {
+          "type": "p",
+          "text": "مع <strong>Contact Scopes</strong> يظن التطبيق أن لديه إذن جهات الاتصال، لكنه يرى قائمة فارغة. ثم تضيف أنت فقط ما يجب أن يراه:",
+          "src": ["gos-usage-contact-scopes", "gos-features-contact-scopes"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>رقم واحد أو عنوان بريد واحد</strong>: يحصل التطبيق على هذه المعلومة واسم جهة الاتصال. ويُضاف كل رقم وكل عنوان على حدة.",
+            "<strong>جهة اتصال واحدة</strong>: كل معلومات جهة الاتصال هذه، ما عدا الصورة.",
+            "<strong>مجموعة</strong> (تصنيف في جهات الاتصال): كل من في هذه المجموعة."
+          ],
+          "src": ["gos-usage-contact-scopes"]
+        },
+        {
+          "type": "p",
+          "text": "لا يرى التطبيق أبدًا الحساب الذي حُفظت فيه جهة الاتصال. واسم هذا الحساب غالبًا هو عنوان بريدك الإلكتروني.",
+          "src": ["gos-usage-contact-scopes"]
+        },
+        {
+          "type": "shot",
+          "shot": "contact-scopes-add",
+          "caption": "Contact Scopes لتطبيق ما، مع خيارات إضافة رقم أو جهة اتصال أو مجموعة"
+        }
+      ]
+    },
+    {
+      "id": "no-writing",
+      "h2": "الكتابة ممنوعة",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "مع تفعيل Contact Scopes لا يستطيع التطبيق تغيير جهات اتصالك إطلاقًا. لا يستطيع تعديل معلومة، ولا إضافة جهة اتصال ولا حذفها. ويبقى دفتر عناوينك كما تديره أنت.",
+          "src": ["gos-usage-contact-scopes"]
+        }
+      ]
+    },
+    {
+      "id": "typical-setups",
+      "h2": "إعدادات شائعة",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>تطبيق مراسلة يريد جهات اتصالك</strong>: فعّل Contact Scopes وأضف فقط الأشخاص الذين تتحدث معهم هناك، أو مجموعة أنشأتها لهذا التطبيق.",
+            "<strong>تطبيق يريد صورك ليرسل صورة واحدة</strong>: فعّل Storage Scopes وأضف المجلد الوحيد الذي تشارك منه.",
+            "<strong>تطبيق يحتاج فقط إلى حفظ الملفات</strong>، مثل الماسح الضوئي أو المسجّل: يكفي غالبًا Storage Scopes دون إضافة أي شيء."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "هذه أمثلة لا قواعد. والهدف في كل مرة واحد: يعمل التطبيق، ولا يرى إلا ما اخترته."
+        }
+      ]
+    },
+    {
+      "id": "when-it-complains",
+      "h2": "عندما يستمر التطبيق في الاعتراض",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>لا يجد التطبيق ملفات أنشأها من قبل.</strong> بعد إلغاء التثبيت ثم التثبيت من جديد، يفقد التطبيق الذي يعمل بـ Storage Scopes الوصول إلى ملفاته القديمة. أضفها مجددًا كـ scopes.",
+            "<strong>ملف ناقص في التطبيق.</strong> تحقّق من أنك أضفت هذا الملف أو مجلده، لا مجلدًا مجاورًا.",
+            "<strong>لا يظهر أحد في تطبيق المراسلة.</strong> هذا يعني أن Contact Scopes يعمل. أضف جهات الاتصال التي يجب أن يعرفها التطبيق."
+          ],
+          "src": ["gos-usage-storage-scopes", "gos-usage-contact-scopes"]
+        },
+        {
+          "type": "p",
+          "text": "إذا كان التطبيق يحتاج حقًا إلى الإذن الكامل، يمكنك إيقاف scopes ومنحه الإذن. لكن فكّر بدلًا من ذلك في ملف مستخدم منفصل لهذا التطبيق: عندها لا يرى إلا ملفات ذلك الملف وجهات اتصاله. راجع <a href=\"/guide/profiles-and-private-space\">ملفات المستخدمين والمساحة الخاصة</a>."
+        },
+        {
+          "type": "note",
+          "text": "تغيّرت أسماء هذه الشاشات بين إصدارات GrapheneOS. إذا لم يطابق اسمٌ هنا ما في هاتفك، فابحث عن كلمة Scopes في شاشات أذونات التطبيق."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-usage-storage",
+      "title": "دليل استخدام GrapheneOS: الوصول إلى التخزين",
+      "url": "https://grapheneos.org/usage#storage-access"
+    },
+    {
+      "id": "gos-usage-storage-scopes",
+      "title": "دليل استخدام GrapheneOS: ‏Storage Scopes",
+      "url": "https://grapheneos.org/usage#storage-scopes"
+    },
+    {
+      "id": "gos-usage-contact-scopes",
+      "title": "دليل استخدام GrapheneOS: ‏Contact Scopes",
+      "url": "https://grapheneos.org/usage#contact-scopes"
+    },
+    {
+      "id": "gos-features-storage-scopes",
+      "title": "ميزات GrapheneOS: ‏Storage Scopes",
+      "url": "https://grapheneos.org/features#storage-scopes"
+    },
+    {
+      "id": "gos-features-contact-scopes",
+      "title": "ميزات GrapheneOS: ‏Contact Scopes",
+      "url": "https://grapheneos.org/features#contact-scopes"
+    }
+  ]
+}

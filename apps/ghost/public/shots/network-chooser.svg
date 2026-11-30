@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" fill="#E8E6E1">
+  <title>One coin, several networks</title>
+  <rect width="560" height="300" fill="#0D0F12"/>
+  <path d="M8 24V8h16M536 8h16v16M552 276v16h-16M24 292H8v-16" fill="none" stroke="#3A3F47" stroke-width="1.5"/>
+  <text x="24" y="34" font-size="12" letter-spacing="1.5" fill="#FF4438">1 COIN · SEVERAL NETWORKS</text>
+  <text x="536" y="34" font-size="12" text-anchor="end" fill="#8B9198">separate ledgers</text>
+
+  <g fill="none" stroke="#A9ADB3" stroke-width="1.5">
+    <path d="M108 150C134 150 136 95 160 95M110 165h50M108 180C134 180 136 235 160 235"/>
+  </g>
+  <circle cx="72" cy="165" r="38" fill="#14171B" stroke="#A9ADB3" stroke-width="1.5"/>
+  <text x="72" y="170" text-anchor="middle" font-size="15" font-weight="700">USDT</text>
+  <text x="72" y="225" text-anchor="middle" font-size="12" fill="#8B9198">coin</text>
+
+  <g fill="#14171B" stroke="#3A3F47" stroke-width="1.5">
+    <rect x="160" y="73" width="380" height="44"/>
+    <rect x="160" y="143" width="380" height="44"/>
+    <rect x="160" y="213" width="380" height="44"/>
+  </g>
+  <g font-size="14" font-weight="700">
+    <text x="176" y="100">TRON</text>
+    <text x="176" y="170">TON</text>
+    <text x="176" y="240">EVM</text>
+  </g>
+  <g fill="none" stroke="#A9ADB3" stroke-width="1.5">
+    <path d="M250 95h120M250 165h120M250 235h120"/>
+    <rect x="250" y="86" width="18" height="18" fill="#0D0F12"/><rect x="290" y="86" width="18" height="18" fill="#0D0F12"/><rect x="330" y="86" width="18" height="18" fill="#0D0F12"/>
+    <rect x="250" y="156" width="18" height="18" fill="#0D0F12"/><rect x="290" y="156" width="18" height="18" fill="#0D0F12"/><rect x="330" y="156" width="18" height="18" fill="#0D0F12"/>
+    <rect x="250" y="226" width="18" height="18" fill="#0D0F12"/><rect x="290" y="226" width="18" height="18" fill="#0D0F12"/><rect x="330" y="226" width="18" height="18" fill="#0D0F12"/>
+  </g>
+  <g font-size="12" fill="#A9ADB3" text-anchor="end">
+    <text x="528" y="99">stays on TRON</text>
+    <text x="528" y="169">stays on TON</text>
+    <text x="528" y="239">stays on EVM</text>
+  </g>
+
+  <g stroke="#FF4438" stroke-width="2">
+    <path d="M400 119v22M400 189v22" stroke-dasharray="3 3"/>
+    <path d="M394 124l12 12M406 124l-12 12M394 194l12 12M406 194l-12 12"/>
+  </g>
+  <text x="24" y="284" font-size="12" fill="#A9ADB3"><tspan fill="#FF4438">✕</tspan> a payment never moves to another network</text>
+</svg>

@@ -1,0 +1,12 @@
+{
+  "name": "@ghostbee/catalog",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Destination type and price formatting for the GhostBee clients.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "sideEffects": false
+}

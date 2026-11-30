@@ -1,0 +1,201 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "边境检查中的手机：你需要知道的事",
+  "summary": "一份简短、平和的指南：去哪里读边境搜查手机的官方规定，以及如何在手机里少带些数据出行。这不是法律建议。",
+  "lede": "读完后，你会知道各国在哪里公布自己的手机搜查规定，重启对你的数据意味着什么，以及为什么绝不要妨碍检查。",
+  "keywords": "边境, 海关, 检查, 手机搜查, 设备搜查, CBP, CBSA, Schedule 7, Schedule 3, 旅行, 密码, 锁屏密码, 隐私, 法律",
+  "sections": [
+    {
+      "id": "rules-not-tricks",
+      "h2": "为什么这关乎规定，而不是技巧",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "在许多国家，边境和海关官员可以检查手机和其他设备。各国规定不同，而且会变化。只有官方文本能告诉你哪些规定适用于你。"
+        },
+        {
+          "type": "p",
+          "text": "本页不概述任何法律，也不是法律建议。它只指向各个机构自己的页面，并说明关于你手机的几个事实。"
+        }
+      ]
+    },
+    {
+      "id": "united-states",
+      "h2": "美国：官方页面",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "美国海关与边境保护局（U.S. Customs and Border Protection，CBP）有一个页面，介绍在入境口岸搜查电子设备的规定。页面链接了 CBP Directive 3340-049B 和一份给旅客的说明单。链接检查于 2026 年 11 月 29 日。",
+          "src": [
+            "cbp-page",
+            "cbp-directive",
+            "cbp-tearsheet"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "united-kingdom",
+      "h2": "英国：官方页面",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "在口岸和边境进行检查的权力写在两部法律里。分别是 Terrorism Act 2000 的 Schedule 7，以及 Counter-Terrorism and Border Security Act 2019 的 Schedule 3。英国内政部（Home Office）公布了使用这些权力的官员须遵守的行为守则（codes of practice）。链接检查于 2026 年 11 月 29 日。",
+          "src": [
+            "uk-tact-sch7",
+            "uk-ctbsa-sch3",
+            "uk-codes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "canada",
+      "h2": "加拿大：官方页面",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "加拿大边境服务局（Canada Border Services Agency，CBSA）说明了其官员在什么情况下可以检查个人数字设备，以及旅客可以预期什么。链接检查于 2026 年 11 月 29 日。",
+          "src": [
+            "cbsa-page"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "other-countries",
+      "h2": "申根区、欧盟和其他国家",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "对于欧盟和申根国家，以及你行程中的任何其他国家，请找到该国边境警察或海关机构的官方网站。出行前，读一读上面关于设备的说明。"
+        }
+      ]
+    },
+    {
+      "id": "travel-with-less",
+      "h2": "少带些出行",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "你没带的数据，在边境就不会被涉及。出行前，想想这几天你在手机上需要什么。"
+        },
+        {
+          "type": "list",
+          "items": [
+            "把这次旅行用不到的东西留在家里，比如旧的照片存档，或你不会用到的工作文件。",
+            "退出旅途中不会用到的账户。之后你可以再登录。",
+            "把恢复短语放在家里，写在纸上或刻在金属上，不要放进行李。"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "这些是在家里就做好的、关于带什么的选择。它们不会改变官员在边境可以要求你做什么。"
+        }
+      ]
+    },
+    {
+      "id": "before-first-unlock",
+      "h2": "重启对你的数据意味着什么",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "在 GrapheneOS 上，每个用户配置文件的数据都用密钥加密，这些密钥在你解锁时由你的 PIN 码或密码短语推导出来。重启后，数据会一直保持加密，直到你第一次解锁。这种状态叫 Before First Unlock（BFU，首次解锁前）。",
+          "src": [
+            "gos-faq-encryption",
+            "gos-features-auto-reboot"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "GrapheneOS 还会在设定的时间后自动重启锁定的手机，默认是 18 小时，让数据回到静止状态。请看<a href=\"/guide/locked-phone-protections\">锁屏状态下保护手机</a>。",
+          "src": [
+            "gos-features-auto-reboot"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "这些是关于手机如何存储数据的事实。它们不是拒绝合法要求的办法。"
+        }
+      ]
+    },
+    {
+      "id": "what-not-to-do",
+      "h2": "不要做什么",
+      "blocks": [
+        {
+          "type": "warn",
+          "text": "检查期间不要擦除或销毁数据，不要对官员说谎，也不要妨碍他们。在一些国家，这本身就可能构成违法。出行前请阅读官方规定，如果不确定，请寻求法律建议。"
+        }
+      ]
+    },
+    {
+      "id": "real-advice",
+      "h2": "去哪里获得真正的建议",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "一位熟悉你目的地国家法律的律师。",
+            "你本国政府针对该国发布的官方旅行建议。",
+            "你雇主的安全或法务团队（如果你携带工作数据）。"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "如果你的情况风险更高，请看<a href=\"/guide/threat-models\">威胁模型</a>，了解 GhostBee 和 GrapheneOS 帮不上忙的地方。"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "cbp-page",
+      "title": "U.S. Customs and Border Protection：在入境口岸搜查电子设备",
+      "url": "https://www.cbp.gov/travel/cbp-search-authority/border-search-electronic-devices"
+    },
+    {
+      "id": "cbp-directive",
+      "title": "CBP Directive No. 3340-049B：在边境搜查电子设备",
+      "url": "https://www.cbp.gov/document/directives/cbp-directive-no-3340-049b-border-search-electronic-devices"
+    },
+    {
+      "id": "cbp-tearsheet",
+      "title": "CBP：在边境搜查电子设备的说明单",
+      "url": "https://www.cbp.gov/document/guidance/border-search-electronic-devices-tear-sheet"
+    },
+    {
+      "id": "uk-tact-sch7",
+      "title": "legislation.gov.uk：Terrorism Act 2000，Schedule 7（口岸和边境管制）",
+      "url": "https://www.legislation.gov.uk/ukpga/2000/11/schedule/7"
+    },
+    {
+      "id": "uk-ctbsa-sch3",
+      "title": "legislation.gov.uk：Counter-Terrorism and Border Security Act 2019，Schedule 3（边境安全）",
+      "url": "https://www.legislation.gov.uk/ukpga/2019/3/schedule/3"
+    },
+    {
+      "id": "uk-codes",
+      "title": "GOV.UK（Home Office）：在口岸使用检查权力的官员行为守则",
+      "url": "https://www.gov.uk/government/publications/codes-of-practice-for-officers-using-examination-powers-at-ports"
+    },
+    {
+      "id": "cbsa-page",
+      "title": "Canada Border Services Agency：在加拿大边境检查个人数字设备",
+      "url": "https://www.cbsa-asfc.gc.ca/travel-voyage/edd-ean-eng.html"
+    },
+    {
+      "id": "gos-faq-encryption",
+      "title": "GrapheneOS FAQ：磁盘加密是怎样实现的？",
+      "url": "https://grapheneos.org/faq#encryption"
+    },
+    {
+      "id": "gos-features-auto-reboot",
+      "title": "GrapheneOS 功能介绍：自动重启",
+      "url": "https://grapheneos.org/features#auto-reboot"
+    }
+  ]
+}

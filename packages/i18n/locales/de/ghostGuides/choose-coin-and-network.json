@@ -1,0 +1,353 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Mit welcher Coin und welchem Netzwerk du zahlst",
+  "summary": "Bitcoin oder USDT und USDC auf TRON, TON oder EVM-Netzwerken: wie ihre Gebühren funktionieren, wie schnell sie zählen und was jede davon von deiner Wallet braucht.",
+  "lede": "Am Ende kannst du eine Coin und ein Netzwerk wählen, die deine Wallet unterstützt, und weißt, wovon die Netzwerkgebühr abhängt.",
+  "keywords": "welche Kryptowährung, Coin, Netzwerk, Blockchain, Chain, Stablecoin, USDT, USDC, Tether, TRC-20, ERC-20, Jetton, Bitcoin, BTC, TRON, TRX, TON, Gram, Ethereum, EVM, Arbitrum, Base, Polygon, BNB Chain, Netzwerkgebühr, Gas, Energy, Bandwidth, Auszahlungsgebühr, Mindestbetrag",
+  "sections": [
+    {
+      "id": "coin-vs-network",
+      "h2": "Coin und Netzwerk sind zwei Entscheidungen",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Eine <strong>Coin</strong> ist das, was du sendest, zum Beispiel USDT. Ein <strong>Netzwerk</strong> ist die Blockchain, die sie transportiert. Tether gibt USDT auf mehreren Blockchains aus, darunter TRON, TON und Ethereum.",
+          "src": [
+            "tether-protocols"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "USDT auf TRON und USDT auf TON sind getrennte Token in getrennten Registern. Eine Überweisung in einem Netzwerk kommt in keinem anderen an. Börsen, die eine Coin in mehreren Netzwerken anbieten, lassen dich bei jeder Ein- und Auszahlung eines wählen.",
+          "src": [
+            "kraken-networks"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Die GhostBee-App zeigt Coin und Netzwerk als Paar, zum Beispiel „USDT · TRON“. Wähle ein Paar, das deine Wallet oder Börse senden kann."
+        },
+        {
+          "type": "shot",
+          "shot": "network-chooser",
+          "kind": "diagram",
+          "caption": "Eine Coin, mehrere Netzwerke: USDT auf TRON, auf TON und auf einem EVM-Netzwerk sind getrennt, und jede Zahlung bleibt im Netzwerk, in dem sie gesendet wurde"
+        },
+        {
+          "type": "note",
+          "text": "GhostBee bietet nur Coins an, deren Absenderadressen wir lesen können, weil wir sie mit einer Sanktionsliste abgleichen: Bitcoin, Stablecoin-Token auf EVM-Netzwerken, TRON (TRX und USDT) und TON (TON und USDT). Die App zeigt, welche davon gerade verfügbar sind."
+        }
+      ]
+    },
+    {
+      "id": "two-costs",
+      "h2": "Die Netzwerkgebühr und unser Preis",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Eine Krypto-Zahlung hat zwei getrennte Kosten:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Der Betrag auf dem Zahlungsbildschirm</strong>: der EUR-Preis des Tarifs in deiner Coin, plus unsere Krypto-Gebühr. Dieser Betrag muss ankommen.",
+            "<strong>Die Netzwerkgebühr</strong>: was deine Wallet dem Netzwerk für den Transport der Transaktion zahlt. Sie geht an das Netzwerk, nicht an uns, und kommt obendrauf."
+          ],
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Netzwerkgebühren ändern sich mit dem Netzwerk und seiner Auslastung. Wir nennen hier keine Beträge, weil sie sich zu oft ändern. Deine Wallet zeigt die Gebühr vor dem Senden."
+        },
+        {
+          "type": "p",
+          "text": "Manche Coins haben einen Mindestbestellwert, weil ihre Netzwerkgebühren im Vergleich zu einer kleinen Zahlung hoch sind. Darunter bietet die App diese Coin nicht an.",
+          "src": [
+            "terms-crypto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bitcoin",
+      "h2": "Bitcoin",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Eine Bitcoin-Gebühr hängt von der Größe der Transaktion in Bytes ab, nicht vom gesendeten Betrag. Sie steigt und fällt mit der Nachfrage nach Platz in den Blöcken. Die meisten Wallets schlagen eine Gebühr vor und lassen dich sie prüfen.",
+          "src": [
+            "btc-fee"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Weil die Gebühr mit dem Betrag nicht kleiner wird, kann sie bei einer kleinen Bestellung einen großen Anteil ausmachen. Eine Transaktion, die viele kleine früher empfangene Beträge ausgibt, ist größer und kostet daher mehr.",
+          "src": [
+            "btc-fee"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Blöcke kommen im Schnitt etwa alle 10 Minuten, mit großen Schwankungen. Eine Gebühr unter dem, was das Netzwerk gerade bevorzugt, kann die erste Bestätigung verzögern.",
+          "src": [
+            "btc-confirm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usdt-on-tron",
+      "h2": "USDT auf TRON: Energy, Bandwidth und eine schwankende Gebühr",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Auf TRON verbraucht jede Transaktion <strong>Bandwidth</strong>, die ihre Größe bezahlt. Eine USDT-Überweisung führt außerdem einen Smart Contract aus, der <strong>Energy</strong> verbraucht.",
+          "src": [
+            "tron-resources"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Konten bekommen Energy, indem sie TRX staken, oder von jemandem, der sie ihnen delegiert. Ohne Energy verbrennt das Netzwerk TRX von deinem Konto, um die Kosten zu decken. Um USDT auf TRON zu senden, braucht deine Wallet also meist auch etwas TRX.",
+          "src": [
+            "tron-resources",
+            "tron-paying"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Die Gebühr schwankt aus drei Gründen:",
+          "src": [
+            "tron-paying"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Die Verbrennungsraten sind Netzwerkeinstellungen, die per Abstimmung geändert werden können.",
+            "Ein stark genutzter Contract, etwa ein Stablecoin-Contract, kann nach TRONs dynamischem Energy-Modell zeitweise mehr Energy kosten.",
+            "Eine Überweisung an eine noch nie genutzte Adresse kann mehr kosten. Bei einer einfachen TRX-Überweisung verlangt das Netzwerk eine einmalige Gebühr für das neue Konto."
+          ],
+          "src": [
+            "tron-paying"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Eine einfache TRX-Überweisung verbraucht nur Bandwidth. Jedes aktive Konto bekommt ein kostenloses Bandwidth-Kontingent, das sich über 24 Stunden wieder auffüllt und eine einfache Überweisung decken kann.",
+          "src": [
+            "tron-resources",
+            "tron-paying"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ton",
+      "h2": "TON und USDT auf TON",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Die eigene Coin des Netzwerks heißt in der GhostBee-App TON. Die TON-Dokumentation nennt sie inzwischen Gram. USDT auf TON ist ein <strong>Jetton</strong>, der Token-Standard dieses Netzwerks.",
+          "src": [
+            "ton-payments"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "TON-Gebühren bestehen aus mehreren Teilen, für Speicher, Berechnung und das Weiterleiten von Nachrichten. Die Validatoren legen ihre Höhe per Abstimmung fest. Eine Überweisung ist nach einem Block der Hauptkette endgültig, meist innerhalb einer Sekunde.",
+          "src": [
+            "ton-fees",
+            "ton-payments"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Alle GhostBee-Zahlungen auf TON gehen an eine gemeinsame Adresse, daher hat jede Bestellung ihren eigenen Kommentar (Memo). Deine Wallet muss ihn hinzufügen können. Die TON-Dokumentation weist darauf hin, dass manche Wallet-Apps keine Kommentare unterstützen.",
+          "src": [
+            "terms-crypto",
+            "ton-deposits"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evm-networks",
+      "h2": "USDC und USDT auf EVM-Netzwerken",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ethereum und die Netzwerke, die nach seinem Vorbild funktionieren (EVM-Netzwerke), führen USDC und USDT als Token. Circle gibt USDC auf mehreren davon aus, darunter Ethereum, Arbitrum, Base und Polygon PoS. GhostBee bietet nur die an, die die App anzeigt.",
+          "src": [
+            "circle-usdc",
+            "tether-protocols"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Auf Ethereum werden Gebühren (Gas) in Ether (ETH) bezahlt, und ihre Höhe folgt der Nachfrage. Du brauchst also neben dem Stablecoin auch etwas ETH. Andere EVM-Netzwerke nehmen ihre Gebühr in ihrer eigenen Coin, zum Beispiel BNB auf BNB Chain und POL auf Polygon.",
+          "src": [
+            "eth-gas",
+            "metamask-fees"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Netzwerke mit sehr kurzen Blöcken brauchen mehr Bestätigungen, bevor eine Zahlung zählt. Der Zahlungsbildschirm zeigt die Zahl für dein Netzwerk.",
+          "src": [
+            "terms-crypto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exchange-withdrawals",
+      "h2": "Von einer Börse bezahlen",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Eine Börse kann eine Coin in mehreren Netzwerken zur Auszahlung anbieten, und ihre Gebühr kann vom Netzwerk abhängen. Kraken zeigt zum Beispiel auf der Auszahlungsseite die Gebühr für das gewählte Netzwerk.",
+          "src": [
+            "kraken-networks"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Wähle in der GhostBee-App eine Coin und ein Netzwerk, auf dem die Börse auszahlen kann.",
+            "Wähle bei der Börse dasselbe Netzwerk für die Auszahlung.",
+            "Prüfe, ob die Börse ihre Gebühr vom eingegebenen Betrag abzieht. Wenn ja, rechne die Gebühr hinzu, damit der volle Betrag ankommt."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quick-chooser",
+      "h2": "Eine schnelle Entscheidungshilfe",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Keine Coin ist für alle die richtige. Diese Tabelle ordnet häufigen Situationen zu, was du prüfen solltest."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Deine Situation",
+            "Was du prüfst"
+          ],
+          "rows": [
+            [
+              "Du hast USDT oder USDC auf einer Börse",
+              "Auf welchen Netzwerken die Börse auszahlt und ihre Gebühr für jedes. Wähle eines, das GhostBee auch anbietet."
+            ],
+            [
+              "Deine Wallet enthält nur einen Stablecoin",
+              "Token-Überweisungen brauchen für die Gebühr die eigene Coin des Netzwerks: TRX auf TRON, ETH auf Ethereum, TON auf TON."
+            ],
+            [
+              "Die Bestellung ist klein",
+              "Eine Bitcoin-Gebühr wird mit dem Betrag nicht kleiner. Vergleiche sie vor dem Senden mit der Bestellung."
+            ],
+            [
+              "Die Zahlung soll schnell zählen",
+              "Wie viele Bestätigungen dein Netzwerk braucht, steht auf dem Zahlungsbildschirm. TON ist nach einem Block endgültig."
+            ],
+            [
+              "Deine Wallet kann keinen Kommentar hinzufügen",
+              "Zahle nicht auf TON: Dort ist der Kommentar Pflicht."
+            ]
+          ],
+          "src": [
+            "btc-fee",
+            "tron-resources",
+            "eth-gas",
+            "ton-fees",
+            "ton-payments",
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-asset-picker",
+          "caption": "Die Liste der Coins und Netzwerke an der Kasse, mit einem Hinweis auf Coins, die eine größere Bestellung brauchen"
+        },
+        {
+          "type": "note",
+          "text": "Diese Seite handelt vom Bezahlen einer eSIM. Sie ist keine Beratung zum Kauf oder Halten von Kryptowährungen."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "tether-protocols",
+      "title": "Tether: unterstützte Protokolle und Integrationsrichtlinien",
+      "url": "https://tether.to/en/supported-protocols/"
+    },
+    {
+      "id": "circle-usdc",
+      "title": "Circle-Entwicklerdoku: USDC-Contract-Adressen",
+      "url": "https://developers.circle.com/stablecoins/usdc-contract-addresses"
+    },
+    {
+      "id": "kraken-networks",
+      "title": "Kraken-Support: mehrere Netzwerke und Methoden für Ein- und Auszahlungen",
+      "url": "https://support.kraken.com/articles/multiple-networks-and-methods-on-kraken"
+    },
+    {
+      "id": "terms-crypto",
+      "title": "Nutzungsbedingungen: mit Krypto bezahlen",
+      "url": "https://roambee.io/legal/terms#paying-with-crypto"
+    },
+    {
+      "id": "btc-fee",
+      "title": "Bitcoin.org FAQ: Wie hoch wird die Transaktionsgebühr sein?",
+      "url": "https://bitcoin.org/en/faq#how-much-will-the-transaction-fee-be"
+    },
+    {
+      "id": "btc-confirm",
+      "title": "Bitcoin.org FAQ: Warum muss ich auf eine Bestätigung warten?",
+      "url": "https://bitcoin.org/en/faq#why-do-i-have-to-wait-10-minutes"
+    },
+    {
+      "id": "tron-resources",
+      "title": "TRON-Entwicklerdoku: Ressourcenmodell",
+      "url": "https://developers.tron.network/docs/resource-model"
+    },
+    {
+      "id": "tron-paying",
+      "title": "TRON-Entwicklerdoku: Ressourcen bezahlen und Energy teilen",
+      "url": "https://developers.tron.network/docs/paying-for-resources"
+    },
+    {
+      "id": "ton-payments",
+      "title": "TON-Dokumentation: Überblick über die Zahlungsabwicklung",
+      "url": "https://docs.ton.org/applications/payments/overview"
+    },
+    {
+      "id": "ton-fees",
+      "title": "TON-Dokumentation: Transaktionsgebühren",
+      "url": "https://docs.ton.org/foundations/fees"
+    },
+    {
+      "id": "ton-deposits",
+      "title": "TON-Dokumentation: Abwicklung von Gram-Zahlungen",
+      "url": "https://docs.ton.org/applications/payments/gram"
+    },
+    {
+      "id": "eth-gas",
+      "title": "ethereum.org: Gas und Gebühren",
+      "url": "https://ethereum.org/en/developers/docs/gas/"
+    },
+    {
+      "id": "metamask-fees",
+      "title": "MetaMask-Hilfe: Anleitung zu eigenen Netzwerken und Sidechains",
+      "url": "https://support.metamask.com/more-web3/learn/user-guide-custom-networks-and-sidechains/"
+    }
+  ]
+}

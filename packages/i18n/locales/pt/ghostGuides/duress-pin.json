@@ -1,0 +1,172 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "PIN e senha de coação: o que fazem, e o que você perde",
+  "summary": "Um segundo código que apaga de uma vez o celular e os eSIMs dele. Leia isto antes de ativar.",
+  "lede": "No fim, você sabe exatamente o que um código de coação apaga, do que precisaria para recomeçar e como evitar acioná-lo sem querer.",
+  "keywords": "Duress PIN, Duress Password, PIN de coação, apagar, código de pânico, redefinição, apagar celular, eSIM apagado, apagamento de emergência, tela de bloqueio, recuperação",
+  "sections": [
+    {
+      "id": "what-happens",
+      "h2": "O que acontece quando ele é digitado",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Um PIN ou uma senha de coação (duress) é um segundo código que você escolhe. Quando alguém o digita onde o celular pede o seu PIN ou a sua senha, o celular se apaga. Isso inclui a tela de bloqueio e qualquer outro pedido do seu método de bloqueio.",
+          "src": ["gos-features-duress"]
+        },
+        {
+          "type": "p",
+          "text": "O apagamento não pode ser desfeito nem interrompido. O celular não reinicia antes. Ele destrói as chaves que protegem seus dados, então os dados não podem ser recuperados. Também apaga todos os eSIMs instalados e depois desliga.",
+          "src": ["gos-features-duress", "gos-releases"]
+        }
+      ]
+    },
+    {
+      "id": "set-up",
+      "h2": "Configurar: um PIN e uma senha",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "No perfil Proprietário, abra <strong>Configurações › Segurança e privacidade › Desbloqueio do dispositivo › Duress Password</strong>.",
+            "Defina um PIN de coação. Ele só vale onde o celular pede um PIN.",
+            "Defina uma senha de coação. Ela só vale onde o celular pede uma senha."
+          ],
+          "src": ["gos-features-duress"]
+        },
+        {
+          "type": "p",
+          "text": "Você precisa dos dois, mesmo usando só um PIN. Perfis diferentes podem usar métodos de bloqueio diferentes, e o recurso precisa cobrir todos.",
+          "src": ["gos-features-duress"]
+        },
+        {
+          "type": "shot",
+          "shot": "duress-setting",
+          "caption": "A tela Duress Password no perfil Proprietário"
+        }
+      ]
+    },
+    {
+      "id": "where-it-works",
+      "h2": "Onde funciona, e onde não funciona",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Funciona na tela de bloqueio e em outros pedidos do seu método de bloqueio.",
+            "O PIN de coação também funciona como segundo PIN do desbloqueio por digital de dois fatores.",
+            "Não funciona quando digitado como PIN do chip.",
+            "Se um código de coação for igual ao seu PIN ou senha de verdade, o verdadeiro vence, e nada é apagado."
+          ],
+          "src": ["gos-features-duress"]
+        }
+      ]
+    },
+    {
+      "id": "what-you-lose",
+      "h2": "O que você perde",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Tudo o que está no celular: apps, fotos, mensagens e configurações, em todos os perfis.",
+            "<strong>Seus eSIMs da GhostBee.</strong> Eles são apagados do celular junto com o resto. Um código de ativação funciona só uma vez, então o código antigo não traz o eSIM de volta.",
+            "Seu login no app GhostBee naquele celular."
+          ],
+          "src": ["gos-features-duress", "ghostbee-esim-once"]
+        },
+        {
+          "type": "warn",
+          "text": "Um apagamento que você mesmo aciona não é falha nossa. Um plano que já conectou e usou dados não é reembolsado por isso. A <a href=\"https://roambee.io/legal/refund\">Política de reembolso</a> traz os detalhes. Antes de contar com uma reinstalação, fale com a gente pelo app: se um eSIM usado pode ser emitido de novo depende da rede que o emitiu.",
+          "src": ["ghostbee-refund", "ghostbee-esim-once"]
+        }
+      ]
+    },
+    {
+      "id": "recovery",
+      "h2": "Voltar a funcionar",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Sua conta GhostBee não fica no celular, então um apagamento não a exclui. No celular redefinido, instale o app e entre com seu apelido e sua frase de recuperação. É por isso que a frase fica em papel ou metal, longe do celular, nunca em uma nuvem nem em um gerenciador de senhas."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Configure o GrapheneOS de novo e restaure seus apps e dados de um backup, se você fez um.",
+            "Entre na GhostBee com seu apelido e sua frase de recuperação.",
+            "Compre um eSIM novo e adicione no perfil Proprietário."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Faça backups regulares antes de ativar isso. Um backup guardado longe do celular é o único jeito de recuperar seus dados."
+        }
+      ]
+    },
+    {
+      "id": "avoiding-accidents",
+      "h2": "Evitar acidentes",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Escolha códigos de coação bem diferentes dos verdadeiros, não com um dígito de diferença.",
+            "Não use um código que uma criança ou um amigo possa adivinhar e testar por brincadeira.",
+            "Pratique o desbloqueio verdadeiro até ficar automático antes de adicionar um código de coação.",
+            "Nunca teste em um celular de que você precisa. Nada pergunta “Tem certeza?”"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Se você não consegue pensar em uma situação em que usaria isso, provavelmente não precisa. Combina com um modelo de ameaça de alto risco, não com a privacidade do dia a dia."
+        }
+      ]
+    },
+    {
+      "id": "the-law",
+      "h2": "A lei",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Em algumas situações, apagar um aparelho pode ser crime por si só. Um exemplo: no Reino Unido, é crime obstruir de propósito, ou tentar frustrar, um exame com base no Schedule 7 do Terrorism Act 2000. Outros países têm as próprias regras.",
+          "src": ["uk-tact-sch7-18"]
+        },
+        {
+          "type": "note",
+          "text": "Este guia explica um recurso. Não é aconselhamento jurídico, e não sugerimos usá-lo em uma fronteira, diante da polícia ou em qualquer inspeção."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-features-duress",
+      "title": "Recursos do GrapheneOS: PIN e senha de coação",
+      "url": "https://grapheneos.org/features#duress"
+    },
+    {
+      "id": "gos-releases",
+      "title": "Versões e changelogs do GrapheneOS",
+      "url": "https://grapheneos.org/releases"
+    },
+    {
+      "id": "uk-tact-sch7-18",
+      "title": "legislation.gov.uk: Terrorism Act 2000, Schedule 7, parágrafo 18",
+      "url": "https://www.legislation.gov.uk/ukpga/2000/11/schedule/7/paragraph/18"
+    },
+    {
+      "id": "ghostbee-esim-once",
+      "title": "Guia GhostBee: Como um eSIM chega ao seu telefone (por que um código funciona só uma vez)",
+      "url": "https://ghostbee.io/guide/how-esim-works#sec-works-once"
+    },
+    {
+      "id": "ghostbee-refund",
+      "title": "Política de reembolso da Roambee (vale para a GhostBee)",
+      "url": "https://roambee.io/legal/refund"
+    }
+  ]
+}

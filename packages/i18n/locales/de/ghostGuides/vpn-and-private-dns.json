@@ -1,0 +1,321 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "VPN, durchgehend aktives VPN und privates DNS",
+  "summary": "Wann ein VPN bei mobilen Daten hilft, wie du es so einstellst, dass nichts daran vorbei abfließt, und warum du es nicht mit privatem DNS kombinierst.",
+  "lede": "Am Ende weißt du, wer deinen Datenverkehr mit und ohne VPN sieht, du hast ein VPN gegen Lecks eingestellt, und du weißt, was privates DNS verbirgt und was nicht.",
+  "keywords": "VPN, durchgehend aktives VPN, Verbindungen ohne VPN blockieren, Kill Switch, Lecks, WireGuard, Mullvad, Tor, privates DNS, DNS over TLS, DoT, DNS, SNI, Verbindungsprüfung, Captive Portal, Anmeldeseite, Profile",
+  "sections": [
+    {
+      "id": "what-a-vpn-changes",
+      "h2": "Was ein VPN bei einer GhostBee-eSIM ändert",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ohne VPN sehen die Mobilfunknetze, die deine Daten transportieren, mit welchen Servern du dich verbindest. HTTPS verbirgt, was du sendest und empfängst, aber nicht, wohin es geht. Die GrapheneOS FAQ behandelt Mobilfunknetze als nicht vertrauenswürdig.",
+          "src": [
+            "gos-faq-cellular",
+            "gos-faq-private-dns-visited"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Mit VPN sehen die Netze eine einzige verschlüsselte Verbindung zum VPN-Server und nichts über die Seiten dahinter. Der VPN-Anbieter sieht jetzt, was vorher die Netze gesehen haben. Du verlagerst das Vertrauen, du schaffst es nicht ab.",
+          "src": [
+            "ghostbee-privacy"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Ein VPN verbirgt dein Handy nicht vor dem Mobilfunknetz. Um überhaupt eine Verbindung aufzubauen, meldet sich das Handy beim Netz an, und das Netz weiß ungefähr, wo das Handy ist. Nur der Flugmodus verhindert das.",
+          "src": [
+            "gos-faq-cellular"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "built-in-or-app",
+      "h2": "Eingebautes VPN oder eine VPN-App",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Android unterstützt IKEv2/IPSec-VPNs direkt in <strong>Einstellungen › Netzwerk & Internet › VPN</strong>. Die meisten VPN-Dienste bieten stattdessen eine eigene App an.",
+          "src": [
+            "gos-faq-vpn"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Die GrapheneOS FAQ sagt: „Die einzigen Apps, die wir empfehlen können, sind die offizielle WireGuard-App und die offizielle Mullvad-App.“ Sie zieht diese Apps auch der eingebauten IPSec-Unterstützung vor. Das ist ihre Empfehlung. GhostBee hat keinen VPN-Partner und trifft keine eigene Auswahl.",
+          "src": [
+            "gos-faq-vpn"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Tor ist ein anderes Werkzeug, entwickelt vom Tor Project. Es bietet den Tor Browser für Android an, dazu eine VPN-ähnliche App für Android, die sich in der Beta befindet.",
+          "src": [
+            "tor-download"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "always-on",
+      "h2": "Durchgehend aktiv und „Verbindungen ohne VPN blockieren“",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<strong>Durchgehend aktives VPN</strong> startet das VPN, wenn das Handy startet, und hält es am Laufen, mit neuer Verbindung bei Bedarf. <strong>Verbindungen ohne VPN blockieren</strong> stoppt jeden Datenverkehr, solange das VPN nicht läuft, damit nichts daran vorbei hinausgeht.",
+          "src": [
+            "android-vpn",
+            "gos-faq-vpn"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Richte zuerst das VPN ein, in seiner App oder in <strong>Einstellungen › Netzwerk & Internet › VPN</strong>.",
+            "Tippe in <strong>Einstellungen › Netzwerk & Internet › VPN</strong> auf das Einstellungssymbol neben deinem VPN.",
+            "Schalte <strong>Durchgehend aktives VPN</strong> ein.",
+            "Schalte bei einer VPN-App zusätzlich <strong>Verbindungen ohne VPN blockieren</strong> ein."
+          ],
+          "src": [
+            "gos-faq-vpn",
+            "android-vpn"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Für VPN-Apps sagt die GrapheneOS FAQ, dass der Sperrschalter nötig ist, um Lecks zu verhindern, wenn das VPN der App nicht läuft. Während das VPN sich verbindet, hat das Handy kein Internet, und Android weist dich darauf hin.",
+          "src": [
+            "gos-faq-vpn",
+            "android-vpn"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "vpn-always-on",
+          "caption": "Die Einstellungen eines VPN, mit eingeschaltetem „Durchgehend aktives VPN“ und „Verbindungen ohne VPN blockieren“"
+        }
+      ]
+    },
+    {
+      "id": "leak-fixes",
+      "h2": "Was GrapheneOS gegen Lecks tut",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Auch mit eingeschaltetem Sperrschalter hat Standard-Android noch Lücken. GrapheneOS schließt mehrere davon:",
+          "src": [
+            "gos-features-vpn-leaks"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "DNS-Anfragen, die an die DNS-Server des Netzes durchrutschen konnten, während eine VPN-App neu startet.",
+            "Multicast-Pakete, die Apps sonst am VPN vorbei senden könnten.",
+            "Ein Systemaufruf, mit dem ein Prozess eine Netzwerkschnittstelle wählen und das VPN umgehen konnte."
+          ],
+          "src": [
+            "gos-features-vpn-leaks"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "GrapheneOS sagt, dass diese Arbeit nicht abgeschlossen ist und dass es weiter kleinere Probleme findet. Sieh das VPN als starken Schutz, nicht als perfekten.",
+          "src": [
+            "gos-features-vpn-leaks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-dns",
+      "h2": "Privates DNS: was es verbirgt und was nicht",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Standardmäßig nutzt das Handy die DNS-Server des Netzes, in dem du gerade bist. Laut GrapheneOS FAQ ist das auch der beste Weg, wie alle anderen auszusehen.",
+          "src": [
+            "gos-faq-dns"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "<strong>Privates DNS</strong> in <strong>Einstellungen › Netzwerk & Internet › Privates DNS</strong> schickt jede DNS-Anfrage an einen Server, den du angibst, verschlüsselt mit DNS-over-TLS. Du gibst einen Hostnamen ein, keine IP-Adresse, weil das Handy das Zertifikat des Servers mit diesem Namen abgleicht.",
+          "src": [
+            "gos-faq-custom-dns",
+            "gos-faq-private-dns-ip"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Es verbirgt deine Anfragen vor dem Netz, aber nicht, welche Seiten du besuchst. Das Netz sieht weiterhin die IP-Adresse jedes Servers. Verschlüsselte Verbindungen senden heute außerdem den Namen der Seite zu Beginn im Klartext (die SNI). Deine anderen Verbindungen schützt privates DNS auch nicht.",
+          "src": [
+            "gos-faq-private-dns-visited",
+            "gos-faq-private-dns-other"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Nutze privates DNS nicht zusammen mit einem VPN. Die GrapheneOS FAQ rät davon ab. Privates DNS ist eine Einstellung für das ganze Handy, während jedes Profil sein eigenes VPN hat. Mit VPN nutzt du das DNS des VPN.",
+          "src": [
+            "gos-faq-vpn",
+            "gos-faq-custom-dns"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "private-dns",
+          "caption": "Die Einstellung „Privates DNS“ mit dem Feld für den Hostnamen"
+        }
+      ]
+    },
+    {
+      "id": "connectivity-checks",
+      "h2": "Verbindungsprüfungen: GrapheneOS, Standard oder aus",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Das Handy prüft jede Verbindung, und das VPN darüber, indem es einen Server um eine leere Antwort bittet. So bemerkt es eine verlorene Verbindung oder eine WLAN-Anmeldeseite. Mit der Prüfung werden keine Daten über dich gesendet.",
+          "src": [
+            "gos-faq-connections"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "In <strong>Einstellungen › Netzwerk & Internet › Internet connectivity check</strong> kannst du wählen:",
+          "src": [
+            "gos-faq-connections"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>GrapheneOS server</strong>: die Standardeinstellung.",
+            "<strong>Standard (Google) server</strong>: dieselbe Prüfung, die Milliarden anderer Android-Handys machen, sodass du in der Masse nicht auffällst.",
+            "<strong>Off</strong>: keine Prüfungen. Das Handy kann dann WLAN-Anmeldeseiten nicht selbst erkennen und nicht von einem Netz ohne Internet wegwechseln."
+          ],
+          "src": [
+            "gos-faq-connections"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Mit eingeschaltetem privatem DNS sendet das Handy außerdem eine DNS-over-TLS-Testanfrage. Sie läuft auch, wenn die Prüfungen auf „Off“ stehen; nur das Ausschalten von privatem DNS stoppt sie.",
+          "src": [
+            "gos-faq-connections"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "connectivity-check",
+          "caption": "Die Einstellung „Internet connectivity check“ mit ihren drei Optionen"
+        }
+      ]
+    },
+    {
+      "id": "per-profile",
+      "h2": "Ein VPN pro Profil",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Jedes Nutzerprofil, der private Bereich und das Arbeitsprofil haben eigene VPN-Einstellungen. Du kannst ein VPN im Hauptprofil nutzen, ein anderes in einem zweiten Profil und keins in einem dritten. GrapheneOS verhindert außerdem, dass Apps in einem Profil Pakete durch das VPN eines anderen Profils senden.",
+          "src": [
+            "gos-features-vpn-leaks"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Richte das VPN, mit durchgehend aktiv und Sperrschalter, in jedem Profil ein, in dem du es willst. Siehe <a href=\"/guide/profiles-and-private-space\">Nutzerprofile und privater Bereich</a>."
+        }
+      ]
+    },
+    {
+      "id": "choosing-a-provider",
+      "h2": "Einen Anbieter wählen: was du prüfen solltest",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Funktioniert seine App mit dem durchgehend aktiven Modus von Android und dem Sperrschalter?",
+            "Was zeichnet er nach eigener Aussage auf, und hat jemand diese Aussage überprüft?",
+            "Wie kannst du bezahlen, und welche Angaben verlangt er bei der Anmeldung?",
+            "Welches DNS nutzt die App, während sie verbunden ist?"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Diese Fragen sind ein Ausgangspunkt, keine Rangliste. Kein VPN ändert, was das Mobilfunknetz über dein Handy selbst sieht, und keins schützt eine App, der du erlaubt hast, deine Daten zu teilen."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-faq-vpn",
+      "title": "GrapheneOS FAQ: Welche VPN- und Tor-Unterstützung gibt es?",
+      "url": "https://grapheneos.org/faq#vpn-support"
+    },
+    {
+      "id": "gos-faq-dns",
+      "title": "GrapheneOS FAQ: Welche DNS-Server werden standardmäßig genutzt?",
+      "url": "https://grapheneos.org/faq#default-dns"
+    },
+    {
+      "id": "gos-faq-custom-dns",
+      "title": "GrapheneOS FAQ: Wie nutze ich einen eigenen DNS-Server?",
+      "url": "https://grapheneos.org/faq#custom-dns"
+    },
+    {
+      "id": "gos-faq-private-dns-ip",
+      "title": "GrapheneOS FAQ: Warum akzeptiert privates DNS keine IP-Adressen?",
+      "url": "https://grapheneos.org/faq#private-dns-ip"
+    },
+    {
+      "id": "gos-faq-private-dns-other",
+      "title": "GrapheneOS FAQ: Schützt DNS-over-TLS (privates DNS) andere Verbindungen?",
+      "url": "https://grapheneos.org/faq#private-dns-other"
+    },
+    {
+      "id": "gos-faq-private-dns-visited",
+      "title": "GrapheneOS FAQ: Verbirgt DNS-over-TLS (privates DNS), welche Seiten besucht werden?",
+      "url": "https://grapheneos.org/faq#private-dns-visited"
+    },
+    {
+      "id": "gos-faq-connections",
+      "title": "GrapheneOS FAQ: Welche Verbindungen bauen das System und die mitgelieferten Apps standardmäßig auf?",
+      "url": "https://grapheneos.org/faq#default-connections"
+    },
+    {
+      "id": "gos-faq-cellular",
+      "title": "GrapheneOS FAQ: Was tut GrapheneOS gegen Ortung, Abhören und stille SMS im Mobilfunknetz?",
+      "url": "https://grapheneos.org/faq#cellular-tracking"
+    },
+    {
+      "id": "gos-features-vpn-leaks",
+      "title": "GrapheneOS-Funktionen: besserer Schutz vor VPN-Lecks",
+      "url": "https://grapheneos.org/features#improved-vpn-leak-blocking"
+    },
+    {
+      "id": "android-vpn",
+      "title": "Android Developers: VPN, durchgehend aktives VPN",
+      "url": "https://developer.android.com/develop/connectivity/vpn#always-on"
+    },
+    {
+      "id": "tor-download",
+      "title": "Tor Project: Download",
+      "url": "https://www.torproject.org/download/"
+    },
+    {
+      "id": "ghostbee-privacy",
+      "title": "GhostBee-Anleitung: Datenschutz",
+      "url": "https://ghostbee.io/guide/privacy"
+    }
+  ]
+}

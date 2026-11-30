@@ -1,0 +1,234 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Das Handy schützen, während es gesperrt ist",
+  "summary": "Passphrase oder PIN, Fingerabdruck mit zweiter PIN, PIN-Verwürfelung, automatischer Neustart und die Einstellung für den USB-C-Anschluss.",
+  "lede": "Am Ende hast du gewählt, wie das Handy entsperrt wird, automatischen Neustart und USB-C-Anschluss nach deinem Wunsch eingestellt, und du weißt, wovor jede Einstellung schützt.",
+  "keywords": "Sperrbildschirm, Displaysperre, PIN, Passphrase, Passwort, Fingerabdruck, Zwei-Faktor-Entsperrung, PIN scrambling, Auto reboot, automatischer Neustart, Before First Unlock, BFU, AFU, USB-C port, nur Laden, Daten im Ruhezustand, öffentliches Laden",
+  "sections": [
+    {
+      "id": "before-first-unlock",
+      "h2": "Vor und nach dem ersten Entsperren",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Die Schlüssel für deine Daten sind mit einem Schlüssel gesichert, den das Handy aus deiner PIN oder Passphrase ableitet, und dieser Schlüssel wird nie gespeichert. Nach einem Neustart lassen sich deine Daten erst entschlüsseln, wenn du entsperrst. Dieser Zustand heißt Before First Unlock (BFU), und deine Daten sind im Ruhezustand.",
+          "src": ["gos-faq-encryption"]
+        },
+        {
+          "type": "p",
+          "text": "Nachdem du einmal entsperrt hast, bleiben die Schlüssel im Speicher, auch wenn der Bildschirm wieder sperrt. Das ist After First Unlock (AFU). Ein gesperrtes Handy im AFU ist stärker angreifbar als eines, das gerade neu gestartet wurde. Mehrere Einstellungen unten verringern das oder bringen das Handy zurück in den BFU.",
+          "src": ["gos-faq-encryption", "gos-features-auto-reboot"]
+        }
+      ]
+    },
+    {
+      "id": "unlock-method",
+      "h2": "PIN, Passphrase, oder Fingerabdruck plus PIN",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Das Sicherheitselement des Handys begrenzt das Raten. Nach falschen Versuchen fügt es wachsende Wartezeiten ein und erlaubt insgesamt 20 Versuche. Deshalb bietet laut GrapheneOS schon eine zufällige 6-stellige PIN hohen Schutz.",
+          "src": ["gos-faq-encryption", "gos-features-passwords"]
+        },
+        {
+          "type": "p",
+          "text": "Eine lange Passphrase schützt deine Daten selbst dann, wenn das Sicherheitselement einmal geknackt würde. GrapheneOS akzeptiert Passwörter mit bis zu 128 Zeichen statt der bei Android üblichen 16. Ein paar zufällige Wörter ergeben eine Passphrase, die lang ist und sich trotzdem leicht tippen lässt.",
+          "src": ["gos-features-passwords", "gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "Eine lange Passphrase vielmals am Tag zu tippen ist mühsam. <strong>Two-factor fingerprint unlock</strong> löst das. Die Passphrase bleibt deine Hauptentsperrung, und im Alltag entsperrst du mit dem Fingerabdruck und danach einer kurzen PIN. Eine falsche PIN zählt zum normalen Versuchslimit.",
+          "src": ["gos-features-2fa-fingerprint"]
+        },
+        {
+          "type": "p",
+          "text": "Die Entsperrung per Fingerabdruck erlaubt unter GrapheneOS insgesamt 5 Versuche. Willst du sie absichtlich abschalten, scheitere 5-mal mit einem Finger, der nicht eingerichtet ist. Danach verlangt das Handy deine Haupt-PIN oder Passphrase.",
+          "src": ["gos-features-fingerprint"]
+        },
+        {
+          "type": "tip",
+          "text": "Diese Optionen findest du mit der Suche in den Einstellungen: Such nach <strong>Displaysperre</strong> oder <strong>Fingerabdruck</strong>."
+        }
+      ]
+    },
+    {
+      "id": "pin-scrambling",
+      "h2": "PIN-Verwürfelung",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Mit PIN-Verwürfelung stehen die Ziffern auf dem PIN-Feld bei jedem Öffnen an neuen Stellen. Wer dir auf die Hand schaut, erfährt weniger über deine PIN. Das gilt für den Sperrbildschirm und wenn das Handy nach der SIM-PIN oder PUK fragt.",
+          "src": ["gos-features-pin-scrambling", "gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "Der Preis ist Tempo: Du musst jede Ziffer suchen. Such in den Einstellungen nach <strong>scramble</strong>, um den Schalter zu finden."
+        },
+        {
+          "type": "shot",
+          "shot": "pin-scrambling",
+          "caption": "Der Schalter für PIN scrambling in den Einstellungen der Displaysperre"
+        }
+      ]
+    },
+    {
+      "id": "auto-reboot",
+      "h2": "Automatischer Neustart: 18 Stunden, oder deine Wahl",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Auto reboot startet ein gesperrtes Handy neu, wenn es eine festgelegte Zeit lang nicht erfolgreich entsperrt wurde. Der Neustart bringt deine Daten zurück in den Ruhezustand, in den BFU. Der Timer startet jedes Mal, wenn du das Handy sperrst, und das Entsperren eines beliebigen Profils stoppt ihn.",
+          "src": ["gos-features-auto-reboot"]
+        },
+        {
+          "type": "p",
+          "text": "Der Standard ist 18 Stunden. Du kannst 10 Minuten bis 72 Stunden wählen oder ihn ausschalten. Im BFU passiert nichts, das Handy startet also nicht immer wieder neu.",
+          "src": ["gos-features-auto-reboot"]
+        },
+        {
+          "type": "p",
+          "text": "Eine kürzere Zeit bringt deine Daten früher in den Ruhezustand. Der Preis: Du tippst PIN oder Passphrase öfter. Zum Ändern dieser Einstellung fragt das Handy nach deiner Sperrmethode.",
+          "src": ["gos-features-auto-reboot", "gos-releases"]
+        },
+        {
+          "type": "shot",
+          "shot": "auto-reboot-setting",
+          "caption": "Die Einstellung Auto reboot mit ihrer Liste von Zeiten"
+        }
+      ]
+    },
+    {
+      "id": "usb-c-port",
+      "h2": "Die Einstellung für den USB-C-Anschluss",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Diese Einstellung schützt das Handy vor Angriffen über den USB-C-Anschluss, während das System läuft. Sie hat 5 Modi:",
+          "src": ["gos-usage-usb", "gos-features-usb"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Off</strong>: keine Daten, und auch kein Laden, solange das Handy an ist.",
+            "<strong>Charging-only</strong>: nie Daten, immer Laden.",
+            "<strong>Charging-only when locked</strong>: der Standard. Daten gehen, solange das Handy entsperrt ist.",
+            "<strong>Charging-only when locked, except before first unlock</strong>: wie der Standard, aber Daten gehen auch im BFU.",
+            "<strong>On</strong>: Daten immer erlaubt."
+          ],
+          "src": ["gos-usage-usb", "gos-features-usb"]
+        },
+        {
+          "type": "p",
+          "text": "Mit dem Standard blockiert das Sperren sofort jede neue USB-Verbindung. Eine schon offene Verbindung läuft weiter, bis du sie trennst. Dann schaltet das Handy die USB-Datenleitungen in der Hardware ab.",
+          "src": ["gos-usage-usb", "gos-features-usb"]
+        },
+        {
+          "type": "p",
+          "text": "<strong>Off</strong> stoppt das Laden nur, solange das Handy normal läuft. Ausgeschaltet lädt es weiterhin, du kannst dich also nicht vom Laden aussperren.",
+          "src": ["gos-features-usb"]
+        },
+        {
+          "type": "p",
+          "text": "Die GrapheneOS-Dokumentation nennt für die Einstellung <strong>Einstellungen › Sicherheit › Exploit protection › USB-C port</strong>. In neueren Versionen heißt das obere Menü vielleicht <strong>Sicherheit & Datenschutz</strong>.",
+          "src": ["gos-usage-usb", "gos-faq-file-transfer"]
+        },
+        {
+          "type": "shot",
+          "shot": "usb-c-port-setting",
+          "caption": "Die Einstellung USB-C port mit ihren 5 Modi"
+        }
+      ]
+    },
+    {
+      "id": "public-charging",
+      "h2": "Laden an öffentlichen Orten",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ein USB-Ladegerät am Flughafen oder im Café könnte mehr als ein Ladegerät sein. Im Standardmodus nimmt ein gesperrtes Handy keine neue Datenverbindung von ihm an, es lädt also nur. Lass das Handy gesperrt, während es an einem unbekannten Anschluss lädt.",
+          "src": ["gos-usage-usb", "gos-features-usb"]
+        },
+        {
+          "type": "p",
+          "text": "Dateien auf einen Computer kopieren klappt mit dem Standard weiterhin: Entsperre das Handy, steck es ein und wähle in der USB-Benachrichtigung die Dateiübertragung.",
+          "src": ["gos-faq-file-transfer"]
+        }
+      ]
+    },
+    {
+      "id": "everyday-setup",
+      "h2": "Eine vernünftige Einstellung für den Alltag",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Eine Passphrase aus ein paar zufälligen Wörtern als Hauptentsperrung, oder mindestens eine zufällige 6-stellige PIN.",
+            "Fingerabdruck plus kurze PIN für den Alltag, wenn du eine Passphrase nutzt.",
+            "Auto reboot beim Standard von 18 Stunden, oder kürzer, wenn du das Handy oft allein lässt.",
+            "Den USB-C-Anschluss auf <strong>Charging-only when locked</strong>, den Standard.",
+            "PIN scrambling an, wenn oft Leute dicht neben dir stehen, während du entsperrst."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Diese Einstellungen machen es schwerer, in ein gesperrtes Handy hineinzukommen. Sie helfen nicht mehr, sobald jemand das entsperrte Handy in der Hand hat, und sie ändern nicht, was Apps oder Netze sehen, während du es benutzt."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-features-auto-reboot",
+      "title": "GrapheneOS-Funktionen: automatischer Neustart",
+      "url": "https://grapheneos.org/features#auto-reboot"
+    },
+    {
+      "id": "gos-features-usb",
+      "title": "GrapheneOS-Funktionen: Verkleinerung der Angriffsfläche (Steuerung von USB-C-Anschluss und Pogo-Pins)",
+      "url": "https://grapheneos.org/features#attack-surface-reduction"
+    },
+    {
+      "id": "gos-usage-usb",
+      "title": "GrapheneOS-Bedienungsanleitung: Steuerung von USB-C-Anschluss und Pogo-Pins",
+      "url": "https://grapheneos.org/usage#usb-c-port-and-pogo-pins-control"
+    },
+    {
+      "id": "gos-features-pin-scrambling",
+      "title": "GrapheneOS-Funktionen: PIN-Verwürfelung",
+      "url": "https://grapheneos.org/features#pin-scrambling"
+    },
+    {
+      "id": "gos-features-2fa-fingerprint",
+      "title": "GrapheneOS-Funktionen: Zwei-Faktor-Entsperrung per Fingerabdruck",
+      "url": "https://grapheneos.org/features#two-factor-fingerprint-unlock"
+    },
+    {
+      "id": "gos-features-fingerprint",
+      "title": "GrapheneOS-Funktionen: sicherere Entsperrung per Fingerabdruck",
+      "url": "https://grapheneos.org/features#more-secure-fingerprint-unlock"
+    },
+    {
+      "id": "gos-features-passwords",
+      "title": "GrapheneOS-Funktionen: Unterstützung längerer Passwörter",
+      "url": "https://grapheneos.org/features#supports-longer-passwords"
+    },
+    {
+      "id": "gos-faq-encryption",
+      "title": "GrapheneOS FAQ: Wie ist die Festplattenverschlüsselung umgesetzt?",
+      "url": "https://grapheneos.org/faq#encryption"
+    },
+    {
+      "id": "gos-faq-file-transfer",
+      "title": "GrapheneOS FAQ: Wie übertrage ich Dateien auf ein anderes Gerät?",
+      "url": "https://grapheneos.org/faq#file-transfer"
+    },
+    {
+      "id": "gos-releases",
+      "title": "GrapheneOS-Versionen und Changelogs",
+      "url": "https://grapheneos.org/releases"
+    }
+  ]
+}

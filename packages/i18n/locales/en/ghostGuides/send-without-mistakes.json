@@ -1,0 +1,300 @@
+{
+  "meta": {
+    "status": "published",
+    "level": "basic",
+    "factsChecked": "2026-11-29",
+    "related": [
+      "how-crypto-checkout-works",
+      "choose-coin-and-network",
+      "exchange-or-own-wallet",
+      "account"
+    ]
+  },
+  "title": "Sending crypto without losing it",
+  "summary": "Match the coin, the network and the address; add the TON comment; check the whole address after you paste it; and know what to send us if something went wrong.",
+  "lede": "By the end, you can check a crypto payment before you send it, and you know which mistakes can't be undone.",
+  "keywords": "wrong network, wrong address, lost crypto, send crypto, memo, comment, tag, TON comment, clipboard, clipper, address swap, malware, paste, check address, exchange withdrawal, transaction ID, transaction hash, TXID, refund",
+  "sections": [
+    {
+      "id": "three-things",
+      "h2": "The three things that must match",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Before you send, compare your wallet with the GhostBee payment screen. Three things must be the same:",
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "<strong>The coin</strong>: for example USDT, not USDC.",
+            "<strong>The network</strong>: for example TRON, not Ethereum or BNB Chain.",
+            "<strong>The address</strong>: every character, as shown for this order."
+          ],
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "On TON there is a fourth: the comment (memo). The amount matters too, but a wrong amount can be fixed, as <a href=\"/guide/how-crypto-checkout-works\">How a GhostBee crypto payment works</a> explains.",
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Blockchain transactions can't be reversed once confirmed. Only the receiver can send coins back, and only if they control the address they went to.",
+          "src": [
+            "btc-wrong-address"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wrong-network",
+      "h2": "Sending on the wrong network",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Many networks use addresses that look alike. Ethereum and the networks built to work like it (EVM networks, such as BNB Chain or Polygon) share one address format. So a wallet may accept an address and send on the wrong network without any warning.",
+          "src": [
+            "metamask-address"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Our system watches only the network shown for your order. A payment on any other network, or in another coin, doesn't reach the order. Exchanges describe the same problem: deposits on an unsupported network aren't credited, and not every one can be recovered.",
+          "src": [
+            "terms-crypto",
+            "kraken-recovery"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "If it happens, write to us with the transaction ID. We check by hand whether the coins reached an address we control. In some cases we can find them, but we can't promise to recover them.",
+          "src": [
+            "terms-crypto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "memo-and-comment",
+      "h2": "Comments, memos and tags",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Some services receive many payments at one address. They tell them apart by a short text sent with each transfer, called a comment, memo or tag.",
+          "src": [
+            "ton-deposits",
+            "kraken-recovery"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "At GhostBee, only TON payments need one. All TON orders share one address, so the comment is how we match your transfer to your order. On every other network, your order has its own address and needs no comment.",
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "On TON, always add the comment exactly as shown. <strong>Open in wallet app</strong> fills it in for you. Without it, we can't match the payment automatically, and it is treated like a payment to a wrong address.",
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The TON documentation notes that some wallet apps can't add comments. If yours can't, choose another network.",
+          "src": [
+            "ton-deposits"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check-the-address",
+      "h2": "Check the whole address, not just the ends",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Most people check the first and last few characters. That isn't enough: Bitcoin.org advises checking the entire receiving address before you send.",
+          "src": [
+            "btc-wrong-address"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Malware that swaps addresses relies on that habit. In 2026, Microsoft described one that replaced copied addresses with lookalikes. For some address types, the fake matched the first two characters; for others, the last one.",
+          "src": [
+            "ms-clipper"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Paste the address into your wallet.",
+            "Compare it with the GhostBee screen in groups of four characters, from start to end.",
+            "Check the network and the amount once more, then send."
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "address-check",
+          "kind": "diagram",
+          "caption": "A real address and a lookalike that shares its first and last characters: only the middle differs"
+        }
+      ]
+    },
+    {
+      "id": "clipboard-malware",
+      "h2": "Clipboard-swapping malware",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A clipper is malware that watches the clipboard. When you copy a crypto address, it puts the attacker's address there instead. ESET found one in Google Play in 2019, posing as a wallet app.",
+          "src": [
+            "eset-clipper"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Android limits this. Since Android 10, an app can read the clipboard only while it is on screen, or if it is the default keyboard. Since Android 12, a short message appears when an app reads what another app copied.",
+          "src": [
+            "ms-android-clipboard"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Install wallet apps and keyboards only from sources you trust.",
+            "If a clipboard message appears for an app you didn't expect, assume the clipboard was read, and check that app.",
+            "Always compare the pasted address with the GhostBee screen, as above."
+          ],
+          "src": [
+            "ms-android-clipboard"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-copy-address",
+          "caption": "The payment screen with Copy buttons for the address and the amount"
+        }
+      ]
+    },
+    {
+      "id": "from-an-exchange",
+      "h2": "Paying from an exchange",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "When you withdraw from an exchange, you choose the network on <em>their</em> withdrawal screen. Networks are often named by their token standard, such as TRC-20 for TRON or ERC-20 for Ethereum.",
+          "src": [
+            "kraken-networks",
+            "tether-protocols"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Choose the network that matches the GhostBee payment screen.",
+            "Paste the address and check it in full.",
+            "On TON, paste the comment into the field the exchange calls memo, comment or tag.",
+            "Make sure the amount that arrives covers the quote. Add the exchange's fee if it takes it from the amount you enter."
+          ],
+          "src": [
+            "terms-crypto",
+            "kraken-recovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "if-something-went-wrong",
+      "h2": "If something went wrong: what to send us",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Write to <a href=\"mailto:{{supportEmail}}\">{{supportEmail}}</a> and include:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "the order number from the app;",
+            "the transaction ID (also called transaction hash or TXID);",
+            "the coin and the network you sent on;",
+            "the amount, and the address you sent to."
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Never send anyone your recovery phrase or your wallet's private keys, including us. Anyone who asks for them to \"recover\" a payment is trying to take your funds.",
+          "src": [
+            "btc-scams"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "terms-crypto",
+      "title": "Terms of Use: paying with crypto",
+      "url": "https://roambee.io/legal/terms#paying-with-crypto"
+    },
+    {
+      "id": "btc-wrong-address",
+      "title": "Bitcoin.org FAQ: What happens if I send bitcoins to the wrong address?",
+      "url": "https://bitcoin.org/en/faq#what-happens-if-i-send-bitcoins-to-the-wrong-address"
+    },
+    {
+      "id": "btc-scams",
+      "title": "Bitcoin.org FAQ: How do I protect myself from scams?",
+      "url": "https://bitcoin.org/en/faq#how-do-i-protect-myself-from-scams"
+    },
+    {
+      "id": "kraken-recovery",
+      "title": "Kraken support: crypto assets deposit recovery",
+      "url": "https://support.kraken.com/articles/crypto-assets-deposit-recovery"
+    },
+    {
+      "id": "kraken-networks",
+      "title": "Kraken support: multiple networks and methods for deposits and withdrawals",
+      "url": "https://support.kraken.com/articles/multiple-networks-and-methods-on-kraken"
+    },
+    {
+      "id": "metamask-address",
+      "title": "MetaMask Help Center: the Ethereum address format and why it matters",
+      "url": "https://support.metamask.com/more-web3/learn/the-ethereum-address-format-and-why-it-matters-when-using-metamask/"
+    },
+    {
+      "id": "tether-protocols",
+      "title": "Tether: supported protocols and integration guidelines",
+      "url": "https://tether.to/en/supported-protocols/"
+    },
+    {
+      "id": "ton-deposits",
+      "title": "TON documentation: Gram payments processing",
+      "url": "https://docs.ton.org/applications/payments/gram"
+    },
+    {
+      "id": "ms-clipper",
+      "title": "Microsoft Security Blog: Crypto Clipper uses Tor and worm-like propagation (June 2026)",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/06/17/crypto-clipper-uses-tor-worm-like-propagation-for-persistence-control/"
+    },
+    {
+      "id": "ms-android-clipboard",
+      "title": "Microsoft Security Blog: Protecting Android clipboard content from unintended exposure",
+      "url": "https://www.microsoft.com/en-us/security/blog/2023/03/06/protecting-android-clipboard-content-from-unintended-exposure/"
+    },
+    {
+      "id": "eset-clipper",
+      "title": "ESET Research: First clipper malware discovered on Google Play",
+      "url": "https://www.welivesecurity.com/2019/02/08/first-clipper-malware-google-play/"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+---
+/**
+ * "This browser isn't supported" panel for our USB tools: the Pixel installer (`kind="installer"`,
+ * shown on /install INSTEAD of the gate and the steps) and the App Kit's USB method
+ * (`kind="appkit"`, shown on the method step; Obtainium stays available). Hidden in the HTML;
+ * support.ts detects by capability (src/lib/browser-support.ts) and reveals the panel with only
+ * the failing reasons, or the soft notes (no fullscreen, no wake lock) when the tool can run.
+ * Copy link uses the site's copy buttons (scripts/copy.ts).
+ */
+import type { Tr } from '../../lib/i18n';
+import { absUrl } from '../../lib/seo';
+import { OFFICIAL_INSTALLER } from '../installer/links';
+import './support.css';
+
+interface Props {
+  tr: Tr;
+  kind: 'installer' | 'appkit';
+  /** The page path, for the link to copy (`/install`, `/apps`). */
+  path: string;
+  /** Heading level inside its context. */
+  level?: 2 | 3;
+  /** Second copy of the same kind on one page (the setup wizard's first question): unique ids. */
+  idSuffix?: string;
+}
+const { tr, kind, path, level = 2, idSuffix } = Astro.props;
+const { t } = tr;
+const K = 'browserSupport';
+const H = level === 2 ? 'h2' : 'h3';
+const H2 = level === 2 ? 'h3' : 'h4';
+const REASONS = [
+  ['insecure', 'insecure'],
+  ['no-webusb', 'noWebusb'],
+  ['usb-blocked', 'usbBlocked'],
+  ['no-ed25519', 'noEd25519'],
+] as const;
+const reasons = kind === 'installer' ? REASONS : REASONS.filter(([r]) => r !== 'no-ed25519');
+const url = absUrl(tr, path);
+const id = idSuffix ? `bsup-${kind}-${idSuffix}` : `bsup-${kind}`;
+---
+
+<section class="bsup hud" data-bsup={kind} data-fx="off" aria-labelledby={`${id}-h`} hidden>
+  <p class="bsup__k"><span class="bsup__icon" aria-hidden="true">!</span>{t(`${K}.label`)}</p>
+  <H id={`${id}-h`} tabindex="-1">{t(`${K}.h.${kind}`)}</H>
+  <p class="bsup__lead">{t(`${K}.lead.${kind}`)}</p>
+  <ul class="bsup__why">
+    {reasons.map(([r, k]) => <li data-bsup-reason={r} hidden>{t(`${K}.reason.${k}`)}</li>)}
+  </ul>
+  {kind === 'appkit' && <p class="bsup__ok">{t(`${K}.obtainium`)}</p>}
+  <div class="bsup__grid">
+    <div>
+      <H2 class="bsup__h">{t(`${K}.supportedH`)}</H2>
+      <p>{t(`${K}.supported.${kind}`)}</p>
+      <p class="bsup__not">{t(`${K}.notSupported`)}</p>
+    </div>
+    <div>
+      <H2 class="bsup__h">{t(`${K}.copyLead`)}</H2>
+      <p class="bsup__url"><code id={`${id}-url`} dir="ltr" translate="no">{url}</code></p>
+      <div class="bsup__act">
+        <button type="button" class="btn btn--sm" data-copy={`${id}-url`} data-done={t('ui.copied')} data-fail={t('ui.copyFailed')} hidden>{t(`${K}.copy`)}</button>
+        {kind === 'installer' && (
+          <a class="btn btn--sm" href={OFFICIAL_INSTALLER} target="_blank" rel="noopener noreferrer">
+            {t(`${K}.official`)}<span aria-hidden="true"> ↗</span><span class="sr-only"> ({t('installer.gate.newTab')})</span>
+          </a>
+        )}
+      </div>
+      {kind === 'installer' && <p class="bsup__small">{t(`${K}.officialNote`)}</p>}
+    </div>
+  </div>
+</section>
+<ul class="bsup-soft" data-bsup-soft={kind} hidden>
+  <li data-bsup-soft-reason="no-fullscreen" hidden>{t(`${K}.soft.fullscreen.${kind}`)}</li>
+  <li data-bsup-soft-reason="no-wakelock" hidden>{t(`${K}.soft.wakeLock`)}</li>
+</ul>

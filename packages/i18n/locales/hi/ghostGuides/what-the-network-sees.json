@@ -1,0 +1,375 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "मोबाइल नेटवर्क क्या देख सकता है",
+  "summary": "IMEI, IMSI, ICCID, EID, सेल लोकेशन और ट्रैफ़िक: हर एक क्या है, कौन इसे पढ़ सकता है, और नया eSIM क्या बदलता है।",
+  "lede": "अंत तक, आप जानेंगे कि कौन-से नंबर आपके फ़ोन और प्लान की पहचान करते हैं, नया eSIM क्या बदलता है, और कौन-सी सेटिंग मदद करती हैं।",
+  "keywords": "IMEI, IMSI, ICCID, EID, SUCI, सेल टावर, लोकेशन, ट्रैकिंग, IMSI catcher, Stingray, नकली बेस स्टेशन, 2G, LTE-only, airplane mode, मेटाडेटा",
+  "sections": [
+    {
+      "id": "identifiers",
+      "h2": "चार नंबर, और नए eSIM से कौन-से बदलते हैं",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "मोबाइल नेटवर्क पर फ़ोन चार पहचान नंबर साथ रखता है। दो हार्डवेयर के हैं, और दो प्लान के।"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>IMEI</strong>: फ़ोन का अपना नंबर, 15 अंक। पहले 8 अंक बताते हैं कि मॉडल कौन-सा है, अगले 6 उस एक डिवाइस की पहचान करते हैं, और आख़िरी अंक जाँच अंक है।",
+            "<strong>IMSI</strong>: आपके सब्सक्रिप्शन का नंबर, अधिकतम 15 अंक। यह देश कोड और नेटवर्क कोड से शुरू होता है, ताकि विदेशी नेटवर्क जाने कि आपके बारे में सवाल कहाँ भेजे।",
+            "<strong>ICCID</strong>: एक सिम प्रोफ़ाइल का सीरियल नंबर। आप जो भी eSIM जोड़ते हैं, उसका अपना होता है।",
+            "<strong>EID</strong>: eSIM चिप (eUICC) का अपना नंबर, 32 अंक। आप कोई भी eSIM जोड़ें, यह वही रहता है।"
+          ],
+          "src": [
+            "tgpp-23003",
+            "gsma-sgp22"
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "नंबर",
+            "किसका है",
+            "नए eSIM से नया?",
+            "कौन देखता है"
+          ],
+          "rows": [
+            [
+              "IMEI",
+              "फ़ोन",
+              "नहीं",
+              "हर मोबाइल नेटवर्क जिससे फ़ोन जुड़ता है"
+            ],
+            [
+              "IMSI",
+              "सब्सक्रिप्शन",
+              "हाँ",
+              "वह नेटवर्क जिससे आप जुड़ते हैं, और eSIM जारी करने वाली कंपनी"
+            ],
+            [
+              "ICCID",
+              "सिम प्रोफ़ाइल",
+              "हाँ",
+              "eSIM जारी करने वाली कंपनी, और विक्रेता"
+            ],
+            [
+              "EID",
+              "eSIM चिप",
+              "नहीं",
+              "वह सर्वर जो आपके डाउनलोड किए हर eSIM को देता है"
+            ]
+          ],
+          "src": [
+            "tgpp-23003",
+            "gsma-sgp22",
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "यानी नया eSIM नेटवर्क को नया सब्सक्रिप्शन नंबर देता है, पर फ़ोन वही रहता है। नेटवर्क अपने सामान्य काम में IMEI जाँचते हैं, किसी भी सिम या eSIM के साथ।",
+          "src": [
+            "tgpp-23003",
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "IMEI बदलने की कोशिश न करें। GrapheneOS बताता है कि प्रोडक्शन Pixel का हार्डवेयर इसकी अनुमति नहीं देता। कुछ देशों में, जैसे UK में, फ़ोन का पहचान नंबर बदलना अपराध है।",
+          "src": [
+            "gos-carrier",
+            "uk-imei"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "identifiers",
+          "kind": "diagram",
+          "caption": "चार पहचान नंबर: IMEI और EID फ़ोन के साथ रहते हैं, IMSI और ICCID हर eSIM के साथ आते हैं"
+        }
+      ]
+    },
+    {
+      "id": "cell-location",
+      "h2": "सेल लोकेशन: नेटवर्क मोटे तौर पर क्यों जानता है कि आप कहाँ हैं",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "आपके फ़ोन तक पहुँचने के लिए नेटवर्क को जानना होता है कि उसका कौन-सा सेल (रेडियो टावर) पास है। किसी नेटवर्क से जुड़ने का मतलब हमेशा उसे बताना है कि आप कौन हैं।",
+          "src": [
+            "gos-cellular"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "यह कॉल या SMS के बिना भी होता है। नेटवर्क फ़ोन के इस्तेमाल किए सेल से उसकी जगह का अंदाज़ा लगा सकता है, कोई संदेश भेजा जाए या नहीं।",
+          "src": [
+            "gos-cellular"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "कोई सिम या eSIM इसे नहीं बदलता। Airplane mode ही अकेला तरीका है जिससे मोबाइल नेटवर्क रेडियो के ज़रिए फ़ोन को ट्रैक न कर सके।",
+          "src": [
+            "gos-cellular"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apps",
+      "h2": "ऐप क्या नहीं पढ़ सकते",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Android 10 से, सामान्य ऐप IMEI, सीरियल नंबर, सिम सीरियल नंबर या सब्सक्राइबर ID नहीं ले सकते। पुराने Android के लिए बने ऐप को इनकी जगह खाली मान मिलता है।",
+          "src": [
+            "gos-hwids"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "एक अपवाद: SMS और MMS के लिए डिफ़ॉल्ट ऐप कुछ पहचान नंबर पढ़ सकता है, IMEI समेत। GrapheneOS पर यह आम तौर पर उसका अपना Messaging ऐप होता है, जब तक आप इसे न बदलें।",
+          "src": [
+            "gos-hwids"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "ऐप फिर भी कुछ सामान्य सेटिंग देख सकते हैं, जैसे आपका टाइम ज़ोन और नेटवर्क का देश कोड। वे यह भी जान सकते हैं कि वे किस फ़ोन मॉडल पर चल रहे हैं।",
+          "src": [
+            "gos-hwids"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "suci",
+      "h2": "5G का छिपा पहचान नंबर, और वह क्या नहीं सुधारता",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "5G सब्सक्रिप्शन नंबर के लिए एक सुरक्षा जोड़ता है। फ़ोन इसे 5G रेडियो लिंक पर खुले रूप में नहीं भेजता। वह एक बार इस्तेमाल होने वाला छिपा रूप, SUCI, भेजता है, जो आपके होम नेटवर्क की कुंजी से एन्क्रिप्ट होता है।",
+          "src": [
+            "tgpp-33501"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "इस सुरक्षा की सीमाएँ हैं। यह सिर्फ़ 5G रेडियो लिंक पर लागू होती है। अगर होम नेटवर्क ने अपनी कुंजी सिम पर नहीं डाली, तो फ़ोन \"null scheme\" इस्तेमाल करता है, जो कुछ नहीं छिपाता।",
+          "src": [
+            "tgpp-33501"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "SUCI सब्सक्रिप्शन नंबर को सुनने वाले से छिपाता है, नेटवर्क से नहीं। नेटवर्क फिर भी जानता है कि आप कौन हैं और कौन-से सेल इस्तेमाल करते हैं।",
+          "src": [
+            "tgpp-33501",
+            "gos-cellular"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fake-base-stations",
+      "h2": "नकली बेस स्टेशन, 2G और LTE-only मोड",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "नकली बेस स्टेशन (जिसे IMSI catcher या cell-site simulator भी कहते हैं) असली टावर होने का दिखावा करता है। पास के फ़ोन उससे जुड़ जाते हैं। फिर वह उनके IMSI दर्ज कर सकता है और अंदाज़ा लगा सकता है कि वे कहाँ हैं।",
+          "src": [
+            "eff-css"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "बड़ा ख़तरा 2G है। 2G नेटवर्क फ़ोन को यह साबित नहीं करता कि वह असली है, और नकली स्टेशन फ़ोन को 2G पर उतरने को मजबूर कर सकता है। वहाँ वह बिना एन्क्रिप्शन वाली कॉल और SMS पढ़ सकता है।",
+          "src": [
+            "google-2g",
+            "eff-css"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Android 12 ने एक स्विच जोड़ा जो मॉडेम में 2G बंद करता है। GrapheneOS, Pixel 6 और नए फ़ोन पर 2G बंद करने देता है। अपने सिम की सेटिंग में <strong>Allow 2G</strong> देखें।",
+          "src": [
+            "google-2g",
+            "gos-carrier"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "GrapheneOS में LTE-only मोड भी है। यह 2G, 3G और 5G बंद करता है, इसलिए फ़ोन बहुत कम रेडियो कोड चलाता है। इसे <strong>Settings › Network & internet › SIMs › SIM › Preferred network type</strong> में सेट करें।",
+          "src": [
+            "gos-lte"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "preferred-network-type",
+          "caption": "एक सिम के लिए Preferred network type, LTE-only विकल्प के साथ"
+        },
+        {
+          "type": "note",
+          "text": "LTE-only मोड इसलिए है कि हमलावर रेडियो सॉफ़्टवेयर में कम तक पहुँच सके। यह नेटवर्क को भरोसेमंद नहीं बनाता, और ट्रैकिंग से बचाव नहीं है। जहाँ सिर्फ़ 2G या 3G है, वहाँ आपको सिग्नल नहीं मिलेगा।",
+          "src": [
+            "gos-lte",
+            "gos-cellular"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "नकली बेस स्टेशन पकड़ने का दावा करने वाले ऐप सटीक न हों, ऐसा हो सकता है। एक passive सुनने वाला, जो सिर्फ़ रिसीव करता है, पकड़ा ही नहीं जा सकता।",
+          "src": [
+            "eff-css"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "airplane-mode",
+      "h2": "Airplane mode, और सिर्फ़ Wi-Fi",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS जिन Pixel को सपोर्ट करता है, उन पर airplane mode मोबाइल रेडियो पूरी तरह बंद कर देता है, भेजना और पाना दोनों। नेटवर्क उसके ज़रिए फ़ोन तक न पहुँच सकता है, न ट्रैक कर सकता है।",
+          "src": [
+            "gos-cellular"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Airplane mode चालू रखते हुए आप Wi-Fi फिर चालू कर सकते हैं। मोबाइल रेडियो बंद रहता है, तो फ़ोन सिर्फ़ Wi-Fi वाला डिवाइस बन जाता है। तब Wi-Fi नेटवर्क अपनी तरह की जानकारी देखता है: देखें <a href=\"/guide/hotel-wifi-vs-esim\">होटल Wi-Fi या आपका eSIM?</a>",
+          "src": [
+            "gos-cellular"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic",
+      "h2": "ट्रैफ़िक: सामग्री एन्क्रिप्टेड, मेटाडेटा दिखता है",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "हर मोबाइल नेटवर्क को अविश्वसनीय मानें। HTTPS या end-to-end एन्क्रिप्टेड मैसेंजर से भेजी सामग्री रास्ते में पढ़ी नहीं जा सकती।",
+          "src": [
+            "gos-cellular"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "कुछ चीज़ें नेटवर्क को दिखती रहती हैं: वे IP पते जिनसे आप जुड़ते हैं, आप कितना डेटा कब इस्तेमाल करते हैं। वेबसाइटों के नाम भी आम तौर पर दिख जाते हैं, एन्क्रिप्टेड DNS के साथ भी, क्योंकि कनेक्शन शुरू होते समय साइट का नाम लिया जाता है।",
+          "src": [
+            "gos-dns-visited",
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "सामान्य कॉल और SMS सिर्फ़ नेटवर्क की अपनी सुरक्षा पर चलते हैं। कुछ भी निजी हो, तो उसकी जगह डेटा पर end-to-end एन्क्रिप्टेड ऐप इस्तेमाल करें।",
+          "src": [
+            "gos-cellular"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "VPN यह नज़र मोबाइल नेटवर्क से हटाकर VPN प्रदाता को दे देता है। सेटिंग के लिए <a href=\"/guide/vpn-and-private-dns\">VPN और Private DNS</a> देखें।"
+        }
+      ]
+    },
+    {
+      "id": "ghostbee",
+      "h2": "GhostBee eSIM के लिए इसका मतलब",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "मोबाइल नेटवर्क को नया IMSI और ICCID मिलता है, जिनके पीछे हमारी तरफ़ से कोई नाम, ईमेल पता या फ़ोन नंबर नहीं होता।",
+            "वह फिर भी आपके फ़ोन का IMEI और आपके इस्तेमाल किए सेल देखता है, यानी मोटे तौर पर आप कहाँ हैं।",
+            "हमारा eSIM सप्लायर देखता है कि eSIM कितना डेटा इस्तेमाल करता है और किन नेटवर्क से जुड़ता है।",
+            "हम eSIM का ICCID आपके ऑर्डर के साथ रखते हैं। हम आपका IP पता, डिवाइस या लोकेशन नहीं रखते।"
+          ],
+          "src": [
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "अगर आप उसी फ़ोन में अपने नाम का सिम भी इस्तेमाल करते हैं, तो दोनों प्लान एक ही IMEI साझा करते हैं। जो दोनों नेटवर्क के रिकॉर्ड देख सके, वह उन्हें जोड़ सकता है। <a href=\"/guide/threat-models\">Threat models</a> आपको तय करने में मदद करता है कि आपके लिए यह मायने रखता है या नहीं।",
+          "src": [
+            "tgpp-23003",
+            "ghostbee-home"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "tgpp-23003",
+      "title": "3GPP TS 23.003: Numbering, addressing and identification (IMSI, IMEI)",
+      "url": "https://www.3gpp.org/DynaReport/23003.htm"
+    },
+    {
+      "id": "tgpp-33501",
+      "title": "3GPP TS 33.501: Security architecture and procedures for 5G system (SUCI)",
+      "url": "https://www.3gpp.org/DynaReport/33501.htm"
+    },
+    {
+      "id": "gsma-sgp22",
+      "title": "GSMA SGP.22, RSP Technical Specification, वर्शन 2.6 (PDF)",
+      "url": "https://www.gsma.com/solutions-and-impact/technologies/esim/wp-content/uploads/2024/09/SGP.22-v2.6.pdf"
+    },
+    {
+      "id": "gos-cellular",
+      "title": "GrapheneOS FAQ: सेलुलर ट्रैकिंग, इंटरसेप्शन और silent SMS",
+      "url": "https://grapheneos.org/faq#cellular-tracking"
+    },
+    {
+      "id": "gos-hwids",
+      "title": "GrapheneOS FAQ: क्या ऐप हार्डवेयर पहचान नंबर देख सकते हैं?",
+      "url": "https://grapheneos.org/faq#hardware-identifiers"
+    },
+    {
+      "id": "gos-carrier",
+      "title": "GrapheneOS उपयोग गाइड: Carrier functionality",
+      "url": "https://grapheneos.org/usage#carrier-functionality"
+    },
+    {
+      "id": "gos-lte",
+      "title": "GrapheneOS उपयोग गाइड: LTE-only mode",
+      "url": "https://grapheneos.org/usage#lte-only-mode"
+    },
+    {
+      "id": "gos-dns-visited",
+      "title": "GrapheneOS FAQ: क्या DNS-over-TLS (Private DNS) छिपाता है कि कौन-सी साइटें खोली गईं?",
+      "url": "https://grapheneos.org/faq#private-dns-visited"
+    },
+    {
+      "id": "google-2g",
+      "title": "Google Online Security Blog: Android 14 के सेलुलर सुरक्षा फ़ीचर (2G, null cipher)",
+      "url": "https://security.googleblog.com/2023/08/android-14-introduces-first-of-its-kind.html"
+    },
+    {
+      "id": "eff-css",
+      "title": "EFF Street Level Surveillance: Cell-site simulators / IMSI catchers",
+      "url": "https://sls.eff.org/technologies/cell-site-simulators-imsi-catchers"
+    },
+    {
+      "id": "uk-imei",
+      "title": "UK कानून: Mobile Telephones (Re-programming) Act 2002, धारा 1",
+      "url": "https://www.legislation.gov.uk/ukpga/2002/31/section/1"
+    },
+    {
+      "id": "ghostbee-home",
+      "title": "GhostBee: हम क्या रखते हैं, और दूसरे फिर भी क्या देखते हैं",
+      "url": "https://ghostbee.io/"
+    }
+  ]
+}

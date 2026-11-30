@@ -1,0 +1,45 @@
+---
+/**
+ * Accepted coins on the account guide: the monochrome coin mark, symbol and name, and small
+ * network badges. Brand names are not translated. The app's checkout lists the exact coin +
+ * network pairs available at the time (the API's `assets`), so the note says so.
+ */
+import type { Tr } from '../lib/i18n';
+import CoinMark from './CoinMark.astro';
+
+interface Props {
+  tr: Tr;
+}
+const { tr } = Astro.props;
+const { t } = tr;
+const NETWORK = { bitcoin: 'Bitcoin', tron: 'TRON', ton: 'TON', ethereum: 'Ethereum' } as const;
+type Net = keyof typeof NETWORK;
+const COINS: { symbol: string; name: string; networks: Net[] }[] = [
+  { symbol: 'BTC', name: 'Bitcoin', networks: ['bitcoin'] },
+  { symbol: 'USDT', name: 'Tether', networks: ['tron', 'ton', 'ethereum'] },
+  { symbol: 'USDC', name: 'USD Coin', networks: ['ethereum'] },
+  { symbol: 'TRX', name: 'TRON', networks: ['tron'] },
+  { symbol: 'TON', name: 'Toncoin', networks: ['ton'] },
+];
+---
+
+<div class="coins">
+  <p class="label" id="coins-h">{t('guide.account.pay.coins')}</p>
+  <ul class="coins__list" aria-labelledby="coins-h">
+    {COINS.map((c) => (
+      <li class="coin">
+        <CoinMark symbol={c.symbol} size={28} class="coin__mark" />
+        <span class="coin__id">
+          <span class="coin__s" translate="no">{c.symbol}</span>
+          <span class="coin__n" translate="no">{c.name}</span>
+        </span>
+        <span class="coin__nets">
+          {c.networks.map((n) => (
+            <span class="net" translate="no"><CoinMark network={n} size={13} />{NETWORK[n]}</span>
+          ))}
+        </span>
+      </li>
+    ))}
+  </ul>
+  <p class="coins__note">{t('guide.account.pay.coinsNote')}</p>
+</div>

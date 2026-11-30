@@ -1,0 +1,274 @@
+{
+  "meta": {
+    "status": "published",
+    "level": "advanced",
+    "factsChecked": "2026-11-29",
+    "related": ["esim", "dual-sim", "data-usage-and-hotspot", "how-esim-works", "manage-esims"]
+  },
+  "title": "eSIM troubleshooting, in depth",
+  "summary": "The common eSIM problems on GrapheneOS, from \"Checking network info…\" to \"connected, but no internet\", with the fix for each.",
+  "lede": "By the end, you have worked through each likely cause in order, and you know what to send us if the eSIM still doesn't connect.",
+  "keywords": "eSIM not working, Checking network info, DSDS, activation code rejected, no service, no internet, mobile data not working, roaming, APN, Data Saver, LTE-only, reset mobile network settings, troubleshooting",
+  "sections": [
+    {
+      "id": "first-checks",
+      "h2": "First checks",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Most problems end at one of these checks. Go through them in order before anything else."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "<strong>Settings › Network & internet › eSIM support</strong> is on. It is off by default on GrapheneOS.",
+            "You restarted the phone after you turned it on. The eSIM screens appear only after the restart.",
+            "You are in the <strong>Owner</strong> user. eSIMs can't be added in a secondary user or a private space.",
+            "The phone has a working internet connection, such as Wi-Fi, while you add the eSIM. It downloads the profile over the internet."
+          ],
+          "src": ["gos-esim", "ghostbee-esim"]
+        }
+      ]
+    },
+    {
+      "id": "checking-network-info",
+      "h2": "Stuck at \"Checking network info…\"",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "If adding the eSIM never gets past \"Checking network info…\" while your connection works, the dual SIM mode may be off. GrapheneOS documents this fix.",
+          "src": ["gos-esim"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Open the Phone app and dial the code below. A testing menu opens.",
+            "Turn on <strong>DSDS</strong> (dual SIM, dual standby).",
+            "Try adding the eSIM again."
+          ],
+          "src": ["gos-esim"]
+        },
+        {
+          "type": "code",
+          "code": "*#*#4636#*#*",
+          "label": "Dial in the Phone app"
+        },
+        {
+          "type": "warn",
+          "text": "This is a testing menu for engineers. Change only DSDS there, and leave every other option as it is."
+        },
+        {
+          "type": "shot",
+          "shot": "dsds-toggle",
+          "caption": "The testing menu, with DSDS"
+        }
+      ]
+    },
+    {
+      "id": "code-rejected",
+      "h2": "The code is rejected or already used",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Paste the whole code, starting with <code>LPA:1$</code>, with no spaces or line breaks.",
+            "An activation code works only once. If it was already used, even on the same phone, contact us from the app.",
+            "If the phone asks for a confirmation code, that is a second, separate code. Contact us before you try to guess one."
+          ],
+          "src": ["ghostbee-esim"]
+        },
+        {
+          "type": "p",
+          "text": "<a href=\"/guide/how-esim-works\">How an eSIM gets onto your phone</a> explains why a code can't be used twice."
+        }
+      ]
+    },
+    {
+      "id": "no-service",
+      "h2": "Installed, but \"No service\"",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Open <strong>Settings › Network & internet › SIMs</strong> and tap the eSIM. Check that <strong>Use SIM</strong> is on.",
+            "Check that you are in a country your plan covers. A GhostBee eSIM goes online when it first connects to a network at your destination.",
+            "Turn airplane mode on, wait a few seconds, and turn it off again.",
+            "Wait a minute or two. The first connection in a new country can take a while."
+          ],
+          "src": ["pixel-dual", "ghostbee-esim"]
+        },
+        {
+          "type": "p",
+          "text": "The SIM list may show the local network's name, not GhostBee. That is normal for a roaming eSIM.",
+          "src": ["ghostbee-esim"]
+        }
+      ]
+    },
+    {
+      "id": "signal-no-data",
+      "h2": "Signal, but no data",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Open the eSIM in <strong>Settings › Network & internet › SIMs</strong> and turn on <strong>Roaming</strong>. GhostBee eSIMs need data roaming on.",
+            "In <strong>SIMs</strong>, choose the eSIM for <strong>Mobile data</strong>. Only one SIM can be the data SIM.",
+            "Check that mobile data itself is on."
+          ],
+          "src": ["ghostbee-esim", "pixel-dual"]
+        },
+        {
+          "type": "note",
+          "text": "On Pixel 8 and older, data goes through the SIM that is in a phone call while the call lasts. After the call, it goes back to the data SIM.",
+          "src": ["pixel-dual"]
+        },
+        {
+          "type": "h3",
+          "text": "The APN"
+        },
+        {
+          "type": "p",
+          "text": "The APN (access point name) tells the phone which gateway to use for data. GrapheneOS takes the APN settings of known networks from the stock OS. You can see them in <strong>Settings › Network & internet › SIMs › SIM › Access Point Names</strong>.",
+          "src": ["gos-carrier"]
+        },
+        {
+          "type": "p",
+          "text": "Change the APN only if the GhostBee app or our support gives you a value for your plan. A guessed value can stop data completely."
+        },
+        {
+          "type": "shot",
+          "shot": "apn-list",
+          "caption": "Access Point Names for the eSIM"
+        }
+      ]
+    },
+    {
+      "id": "app-cant-connect",
+      "h2": "Data works, but one app has no connection",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "If the browser works but one app says it is offline, the cause is on the phone, not the eSIM."
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Network permission</strong>: with it off, the app sees no network at all. Check the app's <strong>App info › Permissions</strong>.",
+            "<strong>Data Saver</strong>: with it on, most apps get background data only on Wi-Fi. Check <strong>Settings › Network & internet › Data Saver</strong>, and allow the app under <strong>Unrestricted data</strong> if it needs data in the background."
+          ],
+          "src": ["gos-network", "pixel-datasaver"]
+        },
+        {
+          "type": "shot",
+          "shot": "data-saver",
+          "caption": "Data Saver, with the list of apps allowed unrestricted data"
+        }
+      ]
+    },
+    {
+      "id": "lte-2g-calls",
+      "h2": "LTE-only mode, \"Allow 2G\" and calls",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "LTE-only mode turns off 2G, 3G and 5G. Where the local network offers only 2G or 3G, the eSIM then can't connect. Set <strong>Preferred network type</strong> back to the default to test this.",
+          "src": ["gos-lte"]
+        },
+        {
+          "type": "p",
+          "text": "If calls on your home SIM stop working, turn LTE-only mode off for that SIM. If <strong>Allow 2G</strong> is off, try turning it back on. Some networks don't support calls over LTE properly.",
+          "src": ["gos-carrier"]
+        }
+      ]
+    },
+    {
+      "id": "reset",
+      "h2": "Reset mobile network settings",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "If nothing above helps, GrapheneOS suggests resetting the mobile network settings and then restarting.",
+          "src": ["gos-carrier"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Open <strong>Settings › System › Reset options</strong>.",
+            "Choose <strong>Reset Mobile Network Settings</strong> and confirm.",
+            "Restart the phone, then check Roaming and the Mobile data SIM again."
+          ],
+          "src": ["gos-carrier"]
+        },
+        {
+          "type": "warn",
+          "text": "Read the confirmation screen before you confirm. Choose the mobile network reset, not an option that erases eSIMs or all data."
+        },
+        {
+          "type": "shot",
+          "shot": "reset-mobile-network",
+          "caption": "Reset options, with Reset Mobile Network Settings"
+        }
+      ]
+    },
+    {
+      "id": "contact-us",
+      "h2": "What to send us, and what not to",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Write to <a href=\"mailto:{{supportEmail}}\">{{supportEmail}}</a> or use the app. These details help us find the cause quickly:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Your order number from the app.",
+            "The country you are in, and the exact message on the screen.",
+            "Your Pixel model and GrapheneOS version, from <strong>Settings › About phone</strong>.",
+            "Which steps on this page you already tried."
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "We never ask for your recovery phrase: don't send it to anyone. Never post an unused activation code in a public place, such as a forum or a chat group."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-esim",
+      "title": "GrapheneOS usage guide: eSIM support",
+      "url": "https://grapheneos.org/usage#esim-support"
+    },
+    {
+      "id": "gos-carrier",
+      "title": "GrapheneOS usage guide: Carrier functionality",
+      "url": "https://grapheneos.org/usage#carrier-functionality"
+    },
+    {
+      "id": "gos-lte",
+      "title": "GrapheneOS usage guide: LTE-only mode",
+      "url": "https://grapheneos.org/usage#lte-only-mode"
+    },
+    {
+      "id": "gos-network",
+      "title": "GrapheneOS features: Network permission toggle",
+      "url": "https://grapheneos.org/features#network-permission-toggle"
+    },
+    {
+      "id": "pixel-dual",
+      "title": "Pixel Phone Help: How to use dual SIMs on your Google Pixel phone",
+      "url": "https://support.google.com/pixelphone/answer/9449293?hl=en"
+    },
+    {
+      "id": "pixel-datasaver",
+      "title": "Pixel Phone Help: Use less mobile data with Data Saver",
+      "url": "https://support.google.com/pixelphone/answer/7055392?hl=en"
+    },
+    {
+      "id": "ghostbee-esim",
+      "title": "GhostBee guide: eSIM on GrapheneOS",
+      "url": "https://ghostbee.io/guide/esim"
+    }
+  ]
+}

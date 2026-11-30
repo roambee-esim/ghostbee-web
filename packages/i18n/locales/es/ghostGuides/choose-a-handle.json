@@ -1,0 +1,161 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Elegir un alias",
+  "summary": "Las reglas de un alias de GhostBee y unos hábitos sencillos para que no lleve hasta ti.",
+  "metaTitle": "Elegir un alias de GhostBee que no lleve hasta ti",
+  "metaDescription": "Las reglas de un alias de GhostBee, los patrones que conviene evitar y cómo crear uno al azar, para que no lleve a tu nombre ni a tus otras cuentas.",
+  "lede": "Al terminar, tendrás un alias que cumple las reglas y no lleva a tu nombre ni a tus otras cuentas.",
+  "keywords": "alias, usuario, nombre de usuario, nombre de acceso, nombre de cuenta, apodo, reservado, ocupado, cambiar alias, nombre aleatorio",
+  "sections": [
+    {
+      "id": "the-rules",
+      "h2": "Las reglas",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Tu alias es tu nombre para iniciar sesión. GhostBee no pide correo, teléfono ni nombre, así que el alias y tu frase de recuperación son toda la cuenta."
+        },
+        {
+          "type": "list",
+          "items": [
+            "De 3 a 24 caracteres.",
+            "Solo letras minúsculas a–z, cifras 0–9, el guion bajo (_) y el guion (-).",
+            "Sin espacios, sin tildes y sin otros alfabetos.",
+            "Las mayúsculas cuentan como minúsculas: <code>Night_Owl</code> y <code>night_owl</code> son el mismo alias."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "La app comprueba las reglas mientras escribes y te dice qué cambiar."
+        },
+        {
+          "type": "shot",
+          "shot": "app-handle",
+          "caption": "La app GhostBee: elegir un alias, con las reglas debajo del campo"
+        }
+      ]
+    },
+    {
+      "id": "what-unlinkable-means",
+      "h2": "Qué significa «no lleva hasta ti»",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Los demás usuarios nunca ven tu alias. Nuestra vista de pagos para el equipo tampoco muestra alias. Aun así, el alias se guarda en nuestro servidor junto a tus pedidos. Trátalo como un nombre que algún día podrías ver en el sitio equivocado."
+        },
+        {
+          "type": "p",
+          "text": "Un buen alias no dice nada a quien lo lee. Si alguien lo viera en una filtración, en una captura o por encima de tu hombro, no podría buscarlo y encontrarte."
+        },
+        {
+          "type": "p",
+          "text": "Es la misma idea que dan las guías de privacidad para cualquier cuenta: mantén separadas las identidades separadas. Un nombre de usuario que usas en otro sitio es de las formas más fáciles de unir dos cuentas.",
+          "src": [
+            "eff-separate"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "GrapheneOS piensa igual en el teléfono: sugiere perfiles de usuario separados cuando quieres identidades que no estén ligadas entre sí.",
+          "src": [
+            "gos-identifiers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "patterns-to-avoid",
+      "h2": "Qué evitar",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Tu nombre, tus iniciales o un apodo que usan tus amigos.",
+            "Números de tu vida: año de nacimiento, cumpleaños, número de portal o cifras de un teléfono.",
+            "Un nombre de usuario que usas en otro sitio: foros, juegos, redes sociales o la parte de tu correo antes de la @.",
+            "Una pequeña variación de esos, como añadir <code>_gb</code> o una cifra al final.",
+            "Tu trabajo, tu ciudad, tu equipo o tu coche.",
+            "Cualquier palabra de tu frase de recuperación. La frase es secreta y el alias no."
+          ],
+          "src": [
+            "eff-separate"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "¿No sabes si ya usaste un nombre? Búscalo entre comillas. Si aparece junto a algo tuyo, elige otro."
+        }
+      ]
+    },
+    {
+      "id": "generate-one",
+      "h2": "Crear uno al azar",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Los nombres que inventas tú suelen llevar algo de ti. El azar lo hace mejor."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Abre un generador de palabras, por ejemplo el generador de frases de contraseña de un gestor de contraseñas. Son ejemplos, no recomendaciones.",
+            "Toma dos o tres palabras al azar y únelas con <code>_</code> o <code>-</code>, por ejemplo <code>copper_lantern_okra</code>.",
+            "Si el alias está ocupado, añade unas cifras al azar en lugar de un número que conozcas.",
+            "Apunta el alias en el mismo papel que tu frase de recuperación. Necesitas los dos para iniciar sesión."
+          ]
+        },
+        {
+          "type": "note",
+          "text": "El ejemplo de arriba es solo un ejemplo. No uses un alias que hayas visto en esta página."
+        }
+      ]
+    },
+    {
+      "id": "reserved-and-taken",
+      "h2": "Alias reservados y ocupados",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hay alias que nadie puede usar, para que ninguna cuenta se haga pasar por el equipo o el sistema. Por ejemplo <code>admin</code>, <code>support</code>, <code>ghostbee</code> y <code>grapheneos</code>. La app muestra entonces «Este alias está reservado»."
+        },
+        {
+          "type": "p",
+          "text": "Si otra persona ya tiene el alias, la app dice «Este alias no está disponible. Prueba con otro.» Tu frase de recuperación sigue siendo la misma mientras pruebas otro alias."
+        }
+      ]
+    },
+    {
+      "id": "change-later",
+      "h2": "¿Puedo cambiarlo más tarde?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "No. Por ahora un alias no se puede cambiar. Dedícale un minuto al registrarte."
+        },
+        {
+          "type": "p",
+          "text": "Para usar otro alias, creas una cuenta nueva. El saldo, los pedidos y las llaves de acceso no pasan a la cuenta nueva. Cuando se elimina una cuenta, su alias queda libre y otra persona podría elegirlo."
+        },
+        {
+          "type": "p",
+          "text": "Cómo eliminar una cuenta se explica en <a href=\"/guide/delete-your-account\">Eliminar tu cuenta GhostBee</a>."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "eff-separate",
+      "title": "EFF Surveillance Self-Defense: protegerte en las redes sociales, mantener separados los perfiles separados",
+      "url": "https://ssd.eff.org/module/protecting-yourself-social-networks#keep-separate-profiles-separate"
+    },
+    {
+      "id": "gos-identifiers",
+      "title": "FAQ de GrapheneOS: ¿qué pasa con los identificadores que no son de hardware?",
+      "url": "https://grapheneos.org/faq#non-hardware-identifiers"
+    }
+  ]
+}

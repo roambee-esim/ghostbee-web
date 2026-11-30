@@ -1,0 +1,279 @@
+{
+  "meta": {
+    "status": "draft",
+    "level": "basic",
+    "factsChecked": "2026-11-29",
+    "related": [
+      "how-crypto-checkout-works",
+      "credit-and-top-ups",
+      "delete-your-account",
+      "privacy",
+      "account"
+    ]
+  },
+  "title": "Sanctions screening, refunds and tax",
+  "summary": "Why we check sending addresses, what a held payment means, how crypto and credit refunds work, and a general note on tax.",
+  "lede": "By the end, you know what we check before delivering an order, how a crypto refund works, and where to ask about tax.",
+  "keywords": "sanctions, sanctions screening, OFAC, SDN list, sanctioned address, held payment, being checked, refund, crypto refund, refund address, unused credit, credit refund, processing fee, tax, capital gains tax, CGT, HMRC, disposal, tax records",
+  "sections": [
+    {
+      "id": "what-we-check",
+      "h2": "What we check, and where",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "For every crypto payment, we read the addresses it came from. We compare them with the crypto addresses on the US Treasury's list of Specially Designated Nationals (the OFAC SDN list).",
+          "src": [
+            "ghostbee-pay",
+            "ofac-562"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The check runs on a local copy of that list, which we download from OFAC and refresh daily. The addresses you pay from are never sent to an outside service.",
+          "src": [
+            "ghostbee-pay"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "OFAC itself says its list of crypto addresses is unlikely to be complete. Our check covers the addresses on that one list. It isn't a check against every sanctions list in the world.",
+          "src": [
+            "ofac-562"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "You can look up an address yourself in OFAC's <a href=\"https://sanctionssearch.ofac.treas.gov/\">Sanctions List Search</a>: enter it in the \"ID #\" field. Only exact matches are found.",
+          "src": [
+            "ofac-594",
+            "ofac-search"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "We offer only the coins whose sending addresses we can read. Separately, we never sell eSIMs for destinations under sanctions."
+        }
+      ]
+    },
+    {
+      "id": "on-a-match",
+      "h2": "What happens when a payment is held",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "If a sending address is on the list, the order is held. The same happens if we can't read the sending addresses of a payment. A held order shows <strong>Being checked</strong>, and no eSIM is issued."
+        },
+        {
+          "type": "p",
+          "text": "Our staff then review the payment. If the review clears the payment, they release it and the eSIM is delivered. Otherwise the payment is refunded, or handled as the law requires. When an address is on the list, we take advice before anything is paid back."
+        },
+        {
+          "type": "shot",
+          "shot": "app-held-payment",
+          "caption": "An order that is being checked: the payment has arrived, and the eSIM waits for a staff review"
+        }
+      ]
+    },
+    {
+      "id": "refunds",
+      "h2": "Refunds in crypto",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A refund for an order is paid in the same coin, on the same network you paid with. It goes to a refund address that you enter on the order in the app. That address doesn't have to be the one you paid from.",
+          "src": [
+            "ghostbee-pay",
+            "refund-crypto"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Open the order in the app and choose to add a refund address.",
+            "If the app asks you to confirm it's you, enter your recovery phrase. It asks when your last sign-in isn't recent.",
+            "Enter an address for that coin on that network, then save it. The app checks the address format."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Our team sends crypto refunds by hand. Once a refund is being paid, the address can't be changed any more. An order paid from credit is refunded back to your credit, with no address needed.",
+          "src": [
+            "refund-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The <a href=\"https://roambee.io/legal/terms#paying-with-crypto\">Terms of Use</a> describe your right to cancel before the eSIM is installed. The <a href=\"https://roambee.io/legal/refund#crypto-refunds\">Refund policy</a> covers everything else about crypto refunds.",
+          "src": [
+            "terms-crypto",
+            "refund-crypto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "credit-refunds",
+      "h2": "Refunds of unused credit",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Unused credit can be refunded for a limited time after each top-up. The app shows how much can be refunded, and until when.",
+          "src": [
+            "ghostbee-credit"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "You ask for it in the app, under <strong>Credit › Refund unused credit</strong>. Our team handles it by hand.",
+            "Only the part of a top-up that is still unspent is refunded. Plans are paid from your oldest top-up first.",
+            "The refund goes only to an address the top-up came from, and never to an address on the sanctions list."
+          ],
+          "src": [
+            "ghostbee-credit"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "If you delete your account while it still has credit, you give that credit up, and it can't be refunded afterwards. Ask for a refund first."
+        }
+      ]
+    },
+    {
+      "id": "fees-and-rates",
+      "h2": "Fees and price changes on refunds",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Sending coins back costs a network fee and our handling. That is why a processing fee is taken off most crypto refunds, including the return of a surplus or of a late or short payment. The Refund policy gives the amount, and the cases where no fee applies.",
+          "src": [
+            "refund-crypto",
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Coin prices move between your payment and the refund. The Refund policy explains how the refunded amount is worked out. We confirm the amount with you before we send it.",
+          "src": [
+            "refund-crypto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tax",
+      "h2": "Tax: paying with crypto can be a disposal",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "This is general information, not tax advice. Tax rules differ from country to country, and a crypto payment can create a tax duty wherever you live.",
+          "src": [
+            "btc-tax"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Take the UK as an example. HMRC treats using crypto to pay for goods or services as a disposal, like selling it. If the coins are worth more than you paid for them, that can be a gain for Capital Gains Tax.",
+          "src": [
+            "hmrc-cgt"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Whether you owe tax depends on your total gains in the tax year and the tax-free allowance. HMRC also asks you to keep records of each disposal, such as:",
+          "src": [
+            "hmrc-cgt"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "the type of token and the date you disposed of it;",
+            "how many tokens you disposed of, and how many you have left;",
+            "their value in pounds sterling at the time."
+          ],
+          "src": [
+            "hmrc-cgt"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Each order in the app shows its date, the amount and the transaction. Note them down if you need them for your records."
+        }
+      ]
+    },
+    {
+      "id": "where-to-ask",
+      "h2": "Where to ask",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "We can't advise you on tax or on the law. For your own situation, ask a qualified tax adviser or your tax authority.",
+          "src": [
+            "hmrc-cgt"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "For the UK, HMRC publishes its detailed approach in the <a href=\"https://www.gov.uk/hmrc-internal-manuals/cryptoassets-manual\">Cryptoassets Manual</a>. For a question about an order or a refund, write to us at <a href=\"mailto:{{supportEmail}}\">{{supportEmail}}</a> with the order number.",
+          "src": [
+            "hmrc-manual"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ofac-562",
+      "title": "OFAC FAQ 562: digital currency addresses on the SDN List",
+      "url": "https://ofac.treasury.gov/faqs/562"
+    },
+    {
+      "id": "ofac-594",
+      "title": "OFAC FAQ 594: searching for a digital currency address",
+      "url": "https://ofac.treasury.gov/faqs/594"
+    },
+    {
+      "id": "ofac-search",
+      "title": "OFAC Sanctions List Search",
+      "url": "https://sanctionssearch.ofac.treas.gov/"
+    },
+    {
+      "id": "ghostbee-pay",
+      "title": "GhostBee account: paying with crypto",
+      "url": "https://ghostbee.io/guide/account#h-pay"
+    },
+    {
+      "id": "ghostbee-credit",
+      "title": "GhostBee account: prepaid credit",
+      "url": "https://ghostbee.io/guide/account#h-credit"
+    },
+    {
+      "id": "terms-crypto",
+      "title": "Terms of Use: paying with crypto",
+      "url": "https://roambee.io/legal/terms#paying-with-crypto"
+    },
+    {
+      "id": "refund-crypto",
+      "title": "Refund policy: crypto payments",
+      "url": "https://roambee.io/legal/refund#crypto-refunds"
+    },
+    {
+      "id": "btc-tax",
+      "title": "Bitcoin.org FAQ: What about Bitcoin and taxes?",
+      "url": "https://bitcoin.org/en/faq#what-about-bitcoin-and-taxes"
+    },
+    {
+      "id": "hmrc-cgt",
+      "title": "GOV.UK (HMRC): Check if you need to pay tax when you sell cryptoassets",
+      "url": "https://www.gov.uk/guidance/check-if-you-need-to-pay-tax-when-you-sell-cryptoassets"
+    },
+    {
+      "id": "hmrc-manual",
+      "title": "GOV.UK: HMRC Cryptoassets Manual",
+      "url": "https://www.gov.uk/hmrc-internal-manuals/cryptoassets-manual"
+    }
+  ]
+}

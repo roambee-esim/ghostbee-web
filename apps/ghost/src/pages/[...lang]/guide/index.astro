@@ -1,0 +1,53 @@
+---
+import LibraryHub from '../../../components/library/LibraryHub.astro';
+import StepList from '../../../components/StepList.astro';
+import Base from '../../../layouts/Base.astro';
+import { guidesByCategory } from '../../../lib/guide';
+import { CHECKED, type GhostLocale, localeParams, longDate, tr as makeTr } from '../../../lib/i18n';
+import { ui } from '../../../lib/library';
+
+export const getStaticPaths = () => localeParams();
+const { locale } = Astro.props as { locale: GhostLocale };
+const tr = makeTr(locale);
+const { t, href } = tr;
+const cats = guidesByCategory();
+const nf = new Intl.NumberFormat(tr.intl, { minimumIntegerDigits: 2 });
+---
+
+<Base
+  locale={locale}
+  path="/guide"
+  title={t('guide.hub.metaTitle')}
+  description={t('guide.hub.metaDescription')}
+  nav="guide"
+  seo={{ kind: 'hub', crumbs: [{ name: t('nav.guide'), path: '/guide' }] }}
+>
+  <div class="wrap">
+    <nav class="crumbs" aria-label={t('ui.breadcrumb')}>
+      <ol>
+        <li><a href={href('/')}>{t('site.name')}</a></li>
+        <li><span aria-current="page">{t('nav.guide')}</span></li>
+      </ol>
+    </nav>
+    <header class="page-head">
+      <p class="label">{t('site.tagline')}</p>
+      <h1>{t('guide.hub.title')}</h1>
+      <p class="lede">{t('guide.hub.lede')}</p>
+      <p class="checked">{t('ui.checked', { date: longDate(locale, CHECKED) })}</p>
+    </header>
+    <p class="label hub__start" id="start">{ui(locale)('hub.startHere')}</p>
+    <div class="callout hub__paths" role="note"><p>{t('guide.hub.paths')}</p></div>
+    <nav aria-label={t('guide.hub.listLabel')} class="hub__list">
+      {cats.map((c, i) => (
+        <section class="hubcat" id={c.anchor} aria-labelledby={`${c.anchor}-h`}>
+          <h2 id={`${c.anchor}-h`} class="hubcat__h">
+            <span class="hubcat__k" aria-hidden="true">{nf.format(i + 1)}</span>
+            {t(`guide.categories.${c.id}`)}
+          </h2>
+          <StepList tr={tr} category={c.id} />
+        </section>
+      ))}
+    </nav>
+    <LibraryHub locale={locale} />
+  </div>
+</Base>

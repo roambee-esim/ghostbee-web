@@ -1,0 +1,75 @@
+---
+/**
+ * "What we keep / what others still see" as a threat-assessment readout: two columns (white: what
+ * we keep; red: what others still see), then what we never ask for and never store.
+ */
+import type { Tr } from '../lib/i18n';
+import Icon from './Icon.astro';
+
+interface Props {
+  tr: Tr;
+}
+const { tr } = Astro.props;
+const { t, list } = tr;
+type Row = { d: string; n: string };
+const keep = list<Row>('home.table.keep.rows');
+const others = list<Row>('home.table.others.rows');
+const never = list<Row>('home.table.never.rows');
+const notStored = list<Row>('home.table.notStored.rows');
+const KEEP_ICONS = ['at', 'receipt', 'link', 'deviceSim'] as const;
+const OTHER_ICONS = ['antenna', 'server', 'blocks'] as const;
+const NEVER_ICONS = ['mail', 'deviceMobile', 'user'] as const;
+const NOT_ICONS = ['world', 'deviceDesktop', 'mapPin'] as const;
+const nf = new Intl.NumberFormat(tr.intl, { minimumIntegerDigits: 2 });
+---
+
+<div class="readout">
+  <section class="readout__col readout__col--keep lock" aria-labelledby="ro-keep">
+    <header class="readout__head">
+      <span class="readout__code" aria-hidden="true">A</span>
+      <h3 id="ro-keep">{t('home.table.keep.title')}</h3>
+      <span class="readout__count" aria-hidden="true">{nf.format(keep.length)}</span>
+    </header>
+    <dl>
+      {keep.map((r, i) => (
+        <div class="readout__row">
+          <dt><Icon name={KEEP_ICONS[i] ?? 'deviceSim'} />{r.d}</dt>
+          <dd>{r.n}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+  <section class="readout__col readout__col--others lock" aria-labelledby="ro-others">
+    <header class="readout__head">
+      <span class="readout__code" aria-hidden="true">B</span>
+      <h3 id="ro-others">{t('home.table.others.title')}</h3>
+      <span class="readout__count" aria-hidden="true">{nf.format(others.length)}</span>
+    </header>
+    <dl>
+      {others.map((r, i) => (
+        <div class="readout__row">
+          <dt><Icon name={OTHER_ICONS[i] ?? 'eye'} />{r.d}</dt>
+          <dd>{r.n}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+</div>
+<div class="nulls">
+  <section class="nulls__grp" aria-labelledby="ro-never">
+    <h3 id="ro-never">{t('home.table.never.title')}</h3>
+    <ul>
+      {never.map((r, i) => (
+        <li><Icon name={NEVER_ICONS[i] ?? 'x'} /><span class="nulls__d">{r.d}</span><span class="sr-only">: </span><span class="nulls__n">{r.n}</span></li>
+      ))}
+    </ul>
+  </section>
+  <section class="nulls__grp" aria-labelledby="ro-not">
+    <h3 id="ro-not">{t('home.table.notStored.title')}</h3>
+    <ul>
+      {notStored.map((r, i) => (
+        <li><Icon name={NOT_ICONS[i] ?? 'x'} /><span class="nulls__d">{r.d}</span><span class="sr-only">: </span><span class="nulls__n">{r.n}</span></li>
+      ))}
+    </ul>
+  </section>
+</div>

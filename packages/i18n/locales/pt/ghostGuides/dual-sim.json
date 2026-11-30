@@ -1,0 +1,223 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Dois chips: seu número e os dados GhostBee em um só telefone",
+  "summary": "Mantenha seu chip de sempre para chamadas e SMS, use o GhostBee para dados e mantenha os custos de roaming sob controle.",
+  "lede": "No fim, seu chip principal cuida de chamadas e SMS, o eSIM GhostBee cuida dos dados, e você sabe quais configurações decidem cada coisa.",
+  "keywords": "dois chips, dual SIM, DSDS, eSIM e chip físico, chip principal, chip de dados móveis, chamadas e SMS, roaming, roaming de dados, troca automática de dados, Backup Calling, chamadas entre chips",
+  "sections": [
+    {
+      "id": "dsds",
+      "h2": "O que é dual SIM em um Pixel",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Um Pixel 3a ou mais novo pode usar um chip físico e um eSIM ao mesmo tempo. O Google chama isso de dual SIM, dual standby (DSDS): os dois ficam prontos, e você escolhe qual faz o quê.",
+          "src": [
+            "pixel-dual"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A partir do Pixel 7, dois eSIMs podem ficar ativos ao mesmo tempo, se as redes permitirem. Então seu plano principal também pode ser um eSIM.",
+          "src": [
+            "pixel-dual"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Um eSIM GhostBee é só de dados. Ele não tem número de telefone próprio, por isso não recebe chamadas nem SMS. Seu chip principal cuida disso.",
+          "src": [
+            "ghostbee-home"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "defaults",
+      "h2": "Escolher o chip para dados, chamadas e SMS",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Abra <strong>Configurações › Rede e internet › Chips</strong>.",
+            "Nos seus chips principais, defina <strong>Dados móveis</strong> como o eSIM GhostBee. Só um chip pode ser o de dados.",
+            "Defina <strong>Chamadas</strong> e <strong>SMS</strong> como seu chip principal."
+          ],
+          "src": [
+            "pixel-dual"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "sims-preferences",
+          "caption": "Chips, com o eSIM escolhido para dados móveis e o chip principal para chamadas e SMS"
+        },
+        {
+          "type": "note",
+          "text": "No Pixel 8 e anteriores, durante uma chamada os dados passam pelo chip que está na chamada. Se esse chip estiver com o roaming de dados desativado, os dados podem parar até a chamada acabar.",
+          "src": [
+            "pixel-dual"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roaming",
+      "h2": "Roaming: ativado no GhostBee, desativado no chip principal",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Abra o eSIM GhostBee em <strong>Chips</strong> e ative o <strong>Roaming</strong>. Os eSIMs GhostBee precisam de roaming de dados.",
+            "Abra seu chip principal e desative o <strong>Roaming</strong>, para que ele não use dados móveis no exterior."
+          ],
+          "src": [
+            "ghostbee-esim"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "sims-data-roaming",
+          "caption": "O eSIM que você acabou de adicionar, com o Roaming ativado"
+        },
+        {
+          "type": "p",
+          "text": "Essa chave de roaming vale para dados. Chamadas e SMS do chip principal continuam passando por uma rede estrangeira, com os preços da sua operadora."
+        },
+        {
+          "type": "p",
+          "text": "Se seu chip principal for de um país da UE e você viajar pela UE, o Roam Like at Home costuma valer: chamadas, SMS e dados custam o mesmo que em casa. Ele também cobre Islândia, Liechtenstein, Noruega, Ucrânia e Moldávia, mas não o Reino Unido.",
+          "src": [
+            "eu-roaming"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Fora dessas regras, confira os preços de roaming da sua operadora antes de viajar. Em alguns planos, até receber uma chamada no exterior é cobrado."
+        }
+      ]
+    },
+    {
+      "id": "auto-switch",
+      "h2": "Troca automática de dados e Backup Calling",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "O GrapheneOS oferece chamadas entre chips, que o Android chama de Backup Calling. Para isso, <strong>Troca automática de dados</strong> precisa estar ativada em <strong>Configurações › Rede e internet › Chips</strong>.",
+          "src": [
+            "gos-cross-sim"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Com o Backup Calling, seu chip principal faz chamadas pelos dados do eSIM GhostBee, como nas chamadas por Wi-Fi. Ajuda quando o chip principal não tem sinal no exterior. Quando está ativo, \"Backup Calling\" aparece ao lado do nome da rede.",
+          "src": [
+            "gos-cross-sim"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Se a opção não aparecer para sua operadora, o GrapheneOS pode forçá-la em <strong>Configurações › Rede e internet › Chips › SIM › Carrier settings overrides</strong>. Mesmo assim, ela só funciona se a operadora tiver suporte.",
+          "src": [
+            "gos-carrier-overrides"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "No Pixel 8a e mais novos, a mesma chave também permite atender uma chamada em um chip enquanto você fala pelo outro. A operadora precisa oferecer chamadas por Wi-Fi nesse chip.",
+          "src": [
+            "pixel-dual"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "auto-data-switch",
+          "caption": "Chips, com Troca automática de dados"
+        }
+      ]
+    },
+    {
+      "id": "home-sim-off",
+      "h2": "Desligar de vez o chip principal",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Você pode desativar o chip principal por um tempo: abra-o em <strong>Chips</strong> e desative <strong>Usar chip</strong>. Ele continua no telefone, e você pode ativá-lo de novo depois.",
+          "src": [
+            "pixel-dual"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Enquanto ele estiver desativado, ninguém consegue falar com seu número. Chamadas e SMS não chegam, nem códigos de login por SMS, e o Backup Calling não funciona. <a href=\"/guide/keep-your-number\">Manter seu número</a> explica o que isso significa para você."
+        }
+      ]
+    },
+    {
+      "id": "messages",
+      "h2": "Mensagens para seu número durante a viagem",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Com o chip principal ativado, os SMS para seu número chegam enquanto ele tiver sinal no exterior. Sua operadora decide quanto isso custa, então confira as condições de roaming dela."
+        },
+        {
+          "type": "p",
+          "text": "Apps de mensagem que funcionam por dados usam o eSIM GhostBee, seja qual for o chip dos SMS. <a href=\"/guide/messengers-without-numbers\">Mensagens sem informar um número</a> traz exemplos."
+        }
+      ]
+    },
+    {
+      "id": "battery-signal",
+      "h2": "Bateria e sinal",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Com dois chips em espera, o telefone mantém contato com a rede para cada um. Se você não precisar do número principal por um tempo, pode desativá-lo."
+        },
+        {
+          "type": "p",
+          "text": "Cada chip mostra suas próprias barras de sinal. O eSIM GhostBee pode mostrar o nome da rede local em vez de GhostBee, o que é normal em roaming.",
+          "src": [
+            "ghostbee-esim"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "pixel-dual",
+      "title": "Ajuda do Pixel: como usar dois chips no seu Google Pixel",
+      "url": "https://support.google.com/pixelphone/answer/9449293?hl=en"
+    },
+    {
+      "id": "gos-cross-sim",
+      "title": "Guia de uso do GrapheneOS: chamadas entre chips",
+      "url": "https://grapheneos.org/usage#cross-sim-calling"
+    },
+    {
+      "id": "gos-carrier-overrides",
+      "title": "Guia de uso do GrapheneOS: Carrier settings overrides",
+      "url": "https://grapheneos.org/usage#carrier-settings-overrides"
+    },
+    {
+      "id": "eu-roaming",
+      "title": "Comissão Europeia: roaming (Roam like at home)",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/roaming"
+    },
+    {
+      "id": "ghostbee-esim",
+      "title": "Guia GhostBee: eSIM no GrapheneOS",
+      "url": "https://ghostbee.io/guide/esim"
+    },
+    {
+      "id": "ghostbee-home",
+      "title": "GhostBee: o que é o GhostBee (só dados, sem número de telefone)",
+      "url": "https://ghostbee.io/"
+    }
+  ]
+}

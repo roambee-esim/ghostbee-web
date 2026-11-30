@@ -1,0 +1,214 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "GrapheneOS फ़ोन का बैकअप",
+  "summary": "Seedvault क्या बैकअप करता है, बैकअप कहाँ रखें, और कौन-सी चीज़ें किसी बैकअप में नहीं होतीं: eSIM, GhostBee ऐप, आपका फ़्रेज़।",
+  "lede": "आखिर तक आपके पास अपनी पसंद की जगह पर एक एन्क्रिप्टेड बैकअप होगा, उसका कोड सुरक्षित रखा होगा, और एक साफ़ सूची होगी कि फिर भी क्या हाथ से सेट करना पड़ेगा।",
+  "keywords": "backup, बैकअप, restore, Seedvault, एन्क्रिप्टेड बैकअप, USB ड्राइव, पेन ड्राइव, WebDAV, DAVx5, क्लाउड बैकअप, recovery code, नया फ़ोन, ट्रांसफ़र, फ़ाइलें, allowBackup",
+  "sections": [
+    {
+      "id": "seedvault",
+      "h2": "Seedvault, और उसका भविष्य",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS में Seedvault शामिल है, एन्क्रिप्टेड बैकअप का एक ऐप। यह ऐप डेटा सेव करता है और आपकी फ़ाइलें भी सेव कर सकता है। यह दिन में एक बार बैकग्राउंड में खुद चल सकता है।",
+          "src": ["gos-features-backups", "seedvault-readme"]
+        },
+        {
+          "type": "p",
+          "text": "Seedvault सिस्टम में बना है और सामान्य ऐप की तरह इंस्टॉल नहीं हो सकता। GrapheneOS कहता है कि वह इसे अपने नए बैकअप सिस्टम से बदलने की योजना बना रहा है। फ़िलहाल सिस्टम में बैकअप का यही विकल्प है।",
+          "src": ["seedvault-readme", "gos-features-backups", "gos-faq-google"]
+        },
+        {
+          "type": "p",
+          "text": "इसे ढूँढने के लिए Settings में <strong>Backup</strong> सर्च करें। बैकअप चालू करते समय फ़ोन आपका लॉक तरीका माँगता है।",
+          "src": ["gos-releases"]
+        },
+        {
+          "type": "shot",
+          "shot": "seedvault-setup",
+          "caption": "Seedvault की बैकअप सेटिंग, बैकअप की जगह चुनने के साथ"
+        }
+      ]
+    },
+    {
+      "id": "usb-drive",
+      "h2": "USB ड्राइव पर बैकअप",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "बैकअप के लिए USB पेन ड्राइव सबसे आसान जगह है। कुछ भी आपके हाथ से बाहर नहीं जाता।",
+          "src": ["seedvault-readme"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "फ़ोन अनलॉक करें और ड्राइव लगाएँ। पहले अनलॉक करना ज़रूरी है: USB-C पोर्ट की डिफ़ॉल्ट सेटिंग में लॉक फ़ोन कोई नया USB डिवाइस नहीं लेता।",
+            "Seedvault की सेटिंग में ड्राइव को बैकअप की जगह चुनें।",
+            "Seedvault जो recovery code दिखाए, उसे लिख लें (नीचे देखें)।",
+            "पहला बैकअप चलाएँ, और ड्राइव को फ़ोन से अलग जगह रखें।"
+          ],
+          "src": ["seedvault-readme", "gos-faq-file-transfer"]
+        },
+        {
+          "type": "p",
+          "text": "बैकअप <code>.SeedVaultAndroidBackup</code> नाम के फ़ोल्डर में सेव होता है। शुरू में बिंदु होने की वजह से कुछ कंप्यूटर इसे छिपा देते हैं।",
+          "src": ["seedvault-faq"]
+        },
+        {
+          "type": "shot",
+          "shot": "seedvault-usb",
+          "caption": "Seedvault बैकअप की जगह के रूप में चुनी गई USB ड्राइव"
+        }
+      ]
+    },
+    {
+      "id": "cloud-storage",
+      "h2": "क्लाउड स्टोरेज पर बैकअप",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Seedvault किसी भी क्लाउड स्टोरेज पर भी सेव कर सकता है, जिसका फ़ोन पर storage provider ऐप हो। एक उदाहरण DAVx⁵ है, जिसके WebDAV provider की GrapheneOS Seedvault बैकअप के लिए इजाज़त देता है। Seedvault के नए वर्ज़न में अपना WebDAV विकल्प भी है।",
+          "src": ["gos-features-backups", "gos-releases", "seedvault-readme"]
+        },
+        {
+          "type": "p",
+          "text": "बैकअप फ़ोन से निकलने से पहले एन्क्रिप्ट होता है।",
+          "src": ["seedvault-readme"]
+        },
+        {
+          "type": "p",
+          "text": "फिर भी स्टोरेज सर्विस देख सकती है कि बैकअप कब आते हैं और कितने बड़े हैं।"
+        }
+      ]
+    },
+    {
+      "id": "recovery-code",
+      "h2": "Recovery code: इसे अपने फ़्रेज़ की तरह रखें",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Seedvault आपके बैकअप को शब्दों की एक सूची से बनी कुंजी से एन्क्रिप्ट करता है, जो उसका recovery code है। यह BIP39 शब्द-सूची इस्तेमाल करता है, कई क्रिप्टो वॉलेट की तरह। कोड के बिना कोई भी बैकअप वापस नहीं ला सकता, आप भी नहीं।",
+          "src": ["seedvault-readme"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "इसे कागज़ पर लिखें, या धातु पर खोदें, और फ़ोन से दूर रखें।",
+            "इसे न बैकअप के अंदर रखें, न फ़ोटो में, न क्लाउड नोट में।",
+            "यह आपके GhostBee रिकवरी फ़्रेज़ से अलग सूची है। दोनों पर लेबल लगाएँ ताकि कभी गड़बड़ न हो।"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "not-in-a-backup",
+      "h2": "बैकअप में क्या नहीं होता",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>eSIM।</strong> eSIM प्रोफ़ाइल फ़ोन के eSIM चिप में रहती है, ऐप डेटा में नहीं, इसलिए किसी ऐप बैकअप में नहीं होती। नए फ़ोन पर आपको नया eSIM चाहिए।",
+            "<strong>बैकअप से इनकार करने वाले ऐप।</strong> Android किसी ऐप को बैकअप से बाहर रहने देता है, और सिस्टम इसे लागू करता है, Seedvault पर भी। संवेदनशील डेटा वाले कई ऐप ऐसा करते हैं।",
+            "<strong>GhostBee ऐप।</strong> यह पूरी तरह बाहर रहता है: इसका डेटा कभी बैकअप या एक डिवाइस से दूसरे में ट्रांसफ़र में नहीं होता।",
+            "<strong>वे ऐप जिन्हें इंस्टॉल करने या force stop करने के बाद आपने नहीं खोला।</strong> जब तक आप उन्हें फिर इस्तेमाल न करें, Android उन्हें छोड़ देता है।",
+            "<strong>Vanadium ब्राउज़र का ज़्यादातर डेटा।</strong> GrapheneOS फ़िलहाल इसे बैकअप से बाहर रखता है।"
+          ],
+          "src": ["android-esim", "android-autobackup", "seedvault-faq", "gos-features-vanadium"]
+        },
+        {
+          "type": "warn",
+          "text": "बैकअप रीस्टोर करने से आपका GhostBee साइन-इन वापस नहीं आता। अपने हैंडल और रिकवरी फ़्रेज़ से, या अपने जोड़े passkey से, फिर से साइन इन करें। आपका रिकवरी फ़्रेज़ कागज़ या धातु पर रहता है, कभी बैकअप, क्लाउड या पासवर्ड मैनेजर में नहीं।"
+        }
+      ]
+    },
+    {
+      "id": "restore",
+      "h2": "नए फ़ोन पर रीस्टोर",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "नए फ़ोन पर GrapheneOS इंस्टॉल करें।",
+            "सेटअप के दौरान रीस्टोर चुनें, और अपने बैकअप वाली ड्राइव या storage provider जोड़ें।",
+            "Recovery code डालें।",
+            "इंतज़ार करें, जब तक आपके ऐप फिर से इंस्टॉल होकर उनका डेटा वापस न आ जाए।",
+            "अपने हैंडल और रिकवरी फ़्रेज़ से GhostBee में साइन इन करें, और Owner प्रोफ़ाइल में नया eSIM जोड़ें।"
+          ],
+          "src": ["seedvault-faq", "gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "अगर आप सेटअप पूरा कर चुके हैं, तो Seedvault के नए वर्ज़न अपनी मुख्य स्क्रीन के मेन्यू से रीस्टोर कर सकते हैं।",
+          "src": ["seedvault-faq"]
+        }
+      ]
+    },
+    {
+      "id": "files",
+      "h2": "फ़ाइलें: अपनी कॉपी भी रखें",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "फ़ोटो और डॉक्यूमेंट की एक सादी कॉपी भी रखें, जिसे आप बिना Seedvault के कहीं भी खोल सकें। अनलॉक फ़ोन में USB ड्राइव लगाएँ और Files ऐप से फ़ोल्डर कॉपी करें।",
+          "src": ["gos-faq-file-transfer"]
+        },
+        {
+          "type": "p",
+          "text": "आप USB पर File Transfer (MTP) से फ़ाइलें कंप्यूटर पर भी कॉपी कर सकते हैं। इससे कंप्यूटर को उस प्रोफ़ाइल की आपकी सारी फ़ाइलों तक पहुँच मिलती है, इसलिए GrapheneOS FAQ USB ड्राइव को बेहतर मानता है।",
+          "src": ["gos-faq-file-transfer"]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-features-backups",
+      "title": "GrapheneOS फ़ीचर: एन्क्रिप्टेड बैकअप",
+      "url": "https://grapheneos.org/features#encrypted-backups"
+    },
+    {
+      "id": "gos-faq-google",
+      "title": "GrapheneOS FAQ: क्या GrapheneOS Google सेवाओं को सपोर्ट करेगा?",
+      "url": "https://grapheneos.org/faq#google-services"
+    },
+    {
+      "id": "gos-faq-file-transfer",
+      "title": "GrapheneOS FAQ: फ़ाइलें दूसरे डिवाइस पर कैसे भेजूँ?",
+      "url": "https://grapheneos.org/faq#file-transfer"
+    },
+    {
+      "id": "gos-features-vanadium",
+      "title": "GrapheneOS फ़ीचर: Vanadium",
+      "url": "https://grapheneos.org/features#vanadium"
+    },
+    {
+      "id": "gos-releases",
+      "title": "GrapheneOS रिलीज़ और changelog",
+      "url": "https://grapheneos.org/releases"
+    },
+    {
+      "id": "seedvault-readme",
+      "title": "GitHub पर Seedvault: README",
+      "url": "https://github.com/seedvault-app/seedvault"
+    },
+    {
+      "id": "seedvault-faq",
+      "title": "Seedvault विकी: FAQ",
+      "url": "https://github.com/seedvault-app/seedvault/wiki/FAQ"
+    },
+    {
+      "id": "android-autobackup",
+      "title": "Android Developers: Auto Backup से यूज़र डेटा का बैकअप",
+      "url": "https://developer.android.com/identity/data/autobackup"
+    },
+    {
+      "id": "android-esim",
+      "title": "Android Open Source Project: eSIM लागू करना",
+      "url": "https://source.android.com/docs/core/connect/esim-overview"
+    }
+  ]
+}

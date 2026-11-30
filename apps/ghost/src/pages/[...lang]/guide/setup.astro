@@ -1,0 +1,31 @@
+---
+import AppKitLink from '../../../components/appkit/AppKitLink.astro';
+import GuideLayout from '../../../components/GuideLayout.astro';
+import Prose from '../../../components/Prose.astro';
+import Shot from '../../../components/Shot.astro';
+import { type GhostLocale, localeParams, tr as makeTr } from '../../../lib/i18n';
+
+export const getStaticPaths = () => localeParams();
+const { locale } = Astro.props as { locale: GhostLocale };
+const tr = makeTr(locale);
+const K = 'guide.setup';
+---
+
+<GuideLayout locale={locale} step="setup">
+  <Prose tr={tr} k={`${K}.wizard`} />
+  <Prose tr={tr} k={`${K}.oem`} chip="warning" />
+  <Prose tr={tr} k={`${K}.auditor`} chip="verified">
+    <Shot tr={tr} id="auditor" />
+  </Prose>
+  <Prose tr={tr} k={`${K}.network`}>
+    <Shot tr={tr} id="network-permission" />
+  </Prose>
+  <Prose tr={tr} k={`${K}.profiles`}>
+    <Shot tr={tr} id="users" />
+  </Prose>
+  <Prose tr={tr} k={`${K}.play`} chip="optional" />
+  <Prose tr={tr} k={`${K}.updates`}>
+    <Shot tr={tr} id="system-update" />
+  </Prose>
+  <AppKitLink tr={tr} />
+</GuideLayout>

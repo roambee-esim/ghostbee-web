@@ -1,0 +1,300 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "GrapheneOS 上的通行密钥：Bitwarden、Proton Pass、KeePassDX",
+  "summary": "GrapheneOS 没有内置的通行密钥存储。介绍三款常见提供方应用如何运作、把你的通行密钥存在哪里，以及会联系哪些服务。",
+  "lede": "读完后，你会选好一个通行密钥提供方、在 Android 中设置好它并添加一个 GhostBee 通行密钥，或者知道它为什么没有出现。",
+  "keywords": "通行密钥, passkey, WebAuthn, FIDO, 凭据提供程序, Credential Manager, 密码管理器, Bitwarden, Proton Pass, KeePassDX, Digital Asset Links, assetlinks, 不用短语登录",
+  "sections": [
+    {
+      "id": "what-a-passkey-is",
+      "h2": "通行密钥是什么，以及为什么还要保留恢复短语",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "通行密钥是一对加密密钥。GhostBee 保存公钥。私钥留在你这边的一个应用里，这个应用叫通行密钥提供方，私钥永远不会到达我们这里。",
+          "src": [
+            "fido-passkeys",
+            "android-cm"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "每个通行密钥只属于一个网站。GhostBee 通行密钥只对 <code>ghostbee.io</code> 和 GhostBee 应用有效，仿冒网站无法使用它。有些提供方会在你的设备之间同步通行密钥，有些只保存在一台设备上。",
+          "src": [
+            "fido-passkeys",
+            "bitwarden-passkeys"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "通行密钥是可选的。你的用户名和恢复短语照样有效，所以即使添加了通行密钥，也要保留纸质副本。"
+        }
+      ]
+    },
+    {
+      "id": "set-a-provider",
+      "h2": "在 Android 中选择提供方",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Android 通过一个名为 Credential Manager 的系统服务让应用使用通行密钥。通行密钥本身存放在提供方应用中。GrapheneOS 不包含 Google 应用，所以在你安装一个提供方之前，系统里没有提供方。只有安装了沙盒化 Google Play，才会有 Google 自己的凭据服务。",
+          "src": [
+            "android-cm",
+            "gos-releases-credential"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "下面三款提供方从 Android 14 开始支持通行密钥。这些只是例子，不是推荐。",
+          "src": [
+            "bitwarden-passkeys",
+            "proton-passkeys",
+            "keepassdx-wiki"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "安装提供方应用并完成设置。",
+            "打开<strong>设置 › 密码、通行密钥和账号</strong>。",
+            "把该提供方选为密码和通行密钥的首选服务。"
+          ],
+          "src": [
+            "gos-releases-credential",
+            "keepassdx-wiki"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "passkey-provider-settings",
+          "caption": "GrapheneOS 上的“设置 › 密码、通行密钥和账号”，已选择一个提供方应用"
+        }
+      ]
+    },
+    {
+      "id": "bitwarden",
+      "h2": "Bitwarden",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bitwarden 把通行密钥保存在你的 Bitwarden 密码库中。密码库是端到端加密的，并通过你的 Bitwarden 账户同步到你使用 Bitwarden 的每台设备。",
+          "src": [
+            "bitwarden-passkeys"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "设置方法：打开 Bitwarden 应用，进入 <strong>Settings › Autofill › Passkey management</strong>，再按链接进入 Android 设置。在 Android 上，Bitwarden 通行密钥用作主要登录方式，GhostBee 正是这样使用的。",
+          "src": [
+            "bitwarden-passkeys"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "当请求通行密钥的是应用而不是浏览器时，Bitwarden 会检查该应用是否属于这个网站。它会询问 Google 的 Digital Asset Links 服务：<code>ghostbee.io</code> 是否列出了 GhostBee 应用。这次查询是 Bitwarden 的工作方式；GhostBee 应用本身不会联系 Google。",
+          "src": [
+            "bitwarden-origin",
+            "dal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "proton-pass",
+      "h2": "Proton Pass",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Proton Pass 把通行密钥保存在你的 Proton Pass 密码库中，通过你的 Proton 账户同步。它的通行密钥需要 Android 14 或更高版本。",
+          "src": [
+            "proton-passkeys"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "在 Android 设置中把 Proton Pass 设为密码和通行密钥的默认应用。之后无需其他设置。如果 Proton Pass 没有作为提供方出现，Proton 会请你联系其客服。",
+          "src": [
+            "proton-passkeys"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "keepassdx",
+      "h2": "KeePassDX",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "KeePassDX 把通行密钥保存在手机上的 KeePass 数据库文件里。它从 2025 年 10 月发布的 4.2.0 版起支持通行密钥，并且可以完全离线使用。是否把文件同步到其他设备由你决定。",
+          "src": [
+            "keepassdx-420",
+            "keepassdx-wiki"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "在 KeePassDX 的 <strong>Settings › Form filling › Credential provider service</strong> 中开启它，然后在 Android 设置中选择它。通行密钥条目使用与 KeePassXC 相同的字段名。",
+          "src": [
+            "keepassdx-wiki"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "KeePassDX 没有联网权限，所以无法查询哪个应用属于哪个网站。它会改为在通行密钥条目中保存应用的包名和签名。第一次使用时，它可能会弹出 <strong>Signature missing</strong> 对话框，显示这两个值。",
+          "src": [
+            "keepassdx-wiki"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "点按 OK 之前，请确认包名是 <code>io.ghostbee.app</code>。签名必须与我们<a href=\"/guide/download\">下载页面</a>上或应用中<strong>设置 › 关于</strong>里显示的证书一致。"
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "h2": "对比",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "",
+            "Bitwarden",
+            "Proton Pass",
+            "KeePassDX"
+          ],
+          "rows": [
+            [
+              "通行密钥存放在哪里",
+              "Bitwarden 密码库，端到端加密",
+              "Proton Pass 密码库",
+              "你的 KeePass 数据库文件"
+            ],
+            [
+              "设备间同步",
+              "是，通过你的 Bitwarden 账户",
+              "是，通过你的 Proton 账户",
+              "只有在你复制或同步文件时"
+            ],
+            [
+              "如何检查应用",
+              "询问 Google 的 Digital Asset Links 服务",
+              "其通行密钥指南中未说明",
+              "保存的包名和签名，不做查询"
+            ],
+            [
+              "Android 版本",
+              "14 或更高",
+              "14 或更高",
+              "14 或更高"
+            ]
+          ],
+          "src": [
+            "bitwarden-passkeys",
+            "bitwarden-origin",
+            "proton-passkeys",
+            "keepassdx-wiki"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "add-and-remove",
+      "h2": "添加和移除 GhostBee 通行密钥",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "在 GhostBee 应用中打开<strong>账户</strong>，在<strong>通行密钥</strong>下点按<strong>添加通行密钥</strong>。",
+            "如果你上次登录已超过 10 分钟，应用会先要求输入恢复短语。",
+            "你的提供方会打开。确认它应保存这个通行密钥。",
+            "应用会显示“已添加通行密钥。”，并在<strong>通行密钥</strong>下列出它。"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "你最多可以有 10 个通行密钥。要移除一个，点按旁边的<strong>移除</strong>。这同样需要最近的登录。在 GhostBee 中移除不会从提供方删除它，所以也要在那里删除。"
+        },
+        {
+          "type": "note",
+          "text": "新的恢复短语会移除所有通行密钥。之后请重新添加。"
+        },
+        {
+          "type": "shot",
+          "shot": "app-passkey",
+          "caption": "GhostBee 应用正在添加通行密钥，显示提供方的确认窗口"
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "h2": "通行密钥没有出现时",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>“通行密钥需要 Android 14 或更高版本。”</strong>你的 Android 版本太旧，无法使用第三方提供方。请用用户名和恢复短语。",
+            "<strong>没有提供方打开。</strong>检查提供方是否已在<strong>设置 › 密码、通行密钥和账号</strong>中选定，以及你是否已登录该提供方。",
+            "<strong>Bitwarden 对应用报错。</strong>它的检查需要连接 Google 的 Digital Asset Links 服务。请在网络正常时重试。",
+            "<strong>KeePassDX 显示 “Wrong signature”。</strong>保存的签名与应用不符。请确认你的 GhostBee 应用来自我们的下载页面。",
+            "<strong>“没有找到 GhostBee 的通行密钥。”</strong>通行密钥可能在另一个提供方里，或者已被移除。请用用户名和恢复短语登录，然后添加一个新的。"
+          ],
+          "src": [
+            "bitwarden-origin",
+            "keepassdx-wiki"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "fido-passkeys",
+      "title": "FIDO Alliance：通行密钥",
+      "url": "https://fidoalliance.org/passkeys/"
+    },
+    {
+      "id": "android-cm",
+      "title": "Android Developers：使用 Credential Manager 让用户登录",
+      "url": "https://developer.android.com/identity/sign-in/credential-manager"
+    },
+    {
+      "id": "gos-releases-credential",
+      "title": "GrapheneOS 版本：2025020300（凭据服务设置，沙盒化 Google Play）",
+      "url": "https://grapheneos.org/releases#2025020300"
+    },
+    {
+      "id": "bitwarden-passkeys",
+      "title": "Bitwarden 帮助中心：自动填充通行密钥",
+      "url": "https://bitwarden.com/help/storing-passkeys/"
+    },
+    {
+      "id": "bitwarden-origin",
+      "title": "Bitwarden Android 源代码：OriginManagerImpl.kt，Digital Asset Links 检查",
+      "url": "https://github.com/bitwarden/android/blob/2461e3bc9b0f77778ff963bb011d83e59aff8f31/app/src/main/kotlin/com/x8bit/bitwarden/data/credentials/manager/OriginManagerImpl.kt#L37-L63"
+    },
+    {
+      "id": "dal",
+      "title": "Google Developers：Digital Asset Links 入门",
+      "url": "https://developers.google.com/digital-asset-links/v1/getting-started"
+    },
+    {
+      "id": "proton-passkeys",
+      "title": "Proton Pass 支持：如何使用通行密钥",
+      "url": "https://proton.me/support/pass-use-passkeys"
+    },
+    {
+      "id": "keepassdx-420",
+      "title": "KeePassDX 4.2.0 版本说明",
+      "url": "https://github.com/Kunzisoft/KeePassDX/releases/tag/4.2.0"
+    },
+    {
+      "id": "keepassdx-wiki",
+      "title": "KeePassDX Wiki：通行密钥",
+      "url": "https://github.com/Kunzisoft/KeePassDX/wiki/Passkeys"
+    }
+  ]
+}

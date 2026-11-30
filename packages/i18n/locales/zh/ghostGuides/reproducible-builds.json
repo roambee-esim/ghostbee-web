@@ -1,0 +1,174 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "可复现构建详解",
+  "summary": "任何人都能从源代码重新构建应用并得到相同文件，这意味着什么，现在由谁来检查，以及 GhostBee 处于什么状态。",
+  "lede": "读完后，你会知道可复现构建能证明什么、签名为何让它变复杂、哪些应用来源会检查它，以及 GhostBee 已经提供和尚未提供的内容。",
+  "keywords": "可复现构建, 确定性构建, 重新构建, 源代码, 校验, F-Droid, IzzyOnDroid, rbtlog, APK 签名, GrapheneOS 构建, 供应链",
+  "sections": [
+    {
+      "id": "the-idea",
+      "h2": "一张图看懂",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "如果任何人用同样的源代码、同样的构建环境和同样的构建步骤，都能得到与发布文件逐位相同的文件，这个构建就是可复现的。人们通过哈希比较这两个文件。",
+          "src": [
+            "rb-definition"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "reproducible-flow",
+          "kind": "diagram",
+          "caption": "同样的源代码、工具和步骤，由两个不同的人构建，得到哈希相同的两个文件"
+        },
+        {
+          "type": "p",
+          "text": "为什么重要：开源代码让你能读到应用应该做什么。可复现构建让你能检查你安装的应用确实由这份代码构建，中途没有加入任何东西。"
+        }
+      ]
+    },
+    {
+      "id": "signatures",
+      "h2": "为什么签名让“完全相同”变得棘手",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Android 应用用开发者的私钥签名，签名是 APK 的一部分。别人没有这把密钥，所以别人无法生成完全相同的已签名文件。",
+          "src": [
+            "android-app-signing"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "校验者有两种办法。一是比较签名以外的所有内容。二是像 F-Droid 那样，把开发者的签名复制到自己未签名的构建上，再检查签名是否仍然有效。对于现代 APK 签名，只有文件其余部分逐字节一致时这才行得通。",
+          "src": [
+            "fdroid-rb"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grapheneos",
+      "h2": "GrapheneOS 构建与可复现性",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS 的构建文档说明了如何复现过去的构建。你设定该版本的构建日期和构建号，并按官方构建来构建。",
+          "src": [
+            "gos-build-rb"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "文档也指出了限制。发布签名在构建之后进行，会替换签名和校验数据，所以只有持有相同私钥的人才能复现这些部分。要与官方版本比较，就比较签名以外的所有内容。",
+          "src": [
+            "gos-build-rb"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "app-stores",
+      "h2": "会检查可复现性的应用来源",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>F-Droid</strong> 从源代码重新构建应用，并通过复制签名与开发者的 APK 比较。只有一致时才发布开发者签名的 APK，不一致的版本会被跳过。",
+            "<strong>IzzyOnDroid</strong> 自己不构建应用。另外的校验构建器会重新构建应用，并与开发者的 APK 比较。通过的应用会得到徽章；未通过的不一定有害，因为构建可能因无害的原因而不同。"
+          ],
+          "src": [
+            "fdroid-rb",
+            "izzy-rb"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "两种情况下，检查只覆盖被重新构建过的版本。对于没人重新构建过的版本，它什么也说明不了。",
+          "src": [
+            "fdroid-rb",
+            "izzy-rb"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ghostbee-today",
+      "h2": "GhostBee 现状",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "我们不声称 GhostBee 应用是可复现的。目前还没有人独立重新构建并与我们的发布版本对上，所以我们说“还没有”。"
+        },
+        {
+          "type": "list",
+          "items": [
+            "我们公布的：APK、它的 SHA-256 以及我们签名证书的指纹，都在<a href=\"/guide/download\">下载</a>页面。",
+            "我们计划的：在发布时把应用源代码放到公开仓库。服务器不开源。",
+            "这能给你什么：你可以阅读应用做了什么，并检查你的文件就是我们签名的那个。但这还不能证明我们的 APK 是由这份源代码构建的。"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "在那之前，<a href=\"/guide/verify-an-apk\">检查 APK</a> 是你能做的检查。下载页面也列出了应用向 Android 申请了什么。"
+        }
+      ]
+    },
+    {
+      "id": "check-it-yourself",
+      "h2": "你可以怎样自己检查一个应用",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "对于开发者记录了可复现构建方法的应用，工作大致如下。具体步骤以开发者提供的为准，而不是我们。"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "获取与发布版本完全一致的源代码。",
+            "搭建开发者描述的构建环境：相同的工具和版本。",
+            "构建应用，但不签名。",
+            "把你的文件与发布的 APK 比较，排除签名；或者用能复制签名并校验的工具。",
+            "任何差异都意味着构建不一致。差异可能无害，比如时间戳，但在完全一致之前，这个说法就没有得到证明。"
+          ],
+          "src": [
+            "rb-definition",
+            "fdroid-rb",
+            "izzy-rb"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "rb-definition",
+      "title": "Reproducible Builds：定义",
+      "url": "https://reproducible-builds.org/docs/definition/"
+    },
+    {
+      "id": "android-app-signing",
+      "title": "Android Developers：Sign your app",
+      "url": "https://developer.android.com/studio/publish/app-signing"
+    },
+    {
+      "id": "fdroid-rb",
+      "title": "F-Droid 文档：Reproducible Builds",
+      "url": "https://f-droid.org/en/docs/Reproducible_Builds/"
+    },
+    {
+      "id": "gos-build-rb",
+      "title": "GrapheneOS 构建文档：Reproducible builds",
+      "url": "https://grapheneos.org/build#reproducible-builds"
+    },
+    {
+      "id": "izzy-rb",
+      "title": "IzzyOnDroid：Reproducible Builds",
+      "url": "https://izzyondroid.org/about/security/ReproducibleBuilds/"
+    }
+  ]
+}

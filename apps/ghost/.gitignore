@@ -1,0 +1,10 @@
+dist/
+.astro/
+.wrangler/
+.dev.vars*
+# Written by scripts/release.mjs prepare from GHOSTBEE_APK_PATH (release builds only)
+src/data/release.json
+# Written by scripts/plans.mjs (prebuild) from the Ghost plans endpoint
+src/data/plans.json
+# The APK is never committed: it is copied into dist/download at build time
+*.apk

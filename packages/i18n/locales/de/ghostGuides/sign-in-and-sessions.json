@@ -1,0 +1,153 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Anmelden, Sitzungen und Geräte",
+  "summary": "Anmelden mit Passkey oder Phrase, die kurze Sicherheitsprüfung, wie lange eine Sitzung gilt, Sitzungen beenden und was zu tun ist, wenn du dein Telefon verlierst.",
+  "lede": "Am Ende weißt du, wie jede Anmeldung funktioniert, wie du Sitzungen beendest und was du zuerst tust, wenn dein Telefon weg ist.",
+  "keywords": "anmelden, einloggen, Login, Sitzung, abmelden, ausloggen, Geräte, Proof of Work, Sicherheitsprüfung, CAPTCHA, kürzliche Anmeldung, bestätigen, Telefon verloren, Telefon gestohlen",
+  "sections": [
+    {
+      "id": "two-ways-in",
+      "h2": "Zwei Wege hinein",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>Mit Passkey anmelden.</strong> Du tippst nichts. Dein Passkey-Anbieter bietet den GhostBee-Passkey an, und du bestätigst ihn. Siehe <a href=\"/guide/passkey-providers\">Passkeys unter GrapheneOS</a>.",
+            "<strong>Mit Wiederherstellungsphrase anmelden.</strong> Du tippst deinen Handle und deine 12 Wörter. Das funktioniert immer, auf jedem Telefon."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Bei der Phrase bleiben die Wörter auf deinem Telefon. Die App sendet nur einen Einweg-Nachweis aus Handle und Phrase. Stimmt Handle oder Phrase nicht, gibt die App eine kurze Antwort und sagt nicht, welcher Teil falsch war."
+        }
+      ]
+    },
+    {
+      "id": "security-check",
+      "h2": "Die kurze Sicherheitsprüfung",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bevor du ein Konto erstellst, dich mit der Phrase anmeldest, bezahlst oder Guthaben auflädst, zeigt die App <strong>Sicherheitsprüfung</strong>. Dein Telefon löst eine kleine Rechenaufgabe und schickt die Lösung mit der Anfrage."
+        },
+        {
+          "type": "p",
+          "text": "Das nennt sich Proof of Work. Jede Lösung kostet dein Telefon ein paar Sekunden, und das summiert sich schnell für jemanden, der Tausende falscher Anfragen schickt. Der Server prüft die Lösung sofort, und kein externer Dienst wird gefragt.",
+          "src": [
+            "altcha-how"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Wir nutzen das statt eines CAPTCHAs. Du klickst keine Bilder an, nichts über dich oder dein Gerät wird gesendet, und es funktioniert in jedem Netz gleich. Wie lange es dauert, hängt von deinem Telefon ab."
+        },
+        {
+          "type": "p",
+          "text": "Jede Lösung gilt einmal, für eine Aktion und nur ein paar Minuten. Verlässt du den Bildschirm und kommst später zurück, löst die App einfach eine neue Aufgabe."
+        },
+        {
+          "type": "shot",
+          "shot": "app-pow-wait",
+          "caption": "Die GhostBee App während der Sicherheitsprüfung, mit einer Fortschrittszeile"
+        }
+      ]
+    },
+    {
+      "id": "sessions",
+      "h2": "Wie lange eine Sitzung gilt",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Eine Anmeldung gilt 30 Tage. Danach bittet dich die App, dich erneut mit Passkey oder Phrase anzumelden."
+        },
+        {
+          "type": "p",
+          "text": "Jede Anmeldung auf einem Telefon ist eine Sitzung. Unter <strong>Konto › Sitzungen</strong> zeigt die App, wann sich dieses Telefon angemeldet hat, mit welcher Methode und an welchem Tag die Sitzung endet."
+        },
+        {
+          "type": "p",
+          "text": "Die genauen Zeiten einer Sitzung speichern wir nur, bis sie abläuft. Konto- und Passkey-Daten speichern wir nur auf den Tag genau."
+        }
+      ]
+    },
+    {
+      "id": "end-sessions",
+      "h2": "Sitzungen sehen und beenden",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<strong>Konto › Sitzungen</strong> zeigt auch, wie viele andere Sitzungen du hast, zum Beispiel auf einem alten Telefon."
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Auf diesem Telefon abmelden</strong> beendet nur diese Sitzung. Um dich wieder anzumelden, brauchst du Handle und Phrase oder einen Passkey.",
+            "<strong>Überall abmelden</strong> unter <strong>Abmelden und löschen</strong> beendet alle Sitzungen, auch die auf diesem Telefon."
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-sessions",
+          "caption": "Die GhostBee App: Konto, Sitzungen, mit der Sitzung dieses Telefons und der Zahl der anderen Sitzungen"
+        }
+      ]
+    },
+    {
+      "id": "recent-sign-in",
+      "h2": "Aktionen, bei denen du bestätigst, dass du es bist",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Manche Aktionen brauchen eine Anmeldung aus den letzten 10 Minuten. Ist deine älter, zeigt die App <strong>Bestätige, dass du es bist</strong> und fragt nach deiner Wiederherstellungsphrase."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Einen Passkey hinzufügen oder entfernen.",
+            "Eine Erstattungsadresse für eine Bestellung speichern.",
+            "Automatische Verlängerung oder Erneuerung einschalten.",
+            "Eine Erstattung von ungenutztem Guthaben anfordern.",
+            "Das Konto löschen."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "So kann jemand mit einer alten Sitzung keinen eigenen Passkey hinzufügen, deine Erstattungen nicht umleiten und dein Konto nicht löschen. Zum Ausschalten der automatischen Erneuerung oder Verlängerung brauchst du das nie."
+        }
+      ]
+    },
+    {
+      "id": "lost-phone",
+      "h2": "Wenn du dein Telefon verlierst",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Installiere GhostBee auf einem anderen Telefon und melde dich mit Handle und Wiederherstellungsphrase an.",
+            "Öffne <strong>Konto</strong>, dann <strong>Abmelden und löschen › Überall abmelden</strong>. Das beendet auch die Sitzung auf dem verlorenen Telefon. Melde dich danach wieder an.",
+            "Entferne unter <strong>Passkeys</strong> jeden Passkey, der nur auf dem verlorenen Telefon lag.",
+            "Lag deine Papierkopie der Phrase beim Telefon, erstelle unter <strong>Neue Wiederherstellungsphrase</strong> eine neue Phrase."
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Bis du dich überall abmeldest, könnte jemand, der das verlorene Telefon öffnen kann, die App nutzen. Er könnte deine Bestellungen und Aktivierungscodes sehen und Tarife von deinem Guthaben kaufen. Die Aktionen aus der Liste oben kann er ohne deine Phrase nicht ausführen."
+        },
+        {
+          "type": "p",
+          "text": "Eine Bildschirmsperre ist der erste Schutz. Siehe <a href=\"/guide/locked-phone-protections\">Das Telefon schützen, solange es gesperrt ist</a>."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "altcha-how",
+      "title": "ALTCHA-Doku: So funktioniert ALTCHA",
+      "url": "https://altcha.org/docs/how-it-works/"
+    }
+  ]
+}

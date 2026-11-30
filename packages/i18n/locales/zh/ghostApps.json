@@ -1,0 +1,955 @@
+{
+  "meta": {
+    "title": "应用套件：在 GrapheneOS 上安装可信应用 | GhostBee",
+    "description": "挑选通讯应用、VPN、密码管理器、两步验证、地图等，用 Obtainium 或通过 USB 从官方来源安装到 GrapheneOS，并真正检查签名。",
+    "breadcrumb": "应用套件"
+  },
+  "head": {
+    "label": "安装 GrapheneOS 之后",
+    "h": "应用套件",
+    "lede": "勾选你想要的应用，从官方来源安装。每个应用都链接到其开发者，并显示它必须具有的签名证书。",
+    "start": "启动应用套件",
+    "startLead": "以全屏打开。选择应用、检查，然后用 Obtainium 或通过 USB 安装。",
+    "noscript": "安装程序需要 JavaScript。下方每个应用都链接到其官网，所以你仍可以逐个安装。"
+  },
+  "rec": {
+    "h": "GhostBee 推荐",
+    "lede": "我们为新的 GrapheneOS 手机精选的必备应用清单。",
+    "badge": "推荐",
+    "whyLabel": "推荐理由",
+    "selectAll": "全选推荐应用",
+    "selectedAll": "已选中所有推荐应用。",
+    "howH": "我们如何挑选",
+    "how": [
+      "来自开发者的官方来源（其官网、GitHub releases 或其自己的更新服务器）。",
+      "仍在积极开发，并能获得安全更新。",
+      "是开源的，或其服务已经过独立机构审计。",
+      "无需 Google Play 即可使用。",
+      "根据 Exodus Privacy 的报告（如有），其代码中没有跟踪器。"
+    ],
+    "howNote": "没有人付费上榜。应用有变化时，我们可能会调整这份清单。"
+  },
+  "ghostNote": "这个工具包就是为 GhostBee 准备的，所以已为你勾选。如果你打算稍后安装，可以取消勾选（ghostbee.io/download）。",
+  "search": {
+    "h": "全部应用",
+    "label": "搜索应用",
+    "placeholder": "搜索：Signal、VPN、地图…",
+    "clear": "清除搜索",
+    "count_other": "{{count}} 个应用",
+    "none": "没有与“{{q}}”匹配的应用。",
+    "categories": "分类",
+    "all": "全部",
+    "presets": "快速选择",
+    "presetAdded_other": "已添加 {{count}} 个应用。",
+    "presetNone": "此组合中的应用都已选中。"
+  },
+  "presets": {
+    "starter": "隐私入门",
+    "messengers": "通讯应用",
+    "vpn": "VPN 与网络",
+    "travel": "旅行",
+    "everything": "全部"
+  },
+  "categories": {
+    "travel": "旅行",
+    "messengers": "通讯",
+    "vpn": "VPN",
+    "passwords": "密码",
+    "twofa": "两步验证",
+    "email": "电子邮件",
+    "browsers": "浏览器",
+    "maps": "地图",
+    "keyboards": "键盘",
+    "launchers": "启动器",
+    "stores": "应用商店",
+    "notes": "笔记",
+    "calendar": "日历和任务",
+    "sync": "同步和备份",
+    "wallets": "钱包",
+    "privacy": "隐私工具",
+    "files": "文件",
+    "photos": "照片",
+    "media": "媒体",
+    "other": "其他",
+    "security": "安全",
+    "weather": "天气",
+    "music": "音乐",
+    "reading": "阅读",
+    "utility": "实用工具",
+    "office": "办公"
+  },
+  "card": {
+    "select": "安装 {{name}}",
+    "by": "开发者：{{developer}}",
+    "site": "官网",
+    "source": "源代码",
+    "size": "≈ {{size}}",
+    "sizeChecked": "检查于 {{date}}",
+    "sizeUnknown": "大小未知",
+    "sizeSoon": "即将推出",
+    "since": "始于 {{year}} 年",
+    "license": {
+      "foss": "开源",
+      "proprietary": "专有",
+      "source-available": "源代码可查看",
+      "pending": "源代码将公开"
+    },
+    "play": {
+      "no": "无需 Google Play",
+      "optional": "Google Play 可选",
+      "yes": "需要 Google Play"
+    },
+    "cert": "签名证书（SHA-256）",
+    "certMany": "签名证书（SHA-256），必须全部匹配",
+    "english": "英语",
+    "accrescent": "已上架 Accrescent",
+    "unverified": "目前只有我们核对过这个指纹。请暂时用 Obtainium 安装此应用：在第二个来源确认之前，USB 安装保持关闭。",
+    "exodus": "Exodus Privacy 报告",
+    "risks": "值得了解"
+  },
+  "bar": {
+    "selected_other": "已选 {{count}} 个应用",
+    "none": "未选择应用",
+    "total": "共约 {{size}}",
+    "next": "下一步",
+    "back": "返回",
+    "clear": "清除"
+  },
+  "steps": {
+    "label": "应用套件步骤",
+    "choose": "选择应用",
+    "review": "检查",
+    "method": "方式",
+    "install": "安装",
+    "wallpaper": "壁纸",
+    "finish": "完成",
+    "live": "第 {{n}} 步，共 {{total}} 步：{{title}}",
+    "exit": "退出全屏",
+    "close": "关闭应用套件"
+  },
+  "entry": {
+    "h": "GhostBee 应用套件",
+    "lead": "从官方来源安装你选择的应用。",
+    "items": [
+      "选择应用：我们的推荐、搜索或快速选择。",
+      "检查你选了哪些应用、每个应用的来源及其签名证书。",
+      "用 Obtainium（推荐）安装，或从这台电脑通过 USB 直接安装。",
+      "完成：如果使用 USB 方式，请再次关闭 USB 调试。"
+    ],
+    "obtainium": "我们推荐 Obtainium：它从开发者那里安装每个应用并保持更新，而 Android 会在手机上检查每个签名。",
+    "legal": "使用安装程序即表示你同意<a1>安装程序使用条款</a1>。我们如何处理数据：<a2>安装程序隐私政策</a2>（简而言之：除了应用下载，没有任何数据离开你的浏览器）。",
+    "start": "全屏开始",
+    "cancel": "以后再说"
+  },
+  "review": {
+    "h": "检查你的应用",
+    "lede": "这些应用将从下列来源安装。如果你想自己核对，请比较指纹。",
+    "empty": "未选择应用。请返回并至少选择一个。",
+    "source": "来自 {{host}}",
+    "total": "总计：≈ {{size}}",
+    "unknown_other": "另有 {{count}} 个应用大小未知",
+    "remove": "移除 {{name}}",
+    "big": "大约 {{size}}。请使用 Wi-Fi：用移动数据可能花费很多。"
+  },
+  "method": {
+    "h": "你想如何安装？",
+    "obtainium": {
+      "h": "Obtainium",
+      "badge": "推荐",
+      "b": "在手机上：安装 Obtainium，导入我们的文件，它会从官方来源安装并更新每个应用。Android 会检查每个签名。"
+    },
+    "usb": {
+      "h": "通过 USB 直接安装",
+      "badge": "高级",
+      "b": "在电脑上的 Chrome、Edge 或 Brave 中：此页面会下载每个 APK，用固定的证书检查其签名，然后通过 USB 调试安装。",
+      "unsupported": "此浏览器不可用：需要 WebUSB（电脑上的 Chrome、Edge 或 Brave）。",
+      "terms": "我接受<a1>安装程序使用条款</a1>。",
+      "termsNeeded": "请先勾选此框，接受安装程序条款。"
+    }
+  },
+  "obtainium": {
+    "h": "用 Obtainium 安装",
+    "s1": {
+      "h": "1. 安装 Obtainium",
+      "b": "在手机上从 Obtainium 官方的 GitHub releases 下载并打开 APK。Pixel 手机请选择以 arm64-v8a-release.apk 结尾的文件。",
+      "link": "GitHub 上的 Obtainium",
+      "fp": "Obtainium 的签名证书（SHA-256）",
+      "verify": "要核对它，请安装 AppVerifier 并把 APK 分享给它，或在“设置 → 应用 → Obtainium → 应用信息”中比较指纹。"
+    },
+    "s2": {
+      "h": "2. 获取导入文件",
+      "b": "此文件列出你的应用及其官方来源。在这里生成，然后在手机上打开。",
+      "download": "下载导入文件",
+      "qr": "用手机扫描，在手机上打开这份选择，然后下载文件，或在手机上点按下方链接。",
+      "qrAlt": "在手机上打开这份应用套件选择的二维码",
+      "links": "或逐个添加应用（在已安装 Obtainium 的手机上）：",
+      "add": "将 {{name}} 添加到 Obtainium",
+      "addAll": "全部添加到 Obtainium"
+    },
+    "s3": {
+      "h": "3. 在 Obtainium 中导入",
+      "items": [
+        "在 Obtainium 中打开<strong>导入/导出</strong>，然后点按<strong>Obtainium 导入</strong>。",
+        "选择你下载的文件（<code>{{file}}</code>）。",
+        "前往<strong>应用</strong>，点按<strong>检查更新</strong>，然后安装每个应用。每次安装 Android 都会请你确认。",
+        "首次安装时，将每个应用的签名证书与“检查”步骤中的指纹进行比较（AppVerifier 会显示）。之后，Android 只接受用同一密钥签名的更新。"
+      ]
+    },
+    "honest": "在这种方式下，签名由你手机上的 Android 和 Obtainium 检查。此页面不会下载或检查任何应用；右侧日志只显示此页面做了什么。",
+    "pins": "文件中的每个应用都带有固定的签名证书。Obtainium 1.6.16 或更新版本会拒绝用其他任何密钥签名的 APK，即使是首次安装。"
+  },
+  "usb": {
+    "h": "通过 USB 安装",
+    "warn": "USB 调试允许这台电脑在手机上安装应用。只在本次安装时开启，结束时请再次关闭。",
+    "enableH": "开启 USB 调试",
+    "enable": [
+      "在手机上打开<strong>设置 → 关于手机</strong>，然后点按<strong>版本号</strong>七次。输入你的 PIN 码。",
+      "前往<strong>设置 → 系统 → 开发者选项</strong>，开启<strong>USB 调试</strong>。",
+      "用 USB 线将手机连接到这台电脑。请先关闭 Android Studio 或其他 adb 程序。"
+    ],
+    "ready": "USB 调试已开启，手机已连接。",
+    "start": "连接并安装",
+    "progressH": "进度",
+    "status": {
+      "wait": "等待中",
+      "download": "正在下载 {{pct}}",
+      "verify": "正在检查签名",
+      "install": "正在安装",
+      "ok": "已安装",
+      "fail": "未安装",
+      "skip": "已跳过"
+    },
+    "doneOk": "完成。请前往最后一步关闭 USB 调试。",
+    "err": {
+      "unsupported": "此浏览器不支持 WebUSB。请在电脑上使用 Chrome、Edge 或 Brave。",
+      "cancelled": "未选择手机。请连接手机，然后重试并在列表中选择它。",
+      "denied": "浏览器未被允许使用此 USB 设备。",
+      "busy": "另一个程序正在使用手机（通常是 adb 或 Android Studio）。请关闭它或运行“adb kill-server”，然后重试。",
+      "disconnected": "手机已断开连接。",
+      "unauthorized": "手机未允许 USB 调试。请解锁手机并点按“允许”。",
+      "other": "无法连接到手机。",
+      "busyHint": "在装有 Android 工具的 Mac 或 PC 上，运行“adb kill-server”。"
+    },
+    "unlocked": "安装期间请保持手机解锁：手机锁定时，GrapheneOS 会阻止新的 USB 连接。"
+  },
+  "finish": {
+    "h": "完成",
+    "usbH": "关闭 USB 调试",
+    "usb": [
+      "在手机上打开<strong>设置 → 系统 → 开发者选项</strong>。",
+      "点按<strong>撤消 USB 调试授权</strong>并确认。",
+      "关闭<strong>USB 调试</strong>（或在顶部关闭开发者选项）。"
+    ],
+    "usbConfirm": "我已关闭 USB 调试并撤消了授权。",
+    "tipsH": "接下来可以做的",
+    "tips": [
+      "打开 GhostBee，获取你的旅行 eSIM。",
+      "在 Obtainium 中保持后台检查更新开启，让你的应用保持最新。",
+      "如果某个应用请求你意料之外的网络权限，可以在“设置 → 应用 → 该应用 → 网络”中关闭。"
+    ],
+    "done": "关闭应用套件",
+    "again": "安装更多应用"
+  },
+  "modal": {
+    "usbH": "通过 USB 安装？",
+    "usb_other": "要在已连接的手机上安装 {{count}} 个应用（{{size}}）吗？每个 APK 都从其官方来源下载，只有签名匹配时才会安装。",
+    "confirm": "安装",
+    "cancel": "取消",
+    "exitH": "停止安装？",
+    "exit": "应用仍在安装中。如果现在离开，正在安装的应用可能无法完成。",
+    "exitStay": "继续安装",
+    "exitLeave": "停止并离开",
+    "unload": "应用仍在安装中。"
+  },
+  "term": {
+    "title": "日志",
+    "show": "显示日志",
+    "copy": "复制日志",
+    "copied": "已复制",
+    "empty": "此页面执行的每一步都会记录在这里。",
+    "ready": "应用套件已就绪：目录中有 {{count}} 个应用，检查于 {{date}}",
+    "selected": "已选择 {{name}}",
+    "unselected": "已移除 {{name}}",
+    "selection_other": "已选：{{count}} 个应用",
+    "fullscreen": "已开启全屏",
+    "fullscreenFallback": "此处无法全屏：安装程序将填满窗口",
+    "method": "方式：{{method}}",
+    "file": "已生成导入文件：{{name}}，{{size}}，{{count}} 个应用",
+    "fileSha": "导入文件的 SHA-256：{{hash}}",
+    "qr": "已生成二维码：在手机上打开这份选择（{{chars}} 个字符）",
+    "phoneChecks": "签名由手机上的 Android 和 Obtainium 检查，而不是此页面",
+    "download": "已保存导入文件：{{name}}",
+    "connect": "正在通过 USB 连接",
+    "authorize": "请解锁手机，并在“允许 USB 调试吗？”中点按“允许”",
+    "device": "已连接：{{model}}，Android {{release}}（SDK {{sdk}}，{{abi}}）",
+    "connectFail": "USB 连接失败：{{reason}}",
+    "noDirect": "{{name}}：此版本没有直接下载，请用 Obtainium 安装",
+    "fetch": "{{app}}：正在从 {{host}} 获取",
+    "fetchFail": "下载失败（{{reason}}）：未安装",
+    "tooLarge": "超过 200 MB 上限",
+    "size": "大小 {{size}}",
+    "block": "找到 APK 签名块：{{schemes}}",
+    "signature": "{{scheme}} 签名有效（{{algorithm}}）",
+    "digest": "{{scheme}} 内容摘要匹配",
+    "cert": "{{scheme}} 证书 SHA-256 {{fp}} 与固定证书匹配",
+    "gotCert": "签名证书为 {{fp}}",
+    "pass": "TEST PASSED",
+    "mismatch": "签名不匹配：未安装",
+    "checkFail": "签名检查失败（{{reason}}）：未安装",
+    "install": "正在通过 USB 安装",
+    "installed": "{{app}} 已安装",
+    "installFail": "安装失败：{{reason}}",
+    "summary": "完成：{{installed}} 个已安装，{{failed}} 个失败，{{skipped}} 个已跳过",
+    "wakeLock": "安装期间屏幕保持常亮",
+    "closed": "USB 连接已关闭",
+    "pin": "已为 {{name}} 固定证书：{{fp}}",
+    "accrescent_other": "{{count}} 个应用通过 Accrescent 安装（链接在此页面上）",
+    "expected": "大小与发布版本一致（{{size}}）",
+    "sizeMismatch": "大小不匹配：应为 {{expected}}，实际为 {{got}}：未安装",
+    "installedBefore": "手机上已有：版本 {{version}}（Android 拒绝降级）",
+    "unverified": "{{name}}：指纹尚未交叉核对，因此不通过 USB 安装；请用 Obtainium 安装"
+  },
+  "verifyErr": {
+    "not-zip": "不是 APK",
+    "zip64": "不支持的 ZIP64 文件",
+    "no-signing-block": "没有 v2/v3 签名",
+    "bad-signing-block": "签名块已损坏",
+    "no-v2-v3": "没有 v2/v3 签名",
+    "malformed": "签名数据已损坏",
+    "unsupported-algorithm": "此处不支持该签名算法",
+    "signature-invalid": "签名无效",
+    "digest-mismatch": "文件在签名后被修改过",
+    "algorithms-mismatch": "签名数据不一致",
+    "public-key-mismatch": "证书与密钥不匹配",
+    "no-certificate": "没有证书",
+    "cert-mismatch": "不是固定的证书"
+  },
+  "installErr": {
+    "INSTALL_FAILED_UPDATE_INCOMPATIBLE": "已安装用其他密钥签名的版本；请先卸载它",
+    "INSTALL_FAILED_VERSION_DOWNGRADE": "已安装更新的版本",
+    "INSTALL_FAILED_INSUFFICIENT_STORAGE": "手机存储空间不足",
+    "INSTALL_FAILED_USER_RESTRICTED": "手机阻止了通过 USB 安装",
+    "INSTALL_FAILED_NO_MATCHING_ABIS": "此版本不适用于手机的处理器",
+    "INSTALL_FAILED_OLDER_SDK": "该应用需要更新版本的 Android",
+    "INSTALL_FAILED_ABORTED": "安装已在手机上取消",
+    "INSTALL_PARSE_FAILED_NO_CERTIFICATES": "该 APK 没有有效签名",
+    "INSTALL_FAILED_INVALID_APK": "该 APK 无效",
+    "other": "手机拒绝了安装"
+  },
+  "notice": "图标来源、商标和许可",
+  "trademarks": "应用名称和图标是其所有者的商标，仅用于识别这些应用。",
+  "apps": {
+    "io_ghostbee_app": {
+      "why": "适用于 GrapheneOS 的 Ghost data：用用户名和恢复短语代替电子邮件或电话号码。用加密货币或预付余额付款，轻点几下即可添加 eSIM。没有跟踪器，不需要 Google Play，点按“更新”后会自行安装更新。",
+      "desc": "幽灵流量：我们为 GrapheneOS 打造的 eSIM 应用，无需手机号或电子邮件。",
+      "rec": "我们自己的应用：适用于 GrapheneOS 的 Ghost data eSIM，用用户名代替电子邮件。"
+    },
+    "dev_imranr_obtainium": {
+      "why": "直接从开发者发布应用的地方安装和更新应用，例如 GitHub releases 或官网。无需商店账户，也没有中间商。你只需添加一次应用，有新版本时 Obtainium 会通知你。",
+      "desc": "直接从开发者自己的发布页面安装和更新应用。",
+      "rec": "让这里的每个应用都从官方来源保持更新，无需商店账户。"
+    },
+    "im_molly_app": {
+      "why": "Signal 的强化分支，连接同一个 Signal 网络，所以你的联系人都会保留。它增加了加密本地数据库的密码，并可在闲置时自动锁定。无需 Google Play 即可使用。",
+      "desc": "Signal 的强化分支：加密本地数据库，不含 Google 代码。",
+      "rec": "Signal 的网络和加密，加上加密的本地数据库和自动锁定。"
+    },
+    "org_thoughtcrime_securesms": {
+      "why": "端到端加密的消息、语音和视频通话，由非营利组织运营。Signal 发布自己的 APK 并内置更新，所以无需 Google Play 也能在 GrapheneOS 上使用。",
+      "desc": "端到端加密的聊天和通话；适合大多数人的默认选择。",
+      "rec": "强大且经过充分审查的聊天和通话加密，并能自行更新。"
+    },
+    "net_mullvad_mullvadvpn": {
+      "why": "可以用现金或加密货币付款的 VPN，只需一个随机账号：不要电子邮件，不要姓名。应用是开源的，服务已经过审计。请配合 Android 的始终开启 VPN 和断网保护使用。",
+      "desc": "注重隐私的 VPN：账户只是一个号码，可用现金或加密货币付款。",
+      "rec": "无需电子邮件或姓名，开源且经过审计；可用现金或加密货币付款。"
+    },
+    "com_x8bit_bitwarden": {
+      "why": "开源的密码和通行密钥管理器，在你的各个设备之间进行端到端加密同步。每年都会接受审计。这是不含 Google 库的版本。",
+      "desc": "开源的密码和通行密钥管理器，可在设备之间同步。",
+      "rec": "开源、经过审计的密码和通行密钥管理器；此版本不含 Google 库。"
+    },
+    "com_beemdevelopment_aegis": {
+      "why": "两步验证码（TOTP 和 HOTP）保存在加密保险库中，除非你导出，否则不会离开你的手机。它可以从大多数其他验证器导入，并能制作加密备份。",
+      "desc": "加密保险库中的离线两步验证码。",
+      "rec": "你的两步验证码保存在加密的离线保险库中，并支持加密备份。"
+    },
+    "app_organicmaps_web": {
+      "why": "基于 OpenStreetMap 的离线地图，提供步行、骑行和驾车的逐向导航。出行前下载一个国家，完全不用流量也能使用。没有广告，也没有跟踪。",
+      "desc": "基于 OpenStreetMap 的离线地图和导航，没有跟踪。",
+      "rec": "离线地图和导航：下载一个国家，然后无需流量出行。"
+    },
+    "helium314_keyboard": {
+      "why": "一款没有网络权限的键盘，所以你输入的内容都留在手机上。它支持多种语言、滑行输入（需可选的库）、主题和剪贴板历史。",
+      "desc": "没有网络访问权限的开源键盘。",
+      "rec": "没有网络权限的键盘：你输入的内容都留在手机上。"
+    },
+    "org_torproject_android": {
+      "why": "让你的应用通过 Tor 网络连接，网站和网络就不容易看出你是谁或你从哪里连接。它可以作为 VPN 只用于选定的应用，并为 Tor 被封锁的地方提供网桥。",
+      "desc": "让你选择的应用通过 Tor 网络连接。",
+      "rec": "为你的应用提供 Tor，并为封锁它的网络提供网桥。"
+    },
+    "app_accrescent_client": {
+      "why": "Accrescent 会固定每个应用的签名密钥，并在每次安装和更新时进行检查。GrapheneOS 在自己的 App Store 中提供它，所以你是从一个已经信任的来源获取它。",
+      "desc": "注重隐私和安全的应用商店，元数据经过签名，无需账户。",
+      "rec": "一个固定每个应用签名密钥、无需账户的应用商店。"
+    },
+    "dev_soupslurpr_appverifier": {
+      "why": "点一下就能告诉你某个 APK 是否由真正的开发者签名。请从 Accrescent 安装它，这样检查工具本身也来自固定的来源。",
+      "desc": "将已安装应用的签名证书与已知可信列表进行比对。",
+      "rec": "让你用已知指纹核对任何应用的签名证书。"
+    },
+    "chat_simplex_app": {
+      "why": "你通过一次性链接或二维码建立联系，所以没有可以关联到你的账户。已由 Trail of Bits 审计（2022、2024、2026 年）。",
+      "desc": "完全没有用户 ID 的通讯应用：连随机号码都没有。",
+      "rec": "无需手机号码、也完全没有用户 ID 的通讯应用。"
+    },
+    "network_loki_messenger": {
+      "why": "账户是一个随机 ID，流量通过 Session 的洋葱网络传输，可以隐藏你的 IP。当隐藏 IP 地址对你来说比前向保密更重要时很有用。",
+      "desc": "无需手机号的通讯应用，通过洋葱网络传输。"
+    },
+    "io_element_android_x": {
+      "why": "Matrix 中间没有单一公司：你可以选择一个服务器，或者自己运行服务器。Element X 是新的快速客户端。",
+      "desc": "Matrix 客户端：联邦式、加密的聊天室，可以自己托管。"
+    },
+    "org_briarproject_briar_android": {
+      "why": "没有服务器：消息直接在手机之间传递，断网时也能通过蓝牙发送。适合活动人士和危机地区。",
+      "desc": "通过 Tor、Wi-Fi 或蓝牙的点对点通讯应用；没有互联网也能用。"
+    },
+    "ch_threema_app": {
+      "why": "一次性购买即可支付服务费用，所以没有广告或数据生意。你的 ID 是随机的；手机号和电子邮件都是可选的。",
+      "desc": "瑞士的付费通讯应用；无需手机号或电子邮件。"
+    },
+    "com_wire": {
+      "why": "用电子邮件注册（无需手机号）。非常适合想要端到端加密以及欧盟/瑞士服务商的工作团队。",
+      "desc": "使用 MLS 标准的加密通讯应用，适合团队和个人。"
+    },
+    "chat_delta": {
+      "why": "在 chatmail 服务器上即时加密聊天，无需手机号；也可以使用任何电子邮件地址。去中心化：没有哪一家公司单独运营这个网络。",
+      "desc": "底层使用电子邮件或 'chatmail' 服务器的聊天应用。"
+    },
+    "ch_protonvpn_android": {
+      "why": "免费套餐不限流量，应用开源，并提供 APK 直接下载。在付费购买 VPN 之前，是不错的起点。",
+      "desc": "瑞士 VPN，有免费套餐，无日志政策经过审计。"
+    },
+    "net_ivpn_client": {
+      "why": "与 Mullvad 模式相似：随机账户 ID，接受现金或加密货币，定期接受审计。",
+      "desc": "注重隐私的 VPN，账户无需电子邮件，应用开源。"
+    },
+    "com_wireguard_android": {
+      "why": "小巧、快速，也是 GrapheneOS 提到的另一款 VPN 应用。可配合任何提供 WireGuard 配置的服务商，或你自己的服务器使用。",
+      "desc": "官方 WireGuard 客户端，适用于任何服务商或你自己的服务器。"
+    },
+    "com_celzero_bravedns": {
+      "why": "如果你想在使用 VPN 的同时进行拦截，GrapheneOS 建议使用像 RethinkDNS 这样同时具备过滤和 VPN 功能的应用。它会为所有应用拦截已知的跟踪器域名。",
+      "desc": "基于 DNS 的跟踪器拦截和防火墙，内置 WireGuard。"
+    },
+    "org_torproject_torbrowser": {
+      "why": "GrapheneOS 认为 Tor Browser 的隐私方法是唯一真正有潜力的方法。只用它来通过 Tor 浏览；其他所有事情继续用 Vanadium。",
+      "desc": "通过 Tor 浏览并防止浏览器指纹识别；用于隐藏身份，不适合日常使用。"
+    },
+    "com_brave_browser": {
+      "why": "除 Vanadium 外，GrapheneOS 唯一表示可以推荐的另一款浏览器：拥有 Chromium 的安全性，并对网站数据做了更强的隔离和过滤。",
+      "desc": "内置广告和跟踪器拦截的 Chromium 浏览器。"
+    },
+    "proton_android_pass": {
+      "why": "端到端加密的保险库，加上电子邮件别名，让你的真实地址保持私密。如果你已经在用 Proton，它会很合适。",
+      "desc": "带有隐藏邮箱别名和通行密钥的密码管理器。"
+    },
+    "com_kunzisoft_keepass_libre": {
+      "why": "没有云，也没有账户：你的保险库是一个本地 .kdbx 文件。需要的话可以自己同步（例如用 Syncthing）。",
+      "desc": "离线密码管理器，使用由你掌控的 KeePass 文件。"
+    },
+    "io_ente_auth_independent": {
+      "why": "和 Aegis 类似，但如果你需要，可以在设备之间进行加密云备份；已由 Cure53 审计。",
+      "desc": "两步验证码，可选端到端加密同步。"
+    },
+    "ch_protonmail_android": {
+      "why": "Proton 用户之间的邮件是端到端加密的，注册账户无需手机号。GitHub 上提供 APK 直接下载。",
+      "desc": "来自瑞士的端到端加密电子邮件。"
+    },
+    "de_tutao_tutanota": {
+      "why": "连邮件主题也会加密，而且它的应用从不需要 Google 服务来接收通知。",
+      "desc": "加密的电子邮件和日历，拥有自己的推送服务。"
+    },
+    "net_thunderbird_android": {
+      "why": "支持任何电子邮件服务商，没有跟踪。基于久经考验的 K-9 Mail 代码。",
+      "desc": "适用于任何 IMAP 账户的开源电子邮件应用（K-9 Mail 的后继者）。"
+    },
+    "eu_faircode_email": {
+      "why": "拦截跟踪像素，并在你打开链接之前显示链接的去向。可以进行非常多的设置。",
+      "desc": "隐私优先的电子邮件应用，可拦截跟踪器和图片。"
+    },
+    "app_comaps": {
+      "why": "同样的离线地图，在 2025 年项目治理分歧之后，作为非营利社区项目运营。两者选一个即可。",
+      "desc": "由社区运营的 Organic Maps 分支：离线 OSM 地图。"
+    },
+    "com_kylecorry_trail_sense": {
+      "why": "只使用手机的传感器，完全没有网络权限。在没有网络的野外很方便。",
+      "desc": "离线徒步工具箱：指南针、高度计、天气、导航。"
+    },
+    "org_breezyweather": {
+      "why": "你可以选择天气数据来源，没有跟踪器，还可以手动设置位置，所以不需要 GPS。",
+      "desc": "使用多种开放数据源的天气应用，没有广告。"
+    },
+    "org_futo_inputmethod_latin": {
+      "why": "一切都在手机上运行：你的按键和语音都不会离开设备。预测准确，滑行输入好用。",
+      "desc": "离线键盘，支持在设备上进行语音输入和滑行输入。"
+    },
+    "com_standardnotes": {
+      "why": "经过审计的端到端加密，设计简洁耐用。免费套餐可同步无限数量的笔记。",
+      "desc": "简单的端到端加密笔记，注重长期可用。"
+    },
+    "net_cozic_joplin": {
+      "why": "可与 Nextcloud、WebDAV、Dropbox 或 Joplin Cloud 同步，并可选端到端加密。",
+      "desc": "Markdown 笔记和待办事项，可与你选择的服务同步。"
+    },
+    "com_streetwriters_notesnook": {
+      "why": "类似 Evernote 的笔记，支持零知识同步和应用锁。在所有平台上都开源。",
+      "desc": "私密笔记应用，支持端到端加密同步。"
+    },
+    "com_github_catfriend1_syncthingfork": {
+      "why": "点对点同步，传输过程中加密：照片、笔记或 KeePass 文件都留在你自己的设备上。",
+      "desc": "在你的设备之间直接同步文件夹，不经过云。"
+    },
+    "com_nextcloud_client": {
+      "why": "你的文件存放在你掌控或选择的服务器上，并可自动上传照片。GitHub 上的 'generic' 版本不含 Google 服务。",
+      "desc": "用于你自己的（或托管的）Nextcloud 文件服务器的客户端。"
+    },
+    "me_zhanghai_android_files": {
+      "why": "快速、简单，还能做到系统自带的文件应用做不到的事：压缩包、根目录文件夹、网络共享。",
+      "desc": "简洁的开源文件管理器，支持 SFTP/SMB。"
+    },
+    "org_localsend_localsend_app": {
+      "why": "无需互联网或账户，就能把文件发送到附近的手机和电脑。",
+      "desc": "类似 AirDrop，通过本地 Wi-Fi 分享文件。"
+    },
+    "me_proton_android_drive": {
+      "why": "加密的照片备份，连 Proton 自己都无法读取。包含免费套餐。",
+      "desc": "端到端加密的云存储和照片备份。"
+    },
+    "org_cryptomator": {
+      "why": "为 Dropbox、Google Drive、WebDAV 等提供客户端加密：云端只能看到打乱的文件。",
+      "desc": "在文件到达任何云盘之前先进行加密。"
+    },
+    "com_cakewallet_cake_wallet": {
+      "why": "你的密钥留在手机上。支持 Monero，很适合私密地为 GhostBee 付款。",
+      "desc": "支持 Monero、Bitcoin 等的自托管钱包。"
+    },
+    "org_electrum_electrum": {
+      "why": "十多年的使用记录，支持硬件钱包和多重签名，版本由多位开发者签名。",
+      "desc": "老牌的、只支持 Bitcoin 的自托管钱包。"
+    },
+    "io_bluewallet_bluewallet": {
+      "why": "友好的 Bitcoin 界面，密钥保存在你的手机上。",
+      "desc": "易用的 Bitcoin 自托管钱包，支持只读观察和多重签名。"
+    },
+    "io_horizontalsystems_bankwallet": {
+      "why": "一个非托管应用支持多条区块链，以 MIT 许可开源。",
+      "desc": "多币种自托管钱包，内置兑换功能。"
+    },
+    "org_videolan_vlc": {
+      "why": "无需安装解码器即可支持所有格式，没有广告，也没有跟踪。",
+      "desc": "离线播放几乎所有视频或音频文件。"
+    },
+    "org_schabi_newpipe": {
+      "why": "无需 Google 账户或 Google 服务，即可观看和下载视频。",
+      "desc": "YouTube 前端，无需 Google 账户，没有广告和跟踪。"
+    },
+    "org_oxycblt_auxio": {
+      "why": "播放你自己的音乐文件，标签支持良好，不访问网络。",
+      "desc": "简单、快速的本地音乐播放器。"
+    },
+    "org_fossify_gallery": {
+      "why": "Simple Gallery 在 2023 年被卖给一家广告公司后，由社区创建的分支。离线使用，没有跟踪器。",
+      "desc": "离线照片图库和编辑器，没有广告。"
+    },
+    "org_fossify_calendar": {
+      "why": "无需 Google 账户的日历应用；配合 DAVx5 即可与你自己的服务器同步。",
+      "desc": "离线日历，也可以显示已同步的（DAVx5）日历。"
+    },
+    "at_bitfire_davdroid": {
+      "why": "让系统自带的通讯录和任何日历应用与 Nextcloud、非 Proton 的服务商或你自己的服务器同步，无需 Google 账户。",
+      "desc": "将联系人和日历与 CalDAV/CardDAV 服务器同步。"
+    },
+    "com_trianguloy_urlchecker": {
+      "why": "去除 utm_ 等跟踪参数，并让你看到短链接真正指向哪里。",
+      "desc": "在打开链接之前显示并清理链接（去除跟踪参数）。"
+    },
+    "com_collabora_libreoffice": {
+      "why": "离线打开和编辑办公文档，无需 Microsoft 或 Google 账户。",
+      "desc": "基于 LibreOffice 的编辑器，可编辑 Word、Excel 和 PowerPoint 文件。"
+    },
+    "org_privacyguides_verifiedapps": {
+      "why": "在 AppVerifier 之外的第二个独立签名数据库，有数千条记录，未知应用点一下即可提交。",
+      "desc": "将已安装的应用与 Privacy Guides 的签名密钥数据库进行比对。"
+    },
+    "chat_fluffy_fluffychat": {
+      "why": "一款友好的 Matrix 应用，Matrix 是一个开放的聊天网络，你可以自己选择服务器。聊天可以端到端加密，还支持语音消息、群聊和加密的聊天备份。该应用开源，作为非营利项目运营。",
+      "desc": "简单易用的 Matrix 聊天应用，支持端到端加密。"
+    },
+    "com_zaneschepke_wireguardautotunnel": {
+      "why": "一款受官方应用启发的 WireGuard 客户端，并增加了额外功能：自动为你开关隧道的规则、分流、加密 DNS 和自己的断网保护（kill switch）。可配合任何 WireGuard 服务商或你自己的服务器使用。",
+      "desc": "支持自动隧道规则的 WireGuard 和 AmneziaWG 客户端。"
+    },
+    "org_amnezia_vpn": {
+      "why": "提供你租用的服务器的地址和登录信息，它就会为你在上面安装 VPN。它支持 WireGuard、OpenVPN 以及让 VPN 流量更难被识别的协议，在屏蔽 VPN 的网络上很有帮助。",
+      "desc": "搭建你自己的 VPN 服务器，并使用可隐藏 VPN 流量的协议。"
+    },
+    "com_tailscale_ipn": {
+      "why": "把你的手机、电脑和服务器连接到一个基于 WireGuard 的私有网络中，让你在任何地方都能访问家里的设备。Android 应用是开源的。Personal 套餐对非商业用途免费。",
+      "desc": "在你自己的设备之间建立私有 WireGuard 网络。"
+    },
+    "com_windscribe_vpn": {
+      "why": "一项在许多国家都有服务器的 VPN 服务，支持多种协议，包括 WireGuard。有每月流量限制的免费套餐，付费套餐可以用加密货币购买。Android 应用是开源的。",
+      "desc": "有免费套餐、应用开源的 VPN。"
+    },
+    "de_blinkt_openvpn": {
+      "why": "可导入许多 VPN 服务商、公司和家用路由器提供的 .ovpn 配置文件。它是开源的，无需账户。当某项服务提供 OpenVPN 但没有自己的应用时，就用它。",
+      "desc": "开源的 OpenVPN 客户端，适用于你的 .ovpn 配置文件。"
+    },
+    "net_nymtech_nymvpn": {
+      "why": "把你的流量经过两个 WireGuard 跳点发送，或者通过 Nym 混合网络发送；混合网络会把它与其他流量和掩护流量混在一起，让时间规律更难与你关联。客户端是开源的。这是一项付费服务，提供 7 天试用。",
+      "desc": "付费 VPN，带有可对抗流量分析的混合网络（mixnet）模式。"
+    },
+    "com_duckduckgo_mobile_android": {
+      "why": "一款默认拦截来自 Google、Facebook 等第三方跟踪器的浏览器，点一下就能删除所有标签页和浏览数据。它可选的电子邮件保护还会拦截邮件中的跟踪器。Android 应用是开源的。",
+      "desc": "可拦截跟踪器、一键清除数据的浏览器。"
+    },
+    "host_stjin_anonaddy": {
+      "why": "为每个网站提供它自己的电子邮件地址，邮件会转发到你真正的收件箱；开始收到垃圾邮件时，可以关掉任何一个地址。免费套餐在你的用户名下提供无限别名。这是官方应用，不含 Google 库的版本。",
+      "desc": "电子邮件别名：每个网站用一个不同的地址。"
+    },
+    "com_stratumauth_app": {
+      "why": "把你的两步验证码（TOTP、HOTP、Steam 等）保存在手机上，可离线使用。备份采用强加密，还可以从许多其他验证器应用导入。它是开源的；这是不含 Google 库的版本。",
+      "desc": "带加密备份的两步验证码（原名 Authenticator Pro）。"
+    },
+    "com_yubico_yubioath": {
+      "why": "你的两步验证密钥保存在 YubiKey 安全密钥上，而不是手机上；应用通过 NFC 或 USB 读取验证码。它还可以管理密钥上的通行密钥和 PIN。它是开源的。",
+      "desc": "显示存储在你的 YubiKey 上的两步验证码。"
+    },
+    "net_gsantner_markor": {
+      "why": "笔记和待办清单以纯文本文件形式保存在你选择的文件夹中，所以可以用任何应用同步。完全离线可用，没有广告，还能用 AES-256 加密文件。",
+      "desc": "离线的 Markdown 和 todo.txt 文本编辑器。"
+    },
+    "org_fossify_notes": {
+      "why": "带主屏幕小部件的快速笔记和清单。离线可用，所有内容都保存在你的手机上。属于 Fossify 应用系列，是 Simple Mobile Tools 的社区分支。",
+      "desc": "简单的离线笔记和清单，没有广告。"
+    },
+    "com_orgzlyrevived": {
+      "why": "笔记和待办清单以纯文本 Org mode 文件保存。你可以把它们放在手机上的文件夹里，或者通过 WebDAV 同步。它是由社区维护的 Orgzly 后续版本。",
+      "desc": "用 Org mode 文件管理笔记和待办事项的大纲工具。"
+    },
+    "io_github_quillpad": {
+      "why": "在一个简单的应用里使用 Markdown 笔记、任务清单、提醒、标签和笔记本。它不显示广告，除非你设置同步，否则不会把笔记上传到任何地方。",
+      "desc": "带任务、提醒和笔记本的 Markdown 笔记。"
+    },
+    "io_ente_photos_independent": {
+      "why": "用端到端加密备份你的照片和视频，所以服务方无法查看。它有相册、分享和设备端搜索功能。免费提供 10 GB，代码开源。",
+      "desc": "端到端加密的照片备份，免费 10 GB。"
+    },
+    "app_alextran_immich": {
+      "why": "把你的照片和视频备份到你自己运行的服务器上，支持相册、分享、地图和人脸搜索。它是 Google Photos 的自托管替代品，所以你的照片库留在你自己的硬件上。",
+      "desc": "把照片和视频备份到你自己的服务器。"
+    },
+    "deckers_thibault_aves_libre": {
+      "why": "一款可以在相册、标签和地图之间切换浏览的图库，并能显示每张照片或每个视频中存储的元数据。\"libre\" 版本不含 Google 库。也可以在 Accrescent 上获取。",
+      "desc": "照片和视频的图库及元数据查看器。"
+    },
+    "org_fossify_filemanager": {
+      "why": "浏览、复制、压缩和分享你的文件，并可用 PIN 或指纹锁定隐藏文件夹。它没有网络权限，所以无法把任何东西发送到任何地方。",
+      "desc": "没有网络访问权限的简单文件管理器。"
+    },
+    "org_fossify_keyboard": {
+      "why": "一款简洁、轻量的键盘，支持多种语言和布局。它没有网络权限，所以你输入的内容都留在手机上。",
+      "desc": "没有网络权限的简单键盘。"
+    },
+    "com_dessalines_thumbkey": {
+      "why": "一款只有九个大键的键盘，较少用的字母通过滑动输入，让你记住字母的位置，而不是依赖单词预测。它是开源的，可以进行大量设置。",
+      "desc": "3×3 网格键盘，方便用拇指快速输入。"
+    },
+    "de_mm20_launcher2_release": {
+      "why": "一款围绕搜索设计的主屏幕启动器：通过输入来找到你需要的东西，而不是翻找一页页的图标。它免费且开源。",
+      "desc": "以搜索为核心的主屏幕启动器。"
+    },
+    "app_olauncher": {
+      "why": "一个安静的主屏幕，用简短的文字列表显示你的应用，帮助你少花时间在手机上。它体积小、没有广告且开源。",
+      "desc": "极简的纯文字启动器，没有广告。"
+    },
+    "is_xyz_mpv": {
+      "why": "一款基于 mpv 引擎的视频播放器，支持硬件解码、带样式的字幕、手势控制和网络串流。没有广告，也没有跟踪。",
+      "desc": "基于 mpv 的视频播放器，几乎能播放任何文件。"
+    },
+    "org_jellyfin_mobile": {
+      "why": "从你自己运行的 Jellyfin 服务器播放电影、剧集和音乐，无需在任何公司注册账户。这是 \"libre\" 版本，不含 Google Chromecast 库。",
+      "desc": "从你自己的媒体服务器观看电影、收听音乐。"
+    },
+    "org_fossify_musicplayer": {
+      "why": "播放你手机上的音乐文件，支持播放列表、小部件和标签编辑。离线可用，没有广告。",
+      "desc": "带播放列表的离线音乐播放器，没有广告。"
+    },
+    "com_nononsenseapps_feeder": {
+      "why": "通过 RSS 关注新闻网站和博客，无需在任何服务注册账户：订阅源在你的手机上获取和保存。支持离线阅读，并可导入 OPML 列表。",
+      "desc": "在你手机上运行的 RSS 阅读器，无需账户。"
+    },
+    "org_koreader_launcher": {
+      "why": "可阅读 EPUB、PDF、DjVu、漫画等，能细致调整字体、页边距和断字。离线可用，还能接收来自 calibre 的书籍。",
+      "desc": "电子书和 PDF 阅读器，有很多排版选项。"
+    },
+    "org_kiwix_kiwixmobile_standalone": {
+      "why": "把 Wikipedia、旅行指南或其他网站下载为一个文件，完全不用互联网就能阅读。在飞机上，以及流量很差或很贵的地方都很方便。",
+      "desc": "离线浏览 Wikipedia 和其他网站。"
+    },
+    "fr_acinq_phoenix_mainnet": {
+      "why": "通过 Lightning Network 发送和接收比特币，付款又快又便宜。它是自托管的：12 个单词的恢复短语在你的手机上生成，只有你拥有它。",
+      "desc": "用于 Lightning 支付的自托管比特币钱包。"
+    },
+    "app_zeusln_zeus": {
+      "why": "一款比特币和 Lightning 钱包，还可以连接到你自己的 LND 或 Core Lightning 节点，需要的话可以通过 Tor 连接。无需 KYC，代码开源（AGPL）。",
+      "desc": "自托管的比特币和 Lightning 钱包，也是节点管理器。"
+    },
+    "com_cypherstack_stackwallet": {
+      "why": "在一个应用里保存多种币，包括 Bitcoin、Monero 和 Litecoin。它是非托管的：私钥和助记词都留在你的设备上。完全开源。",
+      "desc": "开源的多币种钱包，密钥留在你的手机上。"
+    },
+    "org_fossify_contacts": {
+      "why": "管理联系人、分组和收藏，并可导出为 vCard 备份。没有广告，联系人都保存在手机上。",
+      "desc": "支持分组的简单通讯录应用，没有广告。"
+    },
+    "at_techbee_jtx": {
+      "why": "在一个应用里管理笔记、日志和任务，以 iCalendar 标准保存。配合 DAVx5 可与你自己的 CalDAV 服务器同步，也可以只保存在手机上。",
+      "desc": "可通过 CalDAV 同步的日志、笔记和任务。"
+    },
+    "com_davidtakac_bura": {
+      "why": "来自 Open-Meteo 的天气预报，以清晰的图表显示。它不访问你的位置（由你选择地点），不需要 API 密钥，流量消耗很少。",
+      "desc": "用清晰图表显示天气；从不读取你的位置。"
+    },
+    "com_pranshulgg_weather_master_app": {
+      "why": "一款仿照 Pixel 天气应用风格的天气应用，可以使用多个预报服务商。它是开源的；部分来源需要你自己的免费 API 密钥。",
+      "desc": "使用多种预报来源的天气应用。"
+    },
+    "de_westnordost_streetcomplete": {
+      "why": "显示你附近的小任务，例如 \"这条路叫什么名字？\"，并把你的回答添加到 OpenStreetMap，也就是 Organic Maps 和 CoMaps 使用的地图。上传需要一个 OpenStreetMap 账户。",
+      "desc": "通过回答简单问题来改进 OpenStreetMap。"
+    },
+    "de_markusfisch_android_binaryeye": {
+      "why": "扫描和生成二维码及条形码，也能读取反色的码。它免费、没有广告，并且开源。",
+      "desc": "条形码和二维码扫描器，没有广告。"
+    },
+    "me_hackerchick_catima": {
+      "why": "把你的积分卡、会员卡和票券完全离线地保存在手机上，所以不需要各家商家的应用。它可以导入 pkpass 文件和其他应用中的卡片。",
+      "desc": "会员卡和票券，离线保存。"
+    },
+    "ru_tech_imageresizershrinker": {
+      "why": "裁剪、调整大小、转换和添加滤镜，并在分享照片前编辑或删除位置等 EXIF 数据。这是 \"foss\" 版本，不含 Play 版本中的 Google 库。",
+      "desc": "编辑、转换图片并去除元数据。"
+    },
+    "com_ichi2_anki": {
+      "why": "用记忆卡片学习单词或其他任何内容，卡片会在你快要忘记之前再次出现，很适合学习语言。有成千上万套现成的卡组，需要的话还能与 AnkiWeb 同步。",
+      "desc": "使用间隔重复的记忆卡片。"
+    }
+  },
+  "builtins": {
+    "h": "手机上已有",
+    "lede": "GrapheneOS 自带这些应用，无需安装。"
+  },
+  "accrescent": {
+    "h": "从 Accrescent 安装",
+    "b": "这些应用在 Accrescent 上，它会自行固定每个应用的签名密钥。请从 GrapheneOS App Store 安装 Accrescent，然后在手机上点按每个链接。它们不在 Obtainium 文件中，这样每个应用只有一个更新来源。",
+    "open": "在 Accrescent 中打开 {{name}}"
+  },
+  "link": {
+    "cta": "选择你的应用",
+    "lead": "为新手机挑选可信的应用，并从官方来源安装。"
+  },
+  "wallpaper": {
+    "h": "壁纸（可选）",
+    "lede": "最多选择 {{max}} 张 GhostBee 壁纸，并指定一张主壁纸。使用 USB 时，我们会把它们复制到你的手机，并打开“设置壁纸”界面。这一步可以跳过。",
+    "filterLabel": "系列",
+    "all": "全部",
+    "count": "已选 {{n}} / {{max}}",
+    "max": "最多可选 {{max}} 张。",
+    "none": "请至少选择一张壁纸。",
+    "mainLabel": "主壁纸（在手机上打开）",
+    "clock": "显示锁屏时钟",
+    "skip": "跳过",
+    "usb": {
+      "h": "在你的手机上",
+      "steps": [
+        "保持手机解锁并连接。",
+        "正在把壁纸复制到 {{dir}}（{{n}} / {{total}}）。",
+        "手机上会打开“设置壁纸”界面。",
+        "选择主屏幕、锁定屏幕或两者。",
+        "点“设置壁纸”。",
+        "回到这里，点“已设置”。"
+      ],
+      "go": "复制到手机并打开“设置壁纸”",
+      "again": "再次打开“设置壁纸”",
+      "confirm": "已设置",
+      "confirmed": "完成：你已在手机上设置了壁纸。",
+      "waiting": "等你操作：在手机上点“设置壁纸”。",
+      "pickerNote": "手机打开了壁纸选择器：点“我的照片”，打开 Pictures › GhostBee 并选择 {{file}}。",
+      "failedNote": "手机没有打开该界面。请按下面的手动步骤操作；文件在 Pictures › GhostBee 中。",
+      "chooser": "如果手机询问用哪个应用打开，请选择“壁纸和样式”（或“壁纸”）。",
+      "noSession": "USB 会话已关闭，无法复制文件。请改用下面的步骤。",
+      "manualH": "没有打开？手动操作",
+      "manual": [
+        "在手机上长按主屏幕的空白处。",
+        "点“壁纸和样式”，再点“更多壁纸”，然后点“我的照片”。",
+        "打开 Pictures › GhostBee，选择 {{file}}。",
+        "点“设置壁纸”，选择主屏幕、锁定屏幕或两者。"
+      ],
+      "illu": {
+        "home": "主屏幕",
+        "lock": "锁定屏幕",
+        "both": "主屏幕和锁屏",
+        "set": "设置壁纸",
+        "alt": "我们画的手机示意图：壁纸预览，下方有“主屏幕”“锁定屏幕”“主屏幕和锁屏”三个选项和“设置壁纸”按钮。"
+      }
+    },
+    "live": {
+      "h": "动态壁纸",
+      "lede": "这部手机上有 GhostBee {{version}}，所以你也可以使用动态壁纸。",
+      "styles": {
+        "rain": "代码雨",
+        "radar": "雷达",
+        "eye": "眼睛",
+        "online": "在线",
+        "glitch": "故障",
+        "crt": "显像管",
+        "terminal": "终端",
+        "wire": "线框",
+        "hive": "蜂巢",
+        "stars": "星空"
+      },
+      "go": "在手机上打开“{{style}}”",
+      "steps": [
+        "手机上会打开“{{style}}”的预览。",
+        "点“设置壁纸”。",
+        "选择主屏幕，或主屏幕和锁定屏幕。"
+      ],
+      "waiting": "等你操作：在手机上点“设置壁纸”。",
+      "confirm": "已设置",
+      "confirmed": "完成：“{{style}}”已是你的动态壁纸。",
+      "manual": "在手机上：长按主屏幕 → 壁纸和样式 → 更多壁纸 → 动态壁纸 → “{{style}}”。"
+    },
+    "qr": {
+      "h": "在你的手机上",
+      "steps": [
+        "扫描二维码，或在手机上打开 {{url}}。",
+        "点一张壁纸，再点“下载”。",
+        "在“文件”或相册中打开 → ⋮ → 设为壁纸（或长按主屏幕 → 壁纸和样式 → 我的照片）。"
+      ],
+      "qrAlt": "二维码：GhostBee 壁纸页面",
+      "here": "已经在手机上了？下载你选的壁纸：",
+      "manual": [
+        "长按主屏幕的空白处。",
+        "点“壁纸和样式”，再点“更多壁纸”，然后点“我的照片”。",
+        "从“下载”中选择文件，点“设置壁纸”。"
+      ]
+    },
+    "term": {
+      "start": "壁纸：已选 {{n}} 张，主壁纸 {{main}}",
+      "mkdir": "mkdir {{dir}}",
+      "pushed": "已复制 {{file}}（{{size}}）",
+      "pushFail": "复制失败：{{file}}（{{reason}}）",
+      "scan": "媒体扫描 {{file}}",
+      "indexed": "已在照片库中：{{file}}",
+      "notIndexed": "尚未出现在照片库中：{{file}}（文件在 Pictures/GhostBee）",
+      "open": "在手机上为 {{file}} 打开“设置壁纸”",
+      "opened": "手机上已打开“设置壁纸”界面：等你操作",
+      "picker": "手机无法直接打开该文件：已打开壁纸选择器",
+      "openFail": "无法打开壁纸界面（{{reason}}）：请手动操作",
+      "confirmed": "壁纸已设置：你已在手机上确认",
+      "ghostbee": "手机上的 GhostBee 应用：{{version}}（versionCode {{code}}）",
+      "noGhostbee": "未找到 GhostBee 0.2.0 或更高版本：没有动态壁纸",
+      "live": "在手机上打开动态壁纸“{{style}}”",
+      "liveOpened": "手机上已打开动态壁纸预览：等你操作",
+      "liveConfirmed": "动态壁纸“{{style}}”已设置：你已在手机上确认",
+      "skipped": "已跳过壁纸"
+    }
+  },
+  "wizard": {
+    "rail": "设置步骤",
+    "parts": {
+      "os": "GrapheneOS",
+      "setup": "设置",
+      "apps": "应用",
+      "wallpaper": "壁纸",
+      "finish": "完成"
+    },
+    "status": {
+      "done": "已完成",
+      "skipped": "已跳过",
+      "current": "当前步骤"
+    },
+    "live": "{{part}}：{{title}}",
+    "start": {
+      "label": "GhostBee 设置",
+      "h": "你的 Pixel 上已经装有 GrapheneOS 吗？",
+      "lede": "只需回答一次。之后向导只显示你需要的步骤，全部在这个页面上。",
+      "yes": {
+        "h": "是的，已经装好了",
+        "b": "直接前往你的应用和壁纸。"
+      },
+      "no": {
+        "h": "没有，现在安装",
+        "b": "先安装 GrapheneOS，再安装你的应用。你需要一台电脑和一根 USB 线。"
+      },
+      "unsure": {
+        "h": "不确定",
+        "b": "选这个。安装器会先检查手机，并在清除任何数据之前先询问你。"
+      },
+      "recH": "要安装 GrapheneOS？",
+      "recP": "我们推荐使用官方 GrapheneOS 网页安装器。只有在你更喜欢时才使用 GhostBee 安装器 (Beta)。",
+      "official": "打开官方安装器",
+      "noOs": "这个浏览器无法运行安装器。你仍然可以在手机上用 Obtainium 安装应用。"
+    },
+    "setup": {
+      "label": "两个部分之间",
+      "h": "设置手机",
+      "lede": "GrapheneOS 已安装。启动并完成设置，然后回到这里继续安装应用。",
+      "items": [
+        {
+          "h": "启动 GrapheneOS",
+          "b": "在手机上选中 “Start” 后按电源键。每次启动时出现黄色提示是正常的：它说明手机运行的是其他操作系统。"
+        },
+        {
+          "h": "完成首次设置",
+          "b": "选择语言、Wi-Fi 并设置 PIN 码。在最后一个页面上，保持 OEM 解锁开关不变，这样 OEM 解锁就会关闭。"
+        },
+        {
+          "h": "开启开发者选项",
+          "b": "打开<strong>设置 → 关于手机</strong>，然后点按<strong>版本号</strong>七次。输入你的 PIN 码。"
+        },
+        {
+          "h": "开启 USB 调试",
+          "b": "打开<strong>设置 → 系统 → 开发者选项</strong>，开启<strong>USB 调试</strong>。"
+        },
+        {
+          "h": "保持连接",
+          "b": "不要拔掉数据线，并保持手机解锁。当手机询问“允许 USB 调试吗？”时，点按<strong>允许</strong>。"
+        }
+      ],
+      "obtainium": "要在手机上用 Obtainium 安装应用？那你可以跳过第 3 步和第 4 步。",
+      "ready": "GrapheneOS 已启动，首次设置已完成。",
+      "verify": "请自行检查安装：将手机上的验证启动密钥哈希与官方页面上的哈希进行比对，并使用 Auditor 应用。"
+    },
+    "fs": {
+      "back": "返回全屏",
+      "chooser": "USB 窗口退出了全屏。点按或按任意键即可返回。",
+      "user": "全屏已关闭。向导会继续填满窗口。"
+    },
+    "term": {
+      "answer": {
+        "yes": "回答：手机上已有 GrapheneOS，继续安装应用",
+        "no": "回答：先安装 GrapheneOS",
+        "unsure": "回答：不确定，安装器先检查手机"
+      },
+      "fsChooser": "浏览器的 USB 窗口暂停了全屏",
+      "fsBack": "已重新开启全屏",
+      "fsUser": "全屏已关闭（你退出了全屏）：向导填满窗口",
+      "phoneReady": "手机已设置好：继续安装应用"
+    }
+  }
+}

@@ -1,0 +1,250 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "নিজের নম্বর রেখে দেওয়া, আর জরুরি কল",
+  "summary": "নম্বরটি সব জায়গায় সঙ্গে না নিয়েও ব্যাংক আর পরিবারের জন্য ফোন নম্বর রেখে দেওয়ার উপায়, আর শুধু ডেটার eSIM জরুরি কলের জন্য কী বোঝায়।",
+  "lede": "শেষে আপনি জানবেন কোন অ্যাকাউন্টের আপনার নম্বর লাগে, নম্বরটি কোথায় রাখবেন, কীভাবে সুরক্ষিত রাখবেন, আর কীভাবে জরুরি কল করবেন।",
+  "keywords": "ফোন নম্বর, নম্বর রাখা, হোম সিম, দ্বিতীয় ফোন, ডুয়াল সিম, নম্বর রিসাইক্লিং, SIM PIN, SIM লক, PUK, পোর্ট-আউট, নম্বর পোর্ট, SIM swap, অ্যাকাউন্ট লক, জরুরি কল, 112, 999, 911, সিম ছাড়া, শুধু ডেটা, Backup Calling, cross-SIM calling",
+  "sections": [
+    {
+      "id": "inventory",
+      "h2": "নম্বরটি কি আদৌ দরকার? একটি তালিকা করুন",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GhostBee eSIM শুধু ডেটার জন্য, এর কোনো ফোন নম্বর নেই। পুরোনো নম্বর কোথায় থাকবে ঠিক করার আগে লিখে নিন এখনও কী কী এর ওপর নির্ভর করে।",
+          "src": [
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "যে ব্যাংক আর পেমেন্ট অ্যাপ SMS কোড পাঠায় বা পেমেন্ট নিশ্চিত করতে কল করে।",
+            "যে অ্যাকাউন্ট টু-ফ্যাক্টর সাইন-ইন বা অ্যাকাউন্ট রিকভারির জন্য নম্বরটি ব্যবহার করে।",
+            "এই নম্বর দিয়ে রেজিস্টার করা মেসেঞ্জার, যেমন Signal।",
+            "যে মানুষ আর সেবা আপনাকে কল বা মেসেজ করে: পরিবার, ডাক্তার, কাজ, ডেলিভারি কোম্পানি।"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "আগে যা সরানো যায় সরিয়ে নিন। <a href=\"/guide/two-factor-without-sms\">SMS ছাড়া টু-ফ্যাক্টর সাইন-ইন</a> সাইন-ইনের দিকটি বোঝায়। যা বাকি থাকে, সেটাই ঠিক করে নিচের কোন বিকল্প আপনার জন্য ঠিক।"
+        }
+      ]
+    },
+    {
+      "id": "home-sim-same-phone",
+      "h2": "বিকল্প A: একই ফোনে হোম সিম",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "আপনার Pixel একসঙ্গে হোম সিম আর GhostBee eSIM রাখতে পারে। আপনার নম্বর কল আর SMS-এর জন্য চলতে থাকে, আর ডেটা দেয় GhostBee। <a href=\"/guide/dual-sim\">ডুয়াল সিম</a> দেখায় কীভাবে সেট আপ করবেন।",
+          "src": [
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "বিদেশে GrapheneOS অন্য সিমের ডেটা দিয়ে আপনার হোম সিমে কলও করতে পারে, অনেকটা Wi-Fi calling-এর মতো। একে বলে Backup Calling (cross-SIM calling)। এর জন্য <strong>Settings › Network & internet › SIMs</strong>-এ <strong>Automatic data switching</strong> চালু থাকতে হবে, আর আপনার ক্যারিয়ারকে এটি সমর্থন করতে হবে।",
+          "src": [
+            "gos-cross-sim",
+            "gos-carrier"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "হোম সিম ফোনে থাকলে আপনার হোম ক্যারিয়ার আগের মতোই সেই ফোনটিকে তার নেটওয়ার্কে দেখে। নম্বরটি ফোন থেকে দূরে রাখতে চাইলে বিকল্প B দেখুন।"
+        }
+      ]
+    },
+    {
+      "id": "second-device",
+      "h2": "বিকল্প B: সস্তা প্ল্যানে নম্বর, দ্বিতীয় ডিভাইসে",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "নম্বরটি কম খরচের প্ল্যানে নিয়ে যান, আর সেই সিম একটি সাধারণ দ্বিতীয় ফোনে রাখুন যা বাড়িতে থাকে। ব্যাংক কোড পাঠালে আপনি সেটি দেখেন, আর সঙ্গে রাখেন শুধু GhostBee ডেটা সহ GrapheneOS ফোন।"
+        },
+        {
+          "type": "list",
+          "items": [
+            "প্ল্যান চালু রাখুন। আপনার ক্যারিয়ারকে জিজ্ঞেস করুন কতদিন ব্যবহার না হলে একটি নম্বর বন্ধ হয়ে যায়।",
+            "সেই ফোনেও SIM PIN দিন (নিচে দেখুন)।",
+            "যাঁরা আপনার কাছে গুরুত্বপূর্ণ, তাঁদের জানান আপনি দূরে থাকলে কীভাবে যোগাযোগ করবেন, যেমন <a href=\"/guide/messengers-without-numbers\">এই গাইডের</a> কোনো মেসেঞ্জারে।"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "number-recycling",
+      "h2": "নম্বর রিসাইক্লিং: নম্বর বন্ধ হয়ে যেতে দেওয়া কেন ঝুঁকির",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "আপনি কোনো নম্বর ছেড়ে দিলে ক্যারিয়ার পরে সেটি নতুন গ্রাহককে দিতে পারে। তখন নতুন মালিক আপনার জন্য আসা SMS আর কল পান, সাইন-ইন কোডও।",
+          "src": [
+            "princeton-recycling"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Princeton-এর গবেষকেরা 2021 সালে যুক্তরাষ্ট্রে এটি নিয়ে গবেষণা করেন। 2টি বড় ক্যারিয়ার নতুন গ্রাহকদের যে 259টি নম্বর দিচ্ছিল, তার 171টি তখনও জনপ্রিয় ওয়েবসাইটের অ্যাকাউন্টের সঙ্গে যুক্ত ছিল। নতুন মালিক সেই অ্যাকাউন্টগুলো দখল করতে পারতেন।",
+          "src": [
+            "princeton-recycling"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "তাই নম্বর ছাড়ার আগে যে সব অ্যাকাউন্ট এটি ব্যবহার করে সেখান থেকে এটি সরিয়ে দিন, আর তার আগে সেই অ্যাকাউন্টগুলো অন্য সাইন-ইন পদ্ধতিতে নিয়ে যান। Signal-ও পরামর্শ দেয়, যে নম্বর দিয়ে রেজিস্টার করেছেন সেটি নিজের কাছে রাখুন।",
+          "src": [
+            "princeton-recycling",
+            "signal-protect"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sim-pin-and-port-out",
+      "h2": "SIM PIN আর পোর্ট-আউট থেকে সুরক্ষা",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "SIM PIN থাকলে কেউ আপনার সিম নিয়ে গেলেও অন্য ফোনে আপনার নম্বর ব্যবহার করতে পারে না। ফোন প্রতিবার চালু হলে, আর সিম অন্য ফোনে গেলেই এটি চায়।",
+          "src": [
+            "google-theft"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "<strong>Settings › Security & privacy › More security & privacy</strong> খুলুন।",
+            "<strong>SIM lock</strong> খুলুন আর <strong>Lock SIM</strong> চালু করুন।",
+            "ক্যারিয়ারের দেওয়া বর্তমান PIN দিন, তারপর সেটি এমন PIN-এ বদলান যা শুধু আপনি জানেন।"
+          ],
+          "src": [
+            "google-theft"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "sim-pin-setting",
+          "caption": "SIM lock সেটিং, যেখানে Lock SIM চালু"
+        },
+        {
+          "type": "warn",
+          "text": "SIM PIN ভুলে গেলে আবার খুলতে ক্যারিয়ারের কাছ থেকে সিমের PUK কোড লাগবে। PIN বদলানোর আগে PUK খুঁজে রাখুন। eSIM-এ PIN দিয়ে লক করলে GrapheneOS পরামর্শ দেয় eSIM সাপোর্ট চালু রাখতে। তাহলে লক স্ক্রিন থেকেও সেই eSIM বন্ধ করতে পারবেন।",
+          "src": [
+            "gos-esim"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "SIM PIN কাউকে আপনার ক্যারিয়ারকে রাজি করিয়ে আপনার নম্বর তার সিমে বা অন্য ক্যারিয়ারে সরানো থেকে আটকায় না। আপনার ক্যারিয়ারের কাছে একটি অ্যাকাউন্ট PIN আর সিম বদল ও নম্বর ট্রান্সফারে (পোর্ট-আউট) লক চান।",
+          "src": [
+            "fcc-sim-swap"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "যুক্তরাষ্ট্রে FCC নভেম্বর 2023-এ এ নিয়ে নিয়ম গ্রহণ করে। ক্যারিয়ারদের সিম বদল আর পোর্ট-আউটের বিরুদ্ধে বিনামূল্যে লক দিতে হবে, আর এমন অনুরোধের কথা গ্রাহকদের জানাতে হবে। অন্য জায়গায় আপনার ক্যারিয়ারকে জিজ্ঞেস করুন তারা কী দেয়।",
+          "src": [
+            "fcc-sim-swap"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emergency-calls",
+      "h2": "জরুরি কল",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GhostBee শুধু ডেটা। এটি ভয়েস প্ল্যান নয়, আর আমরা বলি না যে এতে জরুরি কল করা যায়।",
+          "src": [
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "EU-তে 112 বিনামূল্যে, আর প্রতিটি সদস্য দেশে ল্যান্ডলাইন ও মোবাইল ফোন থেকে কাজ করে।",
+            "UK-তে Ofcom বলে 999 আর 112-এ কল বিনামূল্যে, ব্যালান্স ছাড়াই কাজ করে, আর আপনার নেটওয়ার্ক বন্ধ থাকলে অন্য নেটওয়ার্ক দিয়ে যায়।",
+            "অনেক দেশে চালু সিম ছাড়াও ফোন জরুরি নম্বরে পৌঁছাতে পারে। এটি দেশ আর নেটওয়ার্ক অনুযায়ী আলাদা, আর এর নিশ্চয়তা নেই।"
+          ],
+          "src": [
+            "eu-112",
+            "ofcom-emergency"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "যেখানে দরকার, সাধারণ ফোন কল করার একটি উপায় সঙ্গে রাখুন: ফোনে হোম সিম (বিকল্প A), লোকাল সিম, বা দ্বিতীয় ফোন। জরুরি অবস্থায় শুধু ডেটার eSIM বা অ্যাপের কলের ওপর ভরসা করবেন না।"
+        }
+      ]
+    },
+    {
+      "id": "calls-over-internet",
+      "h2": "ইন্টারনেটে কল আর মেসেজ",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "রোজকার কল আর মেসেজের জন্য অ্যাপ আপনার GhostBee ডেটায় চলে। <a href=\"/guide/messengers-without-numbers\">নম্বর না দিয়ে মেসেজ আর কল</a> তুলনা করে প্রতিটি অ্যাপ সাইন-আপে কী চায় আর অন্যদের কী দেখায়।"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghostbee-home",
+      "title": "GhostBee: GhostBee কী (শুধু ডেটা, কোনো ফোন নম্বর নেই)",
+      "url": "https://ghostbee.io/"
+    },
+    {
+      "id": "gos-cross-sim",
+      "title": "GrapheneOS ব্যবহারের গাইড: Cross-SIM calling",
+      "url": "https://grapheneos.org/usage#cross-sim-calling"
+    },
+    {
+      "id": "gos-carrier",
+      "title": "GrapheneOS ব্যবহারের গাইড: Carrier functionality",
+      "url": "https://grapheneos.org/usage#carrier-functionality"
+    },
+    {
+      "id": "princeton-recycling",
+      "title": "Lee আর Narayanan, \"Security and Privacy Risks of Number Recycling at Mobile Carriers in the United States\", eCrime 2021",
+      "url": "https://recyclednumbers.cs.princeton.edu/"
+    },
+    {
+      "id": "signal-protect",
+      "title": "Signal Support: Signal-এ নিজেকে কীভাবে সুরক্ষিত রাখবেন",
+      "url": "https://support.signal.org/hc/en-us/articles/9932632052378-How-to-protect-yourself-on-Signal"
+    },
+    {
+      "id": "google-theft",
+      "title": "Pixel Phone Help: চুরি থেকে ব্যক্তিগত ডেটা সুরক্ষা (SIM PIN)",
+      "url": "https://support.google.com/pixelphone/answer/15146908"
+    },
+    {
+      "id": "gos-esim",
+      "title": "GrapheneOS ব্যবহারের গাইড: eSIM support",
+      "url": "https://grapheneos.org/usage#esim-support"
+    },
+    {
+      "id": "fcc-sim-swap",
+      "title": "FCC: SIM swap আর পোর্ট-আউট জালিয়াতি থেকে গ্রাহকদের সুরক্ষা, Report and Order FCC-23-95 (নভেম্বর 2023)",
+      "url": "https://www.fcc.gov/document/fcc-adopts-rules-protect-consumers-cell-phone-accounts-0"
+    },
+    {
+      "id": "eu-112",
+      "title": "European Commission: 112, ইউরোপের জরুরি নম্বর",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/112"
+    },
+    {
+      "id": "ofcom-emergency",
+      "title": "Ofcom: খারাপ আবহাওয়ায় সংযুক্ত থাকুন (999 আর 112-এ কল)",
+      "url": "https://www.ofcom.org.uk/phones-and-broadband/vulnerable-customers/stay-connected-in-severe-weather"
+    }
+  ]
+}

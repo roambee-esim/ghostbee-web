@@ -1,0 +1,72 @@
+---
+/**
+ * One library guide section: `<h2 id="sec-<id>">` and its blocks (p, h3, steps, list, note, warn,
+ * tip, code, shot, table). Rich text is our own catalog text (README: allowed tags only) and goes
+ * through `rich()`. A block's `src` adds small "[n]" links to the Sources box.
+ */
+import type { Tr } from '../../lib/i18n';
+import { type Block, rich, type Section, type Source } from '../../lib/library';
+import Chip from '../Chip.astro';
+import Code from '../Code.astro';
+import LibShot from './LibShot.astro';
+import SrcRefs from './SrcRefs.astro';
+
+interface Props {
+  tr: Tr;
+  section: Section;
+  sources: Source[];
+  /** Text locale (EN when the page shows the English fallback). */
+  textDir: 'ltr' | 'rtl';
+}
+const { tr, section, sources, textDir } = Astro.props;
+const { locale } = tr;
+const r = (s: string) => rich(s, locale, textDir);
+const refs = (b: Block) =>
+  ('src' in b && b.src ? b.src : [])
+    .map((id) => {
+      const n = sources.findIndex((s) => s.id === id) + 1;
+      return { id, n };
+    })
+    .sort((a, b) => a.n - b.n);
+const hid = `sec-${section.id}`;
+---
+
+<section aria-labelledby={hid} class="sec">
+  <h2 id={hid}><span set:html={r(section.h2)} /></h2>
+  {section.blocks.map((b, i) => {
+    const rs = refs(b);
+    return (
+      <Fragment>
+        {b.type === 'p' && <p><span set:html={r(b.text)} /><SrcRefs locale={locale} refs={rs} /></p>}
+        {b.type === 'h3' && <h3 class="sec__h3" set:html={r(b.text)} />}
+        {b.type === 'steps' && <ol class="steps">{b.items.map((x) => <li><p set:html={r(x)} /></li>)}</ol>}
+        {b.type === 'list' && <ul>{b.items.map((x) => <li set:html={r(x)} />)}</ul>}
+        {(b.type === 'steps' || b.type === 'list') && rs.length > 0 && (
+          <p class="srcrefs"><SrcRefs locale={locale} refs={rs} /></p>
+        )}
+        {(b.type === 'note' || b.type === 'tip') && (
+          <div class="callout" role="note">
+            <Chip tr={tr} kind={b.type === 'tip' ? 'optional' : 'note'} />
+            <p><span set:html={r(b.text)} /><SrcRefs locale={locale} refs={rs} /></p>
+          </div>
+        )}
+        {b.type === 'warn' && (
+          <div class="callout callout--warn" role="note">
+            <Chip tr={tr} kind="warning" />
+            <p><span set:html={r(b.text)} /><SrcRefs locale={locale} refs={rs} /></p>
+          </div>
+        )}
+        {b.type === 'code' && <Code tr={tr} code={b.code} id={`code-${section.id}-${i}`} label={b.label} command={b.command} />}
+        {b.type === 'shot' && <LibShot locale={locale} id={b.shot} kind={b.kind} caption={b.caption} />}
+        {b.type === 'table' && (
+          <div class="libtable">
+            <table>
+              <thead><tr>{b.head.map((h) => <th scope="col" set:html={r(h)} />)}</tr></thead>
+              <tbody>{b.rows.map((row) => <tr>{row.map((c) => <td set:html={r(c)} />)}</tr>)}</tbody>
+            </table>
+          </div>
+        )}
+      </Fragment>
+    );
+  })}
+</section>

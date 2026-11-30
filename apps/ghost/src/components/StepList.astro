@@ -1,0 +1,33 @@
+---
+/**
+ * The guide steps as a list of links; `current` marks the open page. `category` lists only that
+ * category's steps (the hub), keeping the global step numbers.
+ */
+import { GUIDE, type GuideCategory, type GuideStep } from '../lib/guide';
+import type { Tr } from '../lib/i18n';
+
+interface Props {
+  tr: Tr;
+  current?: GuideStep['key'];
+  compact?: boolean;
+  category?: GuideCategory;
+}
+const { tr, current, compact, category } = Astro.props;
+const { t, href } = tr;
+const nf = new Intl.NumberFormat(tr.intl, { minimumIntegerDigits: 2 });
+const steps = GUIDE.map((s, i) => ({ s, n: i + 1 })).filter(
+  ({ s }) => !category || s.category === category,
+);
+---
+
+<ol class:list={['steplist', { 'steplist--compact': compact }]} start={category && steps[0] ? steps[0].n : undefined}>
+  {steps.map(({ s, n }) => (
+    <li>
+      <a href={href(s.path)} aria-current={current === s.key ? 'page' : undefined}>
+        <span class="steplist__n" aria-hidden="true">{nf.format(n)}</span>
+        <span class="steplist__t">{t(`guide.${s.key}.nav`)}</span>
+        <span class="steplist__s">{t(`guide.${s.key}.summary`)}</span>
+      </a>
+    </li>
+  ))}
+</ol>

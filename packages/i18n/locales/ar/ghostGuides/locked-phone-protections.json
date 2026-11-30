@@ -1,0 +1,234 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "حماية الهاتف وهو مقفل",
+  "summary": "عبارة مرور أو رقم PIN، وبصمة مع رقم PIN ثانٍ، وخلط أرقام PIN، وإعادة التشغيل التلقائية، وإعداد منفذ USB-C.",
+  "lede": "في النهاية ستكون قد اخترت طريقة فتح قفل الهاتف، وضبطت إعادة التشغيل التلقائية ومنفذ USB-C كما تريد، وتعرف مما يحمي كل إعداد.",
+  "keywords": "شاشة القفل, قفل الشاشة, PIN, عبارة مرور, كلمة مرور, بصمة الإصبع, فتح القفل بعاملين, PIN scrambling, Auto reboot, إعادة تشغيل تلقائية, Before First Unlock, BFU, AFU, USB-C port, الشحن فقط, البيانات في حالة السكون, الشحن العام",
+  "sections": [
+    {
+      "id": "before-first-unlock",
+      "h2": "قبل أول فتح للقفل وبعده",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "مفاتيح تشفير بياناتك محمية بمفتاح يستنتجه الهاتف من رقم PIN أو عبارة المرور، ولا يُحفظ هذا المفتاح أبدًا. بعد إعادة التشغيل لا يمكن فك تشفير بياناتك حتى تفتح القفل. تُسمّى هذه الحالة Before First Unlock ‏(BFU)، وتكون بياناتك في حالة سكون.",
+          "src": ["gos-faq-encryption"]
+        },
+        {
+          "type": "p",
+          "text": "بعد أن تفتح القفل مرة، تبقى المفاتيح في الذاكرة حتى عندما تُقفل الشاشة من جديد. هذه حالة After First Unlock ‏(AFU). والهاتف المقفل في AFU أكثر عرضة من هاتف أُعيد تشغيله للتو. وتوجد عدة إعدادات أدناه لتقليل ذلك أو لإعادة الهاتف إلى BFU.",
+          "src": ["gos-faq-encryption", "gos-features-auto-reboot"]
+        }
+      ]
+    },
+    {
+      "id": "unlock-method",
+      "h2": "رقم PIN أو عبارة مرور، أو بصمة مع PIN",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "تحدّ شريحة الأمان في الهاتف من التخمين. فهي تضيف فترات انتظار متزايدة بعد المحاولات الخاطئة، ولا تسمح إلا بـ 20 محاولة إجمالًا. ولهذا، بحسب GrapheneOS، يوفر حتى رقم PIN عشوائي من 6 أرقام حماية عالية.",
+          "src": ["gos-faq-encryption", "gos-features-passwords"]
+        },
+        {
+          "type": "p",
+          "text": "تحمي عبارة المرور الطويلة بياناتك حتى لو كُسرت شريحة الأمان يومًا ما. ويقبل GrapheneOS كلمات مرور حتى 128 حرفًا بدلًا من 16 المعتادة في Android. وبضع كلمات عشوائية تصنع عبارة طويلة لكنها سهلة الكتابة.",
+          "src": ["gos-features-passwords", "gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "كتابة عبارة مرور طويلة مرات كثيرة في اليوم أمر متعب. وميزة <strong>Two-factor fingerprint unlock</strong> تحل ذلك. تبقى عبارة المرور طريقتك الرئيسية لفتح القفل، وفي الاستخدام اليومي تستعمل بصمتك ثم رقم PIN قصيرًا. ويُحتسب رقم PIN الخاطئ ضمن حد المحاولات العادي.",
+          "src": ["gos-features-2fa-fingerprint"]
+        },
+        {
+          "type": "p",
+          "text": "يسمح فتح القفل بالبصمة في GrapheneOS بـ 5 محاولات إجمالًا. ولتعطيله عمدًا، افشل 5 مرات بإصبع غير مسجّل. بعد ذلك يطلب الهاتف رقم PIN الرئيسي أو عبارة المرور.",
+          "src": ["gos-features-fingerprint"]
+        },
+        {
+          "type": "tip",
+          "text": "اعثر على هذه الخيارات بالبحث في الإعدادات: ابحث عن <strong>قفل الشاشة</strong> أو <strong>البصمة</strong>."
+        }
+      ]
+    },
+    {
+      "id": "pin-scrambling",
+      "h2": "خلط أرقام PIN",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "مع تفعيل PIN scrambling، تنتقل الأرقام في لوحة PIN إلى أماكن جديدة في كل مرة تُفتح. ومن يراقب يدك يعرف أقل عن رقمك. ويعمل ذلك على شاشة القفل وعندما يطلب الهاتف رمز PIN أو PUK الخاص بالشريحة.",
+          "src": ["gos-features-pin-scrambling", "gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "الثمن هو السرعة: عليك البحث عن كل رقم. ابحث في الإعدادات عن <strong>scramble</strong> لتجد المفتاح."
+        },
+        {
+          "type": "shot",
+          "shot": "pin-scrambling",
+          "caption": "مفتاح PIN scrambling في إعدادات قفل الشاشة"
+        }
+      ]
+    },
+    {
+      "id": "auto-reboot",
+      "h2": "إعادة التشغيل التلقائية: 18 ساعة أو ما تختاره",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "يعيد Auto reboot تشغيل الهاتف المقفل بعد مدة محددة دون فتح ناجح للقفل. وتعيد إعادة التشغيل بياناتك إلى السكون، أي إلى BFU. يبدأ المؤقّت في كل مرة تقفل فيها الهاتف، ويوقفه فتح قفل أي ملف.",
+          "src": ["gos-features-auto-reboot"]
+        },
+        {
+          "type": "p",
+          "text": "القيمة التلقائية 18 ساعة. يمكنك الاختيار من 10 دقائق إلى 72 ساعة، أو إيقافه. وفي BFU لا يحدث شيء، فلا يظل الهاتف يعيد التشغيل.",
+          "src": ["gos-features-auto-reboot"]
+        },
+        {
+          "type": "p",
+          "text": "المدة الأقصر تعيد بياناتك إلى السكون أسرع. والثمن أنك تكتب رقم PIN أو عبارة المرور أكثر. ويطلب تغيير هذا الإعداد طريقة القفل الخاصة بك.",
+          "src": ["gos-features-auto-reboot", "gos-releases"]
+        },
+        {
+          "type": "shot",
+          "shot": "auto-reboot-setting",
+          "caption": "إعداد Auto reboot مع قائمة المدد"
+        }
+      ]
+    },
+    {
+      "id": "usb-c-port",
+      "h2": "إعداد منفذ USB-C",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "يحمي هذا الإعداد الهاتف من الهجمات عبر منفذ USB-C أثناء تشغيل النظام. وله 5 أوضاع:",
+          "src": ["gos-usage-usb", "gos-features-usb"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Off</strong>: لا بيانات، ولا شحن أيضًا ما دام الهاتف يعمل.",
+            "<strong>Charging-only</strong>: لا بيانات أبدًا، وشحن دائمًا.",
+            "<strong>Charging-only when locked</strong>: الوضع التلقائي. تعمل البيانات ما دام الهاتف مفتوح القفل.",
+            "<strong>Charging-only when locked, except before first unlock</strong>: مثل التلقائي، لكن البيانات تعمل أيضًا في BFU.",
+            "<strong>On</strong>: البيانات مسموحة دائمًا."
+          ],
+          "src": ["gos-usage-usb", "gos-features-usb"]
+        },
+        {
+          "type": "p",
+          "text": "في الوضع التلقائي، يمنع قفل الهاتف فورًا أي اتصال USB جديد. ويستمر الاتصال المفتوح من قبل حتى تفصله. بعد ذلك يطفئ الهاتف خطوط بيانات USB على مستوى العتاد.",
+          "src": ["gos-usage-usb", "gos-features-usb"]
+        },
+        {
+          "type": "p",
+          "text": "لا يوقف <strong>Off</strong> الشحن إلا أثناء عمل الهاتف بشكل عادي. وهو يشحن وهو مطفأ، فلا يمكنك أن تحرم نفسك من الشحن.",
+          "src": ["gos-features-usb"]
+        },
+        {
+          "type": "p",
+          "text": "تضع وثائق GrapheneOS هذا الإعداد في <strong>الإعدادات › الأمان › Exploit protection › USB-C port</strong>. وفي الإصدارات الأحدث قد يكون اسم القائمة العليا <strong>الأمان والخصوصية</strong>.",
+          "src": ["gos-usage-usb", "gos-faq-file-transfer"]
+        },
+        {
+          "type": "shot",
+          "shot": "usb-c-port-setting",
+          "caption": "إعداد USB-C port وأوضاعه الخمسة"
+        }
+      ]
+    },
+    {
+      "id": "public-charging",
+      "h2": "الشحن في الأماكن العامة",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "قد يكون شاحن USB في مطار أو مقهى أكثر من مجرد شاحن. في الوضع التلقائي لا يقبل الهاتف المقفل منه أي اتصال بيانات جديد، فيكتفي بالشحن. أبقِ الهاتف مقفلًا أثناء شحنه من منفذ لا تعرفه.",
+          "src": ["gos-usage-usb", "gos-features-usb"]
+        },
+        {
+          "type": "p",
+          "text": "نسخ الملفات إلى حاسوب يعمل مع الوضع التلقائي: افتح قفل الهاتف ووصّله، ثم اختر نقل الملفات من إشعار USB.",
+          "src": ["gos-faq-file-transfer"]
+        }
+      ]
+    },
+    {
+      "id": "everyday-setup",
+      "h2": "إعداد يومي معقول",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "عبارة مرور من بضع كلمات عشوائية كطريقة رئيسية لفتح القفل، أو على الأقل رقم PIN عشوائي من 6 أرقام.",
+            "بصمة مع رقم PIN قصير للاستخدام اليومي، إن كنت تستخدم عبارة مرور.",
+            "Auto reboot على القيمة التلقائية 18 ساعة، أو أقل إن كنت تترك الهاتف وحده كثيرًا.",
+            "منفذ USB-C على <strong>Charging-only when locked</strong>، وهو التلقائي.",
+            "تفعيل PIN scrambling إن كان الناس يقفون قربك كثيرًا وأنت تفتح القفل."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "تجعل هذه الإعدادات الدخول إلى هاتف مقفل أصعب. لكنها لا تفيد حين يكون الهاتف مفتوح القفل في يد أحد، ولا تغيّر ما تراه التطبيقات أو الشبكات أثناء استخدامك له."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-features-auto-reboot",
+      "title": "ميزات GrapheneOS: إعادة التشغيل التلقائية",
+      "url": "https://grapheneos.org/features#auto-reboot"
+    },
+    {
+      "id": "gos-features-usb",
+      "title": "ميزات GrapheneOS: تقليل سطح الهجوم (التحكم في منفذ USB-C ومسامير pogo)",
+      "url": "https://grapheneos.org/features#attack-surface-reduction"
+    },
+    {
+      "id": "gos-usage-usb",
+      "title": "دليل استخدام GrapheneOS: التحكم في منفذ USB-C ومسامير pogo",
+      "url": "https://grapheneos.org/usage#usb-c-port-and-pogo-pins-control"
+    },
+    {
+      "id": "gos-features-pin-scrambling",
+      "title": "ميزات GrapheneOS: خلط أرقام PIN",
+      "url": "https://grapheneos.org/features#pin-scrambling"
+    },
+    {
+      "id": "gos-features-2fa-fingerprint",
+      "title": "ميزات GrapheneOS: فتح القفل بالبصمة بعاملين",
+      "url": "https://grapheneos.org/features#two-factor-fingerprint-unlock"
+    },
+    {
+      "id": "gos-features-fingerprint",
+      "title": "ميزات GrapheneOS: فتح قفل بالبصمة أكثر أمانًا",
+      "url": "https://grapheneos.org/features#more-secure-fingerprint-unlock"
+    },
+    {
+      "id": "gos-features-passwords",
+      "title": "ميزات GrapheneOS: دعم كلمات مرور أطول",
+      "url": "https://grapheneos.org/features#supports-longer-passwords"
+    },
+    {
+      "id": "gos-faq-encryption",
+      "title": "GrapheneOS FAQ: كيف يُطبَّق تشفير القرص؟",
+      "url": "https://grapheneos.org/faq#encryption"
+    },
+    {
+      "id": "gos-faq-file-transfer",
+      "title": "GrapheneOS FAQ: كيف أنقل الملفات إلى جهاز آخر؟",
+      "url": "https://grapheneos.org/faq#file-transfer"
+    },
+    {
+      "id": "gos-releases",
+      "title": "إصدارات GrapheneOS وسجلات التغييرات",
+      "url": "https://grapheneos.org/releases"
+    }
+  ]
+}

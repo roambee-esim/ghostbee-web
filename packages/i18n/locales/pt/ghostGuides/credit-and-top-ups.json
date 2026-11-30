@@ -1,0 +1,158 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Crédito pré-pago e recargas",
+  "summary": "Recarregue uma vez em cripto e compre planos na hora: os limites, o reembolso de crédito não usado e o que acontece com o crédito se você excluir a conta.",
+  "lede": "No final, você sabe recarregar crédito, pagar um plano com ele e recuperar a tempo o crédito não usado.",
+  "keywords": "crédito, pré-pago, saldo, recarregar, recarga, carteira, pré-pagamento, pagar com crédito, reembolsar crédito, crédito não usado, histórico de crédito, EUR",
+  "sections": [
+    {
+      "id": "what-credit-is",
+      "h2": "O que é crédito",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Crédito é dinheiro que você paga ao GhostBee adiantado, um pré-pagamento, guardado na sua conta em euros (EUR). Você paga por ele em cripto, como um plano. Depois pode comprar planos com ele na hora, sem um novo pagamento em cripto a cada vez."
+        },
+        {
+          "type": "p",
+          "text": "O crédito nunca expira. Não rende nada e só pode ser usado em planos do GhostBee."
+        }
+      ]
+    },
+    {
+      "id": "amounts-and-limit",
+      "h2": "Quanto você pode recarregar",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Uma recarga é qualquer valor em euros inteiros de € 25 a € 2.000. O app também oferece valores prontos para tocar.",
+            "Seu saldo pode ser no máximo € 2.500. Recargas que ainda aguardam pagamento contam para esse limite.",
+            "Se uma recarga passar do limite, o app diz quanto você ainda pode adicionar."
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Abra <strong>Conta</strong> e toque no cartão <strong>Crédito</strong>.",
+            "Toque em <strong>Recarregar</strong>, escolha um valor e depois uma moeda e uma rede.",
+            "Envie exatamente o valor mostrado, nessa rede. O crédito entra assim que o pagamento é confirmado."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "As recargas usam as mesmas moedas, verificações e tela de pagamento de um plano. Veja <a href=\"/guide/how-crypto-checkout-works\">Como funciona um pagamento em cripto no GhostBee</a>."
+        },
+        {
+          "type": "shot",
+          "shot": "app-credit-topup",
+          "caption": "O app GhostBee: escolha do valor da recarga, com os limites abaixo dos valores"
+        }
+      ]
+    },
+    {
+      "id": "pay-from-credit",
+      "h2": "Pagar um plano com crédito",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "No pagamento, escolha <strong>Crédito</strong> em <strong>Pagar com</strong>. O plano é pago na hora pelo preço em EUR, e o eSIM é preparado logo em seguida."
+        },
+        {
+          "type": "p",
+          "text": "Se o saldo não for suficiente, o app mostra quanto falta e oferece uma recarga. Um pedido não pode ser pago em parte com crédito e em parte em cripto."
+        },
+        {
+          "type": "p",
+          "text": "Se um plano pago com crédito for reembolsado, o dinheiro volta para o seu crédito, não para um endereço cripto."
+        }
+      ]
+    },
+    {
+      "id": "refunds",
+      "h2": "Recuperar o crédito não usado",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Você pode pedir o crédito não usado de volta em até 14 dias após a recarga. Os planos usam primeiro o crédito mais antigo, então em geral o que sobra para reembolsar são as recargas mais recentes."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Abra <strong>Conta › Crédito</strong>. Em <strong>Reembolsar crédito não usado</strong>, o app mostra quanto pode ser reembolsado e até quando.",
+            "Toque em <strong>Pedir reembolso</strong>. Se o seu último login foi há mais de 10 minutos, o app pede sua frase primeiro.",
+            "Nossa equipe paga à mão a parte ainda não usada, para o endereço de onde veio a recarga."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "No pagamento, os endereços de envio são comparados com a lista de sanções dos EUA, que inclui endereços cripto. Nunca enviamos reembolso para um endereço dessa lista.",
+          "src": [
+            "ofac-562"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "O reembolso vai só para o endereço de onde as moedas vieram. Se você recarregar a partir de uma conta numa corretora, esse endereço pode ser da corretora. Recarregue a partir de uma carteira que você controla se talvez queira um reembolso."
+        },
+        {
+          "type": "note",
+          "text": "Depois de 14 dias, o crédito não usado fica na sua conta para planos futuros, mas não pode mais ser devolvido."
+        }
+      ]
+    },
+    {
+      "id": "automations",
+      "h2": "O crédito e as opções automáticas",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A renovação automática de planos de dados e a extensão automática de planos Nonstop pagam só com crédito, nunca em cripto. As duas ficam desligadas até você ligá-las."
+        },
+        {
+          "type": "p",
+          "text": "Quando o crédito não basta, elas pausam em vez de cobrar qualquer coisa. Voltam sozinhas quando uma recarga é creditada. Os detalhes estão em <a href=\"/guide/nonstop-and-auto-renew\">Planos Nonstop, extensão e renovação automáticas</a>."
+        }
+      ]
+    },
+    {
+      "id": "deleting",
+      "h2": "Excluir a conta faz perder o crédito",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Se você excluir a conta com crédito, esse crédito é perdido e não pode ser reembolsado depois. O app avisa e pede que você confirme o valor antes."
+        },
+        {
+          "type": "tip",
+          "text": "Pensa em sair? Peça seu reembolso primeiro, em até 14 dias após a última recarga, e exclua a conta depois que ele for pago."
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "h2": "Seu histórico de crédito",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<strong>Conta › Crédito</strong> mostra seu saldo, as recargas aguardando pagamento e um histórico dos últimos 50 movimentos: recargas, planos pagos, reembolsos e correções. Cada linha mostra o dia, não a hora."
+        },
+        {
+          "type": "shot",
+          "shot": "app-credit-balance",
+          "caption": "O app GhostBee: o saldo de crédito e seu histórico"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ofac-562",
+      "title": "FAQ 562 da OFAC: como a OFAC identifica informações relacionadas a moedas digitais na lista SDN",
+      "url": "https://ofac.treasury.gov/faqs/562"
+    }
+  ]
+}

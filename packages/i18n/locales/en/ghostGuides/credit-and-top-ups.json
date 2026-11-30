@@ -1,0 +1,158 @@
+{
+  "meta": {
+    "status": "draft",
+    "level": "basic",
+    "factsChecked": "2026-11-29",
+    "related": ["account", "how-crypto-checkout-works", "nonstop-and-auto-renew", "screening-refunds-and-tax", "delete-your-account"]
+  },
+  "title": "Prepaid credit and top-ups",
+  "summary": "Top up once in crypto, then buy plans at once: the limits, refunds of unused credit, and what happens to credit if you delete the account.",
+  "lede": "By the end, you know how to top up credit, pay for a plan with it, and get unused credit back in time.",
+  "keywords": "credit, prepaid, balance, top up, top-up, wallet, prepayment, pay from credit, refund credit, unused credit, credit history, EUR",
+  "sections": [
+    {
+      "id": "what-credit-is",
+      "h2": "What credit is",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Credit is money you pay to GhostBee in advance, a prepayment, kept in your account in euros (EUR). You pay for it in crypto, like a plan. After that, you can buy plans from it at once, without a new crypto payment each time."
+        },
+        {
+          "type": "p",
+          "text": "Credit never expires. It earns nothing, and you can use it only for GhostBee plans."
+        }
+      ]
+    },
+    {
+      "id": "amounts-and-limit",
+      "h2": "How much you can top up",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "A top-up is any whole-euro amount from €25 to €2,000. The app also offers ready amounts to tap.",
+            "Your balance can be at most €2,500. Top-ups that are still waiting for payment count towards it.",
+            "If a top-up would go over the limit, the app tells you how much you can still add."
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Open <strong>Account</strong> and tap the <strong>Credit</strong> card.",
+            "Tap <strong>Top up</strong>, choose an amount, then a coin and network.",
+            "Send exactly the amount shown, on that network. The credit is added once the payment is confirmed."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Top-ups use the same coins, checks and payment screen as a plan. See <a href=\"/guide/how-crypto-checkout-works\">How a GhostBee crypto payment works</a>."
+        },
+        {
+          "type": "shot",
+          "shot": "app-credit-topup",
+          "caption": "The GhostBee app: choosing a top-up amount, with the limits shown under the amounts"
+        }
+      ]
+    },
+    {
+      "id": "pay-from-credit",
+      "h2": "Paying for a plan from credit",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "At checkout, choose <strong>Credit</strong> under <strong>Pay with</strong>. The plan is paid at once at its EUR price, and the eSIM is prepared straight away."
+        },
+        {
+          "type": "p",
+          "text": "If your balance is too low, the app shows how much is missing and offers a top-up. One order can't be paid partly from credit and partly in crypto."
+        },
+        {
+          "type": "p",
+          "text": "If a plan you paid from credit is refunded, the money goes back to your credit, not to a crypto address."
+        }
+      ]
+    },
+    {
+      "id": "refunds",
+      "h2": "Getting unused credit back",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "You can ask for unused credit back within 14 days of the top-up. Plans use your oldest credit first, so the most recent top-ups are usually the ones left to refund."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Open <strong>Account › Credit</strong>. Under <strong>Refund unused credit</strong>, the app shows how much can be refunded and until when.",
+            "Tap <strong>Request refund</strong>. If your last sign-in was more than 10 minutes ago, the app asks for your phrase first.",
+            "Our team pays the part that is still unused, by hand, to the address the top-up came from."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "When you pay, the sending addresses are checked against the US sanctions list, which includes crypto addresses. We never send a refund to an address on that list.",
+          "src": ["ofac-562"]
+        },
+        {
+          "type": "warn",
+          "text": "The refund goes only to the address the coins came from. If you top up from an exchange account, that address may belong to the exchange. Top up from a wallet you control if you might want a refund."
+        },
+        {
+          "type": "note",
+          "text": "After 14 days, unused credit stays in your account for future plans, but it can't be paid back."
+        }
+      ]
+    },
+    {
+      "id": "automations",
+      "h2": "Credit and the automatic options",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Auto-renew for data plans and auto-extend for Nonstop plans pay only from credit, never in crypto. Both are off until you turn them on."
+        },
+        {
+          "type": "p",
+          "text": "When your credit is too low, they pause instead of charging anything. They start again by themselves after a top-up is credited. Details are in <a href=\"/guide/nonstop-and-auto-renew\">Nonstop plans, auto-extend and auto-renew</a>."
+        }
+      ]
+    },
+    {
+      "id": "deleting",
+      "h2": "Deleting the account gives up credit",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "If you delete your account while it has credit, the credit is given up and can't be refunded afterwards. The app warns you and asks you to confirm the amount first."
+        },
+        {
+          "type": "tip",
+          "text": "Planning to leave? Ask for your refund first, within 14 days of your last top-up, and delete the account after it is paid."
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "h2": "Your credit history",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<strong>Account › Credit</strong> shows your balance, top-ups still waiting for payment, and a history of the latest 50 movements: top-ups, plans paid, refunds and corrections. Each line shows the day, not the time."
+        },
+        {
+          "type": "shot",
+          "shot": "app-credit-balance",
+          "caption": "The GhostBee app: the credit balance and its history"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ofac-562",
+      "title": "OFAC FAQ 562: How will OFAC identify digital currency-related information on the SDN List?",
+      "url": "https://ofac.treasury.gov/faqs/562"
+    }
+  ]
+}

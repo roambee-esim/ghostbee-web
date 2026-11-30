@@ -1,0 +1,660 @@
+GhostBee App Kit: logos and third-party code
+============================================
+
+App logos (public/apps/*.png) are the trademarks of their owners. They are shown only to
+identify each app and link to its official source; no endorsement of GhostBee is implied.
+Each file was downloaded at build time from the source below and re-encoded as a
+128 x 128 PNG. Owners who want a logo changed or removed: security@roambee.io.
+
+Catalog: scripts/appkit-catalog.json
+
+io.ghostbee.app.png
+  GhostBee (T&T 2026 Ltd (GhostBee)), trademark of T&T 2026 Ltd
+  source: https://ghostbee.io/brand/ghost-mark-512.png
+
+com.kylecorry.trail_sense.png
+  Trail Sense (Kyle Corry), trademark of Kyle Corry
+  source: https://raw.githubusercontent.com/kylecorry31/Trail-Sense/main/fastlane/metadata/android/en-US/images/icon.png
+
+app.accrescent.client.png
+  Accrescent (Accrescent (Logan Magee)), trademark of Accrescent (Logan Magee)
+  source: https://raw.githubusercontent.com/accrescent/accrescent/main/app/src/main/ic_launcher-playstore.png
+
+dev.imranr.obtainium.png
+  Obtainium (Imran Remtulla), trademark of Imran Remtulla
+  source: https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/icon.svg
+
+dev.soupslurpr.appverifier.png
+  AppVerifier (soupslurpr), trademark of soupslurpr
+  source: https://raw.githubusercontent.com/soupslurpr/AppVerifier/main/ic_launcher.svg
+
+org.privacyguides.verifiedapps.png
+  Verified Apps (Privacy Guides), trademark of Privacy Guides
+  source: https://raw.githubusercontent.com/privacyguides/verified-apps-android/main/fastlane/metadata/android/en-US/images/icon.png
+
+org.briarproject.briar.android.png
+  Briar (Briar Project), trademark of Briar Project
+  source: https://github.com/briar.png?size=256
+
+chat.delta.png
+  Delta Chat (Delta Chat (merlinux GmbH and contributors)), trademark of Delta Chat (merlinux GmbH and contributors)
+  source: https://delta.chat/assets/logos/delta-chat.svg
+
+io.element.android.x.png
+  Element X (Element (New Vector Ltd)), trademark of Element (New Vector Ltd)
+  source: https://raw.githubusercontent.com/element-hq/element-x-android/develop/fastlane/metadata/android/en-US/images/icon.png
+
+chat.fluffy.fluffychat.png
+  FluffyChat (Krille Fear (FluffyChat)), trademark of Krille Fear (FluffyChat)
+  source: https://raw.githubusercontent.com/krille-chan/fluffychat/main/android/fastlane/metadata/android/en-US/images/logo.png
+
+im.molly.app.png
+  Molly (Molly (mollyim)), trademark of Molly (mollyim)
+  source: https://github.com/mollyim.png
+
+network.loki.messenger.png
+  Session (Session Technology Foundation (Switzerland)), trademark of Session Technology Foundation (Switzerland)
+  source: https://raw.githubusercontent.com/session-foundation/session-android/dev/app/src/main/ic_launcher-playstore.png
+
+org.thoughtcrime.securesms.png
+  Signal (Signal Technology Foundation), trademark of Signal Technology Foundation
+  source: https://raw.githubusercontent.com/signalapp/Signal-Android/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+
+chat.simplex.app.png
+  SimpleX Chat (SimpleX Chat Ltd), trademark of SimpleX Chat Ltd
+  source: https://raw.githubusercontent.com/simplex-chat/simplex-chat/stable/images/logo.svg
+
+ch.threema.app.png
+  Threema (Threema GmbH (Switzerland)), trademark of Threema GmbH (Switzerland)
+  source: https://raw.githubusercontent.com/threema-ch/threema-android/main/app/src/main/ic_launcher-playstore.png
+
+com.wire.png
+  Wire (Wire Swiss GmbH), trademark of Wire Swiss GmbH
+  source: https://raw.githubusercontent.com/wireapp/wire-android/develop/app/src/main/res/playstore-icon.png
+
+org.amnezia.vpn.png
+  AmneziaVPN (Amnezia), trademark of Amnezia
+  source: https://raw.githubusercontent.com/amnezia-vpn/amnezia-client/dev/client/android/res/mipmap-xxxhdpi/icon.png
+
+net.ivpn.client.png
+  IVPN (IVPN Limited (Gibraltar)), trademark of IVPN Limited (Gibraltar)
+  source: https://github.com/ivpn.png
+
+net.mullvad.mullvadvpn.png
+  Mullvad VPN (Mullvad VPN AB (Sweden)), trademark of Mullvad VPN AB (Sweden)
+  source: https://github.com/mullvad.png
+
+net.nymtech.nymvpn.png
+  NymVPN (Nym Technologies), trademark of Nym Technologies
+  source: https://raw.githubusercontent.com/nymtech/nym-vpn-client/develop/fastlane/metadata/android/en-US/images/icon.png
+
+de.blinkt.openvpn.png
+  OpenVPN for Android (Arne Schwabe), trademark of Arne Schwabe
+  source: https://raw.githubusercontent.com/schwabe/ics-openvpn/master/misc/icon-512.png
+
+ch.protonvpn.android.png
+  Proton VPN (Proton AG (Switzerland)), trademark of Proton AG (Switzerland)
+  source: https://raw.githubusercontent.com/ProtonVPN/android-app/master/metadata/en-US/images/icon.png
+
+com.tailscale.ipn.png
+  Tailscale (Tailscale Inc.), trademark of Tailscale Inc.
+  source: https://raw.githubusercontent.com/tailscale/tailscale-android/main/metadata/en-US/images/icon.png
+
+com.zaneschepke.wireguardautotunnel.png
+  WG Tunnel (Zane Schepke (WG Tunnel)), trademark of Zane Schepke (WG Tunnel)
+  source: https://raw.githubusercontent.com/wgtunnel/android/master/fastlane/metadata/android/en-US/images/icon.png
+
+com.windscribe.vpn.png
+  Windscribe (Windscribe Limited), trademark of Windscribe Limited
+  source: https://raw.githubusercontent.com/Windscribe/Android-App/main/fastlane/metadata/android/en-US/images/icon.png
+
+com.wireguard.android.png
+  WireGuard (WireGuard (Jason A. Donenfeld / Edge Security)), trademark of WireGuard (Jason A. Donenfeld / Edge Security)
+  source: https://raw.githubusercontent.com/WireGuard/wireguard-android/master/ui/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+
+org.torproject.android.png
+  Orbot (Guardian Project), trademark of Guardian Project
+  source: https://raw.githubusercontent.com/guardianproject/orbot-android/master/app/src/main/ic_launcher-playstore.png
+
+com.celzero.bravedns.png
+  RethinkDNS (Celzero), trademark of Celzero
+  source: https://raw.githubusercontent.com/celzero/rethink-app/main/fastlane/metadata/android/en-US/images/icon.png
+
+com.trianguloy.urlchecker.png
+  URLCheck (TrianguloY), trademark of TrianguloY
+  source: https://raw.githubusercontent.com/TrianguloY/URLCheck/master/fastlane/metadata/android/en-US/images/icon.png
+
+com.brave.browser.png
+  Brave (Brave Software), trademark of Brave Software
+  source: https://github.com/brave.png?size=256
+
+com.duckduckgo.mobile.android.png
+  DuckDuckGo (DuckDuckGo), trademark of DuckDuckGo
+  source: https://raw.githubusercontent.com/duckduckgo/Android/develop/fastlane/metadata/android/en-US/images/icon.png
+
+org.torproject.torbrowser.png
+  Tor Browser (The Tor Project), trademark of The Tor Project
+  source: https://github.com/torproject.png?size=256
+
+com.x8bit.bitwarden.png
+  Bitwarden (Bitwarden Inc.), trademark of Bitwarden Inc.
+  source: https://github.com/bitwarden.png
+
+com.kunzisoft.keepass.libre.png
+  KeePassDX (Kunzisoft), trademark of Kunzisoft
+  source: https://raw.githubusercontent.com/Kunzisoft/KeePassDX/master/art/ic_launcher.svg
+
+proton.android.pass.png
+  Proton Pass (Proton AG), trademark of Proton AG
+  source: https://raw.githubusercontent.com/protonpass/android-pass/main/metadata/en-US/images/icon.png
+
+com.beemdevelopment.aegis.png
+  Aegis Authenticator (Beem Development), trademark of Beem Development
+  source: https://raw.githubusercontent.com/beemdevelopment/Aegis/master/metadata/en-US/images/icon.png
+
+io.ente.auth.independent.png
+  Ente Auth (Ente Technologies), trademark of Ente Technologies
+  source: https://github.com/ente-io.png
+
+com.stratumauth.app.png
+  Stratum (Stratum (Jamie McDonnell)), trademark of Stratum (Jamie McDonnell)
+  source: https://raw.githubusercontent.com/stratumauth/app/master/fastlane/metadata/android/en-US/images/icon.png
+
+com.yubico.yubioath.png
+  Yubico Authenticator (Yubico), trademark of Yubico
+  source: https://raw.githubusercontent.com/Yubico/yubioath-flutter/main/android/app/src/main/ic_launcher-playstore.png
+
+host.stjin.anonaddy.png
+  addy.io (Stjin (addy.io app)), trademark of Stjin (addy.io app)
+  source: https://raw.githubusercontent.com/anonaddy/addy-android/master/fastlane/metadata/android/en-US/images/icon.png
+
+eu.faircode.email.png
+  FairEmail (Marcel Bokhorst (FairCode)), trademark of Marcel Bokhorst (FairCode)
+  source: https://raw.githubusercontent.com/M66B/FairEmail/master/metadata/en-US/images/icon.png
+
+ch.protonmail.android.png
+  Proton Mail (Proton AG), trademark of Proton AG
+  source: https://raw.githubusercontent.com/ProtonMail/android-mail/main/app/src/main/ic_launcher-playstore.png
+
+net.thunderbird.android.png
+  Thunderbird (MZLA Technologies (Mozilla subsidiary)), trademark of MZLA Technologies (Mozilla subsidiary)
+  source: https://raw.githubusercontent.com/thunderbird/thunderbird-android/main/images/thunderbird/logo.svg
+
+de.tutao.tutanota.png
+  Tuta Mail (Tutao GmbH (Germany)), trademark of Tutao GmbH (Germany)
+  source: https://raw.githubusercontent.com/tutao/tutanota/master/app-android/app/src/main/ic_logo-playstore.png
+
+app.comaps.png
+  CoMaps (CoMaps community (non-profit)), trademark of CoMaps community (non-profit)
+  source: https://codeberg.org/avatars/e0a707be4c94d861ba0ce32327528056df4362dba9845f2780a328a9d1e95e55
+
+app.organicmaps.web.png
+  Organic Maps (Organic Maps OÜ), trademark of Organic Maps OÜ
+  source: https://github.com/organicmaps.png
+
+de.westnordost.streetcomplete.png
+  StreetComplete (StreetComplete), trademark of StreetComplete
+  source: https://raw.githubusercontent.com/streetcomplete/StreetComplete/master/metadata/en/images/icon.png
+
+org.breezyweather.png
+  Breezy Weather (Breezy Weather contributors), trademark of Breezy Weather contributors
+  source: https://raw.githubusercontent.com/breezy-weather/breezy-weather/main/fastlane/metadata/android/en-US/images/icon.png
+
+com.davidtakac.bura.png
+  Bura (David Takač), trademark of David Takač
+  source: https://raw.githubusercontent.com/davidtakac/bura/dev/fastlane/metadata/android/en-US/images/icon.png
+
+com.pranshulgg.weather_master_app.png
+  WeatherMaster (PranshulGG), trademark of PranshulGG
+  source: https://raw.githubusercontent.com/PranshulGG/WeatherMaster/main/fastlane/metadata/android/en-US/images/icon.png
+
+org.fossify.keyboard.png
+  Fossify Keyboard (Fossify), trademark of Fossify
+  source: https://raw.githubusercontent.com/FossifyOrg/Keyboard/main/fastlane/metadata/android/en-US/images/icon.png
+
+org.futo.inputmethod.latin.png
+  FUTO Keyboard (FUTO), trademark of FUTO
+  source: https://raw.githubusercontent.com/futo-org/android-keyboard/master/java/ic_launcher-playstore.png
+
+helium314.keyboard.png
+  HeliBoard (HeliBoard contributors (Helium314)), trademark of HeliBoard contributors (Helium314)
+  source: https://raw.githubusercontent.com/HeliBorg/HeliBoard/main/fastlane/metadata/android/en-US/images/icon.png
+
+com.dessalines.thumbkey.png
+  Thumb-Key (Dessalines), trademark of Dessalines
+  source: https://raw.githubusercontent.com/dessalines/thumb-key/main/fastlane/metadata/android/en-US/images/icon.png
+
+org.fossify.notes.png
+  Fossify Notes (Fossify), trademark of Fossify
+  source: https://raw.githubusercontent.com/FossifyOrg/Notes/main/fastlane/metadata/android/en-US/images/icon.png
+
+net.cozic.joplin.png
+  Joplin (Laurent Cozic and contributors), trademark of Laurent Cozic and contributors
+  source: https://raw.githubusercontent.com/laurent22/joplin/dev/fastlane/metadata/android/en-US/images/icon.png
+
+net.gsantner.markor.png
+  Markor (Gregor Santner), trademark of Gregor Santner
+  source: https://raw.githubusercontent.com/gsantner/markor/master/app/src/main/ic_launcher-web.png
+
+com.streetwriters.notesnook.png
+  Notesnook (Streetwriters), trademark of Streetwriters
+  source: https://raw.githubusercontent.com/streetwriters/notesnook/master/fastlane/metadata/android/en-US/images/icon.png
+
+com.orgzlyrevived.png
+  Orgzly Revived (Orgzly Revived community), trademark of Orgzly Revived community
+  source: https://raw.githubusercontent.com/orgzly-revived/orgzly-android-revived/master/metadata/en-US/images/icon.png
+
+io.github.quillpad.png
+  Quillpad (Quillpad), trademark of Quillpad
+  source: https://raw.githubusercontent.com/quillpad/quillpad/master/fastlane/metadata/android/en-US/images/icon.png
+
+com.standardnotes.png
+  Standard Notes (Standard Notes Ltd (Proton since 2024)), trademark of Standard Notes Ltd (Proton since 2024)
+  source: https://raw.githubusercontent.com/standardnotes/app/main/packages/icons/src/Icons/ic-sn-logo-full.svg
+
+org.cryptomator.png
+  Cryptomator (Skymatic GmbH), trademark of Skymatic GmbH
+  source: https://raw.githubusercontent.com/cryptomator/android/develop/src/playstore/fastlane/metadata/android/en-US/images/icon.png
+
+org.fossify.filemanager.png
+  Fossify File Manager (Fossify), trademark of Fossify
+  source: https://raw.githubusercontent.com/FossifyOrg/File-Manager/main/fastlane/metadata/android/en-US/images/icon.png
+
+org.localsend.localsend_app.png
+  LocalSend (LocalSend (Tien Do Nam and contributors)), trademark of LocalSend (Tien Do Nam and contributors)
+  source: https://raw.githubusercontent.com/localsend/localsend/main/fastlane/metadata/android/en-US/images/icon.png
+
+me.zhanghai.android.files.png
+  Material Files (Hai Zhang), trademark of Hai Zhang
+  source: https://raw.githubusercontent.com/zhanghai/MaterialFiles/master/fastlane/metadata/android/en-US/images/icon.png
+
+com.nextcloud.client.png
+  Nextcloud (Nextcloud GmbH), trademark of Nextcloud GmbH
+  source: https://raw.githubusercontent.com/nextcloud/android/master/.idea/icon.svg
+
+me.proton.android.drive.png
+  Proton Drive (Proton AG), trademark of Proton AG
+  source: https://raw.githubusercontent.com/ProtonDriveApps/android-drive/main/app/src/main/ic_launcher-playstore.png
+
+com.github.catfriend1.syncthingfork.png
+  Syncthing-Fork (researchxxl (previously Catfriend1)), trademark of researchxxl (previously Catfriend1)
+  source: https://raw.githubusercontent.com/researchxxl/syncthing-android/main/app/src/main/play/listings/en-US/graphics/icon/1.png
+
+deckers.thibault.aves.libre.png
+  Aves Libre (Thibault Deckers), trademark of Thibault Deckers
+  source: https://raw.githubusercontent.com/deckerst/aves/develop/fastlane/metadata/android/en-US/images/icon.png
+
+io.ente.photos.independent.png
+  Ente Photos (Ente Technologies), trademark of Ente Technologies
+  source: https://raw.githubusercontent.com/ente-io/ente/main/mobile/apps/photos/android/app/src/main/play/listings/en-US/graphics/icon/icon.png
+
+org.fossify.gallery.png
+  Fossify Gallery (Fossify), trademark of Fossify
+  source: https://raw.githubusercontent.com/FossifyOrg/Gallery/main/graphics/icon.svg
+
+app.alextran.immich.png
+  Immich (Immich (FUTO)), trademark of Immich (FUTO)
+  source: https://raw.githubusercontent.com/immich-app/immich/main/design/immich-logo.svg
+
+at.bitfire.davdroid.png
+  DAVx5 (bitfire web engineering GmbH), trademark of bitfire web engineering GmbH
+  source: https://raw.githubusercontent.com/bitfireAT/davx5-ose/main/core/src/main/ic_launcher-web.png
+
+org.fossify.calendar.png
+  Fossify Calendar (Fossify), trademark of Fossify
+  source: https://raw.githubusercontent.com/FossifyOrg/Calendar/main/graphics/icon.svg
+
+org.fossify.contacts.png
+  Fossify Contacts (Fossify), trademark of Fossify
+  source: https://raw.githubusercontent.com/FossifyOrg/Contacts/main/fastlane/metadata/android/en-US/images/icon.png
+
+at.techbee.jtx.png
+  jtx Board (Techbee), trademark of Techbee
+  source: https://raw.githubusercontent.com/TechbeeAT/jtxBoard/develop/fastlane/metadata/android/en-US/images/icon.png
+
+de.mm20.launcher2.release.png
+  Kvaesitso (MM2-0), trademark of MM2-0
+  source: https://raw.githubusercontent.com/MM2-0/Kvaesitso/main/fastlane/metadata/android/en-US/images/icon.png
+
+app.olauncher.png
+  Olauncher (Tanuj (tanujnotes)), trademark of Tanuj (tanujnotes)
+  source: https://raw.githubusercontent.com/tanujnotes/Olauncher/master/fastlane/metadata/android/en-US/images/icon.png
+
+io.bluewallet.bluewallet.png
+  BlueWallet (BlueWallet Services, S.R.L.), trademark of BlueWallet Services, S.R.L.
+  source: https://raw.githubusercontent.com/BlueWallet/BlueWallet/master/fastlane/metadata/android/en-US/images/icon.png
+
+com.cakewallet.cake_wallet.png
+  Cake Wallet (Cake Labs), trademark of Cake Labs
+  source: https://raw.githubusercontent.com/cake-tech/cake_wallet/dev/assets/images/cakewallet_android_icon/mipmap-xxxhdpi/ic_launcher.png
+
+org.electrum.electrum.png
+  Electrum (Electrum Technologies GmbH (spesmilo)), trademark of Electrum Technologies GmbH (spesmilo)
+  source: https://raw.githubusercontent.com/spesmilo/electrum/master/fastlane/metadata/android/en-US/images/icon.png
+
+fr.acinq.phoenix.mainnet.png
+  Phoenix (ACINQ), trademark of ACINQ
+  source: https://raw.githubusercontent.com/ACINQ/phoenix/master/phoenix-android/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+
+com.cypherstack.stackwallet.png
+  Stack Wallet (Cypher Stack), trademark of Cypher Stack
+  source: https://raw.githubusercontent.com/cypherstack/stack_wallet/staging/asset_sources/icon/stack_wallet/icon.png
+
+io.horizontalsystems.bankwallet.png
+  Unstoppable Wallet (Horizontal Systems), trademark of Horizontal Systems
+  source: https://raw.githubusercontent.com/horizontalsystems/unstoppable-wallet-android/develop/metadata/en-US/images/icon.png
+
+app.zeusln.zeus.png
+  ZEUS (ZEUS LN), trademark of ZEUS LN
+  source: https://raw.githubusercontent.com/ZeusLN/zeus/master/android/app/src/main/playstore-icon.png
+
+org.jellyfin.mobile.png
+  Jellyfin (Jellyfin), trademark of Jellyfin
+  source: https://raw.githubusercontent.com/jellyfin/jellyfin-android/master/fastlane/metadata/android/en-US/images/icon.png
+
+is.xyz.mpv.png
+  mpv (mpv-android), trademark of mpv-android
+  source: https://raw.githubusercontent.com/mpv-android/mpv-android/master/fastlane/metadata/android/en-US/images/icon.png
+
+org.schabi.newpipe.png
+  NewPipe (Team NewPipe), trademark of Team NewPipe
+  source: https://raw.githubusercontent.com/TeamNewPipe/NewPipe/dev/fastlane/metadata/android/en-US/images/icon.png
+
+org.videolan.vlc.png
+  VLC (VideoLAN), trademark of VideoLAN
+  source: https://raw.githubusercontent.com/videolan/vlc-android/master/application/resources/assets/images/svg/ic_launcher.svg
+
+org.oxycblt.auxio.png
+  Auxio (Alexander Capehart (OxygenCobalt)), trademark of Alexander Capehart (OxygenCobalt)
+  source: https://raw.githubusercontent.com/OxygenCobalt/Auxio/dev/fastlane/metadata/android/en-US/images/icon.png
+
+org.fossify.musicplayer.png
+  Fossify Music Player (Fossify), trademark of Fossify
+  source: https://raw.githubusercontent.com/FossifyOrg/Music-Player/main/fastlane/metadata/android/en-US/images/icon.png
+
+com.nononsenseapps.feeder.png
+  Feeder (Jonas Kalderstam), trademark of Jonas Kalderstam
+  source: https://raw.githubusercontent.com/spacecowboy/Feeder/master/fastlane/metadata/android/en-US/images/icon.png
+
+org.kiwix.kiwixmobile.standalone.png
+  Kiwix (Kiwix), trademark of Kiwix
+  source: https://raw.githubusercontent.com/kiwix/kiwix-android/main/core/src/main/ic_launcher-playstore.png
+
+org.koreader.launcher.png
+  KOReader (KOReader community), trademark of KOReader community
+  source: https://raw.githubusercontent.com/koreader/koreader/master/metadata/en-US/images/icon.png
+
+com.ichi2.anki.png
+  AnkiDroid (AnkiDroid Open Source Team), trademark of AnkiDroid Open Source Team
+  source: https://raw.githubusercontent.com/ankidroid/Anki-Android/main/docs/marketing/android_market/logo512-512-alpha.png
+
+de.markusfisch.android.binaryeye.png
+  Binary Eye (Markus Fisch), trademark of Markus Fisch
+  source: https://raw.githubusercontent.com/markusfisch/BinaryEye/master/fastlane/metadata/android/en-US/images/icon.png
+
+me.hackerchick.catima.png
+  Catima (Catima), trademark of Catima
+  source: https://raw.githubusercontent.com/CatimaLoyalty/Android/main/fastlane/metadata/android/en-US/images/icon.png
+
+ru.tech.imageresizershrinker.png
+  Image Toolbox (T8RIN), trademark of T8RIN
+  source: https://raw.githubusercontent.com/T8RIN/ImageToolbox/master/fastlane/metadata/android/en-US/images/icon.png
+
+com.collabora.libreoffice.png
+  Collabora Office (Collabora Productivity), trademark of Collabora Productivity
+  source: https://github.com/CollaboraOnline.png?size=256
+
+app.vanadium.browser.png
+  Vanadium (GrapheneOS), trademark of GrapheneOS
+  source: https://github.com/GrapheneOS.png?size=256
+
+app.grapheneos.camera.png
+  Camera (GrapheneOS), trademark of GrapheneOS
+  source: https://raw.githubusercontent.com/GrapheneOS/Camera/main/app/src/main/ic_launcher-playstore.png
+
+app.attestation.auditor.png
+  Auditor (GrapheneOS), trademark of GrapheneOS
+  source: https://raw.githubusercontent.com/GrapheneOS/Auditor/main/app/src/main/ic_launcher-playstore.png
+
+app.grapheneos.info.png
+  Info (GrapheneOS), trademark of GrapheneOS
+  source: https://raw.githubusercontent.com/GrapheneOS/Info/main/app/src/main/ic_launcher-playstore.png
+
+app.grapheneos.pdfviewer.png
+  PDF Viewer (GrapheneOS), trademark of GrapheneOS
+  source: https://raw.githubusercontent.com/GrapheneOS/PdfViewer/main/app/src/main/ic_launcher-playstore.png
+
+app.grapheneos.apps.png
+  App Store (GrapheneOS), trademark of GrapheneOS
+  source: https://github.com/GrapheneOS.png?size=256
+
+
+Bundled code (self-hosted, loaded only on ghostbee.io/apps)
+----------------------------------------------------------
+
+@yume-chan/adb 2.6.4 (MIT): ya-webadb (ADB over WebUSB), used on the USB install path
+https://github.com/yume-chan/ya-webadb/tree/main/libraries/adb#readme
+
+MIT License
+
+Copyright (c) 2020-2025 Simon Chan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+@yume-chan/adb-daemon-webusb 2.3.2 (MIT): ya-webadb WebUSB transport
+https://github.com/yume-chan/ya-webadb/tree/main/libraries/adb-daemon-webusb#readme
+
+MIT License
+
+Copyright (c) 2020-2025 Simon Chan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+@yume-chan/android-bin 2.1.0 (MIT): ya-webadb Android command wrappers (pm install)
+https://github.com/yume-chan/ya-webadb/tree/main/libraries/android-bin#readme
+
+MIT License
+
+Copyright (c) 2020-2025 Simon Chan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+@yume-chan/stream-extra 2.6.1 (MIT): ya-webadb streams
+https://github.com/yume-chan/ya-webadb/tree/main/packages/stream-extra#readme
+
+MIT License
+
+Copyright (c) 2020-2025 Simon Chan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+@yume-chan/struct 2.3.2 (MIT): ya-webadb binary structs
+https://github.com/yume-chan/ya-webadb/tree/main/packages/struct#readme
+
+MIT License
+
+Copyright (c) 2020-2025 Simon Chan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+@yume-chan/async 4.2.2 (MIT): ya-webadb async helpers
+https://github.com/yume-chan/async#readme
+
+MIT License
+
+Copyright (c) 2019 Simon Chan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+@yume-chan/event 2.0.0 (MIT): ya-webadb events
+https://github.com/yume-chan/ya-webadb/tree/main/libraries/event#readme
+
+MIT License
+
+Copyright (c) 2020-2025 Simon Chan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+@yume-chan/no-data-view 2.0.0 (MIT): ya-webadb byte helpers
+https://github.com/yume-chan/ya-webadb/tree/main/packages/no-data-view#readme
+
+MIT License
+
+Copyright (c) 2020-2025 Simon Chan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+uqr 0.1.3 (MIT): QR code encoder
+https://github.com/unjs/uqr#readme
+
+MIT License
+
+Copyright (c) Project Nayuki
+Copyright (c) 2023 Anthony Fu <https://github.com/antfu>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+

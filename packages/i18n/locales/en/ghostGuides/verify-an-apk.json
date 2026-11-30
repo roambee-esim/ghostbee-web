@@ -1,0 +1,252 @@
+{
+  "meta": {
+    "status": "published",
+    "level": "intermediate",
+    "factsChecked": "2026-11-29",
+    "related": [
+      "download",
+      "app-sources",
+      "reproducible-builds",
+      "what-the-app-can-access"
+    ]
+  },
+  "title": "Checking an APK before you install it",
+  "summary": "The file hash and the signing certificate, how to check both with apksigner or AppVerifier, and why the first install is the one that matters.",
+  "lede": "By the end, you can check that an APK is the file its publisher released and that it is signed with the publisher's key, on a computer or on the phone.",
+  "keywords": "APK, verify, checksum, SHA-256, hash, sha256sum, shasum, certutil, apksigner, signing certificate, fingerprint, AppVerifier, Obtainium, sideload",
+  "sections": [
+    {
+      "id": "two-checks",
+      "h2": "The two checks: file hash and signing certificate",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Publishers usually give two values for an APK. They answer different questions."
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>The file's SHA-256 hash.</strong> A short fingerprint of the whole file. If one byte changes, the hash changes. A match tells you that you have exactly the file the publisher released.",
+            "<strong>The signing certificate's SHA-256 fingerprint.</strong> A fingerprint of the key that signed the app. It stays the same for every release, so a match tells you who signed it."
+          ],
+          "src": [
+            "android-app-signing"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "A matching hash proves you got the file the publisher published. It doesn't prove the app is good. That depends on the publisher."
+        }
+      ]
+    },
+    {
+      "id": "first-install",
+      "h2": "Why the first install is the one that matters",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "When you install an update, Android compares the new APK's signing certificate with the installed app's. If they don't match, Android refuses the update.",
+          "src": [
+            "android-app-signing"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "On the first install there is nothing to compare with. Android accepts any key the APK comes with. So check the certificate once, before the first install. From then on, Android checks it for you on every update."
+        },
+        {
+          "type": "warn",
+          "text": "Tools that install apps from release pages, such as Obtainium, also start from what the page gives them. Check the certificate on the first install there too.",
+          "src": [
+            "obtainium"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-a-computer",
+      "h2": "On a computer: the hash, then the certificate",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Open a terminal in the folder with the APK. Replace <code>app.apk</code> with the file's name. Each command prints the file's SHA-256 hash.",
+          "src": [
+            "ms-certutil"
+          ]
+        },
+        {
+          "type": "code",
+          "code": "sha256sum app.apk",
+          "label": "Linux",
+          "command": true
+        },
+        {
+          "type": "code",
+          "code": "shasum -a 256 app.apk",
+          "label": "macOS",
+          "command": true
+        },
+        {
+          "type": "code",
+          "code": "certutil -hashfile app.apk SHA256",
+          "label": "Windows",
+          "command": true
+        },
+        {
+          "type": "p",
+          "text": "Compare the result with the publisher's value, all 64 characters. Capital or small letters don't matter."
+        },
+        {
+          "type": "p",
+          "text": "For the certificate, use <code>apksigner</code>. It comes with the Android SDK Build Tools.",
+          "src": [
+            "apksigner"
+          ]
+        },
+        {
+          "type": "code",
+          "code": "apksigner verify --print-certs app.apk",
+          "label": "Linux, macOS, Windows",
+          "command": true
+        },
+        {
+          "type": "code",
+          "code": "V3.0 Signer: certificate DN: CN=…\nV3.0 Signer: certificate SHA-256 digest: 0123…cdef\nV3.0 Signer: certificate SHA-1 digest: …\nV3.0 Signer: certificate MD5 digest: …",
+          "label": "Example output (shortened, not real values)"
+        },
+        {
+          "type": "p",
+          "text": "Compare the <strong>SHA-256 digest</strong> line with the publisher's certificate fingerprint. apksigner prints it in small letters without colons; publishers often write it in capitals with colons. The characters are the same. Depending on the apksigner version, the line starts with the signature scheme (such as <code>V3.0 Signer</code>) or with <code>Signer #1</code>."
+        },
+        {
+          "type": "p",
+          "text": "If the signature is broken, apksigner prints an error instead of the certificate. Don't install that file.",
+          "src": [
+            "apksigner"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-the-phone",
+      "h2": "On the phone: AppVerifier",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "AppVerifier shows an app's package name and signing certificate hash. It compares them with values you paste in, or with its own list. It is an example, not a recommendation.",
+          "src": [
+            "appverifier"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Copy the publisher's package name and certificate fingerprint.",
+            "In AppVerifier, open the app you want to check and paste the values.",
+            "Go on only if AppVerifier shows a match."
+          ],
+          "src": [
+            "appverifier"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "appverifier-match",
+          "caption": "AppVerifier showing a matching package name and certificate"
+        },
+        {
+          "type": "warn",
+          "text": "AppVerifier's own documentation says not to use AppVerifier to check itself. Check AppVerifier with apksigner on a computer, or get it from a source you already trust.",
+          "src": [
+            "appverifier"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "where-to-compare",
+      "h2": "Where to compare against, and why two places beat one",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Take the expected values from the publisher, not from the page that offered the download, if those differ. Good places are the publisher's own website, its source code repository, and its release notes."
+        },
+        {
+          "type": "p",
+          "text": "When two places run by the publisher show the same fingerprint, someone would have to change both to fool you. That is harder than changing one."
+        }
+      ]
+    },
+    {
+      "id": "ghostbee",
+      "h2": "Worked example: the GhostBee APK",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Open the <a href=\"/guide/download\">Download</a> page. It shows the APK's SHA-256 and our signing certificate's SHA-256 fingerprint, taken from the release when the site is built.",
+            "Download the APK and run the hash command for your computer. Compare the result with the APK SHA-256 on the page.",
+            "Run <code>apksigner verify --print-certs</code> on the file and compare the SHA-256 digest with the certificate fingerprint on the page.",
+            "On the phone, you can check the package name <code>io.ghostbee.app</code> and the same fingerprint in AppVerifier.",
+            "Install. Later updates must be signed with the same key, or Android refuses them."
+          ],
+          "src": [
+            "apksigner",
+            "android-app-signing"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "We don't type the values into this guide, so they can't go out of date here. The app's About screen also shows the fingerprint, but that is no check: a modified app could show any value."
+        }
+      ]
+    },
+    {
+      "id": "red-flags",
+      "h2": "Red flags",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "The hash doesn't match. Download again from the publisher's own site. If it still doesn't match, don't install.",
+            "The certificate doesn't match the publisher's fingerprint, even if the hash matches a value on the download page.",
+            "apksigner reports an error, or the file isn't signed.",
+            "An update fails because of a signature conflict. Android is refusing a key that differs from the one you installed. Don't uninstall the app to force it.",
+            "The download page has no values at all, and the publisher publishes none elsewhere."
+          ],
+          "src": [
+            "apksigner",
+            "android-app-signing"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "android-app-signing",
+      "title": "Android Developers: Sign your app (signing considerations)",
+      "url": "https://developer.android.com/studio/publish/app-signing"
+    },
+    {
+      "id": "apksigner",
+      "title": "Android Developers: apksigner",
+      "url": "https://developer.android.com/tools/apksigner"
+    },
+    {
+      "id": "ms-certutil",
+      "title": "Microsoft Learn: certutil",
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/certutil"
+    },
+    {
+      "id": "appverifier",
+      "title": "AppVerifier on GitHub",
+      "url": "https://github.com/soupslurpr/AppVerifier"
+    },
+    {
+      "id": "obtainium",
+      "title": "Obtainium on GitHub",
+      "url": "https://github.com/ImranR98/Obtainium"
+    }
+  ]
+}

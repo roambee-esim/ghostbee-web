@@ -1,0 +1,141 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "删除你的 GhostBee 账户",
+  "summary": "哪些内容会立即删除，哪些因会计要求保留以及原因，以及你的 eSIM 和余额会怎样。",
+  "lede": "读完后，你会清楚删除账户会删掉什么、保留什么，并且已经按正确顺序完成了删除前的步骤。",
+  "keywords": "删除账户, 注销账户, 关闭账户, 清除, 被遗忘, 数据保留, 记录, 会计, 放弃余额, 离开 GhostBee",
+  "sections": [
+    {
+      "id": "before-you-delete",
+      "h2": "删除之前",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>你的 eSIM 会继续工作</strong>，直到流量或天数用完。删除账户不会把它们从手机上移除。",
+            "<strong>余额会被放弃。</strong>账户删除后，剩余的余额无法退还。",
+            "<strong>复制你还需要的内容。</strong>删除后，应用将无法再显示你的订单、激活码或用量。",
+            "<strong>你需要恢复短语。</strong>删除需要最近 10 分钟内的登录，所以应用可能会要求输入它。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refund-first",
+      "h2": "先拿回未用余额",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "未用余额可以在充值后 14 天内退还，退到充值时的付款地址。如果你符合条件，请先申请退款。"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "打开<strong>账户 › 余额</strong>，在<strong>退还未用余额</strong>下点按<strong>申请退款</strong>。",
+            "等到应用显示你的退款申请已支付。",
+            "然后再删除账户。"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "完整规则见<a href=\"/guide/credit-and-top-ups\">预付余额和充值</a>。"
+        }
+      ]
+    },
+    {
+      "id": "how-to-delete",
+      "h2": "如何删除",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "打开<strong>账户</strong>，滑到<strong>退出和删除</strong>。",
+            "点按<strong>删除账户</strong>。如果你上次登录已超过 10 分钟，请用恢复短语确认。",
+            "在<strong>输入你的用户名以确认</strong>下输入你的用户名。",
+            "如果账户里还有余额，应用会显示金额。勾选<strong>我放弃 … 余额</strong>才能继续。",
+            "点按<strong>删除账户</strong>；如果有余额，则点按<strong>删除并放弃 …</strong>。应用会确认：“你的账户已删除。”"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-delete-confirm",
+          "caption": "GhostBee 应用：删除账户页面，有用户名输入框和余额提醒"
+        }
+      ]
+    },
+    {
+      "id": "what-is-removed",
+      "h2": "立即删除的内容",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "你的用户名。",
+            "你的恢复短语的带密钥哈希。",
+            "你的通行密钥（我们保存的公钥）和你的会话。",
+            "你的自动续订和自动续期设置。"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "你的提供方应用里的通行密钥会一直留在那里，直到你自己删除。账户删除后，它就无法再登录任何东西。"
+        }
+      ]
+    },
+    {
+      "id": "what-stays",
+      "h2": "保留的内容及原因",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "你的订单和余额记录会保留，因为英国规定公司必须保存会计记录。规则是从记录所属财年结束起保存 6 年，某些情况下更久。",
+          "src": [
+            "govuk-records"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "这些记录不再与任何账户关联。其中包含套餐、金额、币种和交易 ID 等信息，但没有用户名。你的邮箱、电话号码、姓名或 IP 地址我们从来就没有保存过。"
+        },
+        {
+          "type": "note",
+          "text": "所以删除账户并不会抹去所有痕迹。公链上的付款也会永久留在那里，无论我们删除什么。"
+        }
+      ]
+    },
+    {
+      "id": "esims-after",
+      "h2": "删除后你的 eSIM",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "已安装的 eSIM 在你的手机里，而不在你的账户里。它会一直工作到用完为止。要把它从手机上移除，见<a href=\"/guide/manage-esims\">关闭、删除和转移 eSIM</a>。"
+        }
+      ]
+    },
+    {
+      "id": "coming-back",
+      "h2": "以后再回来",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "你可以随时用新的用户名和新的恢复短语创建一个新账户。旧账户里的任何东西都不会转过来：订单、余额和通行密钥都不会。"
+        },
+        {
+          "type": "p",
+          "text": "账户删除后，你原来的用户名会空出来。你也许还能再用它，但别人可能先选走。"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "govuk-records",
+      "title": "GOV.UK：经营有限公司，公司和会计记录",
+      "url": "https://www.gov.uk/running-a-limited-company/company-and-accounting-records"
+    }
+  ]
+}

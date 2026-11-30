@@ -1,0 +1,353 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Com qual moeda e rede pagar",
+  "summary": "Bitcoin, ou USDT e USDC na TRON, na TON ou em redes EVM: como funcionam as taxas, com que rapidez contam e o que cada uma pede da sua carteira.",
+  "lede": "No fim, você consegue escolher uma moeda e uma rede que sua carteira aceita, e sabe do que depende a taxa de rede.",
+  "keywords": "qual cripto, moeda, rede, blockchain, cadeia, stablecoin, USDT, USDC, Tether, TRC-20, ERC-20, jetton, Bitcoin, BTC, TRON, TRX, TON, Gram, Ethereum, EVM, Arbitrum, Base, Polygon, BNB Chain, taxa de rede, gas, energia, largura de banda, taxa de saque, mínimo",
+  "sections": [
+    {
+      "id": "coin-vs-network",
+      "h2": "Moeda e rede são duas escolhas",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Uma <strong>moeda</strong> é o que você envia, como USDT. Uma <strong>rede</strong> é a blockchain que a transporta. A Tether emite USDT em várias blockchains, incluindo TRON, TON e Ethereum.",
+          "src": [
+            "tether-protocols"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "USDT na TRON e USDT na TON são tokens separados em registros separados. Uma transferência em uma rede não chega em outra. Corretoras que oferecem uma moeda em várias redes pedem que você escolha uma a cada depósito e saque.",
+          "src": [
+            "kraken-networks"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "O app da GhostBee mostra moeda e rede como um par, por exemplo “USDT · TRON”. Escolha um par que sua carteira ou corretora consiga enviar."
+        },
+        {
+          "type": "shot",
+          "shot": "network-chooser",
+          "kind": "diagram",
+          "caption": "Uma moeda, várias redes: USDT na TRON, na TON e em uma rede EVM são separados, e cada pagamento fica na rede em que foi enviado"
+        },
+        {
+          "type": "note",
+          "text": "A GhostBee só oferece moedas cujos endereços de envio conseguimos ler, porque os comparamos com uma lista de sanções: Bitcoin, tokens stablecoin em redes EVM, TRON (TRX e USDT) e TON (TON e USDT). O app mostra quais estão disponíveis agora."
+        }
+      ]
+    },
+    {
+      "id": "two-costs",
+      "h2": "A taxa de rede e o preço que cobramos",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Um pagamento em cripto tem dois custos separados:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>O valor da tela de pagamento</strong>: o preço do plano em EUR convertido para sua moeda, mais nossa taxa cripto. É isso que precisa chegar.",
+            "<strong>A taxa de rede</strong>: o que sua carteira paga à rede para levar a transação. Vai para a rede, não para nós, e é cobrada à parte."
+          ],
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "As taxas de rede mudam conforme a rede e o quanto ela está ocupada. Não informamos valores aqui, porque mudam com muita frequência. Sua carteira mostra a taxa antes do envio."
+        },
+        {
+          "type": "p",
+          "text": "Algumas moedas têm um valor mínimo de pedido, porque as taxas de rede são altas em relação a um pagamento pequeno. Abaixo dele, o app não oferece essa moeda.",
+          "src": [
+            "terms-crypto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bitcoin",
+      "h2": "Bitcoin",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A taxa do Bitcoin depende do tamanho da transação em bytes, não do valor enviado. Ela sobe e desce com a procura por espaço nos blocos. A maioria das carteiras sugere uma taxa e deixa você revisá-la.",
+          "src": [
+            "btc-fee"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Como a taxa não diminui com o valor, ela pode ser uma parte grande de um pedido pequeno. Uma transação que gasta muitos valores pequenos recebidos antes é maior, então custa mais.",
+          "src": [
+            "btc-fee"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Os blocos chegam a cada 10 minutos em média, com muita variação. Uma taxa abaixo do que a rede prioriza no momento pode atrasar a primeira confirmação.",
+          "src": [
+            "btc-confirm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usdt-on-tron",
+      "h2": "USDT na TRON: Energy, Bandwidth e uma taxa que varia",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Na TRON, toda transação usa <strong>Bandwidth</strong> (largura de banda), que paga o tamanho dela. Uma transferência de USDT também executa um contrato inteligente, que usa <strong>Energy</strong> (energia).",
+          "src": [
+            "tron-resources"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "As contas obtêm Energy fazendo staking de TRX, ou de alguém que delega para elas. Sem isso, a rede queima TRX da sua conta para cobrir o custo. Então, para enviar USDT na TRON, sua carteira normalmente também precisa de um pouco de TRX.",
+          "src": [
+            "tron-resources",
+            "tron-paying"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A taxa varia por três motivos:",
+          "src": [
+            "tron-paying"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "As taxas de queima são configurações da rede que podem mudar por votação.",
+            "Um contrato muito usado, como o de uma stablecoin, pode custar mais Energy por um tempo, pelo modelo de Energy dinâmica da TRON.",
+            "Uma transferência para um endereço nunca usado pode custar mais. Numa transferência simples de TRX, a rede cobra uma taxa única para criar a nova conta."
+          ],
+          "src": [
+            "tron-paying"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Uma transferência simples de TRX usa só Bandwidth. Cada conta ativa recebe uma cota gratuita de Bandwidth que se renova em 24 horas e pode cobrir uma transferência simples.",
+          "src": [
+            "tron-resources",
+            "tron-paying"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ton",
+      "h2": "TON e USDT na TON",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A moeda própria da rede aparece como TON no app da GhostBee. A documentação da TON agora a chama de Gram. USDT na TON é um <strong>jetton</strong>, o padrão de token dessa rede.",
+          "src": [
+            "ton-payments"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "As taxas da TON têm várias partes: armazenamento, processamento e encaminhamento de mensagens. Os validadores definem o nível delas por votação. Uma transferência é final depois de um bloco da cadeia principal, em geral em menos de um segundo.",
+          "src": [
+            "ton-fees",
+            "ton-payments"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Todos os pagamentos da GhostBee na TON vão para um endereço compartilhado, então cada pedido tem seu próprio comentário (memo). Sua carteira precisa conseguir adicioná-lo. A documentação da TON observa que alguns apps de carteira não aceitam comentários.",
+          "src": [
+            "terms-crypto",
+            "ton-deposits"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evm-networks",
+      "h2": "USDC e USDT em redes EVM",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A Ethereum e as redes feitas para funcionar como ela (redes EVM) levam USDC e USDT como tokens. A Circle emite USDC em várias delas, incluindo Ethereum, Arbitrum, Base e Polygon PoS. A GhostBee só oferece as que o app mostra.",
+          "src": [
+            "circle-usdc",
+            "tether-protocols"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Na Ethereum, as taxas (gas) são pagas em ether (ETH), e o nível delas acompanha a demanda. Então você precisa de um pouco de ETH além da stablecoin. Outras redes EVM cobram a taxa na própria moeda, por exemplo BNB na BNB Chain e POL na Polygon.",
+          "src": [
+            "eth-gas",
+            "metamask-fees"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Redes com blocos muito curtos precisam de mais confirmações antes de um pagamento contar. A tela de pagamento mostra o número para a sua rede.",
+          "src": [
+            "terms-crypto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exchange-withdrawals",
+      "h2": "Pagar de uma corretora",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Uma corretora pode oferecer uma moeda em várias redes para saque, e a taxa pode depender da rede. A Kraken, por exemplo, mostra na página de saque a taxa da rede escolhida.",
+          "src": [
+            "kraken-networks"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "No app da GhostBee, escolha uma moeda e uma rede em que a corretora consiga fazer saque.",
+            "Na corretora, escolha a mesma rede para o saque.",
+            "Veja se a corretora desconta a taxa do valor que você digita. Se descontar, some a taxa, para que o valor completo chegue."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quick-chooser",
+      "h2": "Um guia rápido de escolha",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nenhuma moeda é a certa para todo mundo. Esta tabela liga situações comuns ao que verificar."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Sua situação",
+            "O que verificar"
+          ],
+          "rows": [
+            [
+              "Você tem USDT ou USDC em uma corretora",
+              "Em quais redes a corretora faz saque e a taxa de cada uma. Escolha uma que a GhostBee também ofereça."
+            ],
+            [
+              "Sua carteira só tem uma stablecoin",
+              "Transferências de token precisam da moeda própria da rede para a taxa: TRX na TRON, ETH na Ethereum, TON na TON."
+            ],
+            [
+              "O pedido é pequeno",
+              "A taxa do Bitcoin não diminui com o valor. Compare-a com o pedido antes de enviar."
+            ],
+            [
+              "Você quer que o pagamento conte rápido",
+              "Quantas confirmações sua rede precisa, como mostra a tela de pagamento. A TON é final depois de um bloco."
+            ],
+            [
+              "Sua carteira não consegue adicionar comentário",
+              "Não pague na TON: lá o comentário é obrigatório."
+            ]
+          ],
+          "src": [
+            "btc-fee",
+            "tron-resources",
+            "eth-gas",
+            "ton-fees",
+            "ton-payments",
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-asset-picker",
+          "caption": "A lista de moedas e redes no checkout, com uma nota sobre moedas que precisam de um pedido maior"
+        },
+        {
+          "type": "note",
+          "text": "Esta página trata de pagar um eSIM. Não é uma recomendação para comprar ou guardar cripto."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "tether-protocols",
+      "title": "Tether: protocolos aceitos e diretrizes de integração",
+      "url": "https://tether.to/en/supported-protocols/"
+    },
+    {
+      "id": "circle-usdc",
+      "title": "Documentação para desenvolvedores da Circle: endereços de contrato do USDC",
+      "url": "https://developers.circle.com/stablecoins/usdc-contract-addresses"
+    },
+    {
+      "id": "kraken-networks",
+      "title": "Suporte da Kraken: várias redes e métodos para depósitos e saques",
+      "url": "https://support.kraken.com/articles/multiple-networks-and-methods-on-kraken"
+    },
+    {
+      "id": "terms-crypto",
+      "title": "Termos de uso: pagar com cripto",
+      "url": "https://roambee.io/legal/terms#paying-with-crypto"
+    },
+    {
+      "id": "btc-fee",
+      "title": "FAQ do Bitcoin.org: Quanto será a taxa da transação?",
+      "url": "https://bitcoin.org/en/faq#how-much-will-the-transaction-fee-be"
+    },
+    {
+      "id": "btc-confirm",
+      "title": "FAQ do Bitcoin.org: Por que preciso esperar uma confirmação?",
+      "url": "https://bitcoin.org/en/faq#why-do-i-have-to-wait-10-minutes"
+    },
+    {
+      "id": "tron-resources",
+      "title": "Documentação para desenvolvedores da TRON: modelo de recursos",
+      "url": "https://developers.tron.network/docs/resource-model"
+    },
+    {
+      "id": "tron-paying",
+      "title": "Documentação para desenvolvedores da TRON: pagar recursos e compartilhar Energy",
+      "url": "https://developers.tron.network/docs/paying-for-resources"
+    },
+    {
+      "id": "ton-payments",
+      "title": "Documentação da TON: visão geral do processamento de pagamentos",
+      "url": "https://docs.ton.org/applications/payments/overview"
+    },
+    {
+      "id": "ton-fees",
+      "title": "Documentação da TON: taxas de transação",
+      "url": "https://docs.ton.org/foundations/fees"
+    },
+    {
+      "id": "ton-deposits",
+      "title": "Documentação da TON: processamento de pagamentos em Gram",
+      "url": "https://docs.ton.org/applications/payments/gram"
+    },
+    {
+      "id": "eth-gas",
+      "title": "ethereum.org: gas e taxas",
+      "url": "https://ethereum.org/en/developers/docs/gas/"
+    },
+    {
+      "id": "metamask-fees",
+      "title": "Central de ajuda da MetaMask: guia de redes personalizadas e sidechains",
+      "url": "https://support.metamask.com/more-web3/learn/user-guide-custom-networks-and-sidechains/"
+    }
+  ]
+}

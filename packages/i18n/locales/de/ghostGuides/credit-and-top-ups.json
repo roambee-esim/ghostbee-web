@@ -1,0 +1,158 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Prepaid-Guthaben und Aufladungen",
+  "summary": "Einmal in Krypto aufladen, dann Tarife sofort kaufen: die Grenzen, Erstattungen von ungenutztem Guthaben und was mit dem Guthaben passiert, wenn du das Konto löschst.",
+  "lede": "Am Ende weißt du, wie du Guthaben auflädst, damit einen Tarif bezahlst und ungenutztes Guthaben rechtzeitig zurückbekommst.",
+  "keywords": "Guthaben, Prepaid, Kontostand, aufladen, Aufladung, Wallet, Vorauszahlung, mit Guthaben zahlen, Guthaben erstatten, ungenutztes Guthaben, Guthabenverlauf, EUR",
+  "sections": [
+    {
+      "id": "what-credit-is",
+      "h2": "Was Guthaben ist",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Guthaben ist Geld, das du GhostBee im Voraus zahlst, also eine Vorauszahlung, und das in deinem Konto in Euro (EUR) liegt. Du bezahlst es in Krypto, wie einen Tarif. Danach kannst du Tarife sofort davon kaufen, ohne jedes Mal neu in Krypto zu zahlen."
+        },
+        {
+          "type": "p",
+          "text": "Guthaben verfällt nie. Es bringt keine Zinsen, und du kannst es nur für GhostBee-Tarife nutzen."
+        }
+      ]
+    },
+    {
+      "id": "amounts-and-limit",
+      "h2": "Wie viel du aufladen kannst",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Eine Aufladung ist jeder volle Eurobetrag von 25 € bis 2.000 €. Die App bietet auch fertige Beträge zum Antippen.",
+            "Dein Guthaben kann höchstens 2.500 € betragen. Aufladungen, die noch auf Zahlung warten, zählen mit.",
+            "Würde eine Aufladung die Grenze überschreiten, sagt dir die App, wie viel du noch hinzufügen kannst."
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Öffne <strong>Konto</strong> und tippe auf die Karte <strong>Guthaben</strong>.",
+            "Tippe auf <strong>Aufladen</strong>, wähle einen Betrag, dann einen Coin und ein Netzwerk.",
+            "Sende genau den angezeigten Betrag in diesem Netzwerk. Das Guthaben wird gutgeschrieben, sobald die Zahlung bestätigt ist."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Aufladungen nutzen dieselben Coins, Prüfungen und denselben Zahlungsbildschirm wie ein Tarif. Siehe <a href=\"/guide/how-crypto-checkout-works\">So funktioniert eine Kryptozahlung bei GhostBee</a>."
+        },
+        {
+          "type": "shot",
+          "shot": "app-credit-topup",
+          "caption": "Die GhostBee App: einen Aufladebetrag wählen, mit den Grenzen unter den Beträgen"
+        }
+      ]
+    },
+    {
+      "id": "pay-from-credit",
+      "h2": "Einen Tarif mit Guthaben bezahlen",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Wähle an der Kasse unter <strong>Zahlen mit</strong> die Option <strong>Guthaben</strong>. Der Tarif wird sofort zu seinem EUR-Preis bezahlt, und die eSIM wird gleich vorbereitet."
+        },
+        {
+          "type": "p",
+          "text": "Reicht dein Guthaben nicht, zeigt die App, wie viel fehlt, und bietet eine Aufladung an. Eine Bestellung lässt sich nicht teils mit Guthaben und teils in Krypto bezahlen."
+        },
+        {
+          "type": "p",
+          "text": "Wird ein mit Guthaben bezahlter Tarif erstattet, geht das Geld zurück auf dein Guthaben, nicht an eine Krypto-Adresse."
+        }
+      ]
+    },
+    {
+      "id": "refunds",
+      "h2": "Ungenutztes Guthaben zurückbekommen",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ungenutztes Guthaben kannst du innerhalb von 14 Tagen nach der Aufladung zurückfordern. Tarife verbrauchen zuerst dein ältestes Guthaben, deshalb sind meist die jüngsten Aufladungen übrig zum Erstatten."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Öffne <strong>Konto › Guthaben</strong>. Unter <strong>Ungenutztes Guthaben erstatten</strong> zeigt die App, wie viel erstattet werden kann und bis wann.",
+            "Tippe auf <strong>Erstattung anfordern</strong>. War deine letzte Anmeldung vor mehr als 10 Minuten, fragt die App zuerst nach deiner Phrase.",
+            "Unser Team zahlt den noch ungenutzten Teil von Hand an die Adresse, von der die Aufladung kam."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Beim Bezahlen werden die Absenderadressen mit der US-Sanktionsliste abgeglichen, die auch Krypto-Adressen enthält. An eine Adresse auf dieser Liste senden wir nie eine Erstattung.",
+          "src": [
+            "ofac-562"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Die Erstattung geht nur an die Adresse, von der die Coins kamen. Lädst du von einem Börsenkonto auf, kann diese Adresse der Börse gehören. Lade von einer Wallet auf, die du selbst kontrollierst, wenn du vielleicht eine Erstattung willst."
+        },
+        {
+          "type": "note",
+          "text": "Nach 14 Tagen bleibt ungenutztes Guthaben für künftige Tarife im Konto, kann aber nicht mehr ausgezahlt werden."
+        }
+      ]
+    },
+    {
+      "id": "automations",
+      "h2": "Guthaben und die automatischen Optionen",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Auto-Erneuerung für Datentarife und Auto-Verlängerung für Nonstop-Tarife zahlen nur aus Guthaben, nie in Krypto. Beide sind aus, bis du sie einschaltest."
+        },
+        {
+          "type": "p",
+          "text": "Reicht dein Guthaben nicht, pausieren sie, statt etwas abzubuchen. Sie laufen von selbst wieder an, wenn eine Aufladung gutgeschrieben ist. Details stehen in <a href=\"/guide/nonstop-and-auto-renew\">Nonstop-Tarife, Auto-Verlängerung und Auto-Erneuerung</a>."
+        }
+      ]
+    },
+    {
+      "id": "deleting",
+      "h2": "Kontolöschung gibt Guthaben auf",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Löschst du dein Konto, während es Guthaben hat, wird das Guthaben aufgegeben und kann danach nicht mehr erstattet werden. Die App warnt dich und lässt dich den Betrag vorher bestätigen."
+        },
+        {
+          "type": "tip",
+          "text": "Du willst gehen? Fordere zuerst deine Erstattung an, innerhalb von 14 Tagen nach deiner letzten Aufladung, und lösche das Konto, wenn sie ausgezahlt ist."
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "h2": "Dein Guthabenverlauf",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<strong>Konto › Guthaben</strong> zeigt dein Guthaben, Aufladungen, die noch auf Zahlung warten, und einen Verlauf der letzten 50 Bewegungen: Aufladungen, bezahlte Tarife, Erstattungen und Korrekturen. Jede Zeile zeigt den Tag, nicht die Uhrzeit."
+        },
+        {
+          "type": "shot",
+          "shot": "app-credit-balance",
+          "caption": "Die GhostBee App: das Guthaben und sein Verlauf"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ofac-562",
+      "title": "OFAC FAQ 562: Wie kennzeichnet OFAC Angaben zu digitalen Währungen auf der SDN-Liste?",
+      "url": "https://ofac.treasury.gov/faqs/562"
+    }
+  ]
+}

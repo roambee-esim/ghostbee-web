@@ -1,0 +1,124 @@
+---
+/**
+ * The donation addresses: one HUD panel per network family (Bitcoin, EVM, TRON, TON) with the
+ * asset chips, a styled QR code (qr.ts, rendered here at build time: inline SVG, no request
+ * besides the same-origin bee mark), the address (LTR, first / last 6 characters highlighted,
+ * Copy button via src/scripts/copy.ts), the "check after pasting" line and the network warning;
+ * TON also shows the comment `donate` with its own Copy button. Then "Copy all addresses" and the
+ * small print. No tracking: nothing here talks to a server.
+ */
+import type { Tr } from '../../lib/i18n';
+import CoinMark from '../CoinMark.astro';
+import { DONATE_NETWORKS, splitEnds, TON_MEMO } from './data';
+import { styledQr } from './qr';
+import './donate.css';
+
+interface Props {
+  tr: Tr;
+  /** Unique prefix for ids (several instances may exist on one page). */
+  id: string;
+  /** Heading level of the block title; the network titles are one level below. */
+  level?: 2 | 3;
+}
+const { tr, id, level = 2 } = Astro.props;
+const { t, list } = tr;
+const H = `h${level}` as 'h2' | 'h3';
+const H2 = `h${level + 1}` as 'h3' | 'h4';
+const LOGO = '/brand/ghost-mark-512.png';
+const assetsOf = (n: (typeof DONATE_NETWORKS)[number]) => [
+  ...new Set(n.networks.flatMap((x) => x.assets)),
+];
+const all = DONATE_NETWORKS.map((n) => {
+  const names = n.networks.map((x) => x.name).join(', ');
+  const line = `${names} (${assetsOf(n).join(', ')}): ${n.address}`;
+  return n.memo ? `${line}\n  ${t('donate.memo')}: ${n.memo}` : line;
+}).join('\n');
+const fine = list<string>('donate.fine.items');
+---
+
+<div class="dn" id={id}>
+  <div class="dn__head">
+    <H class="dn__h" id={`${id}-h`}>{t('donate.addressesH')}</H>
+    <p class="dn__lede">{t('donate.addressesLede')}</p>
+  </div>
+  <ul class="dn__list" aria-labelledby={`${id}-h`}>
+    {DONATE_NETWORKS.map((n) => {
+      const qr = styledQr(n.qr, {
+        logo: LOGO,
+        className: 'dn-qr__svg',
+        label: n.memo ? t('donate.qrTon', { memo: n.memo }) : t('donate.qr', { network: n.name }),
+      });
+      const [a, mid, z] = splitEnds(n.address);
+      const codeId = `${id}-${n.id}`;
+      const multi = n.networks.length > 1;
+      return (
+        <li class="dn-net hud" data-net={n.id}>
+          <div class="dn-net__top">
+            <H2 class="dn-net__h"><CoinMark network={n.networks[0]!.network} size={20} /><span translate="no">{n.name}</span></H2>
+            <ul class="dn-chips" aria-label={t('donate.assets')}>
+              {assetsOf(n).map((s) => (
+                <li class="dn-chip" translate="no"><CoinMark symbol={s} size={14} />{s}</li>
+              ))}
+            </ul>
+          </div>
+          <div class="dn-net__body">
+            <figure class="dn-qr">
+              <div class="dn-qr__frame">
+                <Fragment set:html={qr.svg} />
+                <span class="dn-qr__scan" aria-hidden="true"></span>
+              </div>
+              <figcaption class="dn-qr__cap" dir="ltr" translate="no">{n.caption}</figcaption>
+            </figure>
+            <div class="dn-net__info">
+              {multi && (
+                <div class="dn-nets">
+                  <p class="dn-k">{t('donate.networks')}</p>
+                  <ul>
+                    {n.networks.map((x) => (
+                      <li><span class="dn-nets__n" translate="no">{x.name}</span> <span class="dn-nets__a" dir="ltr" translate="no">{x.assets.join(' · ')}</span></li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              <p class="dn-k" id={`${codeId}-k`}>{t('donate.address')}</p>
+              <div class="dn-addr">
+                <code id={codeId} dir="ltr" translate="no" aria-labelledby={`${codeId}-k`}><b>{a}</b>{mid}<b>{z}</b></code>
+                <button type="button" class="btn btn--sm" data-copy={codeId} data-done={t('ui.copied')} data-fail={t('ui.copyFailed')} hidden>{t('ui.copy')}</button>
+              </div>
+              <p class="dn-check">{t('donate.check')}</p>
+              {n.memo && (
+                <div class="dn-memo" role="note">
+                  <p class="dn-k" id={`${codeId}-memo-k`}>{t('donate.memo')}</p>
+                  <div class="dn-addr dn-addr--memo">
+                    <code id={`${codeId}-memo`} dir="ltr" translate="no" aria-labelledby={`${codeId}-memo-k`}>{n.memo}</code>
+                    <button type="button" class="btn btn--sm" data-copy={`${codeId}-memo`} data-done={t('ui.copied')} data-fail={t('ui.copyFailed')} hidden>{t('ui.copy')}</button>
+                  </div>
+                  <p class="dn-memo__note">
+                    {t('donate.memoNote', { memo: '\u0000' }).split('\u0000').map((part, i) => (
+                      <>{i > 0 && <code dir="ltr" translate="no">{TON_MEMO}</code>}{part}</>
+                    ))}
+                  </p>
+                </div>
+              )}
+              <p class="dn-only">{multi ? t('donate.evmNote') : t('donate.onlyOn', { network: n.name })}</p>
+            </div>
+          </div>
+        </li>
+      );
+    })}
+  </ul>
+
+  <details class="dn-all">
+    <summary>{t('donate.copyAll')}</summary>
+    <p class="dn-check">{t('donate.copyAllHint')}</p>
+    <div class="dn-addr dn-addr--all">
+      <pre id={`${id}-all`} dir="ltr" translate="no">{all}</pre>
+      <button type="button" class="btn btn--sm" data-copy={`${id}-all`} data-done={t('ui.copied')} data-fail={t('ui.copyFailed')} hidden>{t('ui.copy')}</button>
+    </div>
+  </details>
+
+  <div class="dn-fine">
+    <p class="dn-k">{t('donate.fine.h')}</p>
+    <ul>{fine.map((x) => <li>{x}</li>)}</ul>
+  </div>
+</div>

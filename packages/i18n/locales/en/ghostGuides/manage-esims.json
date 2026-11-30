@@ -1,0 +1,186 @@
+{
+  "meta": {
+    "status": "published",
+    "level": "basic",
+    "factsChecked": "2026-11-29",
+    "related": ["how-esim-works", "duress-pin", "preinstalled-and-back-to-stock", "nonstop-and-auto-renew"]
+  },
+  "title": "Turning off, deleting and moving eSIMs",
+  "summary": "Turn off or delete, why deleting is final, what happens on a new phone, and what a wipe does to your eSIMs.",
+  "lede": "By the end, you know when to turn an eSIM off or delete it, and what a reset, wipe or sale does to it.",
+  "keywords": "turn off eSIM, disable eSIM, delete eSIM, erase eSIM, remove eSIM, new phone, transfer eSIM, factory reset, duress wipe, sell phone, rename eSIM, label",
+  "sections": [
+    {
+      "id": "off-or-delete",
+      "h2": "Turn off or delete",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The eSIM chip knows two separate actions. Turning a profile off keeps it on the chip, ready to turn on again. Deleting removes the profile from the chip.",
+          "src": ["gsma-sgp22"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Open <strong>Settings › Network & internet › SIMs</strong> and tap the eSIM.",
+            "To pause it, switch off <strong>Use SIM</strong>. Switch it on again whenever you want.",
+            "To remove it for good, choose <strong>Erase eSIM</strong> and confirm."
+          ],
+          "src": ["pixel-dual"]
+        },
+        {
+          "type": "shot",
+          "shot": "esim-turn-off",
+          "caption": "An eSIM's settings, with Use SIM switched off"
+        },
+        {
+          "type": "note",
+          "text": "Keep <strong>eSIM support</strong> on while you have eSIMs. Since March 2026, GrapheneOS doesn't let you turn an eSIM off while eSIM support is off. Turning it off that way could block the eSIM until someone undid it with developer tools.",
+          "src": ["gos-releases"]
+        }
+      ]
+    },
+    {
+      "id": "delete-when-done",
+      "h2": "Delete only when you are done with it",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Deleting is final. The activation code worked once and doesn't bring the profile back. Whether a deleted profile can be issued again is up to the company that issued it.",
+          "src": ["gsma-sgp22"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Between trips, turn the eSIM off instead of deleting it.",
+            "Keep an eSIM you might top up. When the plan supports it, a top-up adds data and days to the eSIM you already have.",
+            "Delete it when its data is used up or its time has run out, and you won't top it up."
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "With a GhostBee eSIM, contact us from the app before you delete it if anything is unclear. Whether anything can be restored after deletion depends on the supplier, so ask before, not after."
+        },
+        {
+          "type": "shot",
+          "shot": "esim-erase-confirm",
+          "caption": "The confirmation before an eSIM is erased"
+        }
+      ]
+    },
+    {
+      "id": "offline-delete",
+      "h2": "Deleting while offline",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "After some actions, such as a deletion, the chip creates a short report for the server that delivered the profile. The phone sends it when it next has a connection.",
+          "src": ["gsma-sgp22"]
+        },
+        {
+          "type": "p",
+          "text": "The specification treats this report as best effort: a missing connection or a full chip can stop it from arriving. Then the server may not learn that the profile is gone.",
+          "src": ["gsma-sgp22"]
+        },
+        {
+          "type": "tip",
+          "text": "Delete an eSIM while the phone is online, on Wi-Fi or mobile data."
+        }
+      ]
+    },
+    {
+      "id": "new-phone",
+      "h2": "New phone: usually a new eSIM",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "During the download, the profile is encrypted for one chip only. You can't copy it to another phone like a file.",
+          "src": ["gsma-sgp22"]
+        },
+        {
+          "type": "p",
+          "text": "Some home carriers offer a transfer between phones, but that is their own service. For a GhostBee eSIM, plan on a new eSIM for the new phone, and write to us first if your current plan still has data."
+        }
+      ]
+    },
+    {
+      "id": "reset-and-wipe",
+      "h2": "Factory reset and the duress wipe",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A duress PIN or password on GrapheneOS wipes the phone and every installed eSIM. The wipe can't be interrupted or undone.",
+          "src": ["gos-duress"]
+        },
+        {
+          "type": "p",
+          "text": "A full reset of the eSIM chip deletes every profile on it, whatever its state.",
+          "src": ["gsma-sgp22"]
+        },
+        {
+          "type": "p",
+          "text": "When you erase all data in Settings, read each screen before you confirm, and check whether eSIMs will be erased too. <a href=\"/guide/duress-pin\">Duress PIN and password</a> explains what you lose with a wipe."
+        }
+      ]
+    },
+    {
+      "id": "selling",
+      "h2": "Selling or giving away the phone",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Erase every eSIM before you hand the phone over, and do it while the phone is online. The eSIMs are tied to the chip, not to you, so a buyer could otherwise use what is left on them."
+        },
+        {
+          "type": "p",
+          "text": "Then erase the phone. <a href=\"/guide/preinstalled-and-back-to-stock\">Going back to stock</a> covers the case where you return the phone to Google's OS first."
+        }
+      ]
+    },
+    {
+      "id": "labels",
+      "h2": "Labelling eSIMs",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "With several eSIMs, the list fills up with network names. Give each one a name you recognise."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Open <strong>Settings › Network & internet › SIMs</strong> and tap the eSIM.",
+            "Tap the name at the top, or the edit icon, and type a new one, for example \"GhostBee Japan\".",
+            "Save the new name."
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "esim-rename",
+          "caption": "Renaming an eSIM in its settings"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gsma-sgp22",
+      "title": "GSMA SGP.22, RSP Technical Specification, version 2.6 (PDF)",
+      "url": "https://www.gsma.com/solutions-and-impact/technologies/esim/wp-content/uploads/2024/09/SGP.22-v2.6.pdf"
+    },
+    {
+      "id": "pixel-dual",
+      "title": "Pixel Phone Help: How to use dual SIMs on your Google Pixel phone",
+      "url": "https://support.google.com/pixelphone/answer/9449293?hl=en"
+    },
+    {
+      "id": "gos-releases",
+      "title": "GrapheneOS release notes: 2026030100",
+      "url": "https://grapheneos.org/releases#2026030100"
+    },
+    {
+      "id": "gos-duress",
+      "title": "GrapheneOS features: Duress PIN/Password",
+      "url": "https://grapheneos.org/features#duress"
+    }
+  ]
+}

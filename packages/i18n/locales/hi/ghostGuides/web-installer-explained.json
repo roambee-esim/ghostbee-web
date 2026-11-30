@@ -1,0 +1,356 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "वेब इंस्टॉलर, आसान शब्दों में",
+  "summary": "आधिकारिक GrapheneOS वेब इंस्टॉलर का हर बटन फ़ोन के साथ क्या करता है, आम तौर पर क्या गड़बड़ होती है और उसे कैसे ठीक करें।",
+  "lede": "आख़िर तक आप जान जाएँगे कि वेब इंस्टॉलर का हर बटन फ़ोन के साथ क्या करता है, और सबसे आम समस्याएँ कैसे ठीक करें।",
+  "keywords": "वेब इंस्टॉलर, web installer, WebUSB, ब्राउज़र, Chrome, Chromium, Brave, Edge, Firefox, Safari, USB केबल, हब, hub, वर्चुअल मशीन, VM, udev, fwupd, bootloader अनलॉक, Unlock bootloader, Flash release, bootloader लॉक, Lock bootloader, fastboot mode, फ़ोन से इंस्टॉल",
+  "sections": [
+    {
+      "id": "webusb",
+      "h2": "WebUSB क्या है, और सिर्फ़ कुछ ब्राउज़र ही क्यों चलते हैं",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "वेब इंस्टॉलर grapheneos.org पर एक पेज है, जो सीधे ब्राउज़र से USB के ज़रिए फ़ोन से बात करता है। यह WebUSB इस्तेमाल करता है: ब्राउज़र की एक सुविधा, जिससे आपकी अनुमति के बाद कोई वेब पेज USB डिवाइस तक पहुँच सकता है।",
+          "src": [
+            "mdn-webusb",
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "हर ब्राउज़र में WebUSB नहीं होता। Chromium पर बने ब्राउज़र में होता है। Firefox और Safari में नहीं होता, इसलिए इंस्टॉलर उनमें नहीं चल सकता।",
+          "src": [
+            "mdn-webusb"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "यह गाइड इंस्टॉलर को समझाती है, उसकी जगह नहीं लेती: बटन आधिकारिक पेज पर हैं, और अगर यहाँ कुछ अलग लिखा हो, तो आधिकारिक पेज की बात मानें। GhostBee का GrapheneOS प्रोजेक्ट से कोई संबंध नहीं है।"
+        }
+      ]
+    },
+    {
+      "id": "systems-and-browsers",
+      "h2": "सपोर्टेड सिस्टम और ब्राउज़र",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "सपोर्टेड ऑपरेटिंग सिस्टम की सूची आधिकारिक पेज पर रहती है। इसमें मौजूदा Windows, macOS, कई Linux डिस्ट्रीब्यूशन, ChromeOS और Android शामिल हैं। सूची अक्सर बदलती है, इसलिए इंस्टॉल करने वाले दिन इसे देख लें।",
+          "src": [
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "ब्राउज़र में पेज Chromium, Vanadium, Google Chrome, Microsoft Edge और Brave के नाम देता है। कुछ बातों में लोग अक्सर अटकते हैं:",
+          "src": [
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Ubuntu पर Chromium</strong>: Ubuntu के साथ आने वाले Snap पैकेज में WebUSB ठीक से काम नहीं करता। वहाँ दूसरा ब्राउज़र इस्तेमाल करें।",
+            "<strong>Brave</strong>: इस पेज के लिए Brave Shields बंद करें। Shields सीमित करते हैं कि कोई पेज कितनी स्टोरेज ले सकता है, और इंस्टॉलर को बहुत चाहिए।",
+            "<strong>प्राइवेट विंडो</strong>: Incognito या कोई दूसरा प्राइवेट मोड इस्तेमाल न करें। ये आम तौर पर पेज को रिलीज़ खोलने (अनपैक करने) लायक स्टोरेज नहीं देते।",
+            "<strong>Flatpak और Snap वाले ब्राउज़र</strong> आम तौर पर इंस्टॉल के दौरान समस्याएँ पैदा करने के लिए जाने जाते हैं।"
+          ],
+          "src": [
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "कंप्यूटर में कम से कम 2 GB खाली मेमोरी और 32 GB खाली स्टोरेज होनी चाहिए। पहले ऑपरेटिंग सिस्टम और ब्राउज़र अपडेट करें।",
+          "src": [
+            "gos-web-prereq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cables-hubs-vms",
+      "h2": "केबल, हब और वर्चुअल मशीन: सबसे आम गड़बड़ी",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS के अनुसार ख़राब केबल और हब इंस्टॉल की समस्याओं की सबसे आम वजह हैं। जो गड़बड़ियाँ सॉफ़्टवेयर की ग़लती जैसी लगती हैं, उनमें से ज़्यादातर असल में कनेक्शन की होती हैं।",
+          "src": [
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "हो सके तो फ़ोन के साथ आई USB-C केबल इस्तेमाल करें। अगर कंप्यूटर में USB-C पोर्ट नहीं है, तो अच्छी USB-C से USB-A केबल लें।",
+            "केबल सीधे कंप्यूटर में लगाएँ: डेस्कटॉप में पीछे वाला पोर्ट, या लैपटॉप का पोर्ट। हब से बचें, डेस्कटॉप केस के सामने वाले पोर्ट से भी।",
+            "वर्चुअल मशीन से इंस्टॉल न करें। वर्चुअल मशीन तक USB पहुँचाना (USB passthrough) अक्सर भरोसेमंद नहीं होता, और वर्चुअल मशीन में अक्सर मेमोरी या स्टोरेज कम होती है।"
+          ],
+          "src": [
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "अगर इंस्टॉलर बीच में फ़ोन से संपर्क खो दे, तो एक बार में एक ही चीज़ बदलें: पहले पोर्ट, फिर केबल। फिर उसी स्टेप से दोबारा शुरू करें जो फ़ेल हुआ था।"
+        }
+      ]
+    },
+    {
+      "id": "linux",
+      "h2": "Linux: udev नियम और fwupd",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "पारंपरिक Linux डिस्ट्रीब्यूशन पर सामान्य यूज़र किसी USB डिवाइस को उसके udev नियमों के बिना इस्तेमाल नहीं कर सकता। आधिकारिक पेज उस पैकेज का नाम बताता है जो Arch Linux, और Debian व Ubuntu पर Pixel के लिए नियम जोड़ता है। अगर आपने नियम इंस्टॉल करने से पहले फ़ोन लगाया था, तो उसे दोबारा लगाएँ।",
+          "src": [
+            "gos-web-nonroot",
+            "gos-web-connect"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "fwupd, जो कई Linux सिस्टम पर फ़र्मवेयर अपडेट करता है, कभी-कभी fastboot प्रोटोकॉल वाले डिवाइस को अपने कब्ज़े में ले लेता है। तब इंस्टॉलर बताता है कि USB डिवाइस पहले से इस्तेमाल में है (claimed)। fwupd सेवा रोकने से यह अगले रीस्टार्ट तक ठीक हो जाता है। कमांड आधिकारिक पेज पर है।",
+          "src": [
+            "gos-web-fwupd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-buttons",
+      "h2": "हर बटन फ़ोन के साथ क्या करता है",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "बटनों से पहले फ़ोन fastboot mode में होना चाहिए: फ़ोन शुरू होते समय वॉल्यूम कम वाला बटन दबाए रखें, जब तक लाल चेतावनी त्रिकोण और \"Fastboot Mode\" शब्द न दिखें। वहाँ पावर बटन दबाकर \"Start\" न चुनें, वरना फ़ोन fastboot mode से बाहर आ जाता है।",
+          "src": [
+            "gos-web-bootloader"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "bootloader-screen",
+          "caption": "fastboot mode में bootloader स्क्रीन, लाल चेतावनी त्रिकोण के साथ"
+        },
+        {
+          "type": "h3",
+          "text": "Unlock bootloader"
+        },
+        {
+          "type": "p",
+          "text": "इससे फ़ोन नया ऑपरेटिंग सिस्टम और फ़र्मवेयर स्वीकार कर पाता है। आप फ़ोन पर वॉल्यूम और पावर बटन से इसकी पुष्टि करते हैं। इससे फ़ोन का सारा डेटा मिट जाता है।",
+          "src": [
+            "gos-web-unlock"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "unlock-confirm",
+          "caption": "फ़ोन आपसे bootloader अनलॉक करने की पुष्टि माँगता है"
+        },
+        {
+          "type": "h3",
+          "text": "Download release"
+        },
+        {
+          "type": "p",
+          "text": "यह आपके मॉडल की फ़ैक्टरी इमेज ब्राउज़र की स्टोरेज में डाउनलोड करता है। फ़ोन पर अभी कुछ नहीं बदलता। यहाँ कम स्टोरेज की चेतावनी का मतलब आम तौर पर प्राइवेट विंडो या Brave Shields होता है।",
+          "src": [
+            "gos-web-images",
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Flash release"
+        },
+        {
+          "type": "p",
+          "text": "यह फ़ोन का ऑपरेटिंग सिस्टम बदल देता है। इंस्टॉलर फ़र्मवेयर फ़्लैश करता है, फ़ोन को bootloader में रीस्टार्ट करता है और फिर GrapheneOS फ़्लैश करता है। इंस्टॉलर का काम पूरा होने तक फ़ोन को न छेड़ें।",
+          "src": [
+            "gos-web-flash"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "जब रिलीज़ फ़्लैश हो रही हो, तब फ़ोन को न छुएँ, केबल न निकालें और ब्राउज़र टैब बंद न करें।"
+        },
+        {
+          "type": "h3",
+          "text": "Lock bootloader"
+        },
+        {
+          "type": "p",
+          "text": "इससे पूरा verified boot चालू हो जाता है, जो हर बार फ़ोन शुरू होने पर ऑपरेटिंग सिस्टम की जाँच करता है। यह किसी को भी fastboot से फ़ोन के हिस्से फ़्लैश करने या मिटाने से रोकता है। आप फ़ोन पर इसकी पुष्टि करते हैं, और डेटा फिर से मिट जाता है। इसलिए फ़ोन में कुछ भी रखने से पहले लॉक करें।",
+          "src": [
+            "gos-web-lock"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "lock-confirm",
+          "caption": "फ़ोन आपसे bootloader लॉक करने की पुष्टि माँगता है"
+        },
+        {
+          "type": "shot",
+          "shot": "installer-flow",
+          "kind": "diagram",
+          "caption": "इंस्टॉलर के चार स्टेप और हर स्टेप फ़ोन पर क्या बदलता है: अनलॉक (मिटाता है), डाउनलोड (कुछ नहीं), फ़्लैश (नया सिस्टम), लॉक (मिटाता है, verified boot चालू)"
+        }
+      ]
+    },
+    {
+      "id": "errors",
+      "h2": "दिखने वाली गड़बड़ियाँ, और उनका मतलब",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "इंस्टॉलर के अलग-अलग वर्शन में गड़बड़ी के संदेशों के शब्द बदलते रहते हैं, इसलिए यहाँ उन्हें मतलब के हिसाब से दिया गया है:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>कोई डिवाइस नहीं मिला, या कनेक्शन टूट जाता है</strong>: आम तौर पर केबल, हब या पोर्ट। Windows के पुराने वर्शन को Windows Update से bootloader ड्राइवर की ज़रूरत पड़ सकती है; मौजूदा Windows 10 और 11 को नहीं।",
+            "<strong>डिवाइस पहले से इस्तेमाल में है</strong>: Linux पर अक्सर fwupd। सेवा रोकें और दोबारा कनेक्ट करें।",
+            "<strong>कम स्टोरेज</strong>: ब्राउज़र पेज को काफ़ी जगह नहीं देता। प्राइवेट मोड से बाहर आएँ, Brave Shields बंद करें, या डिस्क पर जगह खाली करें।",
+            "<strong>फ़ोन अनलॉक करने से मना करता है</strong>: मूल सिस्टम में OEM unlocking चालू नहीं है, या फ़ोन कैरियर-लॉक्ड है।"
+          ],
+          "src": [
+            "gos-web-connect",
+            "gos-web-fwupd",
+            "gos-web-prereq",
+            "gos-web-oem"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "अगर कुछ और फ़ेल हो, तो आधिकारिक पेज मदद के लिए GrapheneOS कम्युनिटी चैट का रास्ता बताता है।",
+          "src": [
+            "gos-web-further"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "from-a-phone",
+      "h2": "दूसरे Android फ़ोन से इंस्टॉल करना",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "वेब इंस्टॉलर Android फ़ोन या टैबलेट पर भी चलता है, जो कमांड-लाइन से इंस्टॉल में नहीं हो सकता। आधिकारिक सूची में ख़ुद GrapheneOS और Play Protect सर्टिफ़िकेशन वाले हाल के Android वर्शन शामिल हैं।",
+          "src": [
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "पहले फ़ोन के ब्राउज़र में डेस्कटॉप मोड बंद करें। डेस्कटॉप मोड चालू हो, तो इंस्टॉलर पहचान नहीं पाता कि वह Android पर चल रहा है। तब वह हर रीस्टार्ट के बाद फ़ोन तक पहुँच की अनुमति दोबारा नहीं माँग पाता। बड़े टैबलेट में अक्सर डेस्कटॉप मोड पहले से चालू होता है।",
+          "src": [
+            "gos-web-prereq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "after-done",
+      "h2": "इंस्टॉलर के \"done\" कहने के बाद",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "bootloader स्क्रीन पर <strong>Start</strong> चुना हुआ हो, तब GrapheneOS शुरू करने के लिए पावर बटन दबाएँ।",
+            "पहले सेटअप की आख़िरी स्क्रीन पर OEM unlocking वाला विकल्प चुना हुआ (चेक) रहने दें। यह OEM unlocking बंद कर देता है, जिसकी GrapheneOS सलाह देता है।",
+            "इंस्टॉल की जाँच करें: <a href=\"/guide/verify-your-install\">जाँच वाली गाइड</a> में बूट की हैश और Auditor के बारे में बताया गया है।"
+          ],
+          "src": [
+            "gos-web-post"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "अगर सेटअप चेतावनी दे कि bootloader लॉक नहीं है, तो इंस्टॉल पूरा नहीं हुआ है। फ़ोन में कोई भी डेटा रखने से पहले इसे लॉक करें। लॉक करने से फ़ोन फिर से मिट जाता है।",
+          "src": [
+            "gos-faq-bootloader-setup"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "mdn-webusb",
+      "title": "MDN Web Docs: WebUSB API (ब्राउज़र कम्पैटिबिलिटी के साथ)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebUSB_API"
+    },
+    {
+      "id": "gos-web-prereq",
+      "title": "GrapheneOS वेब इंस्टॉलर: ज़रूरी चीज़ें",
+      "url": "https://grapheneos.org/install/web#prerequisites"
+    },
+    {
+      "id": "gos-web-oem",
+      "title": "GrapheneOS वेब इंस्टॉलर: OEM unlocking चालू करना",
+      "url": "https://grapheneos.org/install/web#enabling-oem-unlocking"
+    },
+    {
+      "id": "gos-web-nonroot",
+      "title": "GrapheneOS वेब इंस्टॉलर: root के बिना फ़्लैश करना",
+      "url": "https://grapheneos.org/install/web#flashing-as-non-root"
+    },
+    {
+      "id": "gos-web-fwupd",
+      "title": "GrapheneOS वेब इंस्टॉलर: Linux डिस्ट्रीब्यूशन पर fwupd की गड़बड़ियों से निपटना",
+      "url": "https://grapheneos.org/install/web#working-around-fwupd-bugs-on-linux-distributions"
+    },
+    {
+      "id": "gos-web-bootloader",
+      "title": "GrapheneOS वेब इंस्टॉलर: bootloader इंटरफ़ेस में बूट करना",
+      "url": "https://grapheneos.org/install/web#booting-into-the-bootloader-interface"
+    },
+    {
+      "id": "gos-web-connect",
+      "title": "GrapheneOS वेब इंस्टॉलर: डिवाइस कनेक्ट करना",
+      "url": "https://grapheneos.org/install/web#connecting-device"
+    },
+    {
+      "id": "gos-web-unlock",
+      "title": "GrapheneOS वेब इंस्टॉलर: बूटलोडर अनलॉक करना",
+      "url": "https://grapheneos.org/install/web#unlocking-the-bootloader"
+    },
+    {
+      "id": "gos-web-images",
+      "title": "GrapheneOS वेब इंस्टॉलर: फ़ैक्टरी इमेज पाना",
+      "url": "https://grapheneos.org/install/web#obtaining-factory-images"
+    },
+    {
+      "id": "gos-web-flash",
+      "title": "GrapheneOS वेब इंस्टॉलर: फ़ैक्टरी इमेज फ़्लैश करना",
+      "url": "https://grapheneos.org/install/web#flashing-factory-images"
+    },
+    {
+      "id": "gos-web-lock",
+      "title": "GrapheneOS वेब इंस्टॉलर: बूटलोडर लॉक करना",
+      "url": "https://grapheneos.org/install/web#locking-the-bootloader"
+    },
+    {
+      "id": "gos-web-post",
+      "title": "GrapheneOS वेब इंस्टॉलर: इंस्टॉल के बाद",
+      "url": "https://grapheneos.org/install/web#post-installation"
+    },
+    {
+      "id": "gos-web-further",
+      "title": "GrapheneOS वेब इंस्टॉलर: और जानकारी",
+      "url": "https://grapheneos.org/install/web#further-information"
+    },
+    {
+      "id": "gos-faq-bootloader-setup",
+      "title": "GrapheneOS FAQ: मुझे यह संदेश क्यों दिख रहा है कि मेरा bootloader लॉक नहीं है?",
+      "url": "https://grapheneos.org/faq#bootloader-locking-setup"
+    }
+  ]
+}

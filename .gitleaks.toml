@@ -1,0 +1,10 @@
+# gitleaks: the default rules, plus one documented exception.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "IndexNow site key: public by design (served at https://ghostbee.io/<key>.txt), not a credential"
+condition = "AND"
+paths = ['''(^|/)apps/ghost/src/lib/site\.ts$''']
+regexTarget = "line"
+regexes = ['''export const INDEXNOW_KEY = '[0-9a-f]{32}';''']

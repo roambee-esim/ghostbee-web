@@ -1,0 +1,288 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Wi-Fi do hotel ou seu eSIM?",
+  "summary": "O que a rede de um hotel ou café pode ver, como o GrapheneOS muda seu endereço Wi-Fi e quando os dados móveis são a melhor escolha.",
+  "lede": "No fim, você sabe o que um Wi-Fi compartilhado descobre sobre você, quais configurações limitam isso e como ele se compara ao seu eSIM.",
+  "keywords": "Wi-Fi de hotel, Wi-Fi público, Wi-Fi de café, portal cativo, página de login, endereço MAC, MAC aleatório, busca por Wi-Fi, busca por Bluetooth, verificação de conectividade, HTTPS, VPN, DNS, ponto de acesso",
+  "sections": [
+    {
+      "id": "who-sees",
+      "h2": "Quem cuida da rede, e o que vê",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A rede de um hotel ou café é cuidada pelo próprio estabelecimento ou por uma empresa contratada. Como qualquer provedor de internet, esse operador vê algumas coisas e outras não.",
+          "src": [
+            "gos-dns-visited",
+            "gos-default-dns"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "O endereço Wi-Fi do seu telefone (endereço MAC), que o GrapheneOS torna aleatório.",
+            "Quando você se conecta, por quanto tempo e quantos dados usa.",
+            "Os endereços IP a que você se conecta e o nome da maioria dos sites, mesmo com DNS criptografado.",
+            "Suas consultas de DNS, se você usar o DNS da rede, que é o padrão."
+          ],
+          "src": [
+            "gos-wifi-assoc",
+            "gos-dns-visited",
+            "gos-default-dns"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ele não consegue ler o que você envia por HTTPS ou em um app com criptografia de ponta a ponta.",
+          "src": [
+            "gos-cellular"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "captive-portals",
+      "h2": "Páginas de login e verificações de conectividade",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Muitos hotéis mostram uma página de login (um portal cativo) antes de liberar a internet. O GrapheneOS a detecta com uma verificação de conectividade: ele pede uma página vazia a um servidor de teste. Se a rede responder com a própria página, o telefone sabe que precisa de login.",
+          "src": [
+            "gos-connections"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A verificação não envia dados sobre você. Você escolhe o servidor em <strong>Configurações › Rede e internet › Internet connectivity check</strong>: o servidor do GrapheneOS (padrão), o servidor padrão do Google ou desativado.",
+          "src": [
+            "gos-connections"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "A página de login pode pedir número do quarto, nome ou e-mail. Informe só o que você aceita ligar à sua estadia."
+        }
+      ]
+    },
+    {
+      "id": "mac-randomization",
+      "h2": "Um endereço Wi-Fi novo a cada conexão",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Por padrão, o GrapheneOS usa um endereço MAC aleatório novo a cada conexão com uma rede. O Android comum mantém um endereço aleatório por rede.",
+          "src": [
+            "gos-wifi-assoc",
+            "gos-features-wifi"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Antes de reconectar, o GrapheneOS também limpa seu estado de endereço de rede e não envia nome de aparelho. Assim fica mais difícil para a rede saber que o mesmo telefone voltou.",
+          "src": [
+            "gos-wifi-assoc",
+            "gos-features-wifi"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Você pode mudar isso por rede em <strong>Configurações › Rede e internet › Internet › REDE › Privacidade</strong>. Há três opções: um endereço aleatório novo por conexão, um endereço aleatório para essa rede ou o endereço real do aparelho.",
+          "src": [
+            "gos-wifi-assoc"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "wifi-privacy-options",
+          "caption": "A opção Privacidade de uma rede Wi-Fi, com as três opções de endereço MAC"
+        },
+        {
+          "type": "note",
+          "text": "Se a página de login do hotel pedir login de novo a cada reconexão, escolha o endereço aleatório por rede só para essa rede."
+        }
+      ]
+    },
+    {
+      "id": "scanning",
+      "h2": "Busca por Wi-Fi e Bluetooth",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Quando o telefone procura redes, ele sempre usa endereços aleatórios. O firmware do Pixel também esconde outros detalhes que poderiam identificar o telefone na busca.",
+          "src": [
+            "gos-wifi-scanning"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "O Android pode buscar Wi-Fi e Bluetooth mesmo com eles desligados, para ajudar na localização. O GrapheneOS desativa as duas buscas por padrão. Confira <strong>Configurações › Local › Serviços de localização › Busca por Wi-Fi e Bluetooth</strong>.",
+          "src": [
+            "gos-wifi-scanning"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "scanning-toggles",
+          "caption": "Serviços de localização, com a busca por Wi-Fi e Bluetooth desativadas"
+        },
+        {
+          "type": "tip",
+          "text": "Evite salvar redes ocultas. O telefone precisa anunciar os nomes delas para achá-las de novo, onde quer que você esteja.",
+          "src": [
+            "gos-wifi-scanning"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "https-vpn-dns",
+      "h2": "HTTPS, VPN e DNS em Wi-Fi compartilhado",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>HTTPS</strong> protege o conteúdo de cada site, mas não quais sites você abre.",
+            "<strong>DNS privado</strong> criptografa as consultas de DNS. O nome dos sites ainda aparece quando a conexão começa, então ele esconde menos do que parece.",
+            "<strong>Uma VPN</strong> esconde seus destinos do operador do Wi-Fi. Quem os vê é o provedor da VPN."
+          ],
+          "src": [
+            "gos-dns-visited",
+            "gos-vpn"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Se você usa um app de VPN, o GrapheneOS sugere ativar <strong>Bloquear conexões sem VPN</strong> e não usar DNS privado ao mesmo tempo. <a href=\"/guide/vpn-and-private-dns\">VPN e DNS privado</a> mostra as configurações.",
+          "src": [
+            "gos-vpn"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "h2": "Quando preferir o eSIM",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nenhuma das opções é mais privada em tudo. Partes diferentes veem coisas diferentes."
+        },
+        {
+          "type": "table",
+          "head": [
+            "",
+            "Wi-Fi do hotel",
+            "Seu eSIM"
+          ],
+          "rows": [
+            [
+              "Endereço do aparelho",
+              "Um endereço MAC aleatório",
+              "O IMEI do seu telefone"
+            ],
+            [
+              "Localização",
+              "Que você está no local",
+              "Mais ou menos onde você está, pelas células"
+            ],
+            [
+              "Seu nome",
+              "Só se a página de login pediu e você informou",
+              "Não pelo GhostBee"
+            ],
+            [
+              "Sites e tráfego",
+              "O operador do Wi-Fi",
+              "A rede por onde seus dados saem"
+            ],
+            [
+              "Uso",
+              "O operador do Wi-Fi",
+              "O fornecedor do eSIM"
+            ]
+          ],
+          "src": [
+            "gos-wifi-assoc",
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "O eSIM faz sentido quando a página de login pede dados pessoais ou o Wi-Fi é instável. Ele também separa sua navegação do seu quarto. O Wi-Fi faz sentido para downloads grandes, como atualizações, se o seu plano for pequeno."
+        }
+      ]
+    },
+    {
+      "id": "hotspot",
+      "h2": "Compartilhar os dados do seu eSIM",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Se o seu notebook não deve entrar na rede do hotel, compartilhe com ele os dados do seu eSIM. Abra <strong>Configurações › Rede e internet › Ponto de acesso e tethering › Ponto de acesso Wi-Fi</strong> e mantenha uma senha.",
+          "src": [
+            "pixel-hotspot"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Tudo o que o notebook usar conta no seu plano. <a href=\"/guide/data-usage-and-hotspot\">Uso de dados e ponto de acesso</a> tem os detalhes."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-wifi-scanning",
+      "title": "Guia de uso do GrapheneOS: privacidade no Wi-Fi, busca",
+      "url": "https://grapheneos.org/usage#wifi-privacy-scanning"
+    },
+    {
+      "id": "gos-wifi-assoc",
+      "title": "Guia de uso do GrapheneOS: privacidade no Wi-Fi, conectado a um ponto de acesso",
+      "url": "https://grapheneos.org/usage#wifi-privacy-associated"
+    },
+    {
+      "id": "gos-features-wifi",
+      "title": "Recursos do GrapheneOS: privacidade no Wi-Fi",
+      "url": "https://grapheneos.org/features#wifi-privacy"
+    },
+    {
+      "id": "gos-connections",
+      "title": "Perguntas frequentes do GrapheneOS: que conexões o sistema e os apps incluídos fazem por padrão?",
+      "url": "https://grapheneos.org/faq#default-connections"
+    },
+    {
+      "id": "gos-dns-visited",
+      "title": "Perguntas frequentes do GrapheneOS: o DNS-over-TLS (DNS privado) esconde quais sites são visitados?",
+      "url": "https://grapheneos.org/faq#private-dns-visited"
+    },
+    {
+      "id": "gos-default-dns",
+      "title": "Perguntas frequentes do GrapheneOS: quais servidores DNS são usados por padrão?",
+      "url": "https://grapheneos.org/faq#default-dns"
+    },
+    {
+      "id": "gos-vpn",
+      "title": "Perguntas frequentes do GrapheneOS: que suporte a VPN e Tor existe?",
+      "url": "https://grapheneos.org/faq#vpn-support"
+    },
+    {
+      "id": "gos-cellular",
+      "title": "Perguntas frequentes do GrapheneOS: rastreamento pela rede móvel, interceptação e SMS silencioso",
+      "url": "https://grapheneos.org/faq#cellular-tracking"
+    },
+    {
+      "id": "pixel-hotspot",
+      "title": "Ajuda do Pixel: compartilhar a conexão móvel por tethering ou ponto de acesso",
+      "url": "https://support.google.com/pixelphone/answer/2812516?hl=en"
+    },
+    {
+      "id": "ghostbee-home",
+      "title": "GhostBee: o que guardamos e o que outros ainda veem",
+      "url": "https://ghostbee.io/"
+    }
+  ]
+}

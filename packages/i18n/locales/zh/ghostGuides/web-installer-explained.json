@@ -1,0 +1,356 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "网页安装器详解",
+  "summary": "官方 GrapheneOS 网页安装器中每个按钮会对手机做什么、常见的出错原因，以及如何解决。",
+  "lede": "读完后，你会知道网页安装器的每个按钮会对手机做什么，以及如何解决最常见的问题。",
+  "keywords": "网页安装器, WebUSB, 浏览器, Chrome, Chromium, Brave, Edge, Firefox, Safari, USB 数据线, 集线器, hub, 虚拟机, VM, udev, fwupd, 解锁 Bootloader, Unlock bootloader, Flash release, 锁定 Bootloader, Lock bootloader, Fastboot Mode, 用手机安装",
+  "sections": [
+    {
+      "id": "webusb",
+      "h2": "WebUSB 是什么，为什么只有部分浏览器可用",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "网页安装器是 grapheneos.org 上的一个网页，它直接从浏览器通过 USB 与手机通信。它使用 WebUSB：这是一项浏览器功能，在你允许后，网页就能访问 USB 设备。",
+          "src": [
+            "mdn-webusb",
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "并不是所有浏览器都支持 WebUSB。基于 Chromium 的浏览器支持。Firefox 和 Safari 不支持，所以安装器无法在它们里面运行。",
+          "src": [
+            "mdn-webusb"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "本指南讲解安装器，但不能代替它：按钮都在官方页面上，如果这里的内容与官方页面不一致，以官方页面为准。GhostBee 与 GrapheneOS 项目没有关联。"
+        }
+      ]
+    },
+    {
+      "id": "systems-and-browsers",
+      "h2": "支持的系统和浏览器",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "官方页面列出了支持的操作系统，其中包括当前版本的 Windows、macOS、几个 Linux 发行版、ChromeOS 和 Android。这个列表经常变化，请在安装当天查看。",
+          "src": [
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "浏览器方面，官方页面列出了 Chromium、Vanadium、Google Chrome、Microsoft Edge 和 Brave。有几个细节常让人出错：",
+          "src": [
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Ubuntu 上的 Chromium</strong>：Ubuntu 自带的 Snap 包里 WebUSB 无法正常使用。请在 Ubuntu 上换用其他浏览器。",
+            "<strong>Brave</strong>：请为该页面关闭 Brave Shields。Shields 会限制网页可用的存储空间，而安装器需要很多空间。",
+            "<strong>隐私窗口</strong>：不要用无痕模式或其他隐私模式。这些模式通常不给网页足够的存储空间来解压版本。",
+            "<strong>Flatpak 和 Snap 版浏览器</strong>总体上已知会在安装时出问题。"
+          ],
+          "src": [
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "电脑至少需要 2 GB 可用内存和 32 GB 可用存储空间。请先更新操作系统和浏览器。",
+          "src": [
+            "gos-web-prereq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cables-hubs-vms",
+      "h2": "数据线、集线器和虚拟机：最常见的失败原因",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS 表示，损坏的数据线和集线器是安装问题最常见的原因。大多数看起来像软件错误的失败，其实是连接问题。",
+          "src": [
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "如果可以，请使用手机附带的 USB-C 数据线。电脑没有 USB-C 接口时，请用一根好的 USB-C 转 USB-A 数据线。",
+            "直接插到电脑上：台式机用机箱背面的接口，笔记本用机身上的接口。避免使用集线器，包括台式机机箱前面板上的接口。",
+            "不要在虚拟机里安装。USB 直通（USB passthrough）经常不稳定，而且虚拟机的内存或存储空间往往不够。"
+          ],
+          "src": [
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "如果安装器在中途找不到手机，请一次只改一样东西：先换接口，再换数据线。然后从失败的那一步重新开始。"
+        }
+      ]
+    },
+    {
+      "id": "linux",
+      "h2": "Linux：udev 规则和 fwupd",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "在传统的 Linux 发行版上，普通用户如果没有对应的 udev 规则，就无法使用 USB 设备。官方页面写明了在 Arch Linux 以及 Debian 和 Ubuntu 上为 Pixel 添加规则的软件包。如果你在安装规则之前就插上了手机，请重新插一次。",
+          "src": [
+            "gos-web-nonroot",
+            "gos-web-connect"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "fwupd 是许多 Linux 系统上的固件更新程序，它有时会占用使用 fastboot 协议的设备。这时安装器会提示 USB 设备已被占用（claimed）。停止 fwupd 服务就能解决，直到下次重启。具体命令见官方页面。",
+          "src": [
+            "gos-web-fwupd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-buttons",
+      "h2": "每个按钮会对手机做什么",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "在使用这些按钮之前，手机必须处于 Fastboot Mode：开机时按住音量减键，直到出现红色警告三角形和 “Fastboot Mode” 字样。不要在这个界面按电源键选择 “Start”，否则手机会退出 Fastboot Mode。",
+          "src": [
+            "gos-web-bootloader"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "bootloader-screen",
+          "caption": "处于 Fastboot Mode 的 Bootloader 界面，带有红色警告三角形"
+        },
+        {
+          "type": "h3",
+          "text": "Unlock bootloader"
+        },
+        {
+          "type": "p",
+          "text": "这一步让手机可以接受新的操作系统和固件。你需要在手机上用音量键和电源键确认。这会清除手机上的所有数据。",
+          "src": [
+            "gos-web-unlock"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "unlock-confirm",
+          "caption": "手机要求你确认解锁 Bootloader"
+        },
+        {
+          "type": "h3",
+          "text": "Download release"
+        },
+        {
+          "type": "p",
+          "text": "这一步把适合你机型的出厂镜像下载到浏览器的存储空间里。手机上还没有任何变化。如果这时出现存储空间不足的警告，通常是因为用了隐私窗口或开着 Brave Shields。",
+          "src": [
+            "gos-web-images",
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Flash release"
+        },
+        {
+          "type": "p",
+          "text": "这一步会替换手机上的操作系统。安装器先刷入固件，让手机重启进入 Bootloader，然后刷入 GrapheneOS。在安装器完成之前，不要动手机。",
+          "src": [
+            "gos-web-flash"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "刷入版本期间，不要碰手机，不要拔数据线，也不要关闭浏览器标签页。"
+        },
+        {
+          "type": "h3",
+          "text": "Lock bootloader"
+        },
+        {
+          "type": "p",
+          "text": "这一步会完整开启验证启动，手机每次开机时都会检查操作系统。它还能阻止任何人用 fastboot 刷写或擦除手机的分区。你需要在手机上确认，这会再次清除数据。所以请在往手机里放任何东西之前先锁定。",
+          "src": [
+            "gos-web-lock"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "lock-confirm",
+          "caption": "手机要求你确认锁定 Bootloader"
+        },
+        {
+          "type": "shot",
+          "shot": "installer-flow",
+          "kind": "diagram",
+          "caption": "安装器的四个步骤以及每一步对手机的改变：解锁（清除数据）、下载（无变化）、刷入（新系统）、锁定（清除数据，开启验证启动）"
+        }
+      ]
+    },
+    {
+      "id": "errors",
+      "h2": "你可能看到的错误及其含义",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "不同版本安装器的错误提示措辞会变，所以这里按含义列出："
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>找不到设备，或连接中断</strong>：通常是数据线、集线器或接口的问题。在 Windows 上，旧版本可能需要通过 Windows Update 安装 Bootloader 驱动；当前的 Windows 10 和 11 不需要。",
+            "<strong>设备已被占用</strong>：在 Linux 上通常是 fwupd。停止该服务后重新连接。",
+            "<strong>存储空间不足</strong>：浏览器没有给网页足够的空间。请退出隐私模式、关闭 Brave Shields，或腾出磁盘空间。",
+            "<strong>手机拒绝解锁</strong>：原厂系统中没有打开 OEM 解锁，或者这台手机被运营商锁定。"
+          ],
+          "src": [
+            "gos-web-connect",
+            "gos-web-fwupd",
+            "gos-web-prereq",
+            "gos-web-oem"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "如果是其他问题，官方页面建议到 GrapheneOS 社区聊天群寻求帮助。",
+          "src": [
+            "gos-web-further"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "from-a-phone",
+      "h2": "用另一台 Android 手机安装",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "网页安装器也能在 Android 手机或平板上运行，而命令行安装做不到这一点。官方列表包括 GrapheneOS 本身，以及通过 Play Protect 认证的较新 Android 版本。",
+          "src": [
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "请先关闭手机浏览器的桌面版网站模式。开着桌面模式时，安装器无法判断自己在 Android 上运行，于是每次重启后都无法再次请求访问手机。大屏平板通常默认开着桌面模式。",
+          "src": [
+            "gos-web-prereq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "after-done",
+      "h2": "安装器显示 “完成” 之后",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "在 Bootloader 界面选中 <strong>Start</strong> 后，按电源键启动 GrapheneOS。",
+            "在首次设置的最后一个界面上，保持 OEM 解锁选项为勾选状态。它会关闭 OEM 解锁，这是 GrapheneOS 推荐的做法。",
+            "检查安装：<a href=\"/guide/verify-your-install\">验证指南</a>介绍了启动密钥哈希和 Auditor。"
+          ],
+          "src": [
+            "gos-web-post"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "如果设置过程中提示 Bootloader 未锁定，说明安装还没完成。请在往手机里放任何数据之前锁定它。锁定会再次清除手机数据。",
+          "src": [
+            "gos-faq-bootloader-setup"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "mdn-webusb",
+      "title": "MDN Web Docs：WebUSB API（含浏览器兼容性）",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebUSB_API"
+    },
+    {
+      "id": "gos-web-prereq",
+      "title": "GrapheneOS 网页安装程序：前提条件",
+      "url": "https://grapheneos.org/install/web#prerequisites"
+    },
+    {
+      "id": "gos-web-oem",
+      "title": "GrapheneOS 网页安装程序：启用 OEM 解锁",
+      "url": "https://grapheneos.org/install/web#enabling-oem-unlocking"
+    },
+    {
+      "id": "gos-web-nonroot",
+      "title": "GrapheneOS 网页安装程序：以非 root 用户刷机",
+      "url": "https://grapheneos.org/install/web#flashing-as-non-root"
+    },
+    {
+      "id": "gos-web-fwupd",
+      "title": "GrapheneOS 网页安装程序：解决 Linux 发行版上的 fwupd 问题",
+      "url": "https://grapheneos.org/install/web#working-around-fwupd-bugs-on-linux-distributions"
+    },
+    {
+      "id": "gos-web-bootloader",
+      "title": "GrapheneOS 网页安装程序：进入引导加载程序界面",
+      "url": "https://grapheneos.org/install/web#booting-into-the-bootloader-interface"
+    },
+    {
+      "id": "gos-web-connect",
+      "title": "GrapheneOS 网页安装程序：连接设备",
+      "url": "https://grapheneos.org/install/web#connecting-device"
+    },
+    {
+      "id": "gos-web-unlock",
+      "title": "GrapheneOS 网页安装程序：解锁引导加载程序",
+      "url": "https://grapheneos.org/install/web#unlocking-the-bootloader"
+    },
+    {
+      "id": "gos-web-images",
+      "title": "GrapheneOS 网页安装程序：获取出厂镜像",
+      "url": "https://grapheneos.org/install/web#obtaining-factory-images"
+    },
+    {
+      "id": "gos-web-flash",
+      "title": "GrapheneOS 网页安装程序：刷入出厂镜像",
+      "url": "https://grapheneos.org/install/web#flashing-factory-images"
+    },
+    {
+      "id": "gos-web-lock",
+      "title": "GrapheneOS 网页安装程序：锁定引导加载程序",
+      "url": "https://grapheneos.org/install/web#locking-the-bootloader"
+    },
+    {
+      "id": "gos-web-post",
+      "title": "GrapheneOS 网页安装程序：安装之后",
+      "url": "https://grapheneos.org/install/web#post-installation"
+    },
+    {
+      "id": "gos-web-further",
+      "title": "GrapheneOS 网页安装程序：更多信息",
+      "url": "https://grapheneos.org/install/web#further-information"
+    },
+    {
+      "id": "gos-faq-bootloader-setup",
+      "title": "GrapheneOS 常见问题：为什么我看到引导加载程序未锁定的提示？",
+      "url": "https://grapheneos.org/faq#bootloader-locking-setup"
+    }
+  ]
+}

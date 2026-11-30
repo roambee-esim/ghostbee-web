@@ -1,0 +1,224 @@
+{
+  "meta": {
+    "status": "published",
+    "level": "basic",
+    "factsChecked": "2026-11-29",
+    "related": ["before-you-start", "messengers-without-numbers", "two-factor-without-sms", "keep-your-number", "backups"]
+  },
+  "title": "Moving from an iPhone or stock Android",
+  "summary": "Contacts, photos, sign-in codes, messengers and your SIM: a moving checklist that keeps your data in files you control.",
+  "lede": "By the end, you have a list of what to move, a way to move each part into plain files, and a plan for the first week on GrapheneOS.",
+  "keywords": "switch, migrate, move, iPhone to Android, transfer, contacts, vCard, photos, authenticator, 2FA, passkeys, Signal backup, WhatsApp, eSIM transfer, banking app",
+  "sections": [
+    {
+      "id": "inventory",
+      "h2": "Before you wipe anything: the inventory",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Installing GrapheneOS erases the phone. If you are moving from another phone, keep the old one working until you have checked everything on the new one.",
+          "src": ["gos-install-web"]
+        },
+        {
+          "type": "p",
+          "text": "Write down, on paper or in a file on your computer:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Every app you use each week, and whether it has an account you can sign in to again.",
+            "Every account that sends a sign-in code to your phone or an authenticator app.",
+            "Which messengers you use, and whether you want to keep their history.",
+            "Your phone number, your SIM or eSIM, and who your carrier is.",
+            "Your banking and payment apps."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contacts",
+      "h2": "Contacts as a vCard file",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A vCard (<code>.vcf</code>) is a plain file that almost every contacts app can read. Export your contacts to one file, then import that file on GrapheneOS.",
+          "src": ["apple-icloud-contacts"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>From iCloud:</strong> open iCloud Contacts on the web, select all contacts, and choose to export them as a vCard. All of them end up in one file.",
+            "<strong>From a Google account:</strong> Google's own export tool, Google Takeout, can download your contacts and other data."
+          ],
+          "src": ["apple-icloud-contacts", "google-takeout"]
+        },
+        {
+          "type": "p",
+          "text": "On GrapheneOS, open the contacts app and import the file. Your contacts then live on the phone, not in a cloud account, unless you choose one."
+        }
+      ]
+    },
+    {
+      "id": "photos-and-files",
+      "h2": "Photos and files",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Download your photos and files to a computer first. Google Takeout covers Google Photos; for iCloud, download them from your account.",
+          "src": ["google-takeout"]
+        },
+        {
+          "type": "p",
+          "text": "Then copy them to the new phone. GrapheneOS supports the usual ways: a USB drive plugged into the phone, a USB cable to a computer, or an app.",
+          "src": ["gos-faq-file-transfer"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Connect the phone to the computer with a cable, and unlock the phone.",
+            "Tap the USB notification and choose <strong>File transfer</strong>.",
+            "Copy the files into the phone's folders, such as Pictures or Documents."
+          ],
+          "src": ["gos-faq-file-transfer"]
+        },
+        {
+          "type": "note",
+          "text": "On a Mac, you need an extra app for this, such as OpenMTP.",
+          "src": ["gos-faq-file-transfer"]
+        },
+        {
+          "type": "tip",
+          "text": "File transfer gives the computer access to all your files in that profile, apart from app data. The GrapheneOS FAQ suggests a USB drive or sending files to yourself in an end-to-end encrypted messenger as alternatives.",
+          "src": ["gos-faq-file-transfer"]
+        }
+      ]
+    },
+    {
+      "id": "codes-and-passkeys",
+      "h2": "Sign-in codes and passkeys: move them one by one",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Authenticator codes are the part people most often lose. Don't wipe the old phone until each account works on the new one."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Install your authenticator or password manager on GrapheneOS.",
+            "For each account, sign in on a computer and open its security settings.",
+            "Add the new phone as an authenticator, or move the entry if your app offers a safe export.",
+            "Sign in once with the new phone's code. Only then remove the old phone from that account.",
+            "Save new backup codes where the account offers them, and keep them off the phone."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Passkeys stored in iCloud Keychain or Google Password Manager stay with that account. On GrapheneOS you use a third-party passkey app instead, and add a new passkey to each site. See <a href=\"/guide/passkey-providers\">Passkeys on GrapheneOS</a>."
+        }
+      ]
+    },
+    {
+      "id": "messengers",
+      "h2": "Messengers: what moves and what doesn't",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Each messenger has its own rules, and they change often. Check the messenger's own help pages on the day you move."
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Signal:</strong> a direct transfer between two phones works only within the same platform. To move from an iPhone to an Android phone, Signal points to its optional Secure Backups. They are end-to-end encrypted and restored with a recovery key.",
+            "<strong>Other messengers:</strong> some move history between platforms, some don't. Don't count on keeping it until you have checked."
+          ],
+          "src": ["signal-backups"]
+        },
+        {
+          "type": "p",
+          "text": "Some messengers send background notifications only through Google's push service. See <a href=\"/guide/sandboxed-google-play\">Sandboxed Google Play</a> if notifications stop when the app is closed."
+        }
+      ]
+    },
+    {
+      "id": "number-and-esim",
+      "h2": "Your phone number and your current SIM",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A physical SIM card moves by itself: put it into the Pixel. An eSIM from your carrier is different. Whether it can move, and how, depends on the carrier, so ask them before you erase the old phone."
+        },
+        {
+          "type": "p",
+          "text": "Deleting an eSIM from a phone removes it for good, and the old activation code won't bring it back. Don't delete your carrier's eSIM until you know how to get a new one. See <a href=\"/guide/how-esim-works\">How an eSIM gets onto your phone</a>."
+        },
+        {
+          "type": "p",
+          "text": "Keeping your number is a choice of its own. A GhostBee eSIM is data only and has no number. See <a href=\"/guide/keep-your-number\">Keeping your number</a> before you change anything with your carrier."
+        }
+      ]
+    },
+    {
+      "id": "banking",
+      "h2": "Banking apps",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Some banking apps run on GrapheneOS, some need sandboxed Google Play, and some refuse to run because of Google's integrity checks. Test yours before you depend on it, and keep another way to reach your bank, such as its website.",
+          "src": ["gos-usage-banking"]
+        },
+        {
+          "type": "p",
+          "text": "Some banks tie their app to one device. If yours does, check how it moves to a new phone while you still have the old one."
+        }
+      ]
+    },
+    {
+      "id": "first-week",
+      "h2": "The first week on GrapheneOS",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Keep the old phone charged and untouched, in case something is missing.",
+            "Open each app you use and check that it works, including notifications.",
+            "Decide which apps should have network access. See <a href=\"/guide/network-and-sensors-permissions\">Network and Sensors permissions</a>.",
+            "Set up a backup of the things you can't download again. See <a href=\"/guide/backups\">Backing up a GrapheneOS phone</a>.",
+            "When everything works, erase the old phone with its own factory reset."
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-install-web",
+      "title": "GrapheneOS web installer",
+      "url": "https://grapheneos.org/install/web"
+    },
+    {
+      "id": "apple-icloud-contacts",
+      "title": "Apple Support: Import, export or print contacts on iCloud.com",
+      "url": "https://support.apple.com/guide/icloud/mmfba748b2/icloud"
+    },
+    {
+      "id": "google-takeout",
+      "title": "Google Account Help: How to download your Google data",
+      "url": "https://support.google.com/accounts/answer/3024190"
+    },
+    {
+      "id": "gos-faq-file-transfer",
+      "title": "GrapheneOS FAQ: How do I transfer files to another device?",
+      "url": "https://grapheneos.org/faq#file-transfer"
+    },
+    {
+      "id": "signal-backups",
+      "title": "Signal Support: Backups and Device Transfers on Signal",
+      "url": "https://support.signal.org/hc/en-us/articles/10074659364122-Backups-and-Device-Transfers-on-Signal"
+    },
+    {
+      "id": "gos-usage-banking",
+      "title": "GrapheneOS usage guide: Banking apps",
+      "url": "https://grapheneos.org/usage#banking-apps"
+    }
+  ]
+}

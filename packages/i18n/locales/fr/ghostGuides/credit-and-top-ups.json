@@ -1,0 +1,158 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Crédit prépayé et recharges",
+  "summary": "Rechargez une fois en crypto, puis achetez des forfaits tout de suite : les limites, le remboursement du crédit inutilisé, et ce que devient le crédit si vous supprimez le compte.",
+  "lede": "À la fin, vous savez recharger du crédit, payer un forfait avec, et récupérer à temps le crédit inutilisé.",
+  "keywords": "crédit, prépayé, solde, recharger, recharge, portefeuille, prépaiement, payer avec le crédit, rembourser le crédit, crédit inutilisé, historique du crédit, EUR",
+  "sections": [
+    {
+      "id": "what-credit-is",
+      "h2": "Ce qu’est le crédit",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Le crédit est de l’argent que vous versez à GhostBee à l’avance, un prépaiement, conservé sur votre compte en euros (EUR). Vous le payez en crypto, comme un forfait. Ensuite, vous pouvez acheter des forfaits avec, tout de suite, sans nouveau paiement en crypto à chaque fois."
+        },
+        {
+          "type": "p",
+          "text": "Le crédit n’expire jamais. Il ne rapporte rien, et ne sert qu’à acheter des forfaits GhostBee."
+        }
+      ]
+    },
+    {
+      "id": "amounts-and-limit",
+      "h2": "Combien vous pouvez recharger",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Une recharge est un montant en euros entiers, de 25 € à 2 000 €. L’app propose aussi des montants tout prêts.",
+            "Votre solde peut atteindre au plus 2 500 €. Les recharges encore en attente de paiement comptent dedans.",
+            "Si une recharge dépasse la limite, l’app vous indique combien vous pouvez encore ajouter."
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Ouvrez <strong>Compte</strong> et touchez la carte <strong>Crédit</strong>.",
+            "Touchez <strong>Recharger</strong>, choisissez un montant, puis une cryptomonnaie et un réseau.",
+            "Envoyez exactement le montant affiché, sur ce réseau. Le crédit est ajouté dès que le paiement est confirmé."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Les recharges utilisent les mêmes cryptomonnaies, contrôles et écran de paiement qu’un forfait. Voir <a href=\"/guide/how-crypto-checkout-works\">Comment fonctionne un paiement crypto GhostBee</a>."
+        },
+        {
+          "type": "shot",
+          "shot": "app-credit-topup",
+          "caption": "L’app GhostBee : choix du montant de recharge, avec les limites sous les montants"
+        }
+      ]
+    },
+    {
+      "id": "pay-from-credit",
+      "h2": "Payer un forfait avec le crédit",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Au paiement, choisissez <strong>Crédit</strong> sous <strong>Payer avec</strong>. Le forfait est payé tout de suite à son prix en EUR, et l’eSIM est préparée aussitôt."
+        },
+        {
+          "type": "p",
+          "text": "Si votre solde est trop bas, l’app indique combien il manque et propose une recharge. Une commande ne peut pas être payée en partie avec le crédit et en partie en crypto."
+        },
+        {
+          "type": "p",
+          "text": "Si un forfait payé avec le crédit est remboursé, l’argent revient sur votre crédit, pas sur une adresse crypto."
+        }
+      ]
+    },
+    {
+      "id": "refunds",
+      "h2": "Récupérer le crédit inutilisé",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Vous pouvez demander le remboursement du crédit inutilisé dans les 14 jours suivant la recharge. Les forfaits utilisent d’abord votre crédit le plus ancien, donc ce sont en général les recharges les plus récentes qui restent à rembourser."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Ouvrez <strong>Compte › Crédit</strong>. Sous <strong>Rembourser le crédit inutilisé</strong>, l’app indique combien peut être remboursé et jusqu’à quand.",
+            "Touchez <strong>Demander un remboursement</strong>. Si votre dernière connexion date de plus de 10 minutes, l’app demande d’abord votre phrase.",
+            "Notre équipe paie à la main la partie encore inutilisée, à l’adresse d’où venait la recharge."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Au moment du paiement, les adresses d’envoi sont comparées à la liste de sanctions des États-Unis, qui contient des adresses crypto. Nous n’envoyons jamais de remboursement à une adresse de cette liste.",
+          "src": [
+            "ofac-562"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Le remboursement ne va qu’à l’adresse d’où viennent les fonds. Si vous rechargez depuis un compte de plateforme d’échange, cette adresse peut appartenir à la plateforme. Rechargez depuis un portefeuille que vous contrôlez si vous risquez de vouloir un remboursement."
+        },
+        {
+          "type": "note",
+          "text": "Après 14 jours, le crédit inutilisé reste sur votre compte pour de futurs forfaits, mais ne peut plus être remboursé."
+        }
+      ]
+    },
+    {
+      "id": "automations",
+      "h2": "Le crédit et les options automatiques",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Le renouvellement automatique des forfaits de données et la prolongation automatique des forfaits Nonstop paient uniquement avec le crédit, jamais en crypto. Les deux sont désactivés tant que vous ne les activez pas."
+        },
+        {
+          "type": "p",
+          "text": "Quand votre crédit est trop bas, ils se mettent en pause au lieu de débiter quoi que ce soit. Ils reprennent d’eux-mêmes dès qu’une recharge est créditée. Détails dans <a href=\"/guide/nonstop-and-auto-renew\">Forfaits Nonstop, prolongation et renouvellement automatiques</a>."
+        }
+      ]
+    },
+    {
+      "id": "deleting",
+      "h2": "Supprimer le compte fait perdre le crédit",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Si vous supprimez votre compte alors qu’il a du crédit, ce crédit est abandonné et ne peut plus être remboursé. L’app vous prévient et vous demande d’abord de confirmer le montant."
+        },
+        {
+          "type": "tip",
+          "text": "Vous comptez partir ? Demandez d’abord votre remboursement, dans les 14 jours suivant votre dernière recharge, puis supprimez le compte une fois le remboursement payé."
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "h2": "Votre historique de crédit",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<strong>Compte › Crédit</strong> affiche votre solde, les recharges en attente de paiement et l’historique des 50 derniers mouvements : recharges, forfaits payés, remboursements et corrections. Chaque ligne affiche le jour, pas l’heure."
+        },
+        {
+          "type": "shot",
+          "shot": "app-credit-balance",
+          "caption": "L’app GhostBee : le solde du crédit et son historique"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ofac-562",
+      "title": "FAQ 562 de l’OFAC : comment l’OFAC indique les informations liées aux monnaies numériques sur la liste SDN",
+      "url": "https://ofac.treasury.gov/faqs/562"
+    }
+  ]
+}

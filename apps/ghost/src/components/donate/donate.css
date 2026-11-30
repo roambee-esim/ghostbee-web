@@ -1,0 +1,362 @@
+/*
+ * Donations (/donate + the Donate card at the end of both wizards). Tokens only (ghost.css),
+ * logical properties (RTL), addresses always LTR. The QR panel is off-white with near-black dots
+ * (qr.ts); around it a dark HUD frame with corner brackets and a thin red scan line that runs in
+ * the frame's margin, never over the modules. Motion only under prefers-reduced-motion:
+ * no-preference.
+ */
+
+.dn {
+  display: grid;
+  gap: 22px;
+  margin-block: 8px 72px;
+}
+.dn__head {
+  display: grid;
+  gap: 8px;
+}
+.dn__h {
+  font-size: var(--gh-fs-xl);
+  text-transform: uppercase;
+}
+h3.dn__h {
+  font-size: var(--gh-fs-lg);
+}
+.dn__lede {
+  color: var(--gh-muted);
+}
+.dn__list {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 1080px) {
+  .dn__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---- one network ---------------------------------------------------------------------------- */
+
+.dn-net {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+  min-width: 0;
+}
+.dn-net__top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+.dn-net__h {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  font-size: var(--gh-fs-lg);
+}
+.dn-net__h .cmark {
+  color: var(--gh-muted);
+}
+.dn-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dn-chip {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 2px 8px;
+  font-family: var(--gh-mono);
+  font-size: var(--gh-fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--gh-fg);
+  background: var(--gh-bg);
+  border: 1px solid var(--gh-line-2);
+}
+.dn-chip .cmark {
+  color: var(--gh-muted);
+}
+.dn-net__body {
+  display: grid;
+  gap: 18px;
+  align-items: start;
+}
+@media (min-width: 560px) {
+  .dn-net__body {
+    grid-template-columns: 216px minmax(0, 1fr);
+  }
+}
+.dn-net__info {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.dn-k {
+  font-family: var(--gh-mono);
+  font-size: var(--gh-fs-xs);
+  letter-spacing: var(--gh-track);
+  text-transform: uppercase;
+  color: var(--gh-dim);
+}
+
+/* ---- the QR code in its HUD frame ----------------------------------------------------------- */
+
+.dn-qr {
+  margin: 0;
+  justify-self: center;
+  width: min(100%, 216px);
+}
+.dn-qr__frame {
+  position: relative;
+  padding: 10px 10px 18px;
+  background-color: var(--gh-bg);
+  border: 1px solid var(--gh-line);
+  background-image:
+    linear-gradient(var(--gh-muted), var(--gh-muted)),
+    linear-gradient(var(--gh-muted), var(--gh-muted)),
+    linear-gradient(var(--gh-muted), var(--gh-muted)),
+    linear-gradient(var(--gh-muted), var(--gh-muted)),
+    linear-gradient(var(--gh-muted), var(--gh-muted)),
+    linear-gradient(var(--gh-muted), var(--gh-muted)),
+    linear-gradient(var(--gh-muted), var(--gh-muted)),
+    linear-gradient(var(--gh-muted), var(--gh-muted));
+  background-repeat: no-repeat;
+  background-size:
+    14px 1px,
+    1px 14px,
+    14px 1px,
+    1px 14px,
+    14px 1px,
+    1px 14px,
+    14px 1px,
+    1px 14px;
+  background-position:
+    left -1px top -1px,
+    left -1px top -1px,
+    right -1px top -1px,
+    right -1px top -1px,
+    left -1px bottom -1px,
+    left -1px bottom -1px,
+    right -1px bottom -1px,
+    right -1px bottom -1px;
+}
+.dn-qr__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* The scan line: in the frame's bottom margin, below the code (never over a module). */
+.dn-qr__scan {
+  position: absolute;
+  inset-inline: 10px;
+  bottom: 8px;
+  height: 1px;
+  overflow: hidden;
+  background: var(--gh-line);
+  pointer-events: none;
+}
+.dn-qr__scan::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 38%;
+  background: linear-gradient(90deg, transparent, var(--gh-red), transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dn-qr__scan::after {
+    animation: dn-scan 3.6s var(--gh-ease) infinite alternate;
+  }
+}
+@keyframes dn-scan {
+  from {
+    transform: translateX(-10%);
+  }
+  to {
+    transform: translateX(170%);
+  }
+}
+.dn-qr__cap {
+  margin-top: 8px;
+  font-family: var(--gh-mono);
+  font-size: var(--gh-fs-xs);
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: var(--gh-muted);
+}
+
+/* ---- networks, address, memo ---------------------------------------------------------------- */
+
+.dn-nets ul {
+  display: grid;
+  gap: 2px;
+  margin: 4px 0 6px;
+  padding: 0;
+  list-style: none;
+  font-size: var(--gh-fs-sm);
+}
+.dn-nets__n {
+  color: var(--gh-fg);
+}
+.dn-nets__a {
+  font-family: var(--gh-mono);
+  font-size: var(--gh-fs-xs);
+  color: var(--gh-muted);
+}
+.dn-addr {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.dn-addr code,
+.dn-addr pre {
+  flex: 1 1 18ch;
+  min-width: 0;
+  margin: 0;
+  padding: 9px 11px;
+  font-family: var(--gh-mono);
+  font-size: var(--gh-fs-sm);
+  line-height: 1.5;
+  color: var(--gh-muted);
+  background: var(--gh-panel-2);
+  border: 1px solid var(--gh-line);
+  overflow-wrap: anywhere;
+  word-break: break-all;
+  unicode-bidi: isolate;
+  text-align: left;
+}
+.dn-addr code b {
+  font-weight: 700;
+  color: var(--gh-fg);
+}
+.dn-addr pre {
+  white-space: pre-wrap;
+  font-size: var(--gh-fs-xs);
+}
+.dn-check {
+  font-size: var(--gh-fs-xs);
+  color: var(--gh-dim);
+}
+.dn-memo {
+  display: grid;
+  gap: 6px;
+  margin-top: 6px;
+  padding-inline-start: 12px;
+  border-inline-start: 2px solid var(--gh-red);
+}
+.dn-addr--memo code {
+  flex: 0 1 auto;
+  font-size: var(--gh-fs-lg);
+  font-weight: 700;
+  color: var(--gh-fg);
+  border-color: var(--gh-red);
+}
+.dn-memo__note {
+  font-size: var(--gh-fs-sm);
+  color: var(--gh-fg);
+}
+.dn-only {
+  margin-top: 4px;
+  font-size: var(--gh-fs-sm);
+  color: var(--gh-muted);
+}
+
+/* ---- copy all, small print ------------------------------------------------------------------ */
+
+.dn-all {
+  display: grid;
+  gap: 8px;
+}
+.dn-all summary {
+  cursor: pointer;
+  width: fit-content;
+  font-family: var(--gh-mono);
+  font-size: var(--gh-fs-sm);
+  color: var(--gh-fg);
+}
+.dn-all summary:focus-visible {
+  outline: 2px solid var(--gh-red);
+  outline-offset: 3px;
+}
+.dn-all[open] summary {
+  margin-bottom: 4px;
+}
+.dn-fine {
+  display: grid;
+  gap: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--gh-line);
+}
+.dn-fine ul {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding-inline-start: 1.1em;
+  font-size: var(--gh-fs-xs);
+  color: var(--gh-dim);
+}
+
+/* ---- the page and the wizard card ----------------------------------------------------------- */
+
+.dn-page__private {
+  margin-top: 12px;
+  font-family: var(--gh-mono);
+  font-size: var(--gh-fs-sm);
+  color: var(--gh-fg);
+}
+.dn-card {
+  display: grid;
+  gap: 10px;
+  margin-top: 32px;
+}
+.dn-card[hidden] {
+  display: none;
+}
+.dn-card__h {
+  font-size: var(--gh-fs-lg);
+}
+.dn-card__b {
+  max-width: 64ch;
+  color: var(--gh-muted);
+}
+.dn-card__p {
+  font-family: var(--gh-mono);
+  font-size: var(--gh-fs-xs);
+  color: var(--gh-fg);
+}
+.dn-card__act {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+.dn-card__panel {
+  margin-top: 14px;
+}
+.dn-card__panel .dn {
+  margin-block: 0 8px;
+}
+.dn-card__panel .dn-net {
+  background-color: var(--gh-bg);
+}
+.dn-card__more {
+  font-family: var(--gh-mono);
+  font-size: var(--gh-fs-sm);
+}
+@media (min-width: 1080px) {
+  /* The wizards' content column is narrower than the page: one network per row. */
+  .dn-card .dn__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

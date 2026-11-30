@@ -1,0 +1,299 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Comprar um Pixel para o GrapheneOS sem surpresas",
+  "summary": "Novo, usado ou recondicionado: como verificar, antes de pagar, se um Pixel aceita o GrapheneOS.",
+  "metaDescription": "Novo, usado ou recondicionado: confira antes de pagar se um Pixel aceita o GrapheneOS. Bloqueio de operadora, desbloqueio OEM, IMEI e anos de atualizações.",
+  "lede": "No fim, você vai saber verificar em minutos se um Pixel aceita o GrapheneOS, se foi registrado como roubado e por quanto tempo vai receber atualizações.",
+  "keywords": "comprar Pixel, Pixel usado, seminovo, recondicionado, bloqueado pela operadora, desbloqueio de OEM, desativado em cinza, SKU, número do modelo, IMEI, celular roubado, lista de bloqueio, Factory Reset Protection, FRP, fim do suporte",
+  "sections": [
+    {
+      "id": "which-model",
+      "h2": "Qual modelo, em um minuto",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A etapa <a href=\"/guide/pixel\">Escolher um Pixel</a> lista os modelos compatíveis e explica por que um Pixel 8 ou mais novo é a melhor compra. Este guia trata da pergunta seguinte: se o celular à sua frente aceita mesmo o GrapheneOS."
+        },
+        {
+          "type": "p",
+          "text": "As perguntas frequentes do GrapheneOS recomendam o Pixel 8 e mais novos. Esses modelos têm pelo menos 7 anos de suporte a partir do lançamento e contam com marcação de memória por hardware, que o GrapheneOS usa contra exploits.",
+          "src": [
+            "gos-faq-recommended"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shop-or-carrier",
+      "h2": "Novo na loja ou pela operadora",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "O hardware é o mesmo nos dois casos. A diferença é uma configuração: um celular vendido por uma operadora pode vir com o desbloqueio do bootloader bloqueado, e aí você não consegue instalar o GrapheneOS.",
+          "src": [
+            "gos-faq-recommended",
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Segundo o GrapheneOS, isso acontece principalmente com celulares vendidos por algumas operadoras dos EUA e é raro em outros lugares. A escolha segura é um celular vendido desbloqueado, pelo fabricante ou por uma loja, e não como parte de um plano de operadora.",
+          "src": [
+            "gos-faq-recommended"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "“Desbloqueado para qualquer chip” e “bootloader desbloqueável” são coisas diferentes. Um celular pode aceitar qualquer chip e ainda assim recusar o desbloqueio de OEM. Pergunte pelo desbloqueio de OEM, não pelo chip."
+        }
+      ]
+    },
+    {
+      "id": "carrier-locked",
+      "h2": "Celulares bloqueados pela operadora e desbloqueio de OEM",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Num celular de operadora, a fábrica grava um identificador da operadora no aparelho. O sistema original lê esse identificador e desativa o desbloqueio do bootloader. A operadora talvez consiga remover a trava a distância, mas o GrapheneOS avisa que o atendimento muitas vezes não sabe como.",
+          "src": [
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nos modelos que podem ser vendidos bloqueados, o sistema original precisa de conexão com a internet antes de você ativar o desbloqueio de OEM. Ele usa a conexão para verificar se o celular foi vendido bloqueado. Então conecte o celular ao Wi-Fi antes de testar a opção.",
+          "src": [
+            "gos-web-oem"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "O Pixel 6a é um caso especial. O software de fábrica dele não consegue ativar o desbloqueio de OEM. Atualize-o pelo ar para a versão de junho de 2022 ou mais nova e depois restaure a configuração de fábrica: aí a opção funciona.",
+          "src": [
+            "gos-web-oem"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "oem-unlocking-greyed",
+          "caption": "Opções do desenvolvedor num Pixel com o sistema original, com o desbloqueio de OEM em cinza e sem poder ser ativado"
+        }
+      ]
+    },
+    {
+      "id": "five-minute-test",
+      "h2": "Verificar um celular usado pessoalmente: o teste de 5 minutos",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Faça isso com o vendedor, no próprio celular, antes de pagar. Você precisa de Wi-Fi, por exemplo um ponto de acesso do seu próprio celular."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Peça ao vendedor que remova a conta Google e o bloqueio de tela dele e depois restaure a configuração de fábrica na sua frente. Um celular ainda ligado à conta de outra pessoa pode continuar bloqueado depois da restauração (veja abaixo).",
+            "Passe pelas primeiras telas de configuração e conecte ao Wi-Fi. Não adicione uma conta Google.",
+            "Abra <strong>Configurações › Sobre o telefone</strong> e toque várias vezes em <strong>Número da versão</strong> até o celular dizer que as opções do desenvolvedor estão ativas.",
+            "Abra <strong>Configurações › Sistema › Opções do desenvolvedor</strong> e veja se <strong>Desbloqueio de OEM</strong> pode ser ativado. Se estiver em cinza com o Wi-Fi conectado, não compre esse celular para o GrapheneOS.",
+            "Anote o IMEI e o número do modelo em <strong>Configurações › Sobre o telefone</strong> para as verificações abaixo."
+          ],
+          "src": [
+            "gos-web-oem",
+            "google-frp"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "dev-oem-unlocking",
+          "caption": "Opções do desenvolvedor, com o desbloqueio de OEM ativado"
+        },
+        {
+          "type": "p",
+          "text": "O primeiro passo existe por causa da Factory Reset Protection. No Android original, um celular restaurado sem o consentimento do dono pede o bloqueio de tela ou uma conta Google que estava nele antes. Se você não tiver nenhum dos dois, não vai conseguir usar o celular.",
+          "src": [
+            "google-frp"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Depois que o GrapheneOS estiver instalado, isso deixa de importar: o GrapheneOS não tem Factory Reset Protection. A verificação protege você antes da instalação, enquanto o celular ainda roda o sistema original.",
+          "src": [
+            "gos-faq-frp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "model-and-sku",
+      "h2": "Verificar o modelo e o SKU",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cada modelo de Pixel existe em várias variantes para regiões diferentes, cada uma com seu número de modelo. A página de especificações técnicas do Google lista todas, com as bandas de rede de cada uma.",
+          "src": [
+            "google-specs"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "No sistema original, o número do modelo fica em <strong>Configurações › Sobre o telefone</strong>. Depois da instalação, o GrapheneOS mostra o número em <strong>Configurações › Sobre o telefone › Model › Hardware SKU</strong>.",
+          "src": [
+            "gos-usage-carrier"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Por que isso importa: algumas operadoras limitam recursos como VoLTE em Pixels importados de outra região, porque só liberam as faixas de IMEI das variantes vendidas no país. Se você precisa fazer ligações por uma operadora local, uma variante vendida na sua região é a escolha mais segura. Só para dados da GhostBee, essa verificação importa menos.",
+          "src": [
+            "gos-usage-carrier"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "about-model-sku",
+          "caption": "Configurações › Sobre o telefone › Modelo no GrapheneOS, com a linha Hardware SKU (número de série oculto)"
+        }
+      ]
+    },
+    {
+      "id": "stolen-phones",
+      "h2": "Celulares roubados e verificação do IMEI",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "O IMEI é o número que identifica o celular nas redes móveis. O Pixel mostra o IMEI em <strong>Configurações › Sobre o telefone</strong>, e ele também vem impresso na caixa e na bandeja do chip. Celulares com entrada para chip e eSIM têm 2 números IMEI.",
+          "src": [
+            "google-imei"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Confira se o IMEI das configurações é o mesmo da caixa e da bandeja. Se não for, desista da compra.",
+            "As operadoras compartilham os IMEIs de celulares registrados como perdidos ou roubados pelo GSMA Device Registry. Assim, um celular roubado pode ser bloqueado também em outros países.",
+            "A GSMA também mantém o Device Check, um serviço que procura um IMEI nessa lista de bloqueio. Sua operadora talvez também possa verificar para você."
+          ],
+          "src": [
+            "google-imei",
+            "gsma-imei-db"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Use só verificações da GSMA ou de uma operadora. Sites que pedem pagamento ou instalação para “verificar um IMEI” não são a lista de bloqueio."
+        }
+      ]
+    },
+    {
+      "id": "refurbished-and-marketplaces",
+      "h2": "Recondicionados, “pré-instalados” e vendedores de marketplace",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Um celular recondicionado de loja serve, desde que passe no mesmo teste: o desbloqueio de OEM pode ser ativado e o IMEI confere. Peça o teste antes de pagar, ou compre onde você possa devolver o celular."
+        },
+        {
+          "type": "p",
+          "text": "Alguns vendedores oferecem Pixels com o GrapheneOS já instalado. A licença do GrapheneOS permite isso, mas o projeto não endossa nenhum desses vendedores. A recomendação oficial é comprar um celular compatível e instalar o GrapheneOS você mesmo.",
+          "src": [
+            "gos-faq-preinstalled"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Se mesmo assim você comprar um, <a href=\"/guide/preinstalled-and-back-to-stock\">verifique e restaure primeiro</a>: compare o hash da chave de inicialização, restaure a configuração de fábrica pelo modo recovery e depois configure o Auditor.",
+          "src": [
+            "gos-faq-preinstalled"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end-of-support",
+      "h2": "Fim do suporte: o que você está comprando de verdade",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "O GrapheneOS só consegue lançar atualizações de segurança completas enquanto o fabricante ainda as publica. Depois disso, pode oferecer versões de suporte estendido por um tempo, mas elas não incluem todas as correções e servem só como último recurso.",
+          "src": [
+            "gos-faq-lifetime"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Então o preço real de um celular usado depende da data de fim do suporte. Por exemplo, o Pixel 8 e o 8 Pro têm suporte até outubro de 2030. O Pixel 7 e o 7 Pro terminam em outubro de 2027, e o Pixel 6a em julho de 2027. No Pixel 6 e no 6 Pro, o suporte mínimo do fabricante terminou em outubro de 2026.",
+          "src": [
+            "gos-faq-lifetime"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Confira a data do seu modelo na tabela oficial no dia da compra. A tabela muda quando chegam modelos novos.",
+          "src": [
+            "gos-faq-lifetime"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-faq-recommended",
+      "title": "Perguntas frequentes do GrapheneOS: quais dispositivos são recomendados?",
+      "url": "https://grapheneos.org/faq#recommended-devices"
+    },
+    {
+      "id": "gos-web-prereq",
+      "title": "Instalador web do GrapheneOS: pré-requisitos",
+      "url": "https://grapheneos.org/install/web#prerequisites"
+    },
+    {
+      "id": "gos-web-oem",
+      "title": "Instalador web do GrapheneOS: ativar o desbloqueio de OEM",
+      "url": "https://grapheneos.org/install/web#enabling-oem-unlocking"
+    },
+    {
+      "id": "gos-faq-frp",
+      "title": "Perguntas frequentes do GrapheneOS: o GrapheneOS oferece Factory Reset Protection?",
+      "url": "https://grapheneos.org/faq#anti-theft"
+    },
+    {
+      "id": "google-frp",
+      "title": "Ajuda do Pixel: impedir que outras pessoas usem seu dispositivo sem permissão",
+      "url": "https://support.google.com/pixelphone/answer/6172890"
+    },
+    {
+      "id": "google-specs",
+      "title": "Ajuda do Pixel: especificações técnicas do hardware dos celulares Pixel",
+      "url": "https://support.google.com/pixelphone/answer/7158570"
+    },
+    {
+      "id": "gos-usage-carrier",
+      "title": "Guia de uso do GrapheneOS: funções da operadora",
+      "url": "https://grapheneos.org/usage#carrier-functionality"
+    },
+    {
+      "id": "google-imei",
+      "title": "Ajuda do Pixel: encontrar o IMEI e outros números de identificação do Pixel",
+      "url": "https://support.google.com/pixelphone/answer/10402530"
+    },
+    {
+      "id": "gsma-imei-db",
+      "title": "GSMA: banco de dados de IMEI, Device Registry e Device Check",
+      "url": "https://www.gsma.com/get-involved/working-groups/terminal-steering-group/imei-database/"
+    },
+    {
+      "id": "gos-faq-preinstalled",
+      "title": "Perguntas frequentes do GrapheneOS: posso comprar um dispositivo com o GrapheneOS pré-instalado?",
+      "url": "https://grapheneos.org/faq#preinstalled-devices"
+    },
+    {
+      "id": "gos-faq-lifetime",
+      "title": "Perguntas frequentes do GrapheneOS: por quanto tempo o GrapheneOS pode dar suporte ao meu dispositivo?",
+      "url": "https://grapheneos.org/faq#device-lifetime"
+    }
+  ]
+}

@@ -1,0 +1,360 @@
+/*
+ * Guide library (hub section + guide pages): docs/plans/ghost-guides.md §3-4. Builds on the guide
+ * look in ghost.css (sec, steps, callout, official, term, shot, pager, rail) with logical
+ * properties only (RTL). No motion here; the reading rail is ghost.css `.rail` (CSS-only).
+ */
+
+/* ---- guide page ------------------------------------------------------------------------------ */
+
+.libguide .counter a {
+  color: var(--gh-red);
+  text-decoration: none;
+}
+.libmeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  align-items: center;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--gh-mono);
+  font-size: var(--gh-fs-xs);
+  color: var(--gh-dim);
+}
+.chip--level {
+  color: var(--gh-fg);
+}
+.libnote {
+  margin-top: 16px;
+  max-width: 62ch;
+}
+.libtoc--narrow {
+  margin-block: 0 24px;
+  border: 1px solid var(--gh-line);
+  background: var(--gh-panel);
+}
+.libtoc--narrow summary {
+  cursor: pointer;
+  padding: 12px 14px;
+  font-family: var(--gh-mono);
+  font-size: var(--gh-fs-sm);
+  color: var(--gh-fg);
+}
+.libtoc--narrow ol,
+.libtoc__list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0 14px 14px;
+  padding-inline-start: 2.2em;
+  font-size: var(--gh-fs-sm);
+}
+.libtoc__list {
+  padding: 0;
+  padding-inline-start: 1.6em;
+}
+.libtoc--narrow a,
+.libtoc__list a {
+  color: var(--gh-muted);
+  text-decoration: none;
+}
+.libtoc--narrow a:hover,
+.libtoc__list a:hover {
+  color: var(--gh-red);
+}
+.libtoc--wide {
+  display: none;
+}
+@media (min-width: 1000px) {
+  .libtoc--narrow {
+    display: none;
+  }
+  .libtoc--wide {
+    display: block;
+  }
+}
+.libguide .sec h2 {
+  scroll-margin-top: 24px;
+}
+.sec__h3 {
+  font-size: var(--gh-fs-md);
+  color: var(--gh-fg);
+}
+.srcref {
+  margin-inline-start: 3px;
+  font-family: var(--gh-mono);
+  font-size: 0.7em;
+  line-height: 0;
+}
+.srcref a {
+  color: var(--gh-dim);
+  text-decoration: none;
+}
+.srcref a:hover {
+  color: var(--gh-red);
+}
+.srcrefs {
+  margin-top: -6px;
+}
+.libtable {
+  overflow-x: auto;
+}
+.libtable table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--gh-fs-sm);
+}
+.libtable th,
+.libtable td {
+  padding: 8px 10px;
+  border: 1px solid var(--gh-line);
+  text-align: start;
+  vertical-align: top;
+  color: var(--gh-muted);
+}
+.libtable th {
+  color: var(--gh-fg);
+  background: var(--gh-panel);
+}
+.libsources ol {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-inline-start: 1.6em;
+}
+.libsources li {
+  display: grid;
+  gap: 2px;
+  scroll-margin-top: 24px;
+}
+.libsources li:target {
+  outline: 1px solid var(--gh-red);
+  outline-offset: 4px;
+}
+.libsources__t {
+  color: var(--gh-fg);
+}
+.libsources .official__t {
+  margin: 0;
+}
+.libsources a {
+  font-size: var(--gh-fs-sm);
+}
+.libchecked {
+  max-width: var(--gh-prose);
+}
+/* Diagrams are drawn 560 wide with 12 px labels: show them at their own width in a flat HUD panel,
+   not squeezed into the 250 px phone frame of screenshots (labels shrank to ~5 px there). */
+.shot.shot--diagram {
+  width: min(100%, 560px);
+}
+.shot--diagram .shot__phone {
+  aspect-ratio: auto;
+  padding: 0;
+  border-radius: 4px;
+  background: transparent;
+  box-shadow: none;
+}
+.shot--diagram img {
+  border-radius: 4px;
+}
+.librel {
+  margin-top: 56px;
+  max-width: var(--gh-prose);
+}
+.librel .label {
+  margin-bottom: 12px;
+}
+
+/* ---- cards ----------------------------------------------------------------------------------- */
+
+.libcards {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 720px) {
+  .libcards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.libcards > li {
+  display: grid;
+}
+.libcards > li[hidden] {
+  display: none;
+}
+.libcard {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 18px;
+  text-decoration: none;
+  border: 1px solid var(--gh-line);
+  background: var(--gh-panel);
+}
+.libcard:hover .libcard__t {
+  color: var(--gh-red);
+}
+.libcard__t {
+  margin: 0;
+  font-family: var(--gh-display);
+  font-weight: 700;
+  font-size: var(--gh-fs-md);
+  letter-spacing: 0.01em;
+  color: var(--gh-fg);
+}
+.libcard__en {
+  font-family: var(--gh-mono);
+  font-weight: 400;
+  font-size: var(--gh-fs-xs);
+  color: var(--gh-dim);
+}
+.libcard__s {
+  font-size: var(--gh-fs-sm);
+  color: var(--gh-muted);
+}
+.libcard__m {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  align-items: center;
+  font-family: var(--gh-mono);
+  font-size: var(--gh-fs-xs);
+  color: var(--gh-dim);
+}
+
+/* ---- hub library ----------------------------------------------------------------------------- */
+
+.lib {
+  display: grid;
+  gap: 28px;
+  max-width: 980px;
+  margin-top: 72px;
+  padding-top: 40px;
+  border-top: 1px solid var(--gh-line);
+}
+.lib__head h2 {
+  text-transform: uppercase;
+}
+.lib__head .lede {
+  margin-top: 12px;
+}
+.lib__jump ul {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0 0 6px;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.lib__jump a,
+.lib__chip {
+  display: inline-block;
+  white-space: nowrap;
+  padding: 7px 12px;
+  border: 1px solid var(--gh-line-2);
+  background: var(--gh-panel);
+  font-family: var(--gh-mono);
+  font-size: var(--gh-fs-xs);
+  color: var(--gh-muted);
+  text-decoration: none;
+}
+.lib__chip {
+  cursor: pointer;
+}
+.lib__chip[aria-pressed="true"] {
+  border-color: var(--gh-red);
+  color: var(--gh-fg);
+  box-shadow: inset 0 -2px 0 var(--gh-red);
+}
+.lib[data-js="on"] .lib__jump {
+  display: none;
+}
+.lib__search {
+  display: grid;
+  gap: 10px;
+}
+.lib__search[hidden] {
+  display: none;
+}
+.lib__search input {
+  width: 100%;
+  max-width: 560px;
+  padding: 12px 14px;
+  border: 1px solid var(--gh-line-2);
+  background: #050607;
+  color: var(--gh-fg);
+  font: inherit;
+  font-size: var(--gh-fs-md);
+}
+.lib__search input::placeholder {
+  color: var(--gh-dim);
+}
+.lib__note {
+  font-size: var(--gh-fs-xs);
+  color: var(--gh-dim);
+}
+.lib__filters {
+  display: grid;
+  gap: 8px;
+}
+.lib__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.lib__status {
+  min-height: 1.4em;
+  font-family: var(--gh-mono);
+  font-size: var(--gh-fs-xs);
+  color: var(--gh-muted);
+}
+.lib__none {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  color: var(--gh-muted);
+}
+.lib__none[hidden] {
+  display: none;
+}
+.libcat {
+  display: grid;
+  gap: 10px;
+  scroll-margin-top: 24px;
+}
+.libcat[hidden] {
+  display: none;
+}
+.libcat__h {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  font-size: var(--gh-fs-lg);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.libcat__blurb,
+.libcat__empty {
+  font-size: var(--gh-fs-sm);
+  color: var(--gh-muted);
+}
+.libcat__empty {
+  font-family: var(--gh-mono);
+  font-size: var(--gh-fs-xs);
+  color: var(--gh-dim);
+}
+.lib__feedback {
+  font-size: var(--gh-fs-sm);
+  color: var(--gh-muted);
+}
+.hub__start {
+  margin-bottom: 12px;
+  scroll-margin-top: 24px;
+}

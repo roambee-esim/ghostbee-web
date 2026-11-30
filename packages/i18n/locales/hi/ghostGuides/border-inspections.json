@@ -1,0 +1,201 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "बॉर्डर जाँच में फ़ोन: क्या जानना ज़रूरी है",
+  "summary": "एक छोटी, शांत गाइड: बॉर्डर पर फ़ोन की तलाशी के आधिकारिक नियम कहाँ पढ़ें, और फ़ोन पर कम डेटा के साथ यात्रा कैसे करें। यह कानूनी सलाह नहीं है।",
+  "lede": "आख़िर तक आप जान जाएँगे कि हर देश फ़ोन की तलाशी के अपने नियम कहाँ प्रकाशित करता है, रीस्टार्ट का आपके डेटा के लिए क्या मतलब है, और जाँच में कभी रुकावट क्यों नहीं डालनी चाहिए।",
+  "keywords": "border, बॉर्डर, customs, कस्टम्स, जाँच, phone search, फ़ोन की तलाशी, device search, CBP, CBSA, Schedule 7, Schedule 3, यात्रा, passcode, पासकोड, प्राइवेसी, कानूनी",
+  "sections": [
+    {
+      "id": "rules-not-tricks",
+      "h2": "यह नियमों की बात है, तरकीबों की नहीं",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "कई देशों में बॉर्डर और कस्टम्स अधिकारी फ़ोन और दूसरे डिवाइस की जाँच कर सकते हैं। नियम हर देश में अलग हैं, और बदलते रहते हैं। सिर्फ़ आधिकारिक दस्तावेज़ ही बताते हैं कि आप पर क्या लागू होता है।"
+        },
+        {
+          "type": "p",
+          "text": "यह पेज किसी कानून का सार नहीं देता, और यह कानूनी सलाह नहीं है। यह आपको हर संस्था के अपने पेज तक ले जाता है, और आपके फ़ोन के बारे में कुछ तथ्य समझाता है।"
+        }
+      ]
+    },
+    {
+      "id": "united-states",
+      "h2": "अमेरिका: आधिकारिक पेज",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "U.S. Customs and Border Protection (CBP) प्रवेश बिंदुओं पर इलेक्ट्रॉनिक डिवाइस की तलाशी पर एक पेज प्रकाशित करता है। उसमें CBP Directive 3340-049B और यात्रियों के लिए एक जानकारी पत्रक के लिंक हैं। लिंक 29 नवंबर 2026 को जाँचे गए।",
+          "src": [
+            "cbp-page",
+            "cbp-directive",
+            "cbp-tearsheet"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "united-kingdom",
+      "h2": "यूनाइटेड किंगडम: आधिकारिक पेज",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "पोर्ट और बॉर्डर पर जाँच की शक्तियाँ दो कानूनों में हैं। ये हैं Terrorism Act 2000 का Schedule 7 और Counter-Terrorism and Border Security Act 2019 का Schedule 3। Home Office इन शक्तियों का इस्तेमाल करने वाले अधिकारियों के लिए आचार संहिता (codes of practice) प्रकाशित करता है। लिंक 29 नवंबर 2026 को जाँचे गए।",
+          "src": [
+            "uk-tact-sch7",
+            "uk-ctbsa-sch3",
+            "uk-codes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "canada",
+      "h2": "कनाडा: आधिकारिक पेज",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Canada Border Services Agency (CBSA) बताती है कि उसके अधिकारी कब निजी डिजिटल डिवाइस की जाँच कर सकते हैं, और यात्री क्या उम्मीद कर सकते हैं। लिंक 29 नवंबर 2026 को जाँचा गया।",
+          "src": [
+            "cbsa-page"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "other-countries",
+      "h2": "शेंगेन, EU और दूसरे देश",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "EU और शेंगेन देशों के लिए, और आपके रास्ते के किसी भी दूसरे देश के लिए, उसकी बॉर्डर पुलिस या कस्टम्स विभाग की आधिकारिक वेबसाइट ढूँढें। यात्रा से पहले पढ़ें कि वह डिवाइस के बारे में क्या कहती है।"
+        }
+      ]
+    },
+    {
+      "id": "travel-with-less",
+      "h2": "कम लेकर यात्रा करना",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "जो डेटा आप साथ नहीं ले जाते, वह बॉर्डर पर सामने नहीं आ सकता। यात्रा से पहले सोचें कि इन दिनों के लिए आपको फ़ोन पर क्या चाहिए।"
+        },
+        {
+          "type": "list",
+          "items": [
+            "इस यात्रा में जो ज़रूरी नहीं, उसे घर पर छोड़ें, जैसे पुराने फ़ोटो आर्काइव या काम की फ़ाइलें जिनका आप इस्तेमाल नहीं करेंगे।",
+            "जिन अकाउंट का आप यात्रा में इस्तेमाल नहीं करेंगे, उनसे साइन आउट करें। आप बाद में फिर साइन इन कर सकते हैं।",
+            "अपना रिकवरी फ़्रेज़ घर पर रखें, कागज़ या धातु पर, अपने सामान में नहीं।"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "ये घर पर किए गए फ़ैसले हैं कि आप क्या साथ ले जाते हैं। इनसे यह नहीं बदलता कि बॉर्डर पर अधिकारी क्या माँग सकता है।"
+        }
+      ]
+    },
+    {
+      "id": "before-first-unlock",
+      "h2": "रीस्टार्ट का आपके डेटा के लिए क्या मतलब है",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS पर हर यूज़र प्रोफ़ाइल का डेटा ऐसी कुंजियों से एन्क्रिप्ट होता है जो अनलॉक करते समय आपके PIN या पासफ़्रेज़ से बनती हैं। रीस्टार्ट के बाद, पहली बार अनलॉक करने तक डेटा एन्क्रिप्टेड रहता है। इस स्थिति को Before First Unlock (BFU) कहते हैं।",
+          "src": [
+            "gos-faq-encryption",
+            "gos-features-auto-reboot"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "GrapheneOS तय समय के बाद लॉक फ़ोन को अपने आप रीस्टार्ट भी करता है, डिफ़ॉल्ट रूप से 18 घंटे बाद, ताकि डेटा वापस आराम की स्थिति (at rest) में आ जाए। देखें <a href=\"/guide/locked-phone-protections\">फ़ोन लॉक होने पर उसकी सुरक्षा</a>।",
+          "src": [
+            "gos-features-auto-reboot"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "ये इस बारे में तथ्य हैं कि फ़ोन डेटा कैसे रखता है। ये किसी कानूनी अनुरोध को मना करने का तरीका नहीं हैं।"
+        }
+      ]
+    },
+    {
+      "id": "what-not-to-do",
+      "h2": "क्या न करें",
+      "blocks": [
+        {
+          "type": "warn",
+          "text": "जाँच के दौरान डेटा मिटाएँ या नष्ट न करें, अधिकारियों से झूठ न बोलें, और उनके काम में रुकावट न डालें। कुछ देशों में यह अपने आप में अपराध हो सकता है। यात्रा से पहले आधिकारिक नियम पढ़ें, और अगर आपको यकीन न हो तो कानूनी सलाह लें।"
+        }
+      ]
+    },
+    {
+      "id": "real-advice",
+      "h2": "असली सलाह कहाँ से लें",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "ऐसा वकील जो उस देश का कानून जानता हो जहाँ आप जा रहे हैं।",
+            "उस देश के लिए आपकी अपनी सरकार की आधिकारिक यात्रा सलाह।",
+            "आपके नियोक्ता की सिक्योरिटी या लीगल टीम, अगर आप काम का डेटा साथ ले जाते हैं।"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "अगर आपकी स्थिति में ज़्यादा जोखिम है, तो <a href=\"/guide/threat-models\">थ्रेट मॉडल</a> देखें, जहाँ बताया गया है कि GhostBee और GrapheneOS कहाँ मदद नहीं करते।"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "cbp-page",
+      "title": "U.S. Customs and Border Protection: प्रवेश बिंदुओं पर इलेक्ट्रॉनिक डिवाइस की तलाशी",
+      "url": "https://www.cbp.gov/travel/cbp-search-authority/border-search-electronic-devices"
+    },
+    {
+      "id": "cbp-directive",
+      "title": "CBP Directive No. 3340-049B: बॉर्डर पर इलेक्ट्रॉनिक डिवाइस की तलाशी",
+      "url": "https://www.cbp.gov/document/directives/cbp-directive-no-3340-049b-border-search-electronic-devices"
+    },
+    {
+      "id": "cbp-tearsheet",
+      "title": "CBP: बॉर्डर पर इलेक्ट्रॉनिक डिवाइस की तलाशी का जानकारी पत्रक",
+      "url": "https://www.cbp.gov/document/guidance/border-search-electronic-devices-tear-sheet"
+    },
+    {
+      "id": "uk-tact-sch7",
+      "title": "legislation.gov.uk: Terrorism Act 2000, Schedule 7 (पोर्ट और बॉर्डर कंट्रोल)",
+      "url": "https://www.legislation.gov.uk/ukpga/2000/11/schedule/7"
+    },
+    {
+      "id": "uk-ctbsa-sch3",
+      "title": "legislation.gov.uk: Counter-Terrorism and Border Security Act 2019, Schedule 3 (बॉर्डर सुरक्षा)",
+      "url": "https://www.legislation.gov.uk/ukpga/2019/3/schedule/3"
+    },
+    {
+      "id": "uk-codes",
+      "title": "GOV.UK (Home Office): पोर्ट पर जाँच की शक्तियों का इस्तेमाल करने वाले अधिकारियों के लिए आचार संहिता",
+      "url": "https://www.gov.uk/government/publications/codes-of-practice-for-officers-using-examination-powers-at-ports"
+    },
+    {
+      "id": "cbsa-page",
+      "title": "Canada Border Services Agency: कनाडा के बॉर्डर पर निजी डिजिटल डिवाइस की जाँच",
+      "url": "https://www.cbsa-asfc.gc.ca/travel-voyage/edd-ean-eng.html"
+    },
+    {
+      "id": "gos-faq-encryption",
+      "title": "GrapheneOS FAQ: डिस्क एन्क्रिप्शन कैसे लागू है?",
+      "url": "https://grapheneos.org/faq#encryption"
+    },
+    {
+      "id": "gos-features-auto-reboot",
+      "title": "GrapheneOS फ़ीचर: Auto reboot",
+      "url": "https://grapheneos.org/features#auto-reboot"
+    }
+  ]
+}

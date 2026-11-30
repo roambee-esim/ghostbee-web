@@ -1,0 +1,356 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "شرح أداة التثبيت عبر الويب",
+  "summary": "ما الذي يفعله كل زر في أداة التثبيت الرسمية لـ GrapheneOS عبر الويب بالهاتف، وما الذي يتعطل عادةً، وكيف تصلحه.",
+  "lede": "في النهاية، ستعرف ما يفعله كل زر في أداة التثبيت عبر الويب بالهاتف، وكيف تصلح أكثر المشكلات شيوعًا.",
+  "keywords": "أداة التثبيت عبر الويب, WebUSB, متصفح, Chrome, Chromium, Brave, Edge, Firefox, Safari, كابل USB, موزّع USB, hub, جهاز افتراضي, VM, udev, fwupd, فتح قفل محمّل الإقلاع, Unlock bootloader, Flash release, قفل محمّل الإقلاع, Lock bootloader, وضع fastboot, التثبيت من هاتف",
+  "sections": [
+    {
+      "id": "webusb",
+      "h2": "ما هو WebUSB، ولماذا تعمل بعض المتصفحات فقط",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "أداة التثبيت عبر الويب صفحة على grapheneos.org تتواصل مع الهاتف عبر USB مباشرةً من المتصفح. وهي تستخدم WebUSB، وهي ميزة في المتصفح تتيح لصفحة الويب الوصول إلى جهاز USB بعد أن تسمح لها بذلك.",
+          "src": [
+            "mdn-webusb",
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "ليس كل متصفح يدعم WebUSB. المتصفحات المبنية على Chromium تدعمه. أما Firefox وSafari فلا يدعمانه، لذلك لا تعمل أداة التثبيت فيهما.",
+          "src": [
+            "mdn-webusb"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "يشرح هذا الدليل أداة التثبيت ولا يغني عنها: الأزرار موجودة على الصفحة الرسمية، وإذا اختلف شيء هنا فالصفحة الرسمية هي المرجع. لا ترتبط GhostBee بمشروع GrapheneOS."
+        }
+      ]
+    },
+    {
+      "id": "systems-and-browsers",
+      "h2": "الأنظمة والمتصفحات المدعومة",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "تحتفظ الصفحة الرسمية بقائمة أنظمة التشغيل المدعومة. وتشمل الإصدارات الحالية من Windows وmacOS، وعدة توزيعات Linux، وChromeOS وAndroid. تتغير القائمة كثيرًا، لذا راجعها يوم التثبيت.",
+          "src": [
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "من المتصفحات، تذكر الصفحة Chromium وVanadium وGoogle Chrome وMicrosoft Edge وBrave. وهناك تفاصيل يتعثر فيها كثيرون:",
+          "src": [
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Chromium على Ubuntu</strong>: حزمة Snap التي يأتي بها Ubuntu لا يعمل فيها WebUSB. استخدم متصفحًا آخر هناك.",
+            "<strong>Brave</strong>: أوقف Brave Shields لهذه الصفحة. تحدّ Shields من مساحة التخزين التي يمكن للصفحة استخدامها، وأداة التثبيت تحتاج إلى مساحة كبيرة.",
+            "<strong>النوافذ الخاصة</strong>: لا تستخدم وضع التصفح المتخفي ولا أي وضع خاص آخر. فهي عادةً لا تعطي الصفحة مساحة تخزين كافية لفك ضغط الإصدار.",
+            "<strong>متصفحات Flatpak وSnap</strong> عمومًا معروفة بأنها تسبب مشكلات أثناء التثبيت."
+          ],
+          "src": [
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "يحتاج الكمبيوتر إلى 2 GB على الأقل من الذاكرة الحرة و32 GB من مساحة التخزين الحرة. حدّث نظام التشغيل والمتصفح أولًا.",
+          "src": [
+            "gos-web-prereq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cables-hubs-vms",
+      "h2": "الكابلات والموزّعات والأجهزة الافتراضية: أكثر أسباب الفشل شيوعًا",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "يقول GrapheneOS إن الكابلات والموزّعات التالفة هي أكثر أسباب مشكلات التثبيت شيوعًا. ومعظم حالات الفشل التي تبدو أخطاء برمجية سببها في الحقيقة الاتصال.",
+          "src": [
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "استخدم كابل USB-C الذي جاء مع الهاتف إن أمكن. وإذا لم يكن في الكمبيوتر منفذ USB-C، فاستخدم كابلًا جيدًا من USB-C إلى USB-A.",
+            "صِل الكابل بالكمبيوتر مباشرةً: بمنفذ خلفي في الكمبيوتر المكتبي، أو بمنفذ في الكمبيوتر المحمول. تجنّب الموزّعات، ومنها منافذ الواجهة الأمامية في صندوق الكمبيوتر المكتبي.",
+            "لا تثبّت من جهاز افتراضي. تمرير USB إلى الجهاز الافتراضي (USB passthrough) غير موثوق في كثير من الأحيان، والأجهزة الافتراضية كثيرًا ما تكون ذاكرتها أو مساحة تخزينها قليلة."
+          ],
+          "src": [
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "إذا فقدت أداة التثبيت الاتصال بالهاتف في منتصف العملية، فغيّر شيئًا واحدًا في كل مرة: المنفذ أولًا، ثم الكابل. ثم ابدأ من جديد من الخطوة التي فشلت."
+        }
+      ]
+    },
+    {
+      "id": "linux",
+      "h2": "Linux: قواعد udev وfwupd",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "في توزيعات Linux التقليدية، لا يستطيع المستخدم العادي استخدام جهاز USB دون قواعد udev خاصة به. تذكر الصفحة الرسمية الحزمة التي تضيف القواعد لهواتف Pixel على Arch Linux، وعلى Debian وUbuntu. إذا وصلت الهاتف قبل تثبيت القواعد، فافصله وصِله من جديد.",
+          "src": [
+            "gos-web-nonroot",
+            "gos-web-connect"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "أداة fwupd، وهي أداة تحديث البرنامج الثابت في كثير من أنظمة Linux، تستحوذ أحيانًا على الأجهزة التي تستخدم بروتوكول fastboot. عندها تبلغك أداة التثبيت بأن جهاز USB قيد الاستخدام بالفعل (claimed). إيقاف خدمة fwupd يحل المشكلة حتى إعادة التشغيل التالية. والأمر موجود على الصفحة الرسمية.",
+          "src": [
+            "gos-web-fwupd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-buttons",
+      "h2": "ما يفعله كل زر بالهاتف",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "قبل استخدام الأزرار، يجب أن يكون الهاتف في وضع fastboot: اضغط مع الاستمرار على زر خفض الصوت أثناء تشغيله، حتى يظهر مثلث تحذير أحمر وعبارة \"Fastboot Mode\". لا تضغط زر التشغيل لاختيار \"Start\" هناك، وإلا سيخرج الهاتف من وضع fastboot.",
+          "src": [
+            "gos-web-bootloader"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "bootloader-screen",
+          "caption": "شاشة محمّل الإقلاع في وضع fastboot، مع مثلث التحذير الأحمر"
+        },
+        {
+          "type": "h3",
+          "text": "Unlock bootloader"
+        },
+        {
+          "type": "p",
+          "text": "يتيح هذا للهاتف قبول نظام تشغيل وبرنامج ثابت جديدين. تؤكد ذلك على الهاتف بأزرار الصوت وزر التشغيل. ويمسح هذا كل البيانات على الهاتف.",
+          "src": [
+            "gos-web-unlock"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "unlock-confirm",
+          "caption": "يطلب منك الهاتف تأكيد فتح قفل محمّل الإقلاع"
+        },
+        {
+          "type": "h3",
+          "text": "Download release"
+        },
+        {
+          "type": "p",
+          "text": "ينزّل هذا صور المصنع الخاصة بطرازك إلى مساحة تخزين المتصفح. لا يتغير شيء على الهاتف بعد. وإذا ظهر هنا تحذير من قلة مساحة التخزين، فالسبب عادةً نافذة خاصة أو Brave Shields.",
+          "src": [
+            "gos-web-images",
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Flash release"
+        },
+        {
+          "type": "p",
+          "text": "يستبدل هذا نظام التشغيل على الهاتف. تثبّت أداة التثبيت البرنامج الثابت، ثم تعيد تشغيل الهاتف في محمّل الإقلاع، ثم تثبّت GrapheneOS. اترك الهاتف حتى تنتهي أداة التثبيت.",
+          "src": [
+            "gos-web-flash"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "أثناء تثبيت الإصدار، لا تلمس الهاتف، ولا تفصل الكابل، ولا تغلق علامة تبويب المتصفح."
+        },
+        {
+          "type": "h3",
+          "text": "Lock bootloader"
+        },
+        {
+          "type": "p",
+          "text": "يفعّل هذا الإقلاع المُتحقَّق منه بالكامل، فيُفحص نظام التشغيل في كل مرة يبدأ فيها الهاتف. ويمنع أيضًا أي شخص من تثبيت أجزاء من الهاتف أو مسحها باستخدام fastboot. تؤكد ذلك على الهاتف، ويُمسح كل شيء مرة أخرى. لذلك اقفل محمّل الإقلاع قبل أن تضع أي شيء على الهاتف.",
+          "src": [
+            "gos-web-lock"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "lock-confirm",
+          "caption": "يطلب منك الهاتف تأكيد قفل محمّل الإقلاع"
+        },
+        {
+          "type": "shot",
+          "shot": "installer-flow",
+          "kind": "diagram",
+          "caption": "خطوات أداة التثبيت الأربع وما تغيّره كل خطوة على الهاتف: فتح القفل (يمسح)، التنزيل (لا شيء)، التثبيت (نظام جديد)، القفل (يمسح، ويفعّل الإقلاع المُتحقَّق منه)"
+        }
+      ]
+    },
+    {
+      "id": "errors",
+      "h2": "أخطاء قد تراها، وما تعنيه",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "تتغير صياغة الأخطاء بين إصدارات أداة التثبيت، لذلك نذكرها هنا حسب معناها:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>لم يُعثر على جهاز، أو ينقطع الاتصال</strong>: السبب عادةً الكابل أو الموزّع أو المنفذ. على Windows، قد يحتاج إصدار قديم إلى برنامج تشغيل محمّل الإقلاع من Windows Update؛ أما الإصدارات الحالية من Windows 10 و11 فلا تحتاج إليه.",
+            "<strong>الجهاز قيد الاستخدام بالفعل</strong>: على Linux، غالبًا بسبب fwupd. أوقف الخدمة وأعد الاتصال.",
+            "<strong>مساحة التخزين قليلة</strong>: المتصفح لا يعطي الصفحة مساحة كافية. اخرج من الوضع الخاص، أو أوقف Brave Shields، أو أفرغ مساحة على القرص.",
+            "<strong>الهاتف يرفض فتح القفل</strong>: فتح قفل OEM غير مفعّل في النظام الأصلي، أو الهاتف مقفل على شركة اتصالات."
+          ],
+          "src": [
+            "gos-web-connect",
+            "gos-web-fwupd",
+            "gos-web-prereq",
+            "gos-web-oem"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "إذا فشل شيء آخر، تحيلك الصفحة الرسمية إلى دردشة مجتمع GrapheneOS لطلب المساعدة.",
+          "src": [
+            "gos-web-further"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "from-a-phone",
+      "h2": "التثبيت من هاتف Android آخر",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "تعمل أداة التثبيت عبر الويب أيضًا على هاتف أو جهاز لوحي يعمل بنظام Android، وهذا ما لا يستطيعه التثبيت عبر سطر الأوامر. وتشمل القائمة الرسمية GrapheneOS نفسه وإصدارات Android الحديثة الحاصلة على شهادة Play Protect.",
+          "src": [
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "أوقف أولًا وضع سطح المكتب في متصفح الهاتف. عندما يكون هذا الوضع مفعّلًا، لا تعرف أداة التثبيت أنها تعمل على Android. وعندها لا تستطيع أن تطلب الوصول إلى الهاتف من جديد بعد كل إعادة تشغيل. وكثيرًا ما يكون وضع سطح المكتب مفعّلًا تلقائيًا في الأجهزة اللوحية الكبيرة.",
+          "src": [
+            "gos-web-prereq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "after-done",
+      "h2": "بعد أن تقول أداة التثبيت \"تم\"",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "عندما يكون <strong>Start</strong> محددًا على شاشة محمّل الإقلاع، اضغط زر التشغيل لبدء GrapheneOS.",
+            "في الشاشة الأخيرة من الإعداد الأول، اترك خيار فتح قفل OEM محددًا. فهو يوقف فتح قفل OEM، وهذا ما يوصي به GrapheneOS.",
+            "تحقق من التثبيت: يشرح <a href=\"/guide/verify-your-install\">دليل التحقق</a> تجزئة مفتاح الإقلاع وAuditor."
+          ],
+          "src": [
+            "gos-web-post"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "إذا حذّرك الإعداد من أن محمّل الإقلاع غير مقفل، فالتثبيت لم ينتهِ. اقفله قبل أن تضع أي بيانات على الهاتف. والقفل يمسح الهاتف مرة أخرى.",
+          "src": [
+            "gos-faq-bootloader-setup"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "mdn-webusb",
+      "title": "MDN Web Docs: واجهة WebUSB API (مع توافق المتصفحات)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebUSB_API"
+    },
+    {
+      "id": "gos-web-prereq",
+      "title": "مثبّت GrapheneOS على الويب: المتطلبات المسبقة",
+      "url": "https://grapheneos.org/install/web#prerequisites"
+    },
+    {
+      "id": "gos-web-oem",
+      "title": "مثبّت GrapheneOS على الويب: تفعيل فتح قفل OEM",
+      "url": "https://grapheneos.org/install/web#enabling-oem-unlocking"
+    },
+    {
+      "id": "gos-web-nonroot",
+      "title": "مثبّت GrapheneOS على الويب: التثبيت دون صلاحيات root",
+      "url": "https://grapheneos.org/install/web#flashing-as-non-root"
+    },
+    {
+      "id": "gos-web-fwupd",
+      "title": "مثبّت GrapheneOS على الويب: التعامل مع أخطاء fwupd في توزيعات Linux",
+      "url": "https://grapheneos.org/install/web#working-around-fwupd-bugs-on-linux-distributions"
+    },
+    {
+      "id": "gos-web-bootloader",
+      "title": "مثبّت GrapheneOS على الويب: الإقلاع إلى واجهة محمّل الإقلاع",
+      "url": "https://grapheneos.org/install/web#booting-into-the-bootloader-interface"
+    },
+    {
+      "id": "gos-web-connect",
+      "title": "مثبّت GrapheneOS على الويب: توصيل الجهاز",
+      "url": "https://grapheneos.org/install/web#connecting-device"
+    },
+    {
+      "id": "gos-web-unlock",
+      "title": "مثبّت GrapheneOS على الويب: فتح قفل محمّل الإقلاع",
+      "url": "https://grapheneos.org/install/web#unlocking-the-bootloader"
+    },
+    {
+      "id": "gos-web-images",
+      "title": "مثبّت GrapheneOS على الويب: الحصول على صور المصنع",
+      "url": "https://grapheneos.org/install/web#obtaining-factory-images"
+    },
+    {
+      "id": "gos-web-flash",
+      "title": "مثبّت GrapheneOS على الويب: تثبيت صور المصنع",
+      "url": "https://grapheneos.org/install/web#flashing-factory-images"
+    },
+    {
+      "id": "gos-web-lock",
+      "title": "مثبّت GrapheneOS على الويب: قفل محمّل الإقلاع",
+      "url": "https://grapheneos.org/install/web#locking-the-bootloader"
+    },
+    {
+      "id": "gos-web-post",
+      "title": "مثبّت GrapheneOS على الويب: بعد التثبيت",
+      "url": "https://grapheneos.org/install/web#post-installation"
+    },
+    {
+      "id": "gos-web-further",
+      "title": "مثبّت GrapheneOS على الويب: معلومات إضافية",
+      "url": "https://grapheneos.org/install/web#further-information"
+    },
+    {
+      "id": "gos-faq-bootloader-setup",
+      "title": "الأسئلة الشائعة في GrapheneOS: لماذا أرى رسالة بأن محمّل الإقلاع غير مقفل؟",
+      "url": "https://grapheneos.org/faq#bootloader-locking-setup"
+    }
+  ]
+}

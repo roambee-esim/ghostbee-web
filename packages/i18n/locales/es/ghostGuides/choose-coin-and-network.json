@@ -1,0 +1,353 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Con qué moneda y red pagar",
+  "summary": "Bitcoin, o USDT y USDC en TRON, TON o redes EVM: cómo funcionan sus comisiones, qué tan rápido cuentan y qué necesita cada una de tu monedero.",
+  "lede": "Al final, sabrás elegir una moneda y una red que tu monedero admita, y de qué depende su comisión de red.",
+  "keywords": "qué cripto, moneda, red, blockchain, cadena, stablecoin, USDT, USDC, Tether, TRC-20, ERC-20, jetton, Bitcoin, BTC, TRON, TRX, TON, Gram, Ethereum, EVM, Arbitrum, Base, Polygon, BNB Chain, comisión de red, gas, energía, ancho de banda, comisión de retiro, mínimo",
+  "sections": [
+    {
+      "id": "coin-vs-network",
+      "h2": "Moneda y red son dos decisiones",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Una <strong>moneda</strong> es lo que envías, por ejemplo USDT. Una <strong>red</strong> es la blockchain que la transporta. Tether emite USDT en varias blockchains, entre ellas TRON, TON y Ethereum.",
+          "src": [
+            "tether-protocols"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "USDT en TRON y USDT en TON son tokens separados en registros separados. Una transferencia en una red no llega a otra. Los exchanges que ofrecen una moneda en varias redes te piden elegir una en cada depósito y retiro.",
+          "src": [
+            "kraken-networks"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "La app de GhostBee muestra moneda y red como un par, por ejemplo «USDT · TRON». Elige un par que tu monedero o exchange pueda enviar."
+        },
+        {
+          "type": "shot",
+          "shot": "network-chooser",
+          "kind": "diagram",
+          "caption": "Una moneda, varias redes: USDT en TRON, en TON y en una red EVM son distintos, y cada pago se queda en la red en la que se envió"
+        },
+        {
+          "type": "note",
+          "text": "GhostBee solo ofrece monedas cuyas direcciones de envío podemos leer, porque las comparamos con una lista de sanciones: Bitcoin, tokens stablecoin en redes EVM, TRON (TRX y USDT) y TON (TON y USDT). La app muestra cuáles están disponibles ahora."
+        }
+      ]
+    },
+    {
+      "id": "two-costs",
+      "h2": "La comisión de red y el precio que cobramos",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Un pago con cripto tiene dos costes separados:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>El importe de la pantalla de pago</strong>: el precio del plan en EUR convertido a tu moneda, más nuestra comisión cripto. Esto es lo que debe llegar.",
+            "<strong>La comisión de red</strong>: lo que tu monedero paga a la red por llevar la transacción. Va a la red, no a nosotros, y se suma aparte."
+          ],
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Las comisiones de red cambian según la red y lo ocupada que esté. Aquí no damos cifras, porque cambian demasiado a menudo. Tu monedero muestra la comisión antes de enviar."
+        },
+        {
+          "type": "p",
+          "text": "Algunas monedas tienen un importe mínimo de pedido, porque sus comisiones de red son altas frente a un pago pequeño. Por debajo, la app no ofrece esa moneda.",
+          "src": [
+            "terms-crypto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bitcoin",
+      "h2": "Bitcoin",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "La comisión de Bitcoin depende del tamaño de la transacción en bytes, no del importe que envías. Sube y baja con la demanda de espacio en los bloques. La mayoría de los monederos proponen una comisión y te dejan revisarla.",
+          "src": [
+            "btc-fee"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Como la comisión no baja con el importe, puede ser una parte grande de un pedido pequeño. Una transacción que gasta muchas cantidades pequeñas recibidas antes es más grande, así que cuesta más.",
+          "src": [
+            "btc-fee"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Los bloques llegan cada 10 minutos de media, con mucha variación. Una comisión por debajo de lo que la red prioriza en ese momento puede retrasar la primera confirmación.",
+          "src": [
+            "btc-confirm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usdt-on-tron",
+      "h2": "USDT en TRON: Energy, Bandwidth y una comisión que varía",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "En TRON, toda transacción usa <strong>Bandwidth</strong> (ancho de banda), que paga su tamaño. Una transferencia de USDT además ejecuta un contrato inteligente, que usa <strong>Energy</strong> (energía).",
+          "src": [
+            "tron-resources"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Las cuentas obtienen Energy haciendo staking de TRX, o porque alguien se la delega. Sin ella, la red quema TRX de tu cuenta para cubrir el coste. Así que para enviar USDT en TRON, tu monedero suele necesitar también algo de TRX.",
+          "src": [
+            "tron-resources",
+            "tron-paying"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "La comisión varía por tres motivos:",
+          "src": [
+            "tron-paying"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Las tasas de quema son ajustes de la red que pueden cambiar por votación.",
+            "Un contrato muy usado, como el de una stablecoin, puede costar más Energy durante un tiempo según el modelo de Energy dinámica de TRON.",
+            "Una transferencia a una dirección que nunca se ha usado puede costar más. En una transferencia simple de TRX, la red cobra una tarifa única por crear la cuenta nueva."
+          ],
+          "src": [
+            "tron-paying"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Una transferencia simple de TRX solo usa Bandwidth. Cada cuenta activa recibe una asignación gratuita de Bandwidth que se recarga en 24 horas y puede cubrir una transferencia simple.",
+          "src": [
+            "tron-resources",
+            "tron-paying"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ton",
+      "h2": "TON y USDT en TON",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "La moneda propia de la red aparece como TON en la app de GhostBee. La documentación de TON ahora la llama Gram. USDT en TON es un <strong>jetton</strong>, el estándar de tokens de esa red.",
+          "src": [
+            "ton-payments"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Las comisiones de TON tienen varias partes: almacenamiento, cálculo y reenvío de mensajes. Los validadores fijan su nivel por votación. Una transferencia es definitiva tras un bloque de la cadena principal, normalmente en menos de un segundo.",
+          "src": [
+            "ton-fees",
+            "ton-payments"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Todos los pagos de GhostBee en TON van a una dirección compartida, así que cada pedido tiene su propio comentario (memo). Tu monedero debe poder añadirlo. La documentación de TON señala que algunas apps de monedero no admiten comentarios.",
+          "src": [
+            "terms-crypto",
+            "ton-deposits"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evm-networks",
+      "h2": "USDC y USDT en redes EVM",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ethereum y las redes creadas para funcionar como ella (redes EVM) llevan USDC y USDT como tokens. Circle emite USDC en varias de ellas, entre ellas Ethereum, Arbitrum, Base y Polygon PoS. GhostBee solo ofrece las que muestra la app.",
+          "src": [
+            "circle-usdc",
+            "tether-protocols"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "En Ethereum, las comisiones (gas) se pagan en ether (ETH) y su nivel sigue a la demanda. Así que necesitas algo de ETH además de la stablecoin. Otras redes EVM cobran la comisión en su propia moneda, por ejemplo BNB en BNB Chain y POL en Polygon.",
+          "src": [
+            "eth-gas",
+            "metamask-fees"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Las redes con bloques muy cortos necesitan más confirmaciones antes de que un pago cuente. La pantalla de pago muestra el número para tu red.",
+          "src": [
+            "terms-crypto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exchange-withdrawals",
+      "h2": "Pagar desde un exchange",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Un exchange puede ofrecer una moneda en varias redes para retirar, y su comisión puede depender de la red. Kraken, por ejemplo, muestra en su página de retiro la comisión de la red que eliges.",
+          "src": [
+            "kraken-networks"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "En la app de GhostBee, elige una moneda y una red en las que el exchange pueda hacer retiros.",
+            "En el exchange, elige la misma red para el retiro.",
+            "Comprueba si el exchange descuenta su comisión del importe que escribes. Si es así, súmala para que llegue el importe completo."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quick-chooser",
+      "h2": "Un selector rápido",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ninguna moneda es la adecuada para todo el mundo. Esta tabla relaciona situaciones comunes con lo que hay que comprobar."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Tu situación",
+            "Qué comprobar"
+          ],
+          "rows": [
+            [
+              "Tienes USDT o USDC en un exchange",
+              "En qué redes retira el exchange y su comisión en cada una. Elige una que GhostBee también ofrezca."
+            ],
+            [
+              "Tu monedero solo tiene una stablecoin",
+              "Las transferencias de tokens necesitan la moneda propia de la red para la comisión: TRX en TRON, ETH en Ethereum, TON en TON."
+            ],
+            [
+              "El pedido es pequeño",
+              "La comisión de Bitcoin no baja con el importe. Compárala con el pedido antes de enviar."
+            ],
+            [
+              "Quieres que el pago cuente rápido",
+              "Cuántas confirmaciones necesita tu red, como muestra la pantalla de pago. TON es definitivo tras un bloque."
+            ],
+            [
+              "Tu monedero no puede añadir un comentario",
+              "No pagues en TON: allí el comentario es obligatorio."
+            ]
+          ],
+          "src": [
+            "btc-fee",
+            "tron-resources",
+            "eth-gas",
+            "ton-fees",
+            "ton-payments",
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-asset-picker",
+          "caption": "La lista de monedas y redes en la caja, con una nota sobre las monedas que necesitan un pedido mayor"
+        },
+        {
+          "type": "note",
+          "text": "Esta página trata de pagar una eSIM. No es un consejo sobre comprar o guardar cripto."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "tether-protocols",
+      "title": "Tether: protocolos admitidos y pautas de integración",
+      "url": "https://tether.to/en/supported-protocols/"
+    },
+    {
+      "id": "circle-usdc",
+      "title": "Documentación para desarrolladores de Circle: direcciones de contrato de USDC",
+      "url": "https://developers.circle.com/stablecoins/usdc-contract-addresses"
+    },
+    {
+      "id": "kraken-networks",
+      "title": "Soporte de Kraken: varias redes y métodos para depósitos y retiros",
+      "url": "https://support.kraken.com/articles/multiple-networks-and-methods-on-kraken"
+    },
+    {
+      "id": "terms-crypto",
+      "title": "Condiciones de uso: pagar con cripto",
+      "url": "https://roambee.io/legal/terms#paying-with-crypto"
+    },
+    {
+      "id": "btc-fee",
+      "title": "FAQ de Bitcoin.org: ¿Cuánto será la comisión de la transacción?",
+      "url": "https://bitcoin.org/en/faq#how-much-will-the-transaction-fee-be"
+    },
+    {
+      "id": "btc-confirm",
+      "title": "FAQ de Bitcoin.org: ¿Por qué tengo que esperar una confirmación?",
+      "url": "https://bitcoin.org/en/faq#why-do-i-have-to-wait-10-minutes"
+    },
+    {
+      "id": "tron-resources",
+      "title": "Documentación para desarrolladores de TRON: modelo de recursos",
+      "url": "https://developers.tron.network/docs/resource-model"
+    },
+    {
+      "id": "tron-paying",
+      "title": "Documentación para desarrolladores de TRON: pagar recursos y compartir Energy",
+      "url": "https://developers.tron.network/docs/paying-for-resources"
+    },
+    {
+      "id": "ton-payments",
+      "title": "Documentación de TON: resumen del procesamiento de pagos",
+      "url": "https://docs.ton.org/applications/payments/overview"
+    },
+    {
+      "id": "ton-fees",
+      "title": "Documentación de TON: comisiones de transacción",
+      "url": "https://docs.ton.org/foundations/fees"
+    },
+    {
+      "id": "ton-deposits",
+      "title": "Documentación de TON: procesamiento de pagos en Gram",
+      "url": "https://docs.ton.org/applications/payments/gram"
+    },
+    {
+      "id": "eth-gas",
+      "title": "ethereum.org: gas y comisiones",
+      "url": "https://ethereum.org/en/developers/docs/gas/"
+    },
+    {
+      "id": "metamask-fees",
+      "title": "Centro de ayuda de MetaMask: guía de redes personalizadas y sidechains",
+      "url": "https://support.metamask.com/more-web3/learn/user-guide-custom-networks-and-sidechains/"
+    }
+  ]
+}

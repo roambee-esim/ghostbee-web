@@ -1,0 +1,29 @@
+---
+/** A code in a terminal panel, always LTR, with a Copy button (shown only when JS can copy). */
+import type { Tr } from '../lib/i18n';
+
+interface Props {
+  tr: Tr;
+  code: string;
+  id: string;
+  label?: string;
+  copy?: boolean;
+  /** Show a `$` prompt: shell commands only (not codes such as LPA strings or dialer codes). */
+  command?: boolean;
+}
+const { tr, code, id, label, copy = true, command = false } = Astro.props;
+const { t } = tr;
+---
+
+<div class:list={['term', { 'term--cmd': command }]}>
+  <div class="term__bar" aria-hidden="true"><span></span><span></span><span></span></div>
+  {label && <p class="term__label">{label}</p>}
+  <div class="term__row">
+    <code id={id} dir="ltr" translate="no">{code}</code>
+    {copy && (
+      <button type="button" class="btn btn--sm" data-copy={id} data-done={t('ui.copied')} data-fail={t('ui.copyFailed')} hidden>
+        {t('ui.copy')}
+      </button>
+    )}
+  </div>
+</div>

@@ -1,0 +1,19 @@
+---
+/**
+ * "Choose your apps" → /apps: a small call-out for other pages (setup guide, footer-adjacent
+ * places). Strings: `ghostApps` link.*.
+ */
+import type { Tr } from '../../lib/i18n';
+import { appsTr } from './i18n';
+
+interface Props {
+  tr: Tr;
+}
+const { tr } = Astro.props;
+const { t } = appsTr(tr.locale);
+---
+
+<p class="ak-link">
+  <a class="btn btn--eye" href={tr.href('/apps')}>{t('link.cta')} <span class="arrow" aria-hidden="true">→</span></a>
+  <span class="ak-link__lead">{t('link.lead')}</span>
+</p>

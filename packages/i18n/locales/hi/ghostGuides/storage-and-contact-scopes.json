@@ -1,0 +1,187 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Storage Scopes और Contact Scopes",
+  "summary": "ऐप को लगने दें कि उसे आपकी फ़ाइलों या कॉन्टैक्ट तक पहुँच है, जबकि वह क्या देखेगा यह ठीक-ठीक आप तय करें।",
+  "metaDescription": "GrapheneOS के Storage Scopes और Contact Scopes: जो ऐप फ़ाइल या कॉन्टैक्ट की पहुँच माँगे, उसे सिर्फ़ आपकी चुनी फ़ाइलें और कॉन्टैक्ट दें, उससे ज़्यादा कुछ नहीं।",
+  "lede": "आखिर तक आप फ़ाइल या कॉन्टैक्ट की पहुँच पर अड़े ऐप को सिर्फ़ वही फ़ाइलें और कॉन्टैक्ट दे पाएँगे जो आप चुनें, उससे ज़्यादा कुछ नहीं।",
+  "keywords": "Storage Scopes, Contact Scopes, files permission, फ़ाइल परमिशन, फ़ोटो परमिशन, मीडिया एक्सेस, all files access, contacts permission, कॉन्टैक्ट परमिशन, एड्रेस बुक, मैसेंजर कॉन्टैक्ट, शेयर्ड स्टोरेज, फ़ाइल पिकर, प्राइवेसी",
+  "sections": [
+    {
+      "id": "how-storage-works",
+      "h2": "Android में स्टोरेज एक्सेस कैसे काम करता है",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "हर ऐप का अपना निजी स्टोरेज होता है। दूसरे ऐप उसे नहीं पढ़ सकते, ऐप को इसके लिए कोई परमिशन नहीं चाहिए, और ऐप अनइंस्टॉल करने पर यह मिट जाता है।",
+          "src": ["gos-usage-storage"]
+        },
+        {
+          "type": "p",
+          "text": "आपकी फ़ोटो, डाउनलोड और डॉक्यूमेंट शेयर्ड स्टोरेज में रहते हैं, जहाँ आपकी इजाज़त से सभी ऐप पहुँच सकते हैं। बिना किसी परमिशन के भी, नया ऐप वहाँ नई फ़ाइलें सेव कर सकता है और अपनी बनाई फ़ाइलें बदल या मिटा सकता है। दूसरे ऐप की फ़ाइलें देखने के लिए उसे परमिशन चाहिए, जैसे मीडिया एक्सेस या <strong>All files access</strong>।",
+          "src": ["gos-usage-storage"]
+        },
+        {
+          "type": "p",
+          "text": "सिस्टम का फ़ाइल पिकर भी है। आप एक फ़ाइल या फ़ोल्डर चुनते हैं, और ऐप को सिर्फ़ वही मिलता है, बिना किसी परमिशन के।",
+          "src": ["gos-usage-storage"]
+        }
+      ]
+    },
+    {
+      "id": "storage-scopes",
+      "h2": "Storage Scopes: आपकी शर्तों पर एक्सेस",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "कुछ ऐप तब तक काम नहीं करते जब तक आप स्टोरेज परमिशन न दें। <strong>Storage Scopes</strong> के साथ GrapheneOS ऐप को बताता है कि उसके पास माँगी गई हर स्टोरेज परमिशन है। असल में उसके पास इनमें से कोई नहीं होती।",
+          "src": ["gos-usage-storage-scopes", "gos-features-storage-scopes"]
+        },
+        {
+          "type": "p",
+          "text": "ऐप अब भी फ़ाइलें सेव कर सकता है और अपनी बनाई फ़ाइलें देख सकता है। दूसरे ऐप की फ़ाइलें वह तब तक नहीं देखता जब तक आप उन्हें न जोड़ें। सिस्टम के फ़ाइल पिकर से आप एक फ़ाइल या पूरा फ़ोल्डर जोड़ सकते हैं।",
+          "src": ["gos-usage-storage-scopes"]
+        },
+        {
+          "type": "warn",
+          "text": "Storage Scopes तभी चालू हो सकता है जब ऐप के पास कोई स्टोरेज परमिशन न हो। अगर पहले दी थी, तो पहले उसे <strong>App info › Permissions</strong> में वापस लें।",
+          "src": ["gos-usage-storage-scopes"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "ऐप के आइकन को देर तक दबाएँ और <strong>App info › Permissions</strong> खोलें।",
+            "ऐप जो स्टोरेज परमिशन माँगता है (फ़ोटो, मीडिया या फ़ाइलें) उसे खोलें और <strong>Storage Scopes</strong> चुनें।",
+            "ऐप को पहले से मौजूद फ़ाइलें दिखाने के लिए उन्हें scopes के रूप में जोड़ें: एक फ़ाइल चुनें, या उसके अंदर की हर चीज़ के लिए एक फ़ोल्डर।"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "storage-scopes-toggle",
+          "caption": "किसी ऐप की स्टोरेज परमिशन स्क्रीन, Storage Scopes विकल्प के साथ"
+        },
+        {
+          "type": "p",
+          "text": "पुराने स्टोरेज मॉडल वाले पुराने ऐप Storage Scopes में नए मॉडल पर चले जाते हैं। जो ऐप <strong>All files access</strong> माँगता है, उसे लिखने की ज़्यादा छूट मिलती है, जैसे सबसे ऊपरी स्तर पर फ़ोल्डर बनाना। पढ़ने का कोई अतिरिक्त अधिकार उसे नहीं मिलता।",
+          "src": ["gos-usage-storage-scopes"]
+        }
+      ]
+    },
+    {
+      "id": "contact-scopes",
+      "h2": "Contact Scopes: डिफ़ॉल्ट रूप से खाली एड्रेस बुक",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "सामान्य Contacts परमिशन सब या कुछ नहीं होती: ऐप फ़ोन के हर कॉन्टैक्ट को पढ़ और बदल सकता है। कई मैसेजिंग ऐप इसके बिना शुरू ही नहीं होते।",
+          "src": ["gos-usage-contact-scopes"]
+        },
+        {
+          "type": "p",
+          "text": "<strong>Contact Scopes</strong> के साथ ऐप मानता है कि उसके पास Contacts परमिशन है, लेकिन उसे खाली सूची दिखती है। फिर आप सिर्फ़ वही जोड़ते हैं जो उसे दिखना चाहिए:",
+          "src": ["gos-usage-contact-scopes", "gos-features-contact-scopes"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>एक नंबर या ईमेल पता</strong>: ऐप को वह जानकारी और कॉन्टैक्ट का नाम मिलता है। हर नंबर और पता अलग से जोड़ा जाता है।",
+            "<strong>एक कॉन्टैक्ट</strong>: उस कॉन्टैक्ट की सारी जानकारी, फ़ोटो छोड़कर।",
+            "<strong>एक ग्रुप</strong> (Contacts में एक लेबल): उस ग्रुप के सभी लोग।"
+          ],
+          "src": ["gos-usage-contact-scopes"]
+        },
+        {
+          "type": "p",
+          "text": "ऐप कभी नहीं देखता कि कॉन्टैक्ट किस अकाउंट में सेव है। वह अकाउंट नाम अक्सर आपका ईमेल पता होता है।",
+          "src": ["gos-usage-contact-scopes"]
+        },
+        {
+          "type": "shot",
+          "shot": "contact-scopes-add",
+          "caption": "किसी ऐप के लिए Contact Scopes, नंबर, कॉन्टैक्ट या ग्रुप जोड़ने के विकल्पों के साथ"
+        }
+      ]
+    },
+    {
+      "id": "no-writing",
+      "h2": "लिखने की पहुँच बंद है",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Contact Scopes चालू होने पर ऐप आपके कॉन्टैक्ट बिल्कुल नहीं बदल सकता। वह न कोई जानकारी बदल सकता है, न कॉन्टैक्ट जोड़ या मिटा सकता है। आपकी एड्रेस बुक वैसी ही रहती है जैसी आप रखते हैं।",
+          "src": ["gos-usage-contact-scopes"]
+        }
+      ]
+    },
+    {
+      "id": "typical-setups",
+      "h2": "आम सेटअप",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>मैसेंजर जो आपके कॉन्टैक्ट चाहता है</strong>: Contact Scopes चालू करें और सिर्फ़ उन लोगों को जोड़ें जिनसे आप वहाँ बात करते हैं, या उस ऐप के लिए बनाया एक ग्रुप।",
+            "<strong>एक तस्वीर भेजने के लिए आपकी फ़ोटो माँगने वाला ऐप</strong>: Storage Scopes चालू करें और सिर्फ़ वह एक फ़ोल्डर जोड़ें जहाँ से आप शेयर करते हैं।",
+            "<strong>सिर्फ़ फ़ाइलें सेव करने वाला ऐप</strong>, जैसे स्कैनर या रिकॉर्डर: अक्सर बिना कुछ जोड़े Storage Scopes काफ़ी है।"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "ये उदाहरण हैं, नियम नहीं। मकसद हर बार एक ही है: ऐप चले, और सिर्फ़ वही देखे जो आपने चुना।"
+        }
+      ]
+    },
+    {
+      "id": "when-it-complains",
+      "h2": "जब ऐप फिर भी शिकायत करे",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>ऐप को अपनी पहले बनाई फ़ाइलें नहीं मिलतीं।</strong> अनइंस्टॉल करके फिर इंस्टॉल करने के बाद, Storage Scopes वाला ऐप अपनी पुरानी फ़ाइलों की पहुँच खो देता है। उन्हें फिर से scopes के रूप में जोड़ें।",
+            "<strong>ऐप में कोई फ़ाइल नहीं दिख रही।</strong> जाँचें कि आपने वही फ़ाइल या उसका फ़ोल्डर जोड़ा है, बगल वाला नहीं।",
+            "<strong>मैसेंजर में कोई नहीं दिखता।</strong> यही Contact Scopes का काम है। वे कॉन्टैक्ट जोड़ें जिन्हें ऐप को जानना चाहिए।"
+          ],
+          "src": ["gos-usage-storage-scopes", "gos-usage-contact-scopes"]
+        },
+        {
+          "type": "p",
+          "text": "अगर किसी ऐप को सच में पूरी परमिशन चाहिए, तो आप scopes बंद करके उसे दे सकते हैं। इसके बजाय उस ऐप के लिए अलग यूज़र प्रोफ़ाइल पर सोचें: तब वह सिर्फ़ उसी प्रोफ़ाइल की फ़ाइलें और कॉन्टैक्ट देखेगा। देखें <a href=\"/guide/profiles-and-private-space\">यूज़र प्रोफ़ाइल और Private Space</a>।"
+        },
+        {
+          "type": "note",
+          "text": "इन स्क्रीन के नाम GrapheneOS के अलग-अलग वर्ज़न में बदलते रहे हैं। अगर यहाँ का कोई नाम आपके फ़ोन से मेल न खाए, तो ऐप की परमिशन स्क्रीन पर Scopes शब्द ढूँढें।"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-usage-storage",
+      "title": "GrapheneOS इस्तेमाल गाइड: स्टोरेज एक्सेस",
+      "url": "https://grapheneos.org/usage#storage-access"
+    },
+    {
+      "id": "gos-usage-storage-scopes",
+      "title": "GrapheneOS इस्तेमाल गाइड: Storage Scopes",
+      "url": "https://grapheneos.org/usage#storage-scopes"
+    },
+    {
+      "id": "gos-usage-contact-scopes",
+      "title": "GrapheneOS इस्तेमाल गाइड: Contact Scopes",
+      "url": "https://grapheneos.org/usage#contact-scopes"
+    },
+    {
+      "id": "gos-features-storage-scopes",
+      "title": "GrapheneOS फ़ीचर: Storage Scopes",
+      "url": "https://grapheneos.org/features#storage-scopes"
+    },
+    {
+      "id": "gos-features-contact-scopes",
+      "title": "GrapheneOS फ़ीचर: Contact Scopes",
+      "url": "https://grapheneos.org/features#contact-scopes"
+    }
+  ]
+}

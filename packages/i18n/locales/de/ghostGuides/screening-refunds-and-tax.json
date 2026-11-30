@@ -1,0 +1,271 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Sanktionsprüfung, Erstattungen und Steuern",
+  "summary": "Warum wir Absenderadressen prüfen, was eine zurückgehaltene Zahlung bedeutet, wie Krypto- und Guthabenerstattungen funktionieren, und ein allgemeiner Hinweis zu Steuern.",
+  "lede": "Am Ende weißt du, was wir vor der Lieferung einer Bestellung prüfen, wie eine Krypto-Erstattung funktioniert und wo du zu Steuern fragst.",
+  "keywords": "Sanktionen, Sanktionsprüfung, OFAC, SDN-Liste, sanktionierte Adresse, zurückgehaltene Zahlung, wird geprüft, Erstattung, Krypto-Erstattung, Erstattungsadresse, ungenutztes Guthaben, Guthabenerstattung, Bearbeitungsgebühr, Steuern, Kapitalertragsteuer, CGT, HMRC, Veräußerung, Steuerunterlagen",
+  "sections": [
+    {
+      "id": "what-we-check",
+      "h2": "Was wir prüfen und wo",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bei jeder Krypto-Zahlung lesen wir die Adressen, von denen sie kam. Wir vergleichen sie mit den Krypto-Adressen auf der Liste der Specially Designated Nationals des US-Finanzministeriums (der OFAC-SDN-Liste).",
+          "src": [
+            "ghostbee-pay",
+            "ofac-562"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Die Prüfung läuft auf einer lokalen Kopie dieser Liste, die wir von OFAC herunterladen und täglich aktualisieren. Die Adressen, von denen du zahlst, werden nie an einen externen Dienst gesendet.",
+          "src": [
+            "ghostbee-pay"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "OFAC selbst sagt, dass seine Liste von Krypto-Adressen wahrscheinlich nicht vollständig ist. Unsere Prüfung umfasst die Adressen auf dieser einen Liste. Sie ist keine Prüfung gegen jede Sanktionsliste der Welt.",
+          "src": [
+            "ofac-562"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Du kannst eine Adresse selbst in der <a href=\"https://sanctionssearch.ofac.treas.gov/\">Sanctions List Search</a> von OFAC nachschlagen: Gib sie im Feld „ID #“ ein. Gefunden werden nur exakte Treffer.",
+          "src": [
+            "ofac-594",
+            "ofac-search"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Wir bieten nur Coins an, deren Absenderadressen wir lesen können. Unabhängig davon verkaufen wir nie eSIMs für Ziele, die unter Sanktionen stehen."
+        }
+      ]
+    },
+    {
+      "id": "on-a-match",
+      "h2": "Was passiert, wenn eine Zahlung zurückgehalten wird",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Steht eine Absenderadresse auf der Liste, wird die Bestellung zurückgehalten. Dasselbe gilt, wenn wir die Absenderadressen einer Zahlung nicht lesen können. Eine zurückgehaltene Bestellung zeigt <strong>Wird geprüft</strong>, und es wird keine eSIM ausgegeben."
+        },
+        {
+          "type": "p",
+          "text": "Unser Team prüft dann die Zahlung. Ist die Prüfung ohne Befund, gibt es die Zahlung frei und die eSIM wird geliefert. Andernfalls wird die Zahlung erstattet oder so behandelt, wie das Gesetz es verlangt. Steht eine Adresse auf der Liste, holen wir Rat ein, bevor etwas zurückgezahlt wird."
+        },
+        {
+          "type": "shot",
+          "shot": "app-held-payment",
+          "caption": "Eine Bestellung in Prüfung: Die Zahlung ist angekommen, und die eSIM wartet auf die Prüfung durch unser Team"
+        }
+      ]
+    },
+    {
+      "id": "refunds",
+      "h2": "Erstattungen in Krypto",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Eine Erstattung für eine Bestellung wird in derselben Coin und im selben Netzwerk gezahlt, mit dem du bezahlt hast. Sie geht an eine Erstattungsadresse, die du in der App bei der Bestellung einträgst. Diese Adresse muss nicht die sein, von der du gezahlt hast.",
+          "src": [
+            "ghostbee-pay",
+            "refund-crypto"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Öffne die Bestellung in der App und wähle, eine Erstattungsadresse hinzuzufügen.",
+            "Fragt die App, ob du es bist, gib deine Wiederherstellungsphrase ein. Sie fragt, wenn deine letzte Anmeldung nicht kurz zurückliegt.",
+            "Gib eine Adresse für diese Coin in diesem Netzwerk ein und speichere sie. Die App prüft das Adressformat."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Unser Team sendet Krypto-Erstattungen von Hand. Sobald eine Erstattung ausgezahlt wird, lässt sich die Adresse nicht mehr ändern. Eine aus Guthaben bezahlte Bestellung wird auf dein Guthaben erstattet, ohne Adresse.",
+          "src": [
+            "refund-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Die <a href=\"https://roambee.io/legal/terms#paying-with-crypto\">Nutzungsbedingungen</a> beschreiben dein Widerrufsrecht, bevor die eSIM installiert ist. Die <a href=\"https://roambee.io/legal/refund#crypto-refunds\">Erstattungsrichtlinie</a> regelt alles Weitere zu Krypto-Erstattungen.",
+          "src": [
+            "terms-crypto",
+            "refund-crypto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "credit-refunds",
+      "h2": "Erstattung von ungenutztem Guthaben",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ungenutztes Guthaben kann für begrenzte Zeit nach jeder Aufladung erstattet werden. Die App zeigt, wie viel erstattet werden kann und bis wann.",
+          "src": [
+            "ghostbee-credit"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Du beantragst sie in der App unter <strong>Guthaben › Ungenutztes Guthaben erstatten</strong>. Unser Team bearbeitet sie von Hand.",
+            "Erstattet wird nur der noch nicht ausgegebene Teil einer Aufladung. Tarife werden zuerst aus deiner ältesten Aufladung bezahlt.",
+            "Die Erstattung geht nur an eine Adresse, von der die Aufladung kam, und nie an eine Adresse auf der Sanktionsliste."
+          ],
+          "src": [
+            "ghostbee-credit"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Löschst du dein Konto, während es noch Guthaben hat, verzichtest du auf dieses Guthaben, und es kann danach nicht erstattet werden. Beantrage zuerst eine Erstattung."
+        }
+      ]
+    },
+    {
+      "id": "fees-and-rates",
+      "h2": "Gebühren und Kursänderungen bei Erstattungen",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Coins zurückzusenden kostet eine Netzwerkgebühr und unseren Aufwand. Deshalb wird von den meisten Krypto-Erstattungen eine Bearbeitungsgebühr abgezogen, auch bei der Rückgabe eines Überschusses oder einer verspäteten oder zu niedrigen Zahlung. Die Erstattungsrichtlinie nennt den Betrag und die Fälle ohne Gebühr.",
+          "src": [
+            "refund-crypto",
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Coin-Kurse ändern sich zwischen deiner Zahlung und der Erstattung. Die Erstattungsrichtlinie erklärt, wie der erstattete Betrag berechnet wird. Wir bestätigen den Betrag mit dir, bevor wir ihn senden.",
+          "src": [
+            "refund-crypto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tax",
+      "h2": "Steuern: Mit Krypto bezahlen kann eine Veräußerung sein",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Dies ist eine allgemeine Information, keine Steuerberatung. Steuerregeln unterscheiden sich von Land zu Land, und eine Krypto-Zahlung kann überall eine Steuerpflicht auslösen.",
+          "src": [
+            "btc-tax"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nimm das Vereinigte Königreich als Beispiel. HMRC behandelt das Bezahlen von Waren oder Dienstleistungen mit Krypto als Veräußerung, wie einen Verkauf. Sind die Coins mehr wert, als du für sie bezahlt hast, kann das ein Gewinn für die Kapitalertragsteuer (Capital Gains Tax) sein.",
+          "src": [
+            "hmrc-cgt"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ob du Steuern schuldest, hängt von deinen gesamten Gewinnen im Steuerjahr und dem Freibetrag ab. HMRC verlangt außerdem Unterlagen zu jeder Veräußerung, zum Beispiel:",
+          "src": [
+            "hmrc-cgt"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "die Art des Tokens und das Datum der Veräußerung;",
+            "wie viele Token du veräußert hast und wie viele dir bleiben;",
+            "ihren damaligen Wert in Pfund Sterling."
+          ],
+          "src": [
+            "hmrc-cgt"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Jede Bestellung in der App zeigt Datum, Betrag und Transaktion. Notiere sie, wenn du sie für deine Unterlagen brauchst."
+        }
+      ]
+    },
+    {
+      "id": "where-to-ask",
+      "h2": "Wo du fragst",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Wir können dich nicht zu Steuern oder Recht beraten. Für deine eigene Situation frag eine qualifizierte Steuerberatung oder deine Steuerbehörde.",
+          "src": [
+            "hmrc-cgt"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Für das Vereinigte Königreich veröffentlicht HMRC seine genaue Auffassung im <a href=\"https://www.gov.uk/hmrc-internal-manuals/cryptoassets-manual\">Cryptoassets Manual</a>. Bei Fragen zu einer Bestellung oder Erstattung schreib uns an <a href=\"mailto:{{supportEmail}}\">{{supportEmail}}</a>, mit der Bestellnummer.",
+          "src": [
+            "hmrc-manual"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ofac-562",
+      "title": "OFAC FAQ 562: Adressen digitaler Währungen auf der SDN-Liste",
+      "url": "https://ofac.treasury.gov/faqs/562"
+    },
+    {
+      "id": "ofac-594",
+      "title": "OFAC FAQ 594: nach einer Adresse einer digitalen Währung suchen",
+      "url": "https://ofac.treasury.gov/faqs/594"
+    },
+    {
+      "id": "ofac-search",
+      "title": "OFAC Sanctions List Search",
+      "url": "https://sanctionssearch.ofac.treas.gov/"
+    },
+    {
+      "id": "ghostbee-pay",
+      "title": "GhostBee-Konto: mit Krypto bezahlen",
+      "url": "https://ghostbee.io/guide/account#h-pay"
+    },
+    {
+      "id": "ghostbee-credit",
+      "title": "GhostBee-Konto: Prepaid-Guthaben",
+      "url": "https://ghostbee.io/guide/account#h-credit"
+    },
+    {
+      "id": "terms-crypto",
+      "title": "Nutzungsbedingungen: mit Krypto bezahlen",
+      "url": "https://roambee.io/legal/terms#paying-with-crypto"
+    },
+    {
+      "id": "refund-crypto",
+      "title": "Erstattungsrichtlinie: Krypto-Zahlungen",
+      "url": "https://roambee.io/legal/refund#crypto-refunds"
+    },
+    {
+      "id": "btc-tax",
+      "title": "Bitcoin.org FAQ: Was ist mit Bitcoin und Steuern?",
+      "url": "https://bitcoin.org/en/faq#what-about-bitcoin-and-taxes"
+    },
+    {
+      "id": "hmrc-cgt",
+      "title": "GOV.UK (HMRC): Steuern beim Verkauf von Kryptoassets prüfen",
+      "url": "https://www.gov.uk/guidance/check-if-you-need-to-pay-tax-when-you-sell-cryptoassets"
+    },
+    {
+      "id": "hmrc-manual",
+      "title": "GOV.UK: HMRC Cryptoassets Manual",
+      "url": "https://www.gov.uk/hmrc-internal-manuals/cryptoassets-manual"
+    }
+  ]
+}

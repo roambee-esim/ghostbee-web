@@ -1,0 +1,234 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Proteger o celular enquanto está bloqueado",
+  "summary": "Frase-senha ou PIN, digital com um segundo PIN, PIN embaralhado, reinício automático e a configuração da porta USB-C.",
+  "lede": "No fim, você terá escolhido como o celular é desbloqueado, ajustado o reinício automático e a porta USB-C do seu jeito, e saberá do que cada configuração protege.",
+  "keywords": "tela de bloqueio, PIN, frase-senha, senha, impressão digital, desbloqueio de dois fatores, PIN scrambling, Auto reboot, reinício automático, Before First Unlock, BFU, AFU, USB-C port, só carregamento, dados em repouso, carregador público",
+  "sections": [
+    {
+      "id": "before-first-unlock",
+      "h2": "Antes e depois do primeiro desbloqueio",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "As chaves de criptografia dos seus dados ficam protegidas por uma chave que o celular deriva do seu PIN ou da sua frase-senha, e essa chave nunca é guardada. Depois de reiniciar, seus dados não podem ser descriptografados até você desbloquear. Esse estado se chama Before First Unlock (BFU), e seus dados estão em repouso.",
+          "src": ["gos-faq-encryption"]
+        },
+        {
+          "type": "p",
+          "text": "Depois do primeiro desbloqueio, as chaves ficam na memória, mesmo quando a tela bloqueia de novo. Isso é After First Unlock (AFU). Um celular bloqueado em AFU fica mais exposto do que um que acabou de reiniciar. Várias configurações abaixo reduzem essa exposição ou levam o celular de volta ao BFU.",
+          "src": ["gos-faq-encryption", "gos-features-auto-reboot"]
+        }
+      ]
+    },
+    {
+      "id": "unlock-method",
+      "h2": "PIN, frase-senha, ou digital e PIN",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "O chip de segurança do celular limita as tentativas. Ele acrescenta esperas cada vez maiores depois de cada erro e permite 20 tentativas no total. Por isso, segundo o GrapheneOS, até um PIN aleatório de 6 dígitos dá um nível alto de proteção.",
+          "src": ["gos-faq-encryption", "gos-features-passwords"]
+        },
+        {
+          "type": "p",
+          "text": "Uma frase-senha longa protege seus dados mesmo se o chip de segurança um dia fosse quebrado. O GrapheneOS aceita senhas de até 128 caracteres, em vez das 16 de sempre no Android. Algumas palavras aleatórias formam uma frase longa, mas fácil de digitar.",
+          "src": ["gos-features-passwords", "gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "Digitar uma frase-senha longa muitas vezes por dia cansa. <strong>Two-factor fingerprint unlock</strong> resolve isso. A frase-senha continua sendo o desbloqueio principal, e no dia a dia você usa a digital seguida de um PIN curto. Um PIN errado conta no limite normal de tentativas.",
+          "src": ["gos-features-2fa-fingerprint"]
+        },
+        {
+          "type": "p",
+          "text": "No GrapheneOS, o desbloqueio por digital permite 5 tentativas no total. Para desativá-lo de propósito, erre 5 vezes com um dedo que não está cadastrado. Depois disso, o celular pede o seu PIN ou a sua frase-senha principal.",
+          "src": ["gos-features-fingerprint"]
+        },
+        {
+          "type": "tip",
+          "text": "Encontre essas opções com a busca das Configurações: procure <strong>Bloqueio de tela</strong> ou <strong>impressão digital</strong>."
+        }
+      ]
+    },
+    {
+      "id": "pin-scrambling",
+      "h2": "PIN embaralhado",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Com PIN scrambling ativado, os números do teclado mudam de lugar toda vez que ele abre. Quem olha a sua mão aprende menos sobre o seu PIN. Vale para a tela de bloqueio e para quando o celular pede o PIN ou o PUK do chip.",
+          "src": ["gos-features-pin-scrambling", "gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "O preço é a velocidade: você precisa procurar cada número. Procure <strong>scramble</strong> nas Configurações para achar a chave."
+        },
+        {
+          "type": "shot",
+          "shot": "pin-scrambling",
+          "caption": "A chave de PIN scrambling nas configurações da tela de bloqueio"
+        }
+      ]
+    },
+    {
+      "id": "auto-reboot",
+      "h2": "Reinício automático: 18 horas, ou o que você escolher",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Auto reboot reinicia um celular bloqueado depois de um tempo sem desbloqueio bem-sucedido. A reinicialização devolve seus dados ao repouso, ao BFU. O timer começa toda vez que você bloqueia o celular, e desbloquear qualquer perfil o interrompe.",
+          "src": ["gos-features-auto-reboot"]
+        },
+        {
+          "type": "p",
+          "text": "O padrão é 18 horas. Você pode escolher de 10 minutos a 72 horas, ou desativar. Em BFU nada acontece, então o celular não fica reiniciando sem parar.",
+          "src": ["gos-features-auto-reboot"]
+        },
+        {
+          "type": "p",
+          "text": "Um tempo menor devolve seus dados ao repouso mais cedo. O preço é digitar o PIN ou a frase-senha com mais frequência. Para mudar essa configuração, o celular pede o seu método de bloqueio.",
+          "src": ["gos-features-auto-reboot", "gos-releases"]
+        },
+        {
+          "type": "shot",
+          "shot": "auto-reboot-setting",
+          "caption": "A configuração Auto reboot com a lista de tempos"
+        }
+      ]
+    },
+    {
+      "id": "usb-c-port",
+      "h2": "A configuração da porta USB-C",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Essa configuração protege o celular contra ataques pela porta USB-C enquanto o sistema está rodando. Ela tem 5 modos:",
+          "src": ["gos-usage-usb", "gos-features-usb"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Off</strong>: sem dados, e também sem carregar enquanto o celular está ligado.",
+            "<strong>Charging-only</strong>: nunca dados, sempre carregamento.",
+            "<strong>Charging-only when locked</strong>: o padrão. Os dados funcionam enquanto o celular está desbloqueado.",
+            "<strong>Charging-only when locked, except before first unlock</strong>: como o padrão, mas os dados também funcionam em BFU.",
+            "<strong>On</strong>: dados sempre permitidos."
+          ],
+          "src": ["gos-usage-usb", "gos-features-usb"]
+        },
+        {
+          "type": "p",
+          "text": "Com o padrão, bloquear o celular barra na hora qualquer conexão USB nova. Uma conexão já aberta continua até você desconectar. Aí o celular desliga as linhas de dados USB no hardware.",
+          "src": ["gos-usage-usb", "gos-features-usb"]
+        },
+        {
+          "type": "p",
+          "text": "<strong>Off</strong> só para o carregamento enquanto o celular funciona normalmente. Desligado, ele continua carregando, então você não fica sem conseguir carregar.",
+          "src": ["gos-features-usb"]
+        },
+        {
+          "type": "p",
+          "text": "A documentação do GrapheneOS coloca a configuração em <strong>Configurações › Segurança › Exploit protection › USB-C port</strong>. Em versões mais novas, o menu de cima pode se chamar <strong>Segurança e privacidade</strong>.",
+          "src": ["gos-usage-usb", "gos-faq-file-transfer"]
+        },
+        {
+          "type": "shot",
+          "shot": "usb-c-port-setting",
+          "caption": "A configuração USB-C port com os 5 modos"
+        }
+      ]
+    },
+    {
+      "id": "public-charging",
+      "h2": "Carregar em lugares públicos",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Um carregador USB em um aeroporto ou café pode ser mais do que um carregador. No modo padrão, um celular bloqueado não aceita nenhuma conexão de dados nova dele, então só carrega. Mantenha o celular bloqueado enquanto ele carrega em uma porta que você não conhece.",
+          "src": ["gos-usage-usb", "gos-features-usb"]
+        },
+        {
+          "type": "p",
+          "text": "Copiar arquivos para um computador continua funcionando no padrão: desbloqueie o celular, conecte-o e escolha a transferência de arquivos na notificação de USB.",
+          "src": ["gos-faq-file-transfer"]
+        }
+      ]
+    },
+    {
+      "id": "everyday-setup",
+      "h2": "Uma configuração sensata para o dia a dia",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Uma frase-senha de algumas palavras aleatórias como desbloqueio principal, ou pelo menos um PIN aleatório de 6 dígitos.",
+            "Digital mais um PIN curto para o dia a dia, se você usa uma frase-senha.",
+            "Auto reboot nas 18 horas padrão, ou menos se você costuma deixar o celular sozinho.",
+            "A porta USB-C em <strong>Charging-only when locked</strong>, o padrão.",
+            "PIN scrambling ativado, se muitas vezes há gente perto de você quando desbloqueia."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Essas configurações dificultam entrar em um celular bloqueado. Elas não ajudam quando alguém já está com o celular desbloqueado na mão, e não mudam o que apps ou redes veem enquanto você o usa."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-features-auto-reboot",
+      "title": "Recursos do GrapheneOS: reinício automático",
+      "url": "https://grapheneos.org/features#auto-reboot"
+    },
+    {
+      "id": "gos-features-usb",
+      "title": "Recursos do GrapheneOS: redução da superfície de ataque (controle da porta USB-C e dos pinos pogo)",
+      "url": "https://grapheneos.org/features#attack-surface-reduction"
+    },
+    {
+      "id": "gos-usage-usb",
+      "title": "Guia de uso do GrapheneOS: controle da porta USB-C e dos pinos pogo",
+      "url": "https://grapheneos.org/usage#usb-c-port-and-pogo-pins-control"
+    },
+    {
+      "id": "gos-features-pin-scrambling",
+      "title": "Recursos do GrapheneOS: PIN embaralhado",
+      "url": "https://grapheneos.org/features#pin-scrambling"
+    },
+    {
+      "id": "gos-features-2fa-fingerprint",
+      "title": "Recursos do GrapheneOS: desbloqueio por digital de dois fatores",
+      "url": "https://grapheneos.org/features#two-factor-fingerprint-unlock"
+    },
+    {
+      "id": "gos-features-fingerprint",
+      "title": "Recursos do GrapheneOS: desbloqueio por digital mais seguro",
+      "url": "https://grapheneos.org/features#more-secure-fingerprint-unlock"
+    },
+    {
+      "id": "gos-features-passwords",
+      "title": "Recursos do GrapheneOS: senhas mais longas",
+      "url": "https://grapheneos.org/features#supports-longer-passwords"
+    },
+    {
+      "id": "gos-faq-encryption",
+      "title": "GrapheneOS FAQ: como a criptografia do disco é implementada?",
+      "url": "https://grapheneos.org/faq#encryption"
+    },
+    {
+      "id": "gos-faq-file-transfer",
+      "title": "GrapheneOS FAQ: como transfiro arquivos para outro aparelho?",
+      "url": "https://grapheneos.org/faq#file-transfer"
+    },
+    {
+      "id": "gos-releases",
+      "title": "Versões e changelogs do GrapheneOS",
+      "url": "https://grapheneos.org/releases"
+    }
+  ]
+}

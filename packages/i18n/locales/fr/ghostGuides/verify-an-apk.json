@@ -1,0 +1,245 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Vérifier un APK avant de l’installer",
+  "summary": "L’empreinte du fichier et le certificat de signature, comment vérifier les deux avec apksigner ou AppVerifier, et pourquoi la première installation est celle qui compte.",
+  "lede": "À la fin, vous savez vérifier qu’un APK est bien le fichier publié par son éditeur et qu’il est signé avec sa clé, sur un ordinateur ou sur le téléphone.",
+  "keywords": "APK, vérifier, somme de contrôle, SHA-256, empreinte, sha256sum, shasum, certutil, apksigner, certificat de signature, AppVerifier, Obtainium, installation manuelle",
+  "sections": [
+    {
+      "id": "two-checks",
+      "h2": "Les deux vérifications : empreinte du fichier et certificat de signature",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Les éditeurs donnent en général deux valeurs pour un APK. Elles répondent à des questions différentes."
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>L’empreinte SHA-256 du fichier.</strong> Une courte empreinte du fichier entier. Si un octet change, l’empreinte change. Si elle correspond, vous avez exactement le fichier publié par l’éditeur.",
+            "<strong>L’empreinte SHA-256 du certificat de signature.</strong> Une empreinte de la clé qui a signé l’application. Elle reste la même pour chaque version : une correspondance vous dit qui a signé."
+          ],
+          "src": [
+            "android-app-signing"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Une empreinte qui correspond prouve que vous avez le fichier publié par l’éditeur. Elle ne prouve pas que l’application est bonne. Cela dépend de l’éditeur."
+        }
+      ]
+    },
+    {
+      "id": "first-install",
+      "h2": "Pourquoi la première installation est celle qui compte",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Quand vous installez une mise à jour, Android compare le certificat de signature du nouvel APK avec celui de l’application installée. S’ils ne correspondent pas, Android refuse la mise à jour.",
+          "src": [
+            "android-app-signing"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "À la première installation, il n’y a rien à comparer. Android accepte n’importe quelle clé fournie avec l’APK. Vérifiez donc le certificat une fois, avant la première installation. Ensuite, Android le vérifie pour vous à chaque mise à jour."
+        },
+        {
+          "type": "warn",
+          "text": "Les outils qui installent des applications depuis des pages de versions, comme Obtainium, partent eux aussi de ce que la page leur donne. Vérifiez le certificat à la première installation là aussi.",
+          "src": [
+            "obtainium"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-a-computer",
+      "h2": "Sur un ordinateur : l’empreinte, puis le certificat",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ouvrez un terminal dans le dossier qui contient l’APK. Remplacez <code>app.apk</code> par le nom du fichier. Chaque commande affiche l’empreinte SHA-256 du fichier.",
+          "src": [
+            "ms-certutil"
+          ]
+        },
+        {
+          "type": "code",
+          "code": "sha256sum app.apk",
+          "label": "Linux",
+          "command": true
+        },
+        {
+          "type": "code",
+          "code": "shasum -a 256 app.apk",
+          "label": "macOS",
+          "command": true
+        },
+        {
+          "type": "code",
+          "code": "certutil -hashfile app.apk SHA256",
+          "label": "Windows",
+          "command": true
+        },
+        {
+          "type": "p",
+          "text": "Comparez le résultat avec la valeur de l’éditeur, sur les 64 caractères. Majuscules ou minuscules, peu importe."
+        },
+        {
+          "type": "p",
+          "text": "Pour le certificat, utilisez <code>apksigner</code>. Il fait partie des Android SDK Build Tools.",
+          "src": [
+            "apksigner"
+          ]
+        },
+        {
+          "type": "code",
+          "code": "apksigner verify --print-certs app.apk",
+          "label": "Linux, macOS, Windows",
+          "command": true
+        },
+        {
+          "type": "code",
+          "code": "V3.0 Signer: certificate DN: CN=…\nV3.0 Signer: certificate SHA-256 digest: 0123…cdef\nV3.0 Signer: certificate SHA-1 digest: …\nV3.0 Signer: certificate MD5 digest: …",
+          "label": "Exemple de résultat (abrégé, valeurs fictives)"
+        },
+        {
+          "type": "p",
+          "text": "Comparez la ligne <strong>SHA-256 digest</strong> avec l’empreinte du certificat de l’éditeur. apksigner l’affiche en minuscules sans deux-points ; les éditeurs l’écrivent souvent en majuscules avec deux-points. Les caractères sont les mêmes. Selon la version d’apksigner, la ligne commence par le schéma de signature (par exemple <code>V3.0 Signer</code>) ou par <code>Signer #1</code>."
+        },
+        {
+          "type": "p",
+          "text": "Si la signature est cassée, apksigner affiche une erreur au lieu du certificat. N’installez pas ce fichier.",
+          "src": [
+            "apksigner"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-the-phone",
+      "h2": "Sur le téléphone : AppVerifier",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "AppVerifier affiche le nom de paquet d’une application et l’empreinte de son certificat de signature. Il les compare aux valeurs que vous collez, ou à sa propre liste. C’est un exemple, pas une recommandation.",
+          "src": [
+            "appverifier"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Copiez le nom de paquet et l’empreinte du certificat fournis par l’éditeur.",
+            "Dans AppVerifier, ouvrez l’application à vérifier et collez les valeurs.",
+            "Ne continuez que si AppVerifier affiche une correspondance."
+          ],
+          "src": [
+            "appverifier"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "appverifier-match",
+          "caption": "AppVerifier montrant un nom de paquet et un certificat qui correspondent"
+        },
+        {
+          "type": "warn",
+          "text": "La documentation d’AppVerifier dit de ne pas utiliser AppVerifier pour se vérifier lui-même. Vérifiez AppVerifier avec apksigner sur un ordinateur, ou obtenez-le d’une source en laquelle vous avez déjà confiance.",
+          "src": [
+            "appverifier"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "where-to-compare",
+      "h2": "Avec quoi comparer, et pourquoi deux endroits valent mieux qu’un",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Prenez les valeurs attendues chez l’éditeur, pas sur la page qui proposait le téléchargement, si ce ne sont pas les mêmes. Les bons endroits sont le site de l’éditeur, son dépôt de code source et ses notes de version."
+        },
+        {
+          "type": "p",
+          "text": "Quand deux endroits gérés par l’éditeur affichent la même empreinte, il faudrait modifier les deux pour vous tromper. C’est plus difficile que d’en modifier un."
+        }
+      ]
+    },
+    {
+      "id": "ghostbee",
+      "h2": "Exemple concret : l’APK GhostBee",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Ouvrez la page <a href=\"/guide/download\">Téléchargement</a>. Elle affiche l’empreinte SHA-256 de l’APK et l’empreinte SHA-256 de notre certificat de signature, reprises de la version publiée lors de la génération du site.",
+            "Téléchargez l’APK et lancez la commande d’empreinte de votre ordinateur. Comparez le résultat avec l’empreinte SHA-256 de l’APK sur la page.",
+            "Lancez <code>apksigner verify --print-certs</code> sur le fichier et comparez le SHA-256 digest avec l’empreinte du certificat sur la page.",
+            "Sur le téléphone, vous pouvez vérifier le nom de paquet <code>io.ghostbee.app</code> et la même empreinte dans AppVerifier.",
+            "Installez. Les mises à jour suivantes doivent être signées avec la même clé, sinon Android les refuse."
+          ],
+          "src": [
+            "apksigner",
+            "android-app-signing"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Nous ne recopions pas les valeurs dans ce guide, pour qu’elles ne puissent pas y devenir obsolètes. L’écran À propos de l’application affiche aussi l’empreinte, mais ce n’est pas une vérification : une application modifiée pourrait afficher n’importe quelle valeur."
+        }
+      ]
+    },
+    {
+      "id": "red-flags",
+      "h2": "Signaux d’alerte",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "L’empreinte ne correspond pas. Téléchargez à nouveau depuis le site de l’éditeur. Si elle ne correspond toujours pas, n’installez pas.",
+            "Le certificat ne correspond pas à l’empreinte de l’éditeur, même si l’empreinte du fichier correspond à une valeur de la page de téléchargement.",
+            "apksigner signale une erreur, ou le fichier n’est pas signé.",
+            "Une mise à jour échoue à cause d’un conflit de signature. Android refuse une clé différente de celle que vous avez installée. Ne désinstallez pas l’application pour forcer la mise à jour.",
+            "La page de téléchargement n’affiche aucune valeur, et l’éditeur n’en publie nulle part ailleurs."
+          ],
+          "src": [
+            "apksigner",
+            "android-app-signing"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "android-app-signing",
+      "title": "Android Developers : Sign your app (considérations sur la signature)",
+      "url": "https://developer.android.com/studio/publish/app-signing"
+    },
+    {
+      "id": "apksigner",
+      "title": "Android Developers : apksigner",
+      "url": "https://developer.android.com/tools/apksigner"
+    },
+    {
+      "id": "ms-certutil",
+      "title": "Microsoft Learn : certutil",
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/certutil"
+    },
+    {
+      "id": "appverifier",
+      "title": "AppVerifier sur GitHub",
+      "url": "https://github.com/soupslurpr/AppVerifier"
+    },
+    {
+      "id": "obtainium",
+      "title": "Obtainium sur GitHub",
+      "url": "https://github.com/ImranR98/Obtainium"
+    }
+  ]
+}

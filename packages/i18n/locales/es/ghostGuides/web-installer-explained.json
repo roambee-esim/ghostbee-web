@@ -1,0 +1,356 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "El instalador web, explicado",
+  "summary": "Qué hace en el móvil cada botón del instalador web oficial de GrapheneOS, qué suele fallar y cómo arreglarlo.",
+  "lede": "Al final, sabrás qué hace en el móvil cada botón del instalador web y cómo arreglar los problemas más comunes.",
+  "keywords": "instalador web, WebUSB, navegador, Chrome, Chromium, Brave, Edge, Firefox, Safari, cable USB, hub, concentrador, máquina virtual, VM, udev, fwupd, desbloquear el bootloader, Unlock bootloader, Flash release, bloquear el bootloader, Lock bootloader, modo fastboot, instalar desde el móvil",
+  "sections": [
+    {
+      "id": "webusb",
+      "h2": "Qué es WebUSB y por qué solo funcionan algunos navegadores",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "El instalador web es una página de grapheneos.org que se comunica con el móvil por USB, directamente desde el navegador. Usa WebUSB, una función del navegador que permite a una página web llegar a un dispositivo USB después de que lo autorices.",
+          "src": [
+            "mdn-webusb",
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "No todos los navegadores tienen WebUSB. Los navegadores basados en Chromium sí. Firefox y Safari no, así que el instalador no funciona en ellos.",
+          "src": [
+            "mdn-webusb"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Esta guía explica el instalador. No lo sustituye: los botones están en la página oficial, y si algo de aquí no coincide, vale lo que dice la página oficial. GhostBee no está afiliado al proyecto GrapheneOS."
+        }
+      ]
+    },
+    {
+      "id": "systems-and-browsers",
+      "h2": "Sistemas y navegadores compatibles",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "La página oficial mantiene la lista de sistemas operativos compatibles. Incluye Windows y macOS actuales, varias distribuciones de Linux, ChromeOS y Android. La lista cambia a menudo, así que revísala el día que instales.",
+          "src": [
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Entre los navegadores, la página nombra Chromium, Vanadium, Google Chrome, Microsoft Edge y Brave. Algunos detalles suelen dar problemas:",
+          "src": [
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Chromium en Ubuntu</strong>: el paquete Snap que trae Ubuntu no tiene un WebUSB que funcione. Usa otro navegador allí.",
+            "<strong>Brave</strong>: desactiva Brave Shields para la página. Shields limita cuánto almacenamiento puede usar una página, y el instalador necesita mucho.",
+            "<strong>Ventanas privadas</strong>: no uses el modo incógnito ni otros modos privados. Normalmente no dan a la página espacio suficiente para descomprimir la versión.",
+            "<strong>Los navegadores Flatpak y Snap</strong> en general suelen dar problemas durante la instalación."
+          ],
+          "src": [
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "El ordenador necesita al menos 2 GB de memoria libre y 32 GB de almacenamiento libre. Actualiza antes el sistema operativo y el navegador.",
+          "src": [
+            "gos-web-prereq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cables-hubs-vms",
+      "h2": "Cables, hubs y máquinas virtuales: el fallo más común",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Según GrapheneOS, los cables y hubs defectuosos son la causa más común de los problemas de instalación. La mayoría de los fallos que parecen errores de software son en realidad la conexión.",
+          "src": [
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Si puedes, usa el cable USB-C que venía con el móvil. Si no tienes un puerto USB-C, usa un buen cable de USB-C a USB-A.",
+            "Conecta directamente al ordenador: a un puerto trasero en un ordenador de sobremesa, o a un puerto de un portátil. Evita los hubs, incluido el panel frontal de la caja de un sobremesa.",
+            "No instales desde una máquina virtual. Pasar el USB a la máquina virtual (USB passthrough) suele fallar, y las máquinas virtuales suelen tener poca memoria o poco almacenamiento."
+          ],
+          "src": [
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Si el instalador pierde el móvil a mitad del proceso, cambia una sola cosa cada vez: primero el puerto, luego el cable. Después vuelve a empezar desde el paso que falló."
+        }
+      ]
+    },
+    {
+      "id": "linux",
+      "h2": "Linux: reglas udev y fwupd",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "En las distribuciones de Linux tradicionales, un usuario normal no puede usar un dispositivo USB sin reglas udev para él. La página oficial indica el paquete que añade las reglas para los Pixel en Arch Linux, y en Debian y Ubuntu. Si conectaste el móvil antes de instalar las reglas, vuelve a conectarlo.",
+          "src": [
+            "gos-web-nonroot",
+            "gos-web-connect"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "fwupd, el actualizador de firmware de muchos sistemas Linux, a veces se queda con los dispositivos que usan el protocolo fastboot. Entonces el instalador dice que el dispositivo USB ya está en uso (claimed). Detener el servicio fwupd lo arregla hasta el siguiente reinicio. La página oficial tiene el comando.",
+          "src": [
+            "gos-web-fwupd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-buttons",
+      "h2": "Qué hace cada botón en el móvil",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Antes de los botones, el móvil tiene que estar en modo fastboot: mantén pulsado el botón de bajar volumen mientras arranca, hasta que aparezcan un triángulo de aviso rojo y las palabras \"Fastboot Mode\". No pulses ahí el botón de encendido para elegir \"Start\", o el móvil saldrá del modo fastboot.",
+          "src": [
+            "gos-web-bootloader"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "bootloader-screen",
+          "caption": "La pantalla del bootloader en modo fastboot, con el triángulo de aviso rojo"
+        },
+        {
+          "type": "h3",
+          "text": "Unlock bootloader"
+        },
+        {
+          "type": "p",
+          "text": "Esto permite que el móvil acepte un sistema operativo y un firmware nuevos. Lo confirmas en el móvil con los botones de volumen y de encendido. Borra todos los datos del móvil.",
+          "src": [
+            "gos-web-unlock"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "unlock-confirm",
+          "caption": "El móvil te pide que confirmes el desbloqueo del bootloader"
+        },
+        {
+          "type": "h3",
+          "text": "Download release"
+        },
+        {
+          "type": "p",
+          "text": "Esto descarga las imágenes de fábrica para tu modelo en el almacenamiento del navegador. En el móvil todavía no cambia nada. Si aquí aparece un aviso de poco almacenamiento, suele ser por una ventana privada o por Brave Shields.",
+          "src": [
+            "gos-web-images",
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Flash release"
+        },
+        {
+          "type": "p",
+          "text": "Esto sustituye el sistema operativo del móvil. El instalador graba el firmware, reinicia el móvil en el bootloader y después graba GrapheneOS. No toques el móvil hasta que el instalador termine.",
+          "src": [
+            "gos-web-flash"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Mientras se graba la versión, no toques el móvil, no desconectes el cable y no cierres la pestaña del navegador."
+        },
+        {
+          "type": "h3",
+          "text": "Lock bootloader"
+        },
+        {
+          "type": "p",
+          "text": "Esto activa el arranque verificado completo, que comprueba el sistema operativo cada vez que el móvil se inicia. También impide que nadie grabe o borre partes del móvil con fastboot. Lo confirmas en el móvil, y vuelve a borrar los datos. Por eso, bloquea antes de poner nada en el móvil.",
+          "src": [
+            "gos-web-lock"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "lock-confirm",
+          "caption": "El móvil te pide que confirmes el bloqueo del bootloader"
+        },
+        {
+          "type": "shot",
+          "shot": "installer-flow",
+          "kind": "diagram",
+          "caption": "Los cuatro pasos del instalador y lo que cambia cada uno en el móvil: desbloquear (borra), descargar (nada), grabar (sistema nuevo), bloquear (borra, arranque verificado activado)"
+        }
+      ]
+    },
+    {
+      "id": "errors",
+      "h2": "Errores que puedes ver y qué significan",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "El texto exacto de los errores cambia entre versiones del instalador, así que aquí están por su significado:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>No se encuentra el dispositivo, o la conexión se corta</strong>: suele ser el cable, un hub o el puerto. En Windows, una versión antigua puede necesitar el controlador del bootloader de Windows Update; Windows 10 y 11 actuales no lo necesitan.",
+            "<strong>El dispositivo ya está en uso</strong>: en Linux, suele ser fwupd. Detén el servicio y vuelve a conectar.",
+            "<strong>Poco almacenamiento</strong>: el navegador no da a la página espacio suficiente. Sal del modo privado, desactiva Brave Shields o libera espacio en el disco.",
+            "<strong>El móvil rechaza el desbloqueo</strong>: el desbloqueo de OEM no está activado en el sistema original, o el móvil está bloqueado por el operador."
+          ],
+          "src": [
+            "gos-web-connect",
+            "gos-web-fwupd",
+            "gos-web-prereq",
+            "gos-web-oem"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Si falla otra cosa, la página oficial remite al chat de la comunidad de GrapheneOS para pedir ayuda.",
+          "src": [
+            "gos-web-further"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "from-a-phone",
+      "h2": "Instalar desde otro móvil Android",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "El instalador web también funciona en un móvil o una tableta Android, algo que la instalación por línea de comandos no puede hacer. La lista oficial incluye el propio GrapheneOS y versiones recientes de Android con certificación de Play Protect.",
+          "src": [
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Primero desactiva el modo de escritorio en el navegador del móvil. Con el modo de escritorio activado, el instalador no sabe que está en Android. Entonces no puede volver a pedir acceso al móvil después de cada reinicio. Las tabletas grandes suelen tener el modo de escritorio activado de serie.",
+          "src": [
+            "gos-web-prereq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "after-done",
+      "h2": "Cuando el instalador dice \"terminado\"",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Con <strong>Start</strong> seleccionado en la pantalla del bootloader, pulsa el botón de encendido para iniciar GrapheneOS.",
+            "En la última pantalla de la primera configuración, deja marcada la opción del desbloqueo de OEM. Desactiva el desbloqueo de OEM, algo que GrapheneOS recomienda.",
+            "Comprueba la instalación: la <a href=\"/guide/verify-your-install\">guía de verificación</a> explica el hash de la clave de arranque y Auditor."
+          ],
+          "src": [
+            "gos-web-post"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Si la configuración avisa de que el bootloader no está bloqueado, la instalación no ha terminado. Bloquéalo antes de poner datos en el móvil. Bloquearlo vuelve a borrar el móvil.",
+          "src": [
+            "gos-faq-bootloader-setup"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "mdn-webusb",
+      "title": "MDN Web Docs: API WebUSB (con compatibilidad de navegadores)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebUSB_API"
+    },
+    {
+      "id": "gos-web-prereq",
+      "title": "Instalador web de GrapheneOS: requisitos previos",
+      "url": "https://grapheneos.org/install/web#prerequisites"
+    },
+    {
+      "id": "gos-web-oem",
+      "title": "Instalador web de GrapheneOS: activar el desbloqueo de OEM",
+      "url": "https://grapheneos.org/install/web#enabling-oem-unlocking"
+    },
+    {
+      "id": "gos-web-nonroot",
+      "title": "Instalador web de GrapheneOS: grabar sin ser root",
+      "url": "https://grapheneos.org/install/web#flashing-as-non-root"
+    },
+    {
+      "id": "gos-web-fwupd",
+      "title": "Instalador web de GrapheneOS: cómo sortear los fallos de fwupd en distribuciones de Linux",
+      "url": "https://grapheneos.org/install/web#working-around-fwupd-bugs-on-linux-distributions"
+    },
+    {
+      "id": "gos-web-bootloader",
+      "title": "Instalador web de GrapheneOS: arrancar en la interfaz del bootloader",
+      "url": "https://grapheneos.org/install/web#booting-into-the-bootloader-interface"
+    },
+    {
+      "id": "gos-web-connect",
+      "title": "Instalador web de GrapheneOS: conectar el dispositivo",
+      "url": "https://grapheneos.org/install/web#connecting-device"
+    },
+    {
+      "id": "gos-web-unlock",
+      "title": "Instalador web de GrapheneOS: desbloquear el bootloader",
+      "url": "https://grapheneos.org/install/web#unlocking-the-bootloader"
+    },
+    {
+      "id": "gos-web-images",
+      "title": "Instalador web de GrapheneOS: obtener las imágenes de fábrica",
+      "url": "https://grapheneos.org/install/web#obtaining-factory-images"
+    },
+    {
+      "id": "gos-web-flash",
+      "title": "Instalador web de GrapheneOS: grabar las imágenes de fábrica",
+      "url": "https://grapheneos.org/install/web#flashing-factory-images"
+    },
+    {
+      "id": "gos-web-lock",
+      "title": "Instalador web de GrapheneOS: bloquear el bootloader",
+      "url": "https://grapheneos.org/install/web#locking-the-bootloader"
+    },
+    {
+      "id": "gos-web-post",
+      "title": "Instalador web de GrapheneOS: después de la instalación",
+      "url": "https://grapheneos.org/install/web#post-installation"
+    },
+    {
+      "id": "gos-web-further",
+      "title": "Instalador web de GrapheneOS: más información",
+      "url": "https://grapheneos.org/install/web#further-information"
+    },
+    {
+      "id": "gos-faq-bootloader-setup",
+      "title": "Preguntas frecuentes de GrapheneOS: ¿por qué veo un mensaje de que mi bootloader no está bloqueado?",
+      "url": "https://grapheneos.org/faq#bootloader-locking-setup"
+    }
+  ]
+}

@@ -1,0 +1,299 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Ein Pixel für GrapheneOS kaufen, ohne Überraschungen",
+  "summary": "Neu, gebraucht oder generalüberholt: So prüfst du vor dem Bezahlen, ob ein Pixel GrapheneOS installieren kann.",
+  "metaDescription": "Neu, gebraucht oder generalüberholt: Prüfe vor dem Kauf, ob ein Pixel GrapheneOS kann. Netzsperre, OEM-Entsperrung, IMEI-Check und wie lange es Updates gibt.",
+  "lede": "Am Ende kannst du in wenigen Minuten prüfen, ob ein Pixel GrapheneOS kann, ob es als gestohlen gemeldet ist und wie lange es Updates bekommt.",
+  "keywords": "Pixel kaufen, gebrauchtes Pixel, Second-Hand, generalüberholt, Netzsperre, Carrier-Sperre, OEM-Entsperrung, ausgegraut, SKU, Modellnummer, IMEI, gestohlenes Handy, Sperrliste, Factory Reset Protection, FRP, Ende des Supports",
+  "sections": [
+    {
+      "id": "which-model",
+      "h2": "Welches Modell, in einer Minute",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Der Schritt <a href=\"/guide/pixel\">Pixel auswählen</a> listet die unterstützten Modelle auf und erklärt, warum ein Pixel 8 oder neuer der bessere Kauf ist. In dieser Anleitung geht es um die nächste Frage: Kann das Handy vor dir GrapheneOS wirklich installieren?"
+        },
+        {
+          "type": "p",
+          "text": "Die GrapheneOS-FAQ empfiehlt das Pixel 8 und neuer. Diese Modelle bekommen ab Marktstart mindestens 7 Jahre Support und haben Hardware-Memory-Tagging, das GrapheneOS gegen Exploits einsetzt.",
+          "src": [
+            "gos-faq-recommended"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shop-or-carrier",
+      "h2": "Neu aus dem Laden oder vom Mobilfunkanbieter",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Die Hardware ist in beiden Fällen gleich. Der Unterschied ist eine Einstellung: Bei einem Handy vom Mobilfunkanbieter kann das Entsperren des Bootloaders gesperrt sein, und dann kannst du GrapheneOS nicht installieren.",
+          "src": [
+            "gos-faq-recommended",
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Laut GrapheneOS betrifft das vor allem Handys, die manche Anbieter in den USA verkaufen, und ist anderswo selten. Sicher ist ein Handy, das entsperrt verkauft wird, vom Hersteller oder von einem Händler, nicht als Teil eines Mobilfunkvertrags.",
+          "src": [
+            "gos-faq-recommended"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "„Ohne SIM-Lock“ und „Bootloader entsperrbar“ sind zwei verschiedene Dinge. Ein Handy kann jede SIM-Karte annehmen und trotzdem die OEM-Entsperrung verweigern. Frag nach der OEM-Entsperrung, nicht nach der SIM."
+        }
+      ]
+    },
+    {
+      "id": "carrier-locked",
+      "h2": "Gesperrte Anbieter-Handys und OEM-Entsperrung",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bei einem Anbieter-Handy schreibt das Werk eine Anbieter-ID auf das Gerät. Das Originalsystem liest sie und schaltet das Entsperren des Bootloaders ab. Ein Anbieter kann diese Sperre eventuell aus der Ferne aufheben, aber GrapheneOS warnt, dass der Support oft nicht weiß, wie.",
+          "src": [
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Bei Modellen, die gesperrt verkauft werden können, braucht das Originalsystem eine Internetverbindung, bevor du die OEM-Entsperrung einschalten kannst. Damit prüft es, ob das Handy gesperrt verkauft wurde. Verbinde das Handy also mit dem WLAN, bevor du den Schalter testest.",
+          "src": [
+            "gos-web-oem"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Das Pixel 6a ist ein Sonderfall. Seine Werkssoftware kann die OEM-Entsperrung nicht einschalten. Aktualisiere es drahtlos auf die Version vom Juni 2022 oder neuer und setze es danach auf Werkseinstellungen zurück, dann funktioniert der Schalter.",
+          "src": [
+            "gos-web-oem"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "oem-unlocking-greyed",
+          "caption": "Entwickleroptionen auf einem Pixel mit Originalsystem, auf dem die OEM-Entsperrung ausgegraut ist und sich nicht einschalten lässt"
+        }
+      ]
+    },
+    {
+      "id": "five-minute-test",
+      "h2": "Ein gebrauchtes Handy vor Ort prüfen: der 5-Minuten-Test",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Mach das mit dem Verkäufer, am Handy selbst, bevor du bezahlst. Du brauchst WLAN, zum Beispiel einen Hotspot von deinem eigenen Handy."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Bitte den Verkäufer, sein Google-Konto und seine Displaysperre zu entfernen und das Handy dann vor deinen Augen auf Werkseinstellungen zurückzusetzen. Ein Handy, das noch an ein fremdes Konto gebunden ist, kann nach dem Zurücksetzen gesperrt bleiben (siehe unten).",
+            "Geh durch die ersten Einrichtungsschritte und verbinde dich mit dem WLAN. Füge kein Google-Konto hinzu.",
+            "Öffne <strong>Einstellungen › Über das Telefon</strong> und tippe mehrmals auf <strong>Build-Nummer</strong>, bis das Handy meldet, dass die Entwickleroptionen aktiv sind.",
+            "Öffne <strong>Einstellungen › System › Entwickleroptionen</strong> und prüfe, ob sich <strong>OEM-Entsperrung</strong> einschalten lässt. Wenn der Schalter bei aktivem WLAN ausgegraut ist, kauf das Handy nicht für GrapheneOS.",
+            "Notiere die IMEI und die Modellnummer aus <strong>Einstellungen › Über das Telefon</strong> für die Prüfungen unten."
+          ],
+          "src": [
+            "gos-web-oem",
+            "google-frp"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "dev-oem-unlocking",
+          "caption": "Entwickleroptionen, mit eingeschalteter OEM-Entsperrung"
+        },
+        {
+          "type": "p",
+          "text": "Der erste Schritt hat einen Grund: Factory Reset Protection. Wird ein Handy mit Original-Android ohne Zustimmung des Besitzers zurückgesetzt, fragt es nach der Displaysperre oder nach einem Google-Konto, das vorher darauf war. Kannst du beides nicht angeben, kannst du das Handy gar nicht nutzen.",
+          "src": [
+            "google-frp"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Sobald GrapheneOS installiert ist, spielt das keine Rolle mehr: GrapheneOS hat keine Factory Reset Protection. Die Prüfung schützt dich vor der Installation, solange das Handy noch das Originalsystem hat.",
+          "src": [
+            "gos-faq-frp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "model-and-sku",
+      "h2": "Modell und SKU prüfen",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Jedes Pixel-Modell gibt es in mehreren Varianten für verschiedene Regionen, jede mit eigener Modellnummer. Googles Seite mit den technischen Daten listet sie auf, mit den Mobilfunkbändern jeder Variante.",
+          "src": [
+            "google-specs"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Im Originalsystem steht die Modellnummer unter <strong>Einstellungen › Über das Telefon</strong>. Nach der Installation zeigt GrapheneOS sie unter <strong>Einstellungen › Über das Telefon › Model › Hardware SKU</strong>.",
+          "src": [
+            "gos-usage-carrier"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Warum das wichtig ist: Manche Anbieter schränken Funktionen wie VoLTE auf Pixels aus anderen Regionen ein, weil sie nur die IMEI-Bereiche der lokal verkauften Varianten zulassen. Wenn du über einen lokalen Anbieter telefonieren willst, ist eine in deiner Region verkaufte Variante die sicherere Wahl. Nur für GhostBee-Daten ist diese Prüfung weniger wichtig.",
+          "src": [
+            "gos-usage-carrier"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "about-model-sku",
+          "caption": "Einstellungen › Über das Telefon › Modell in GrapheneOS, mit der Zeile Hardware SKU (Seriennummer verdeckt)"
+        }
+      ]
+    },
+    {
+      "id": "stolen-phones",
+      "h2": "Gestohlene Handys und IMEI-Prüfung",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Die IMEI ist die Nummer, die das Handy in Mobilfunknetzen identifiziert. Ein Pixel zeigt sie unter <strong>Einstellungen › Über das Telefon</strong>, und sie steht auch auf der Verpackung und auf dem SIM-Fach. Handys mit SIM-Steckplatz und eSIM haben 2 IMEI-Nummern.",
+          "src": [
+            "google-imei"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Prüfe, ob die IMEI in den Einstellungen mit der auf der Verpackung und dem Fach übereinstimmt. Passt sie nicht, lass den Kauf sein.",
+            "Mobilfunkbetreiber teilen die IMEIs verlorener oder gestohlener Handys über das GSMA Device Registry. So kann ein gestohlenes Handy auch in anderen Ländern gesperrt werden.",
+            "Die GSMA betreibt auch Device Check, einen Dienst, der eine IMEI in dieser Sperrliste nachschlägt. Auch dein Mobilfunkbetreiber kann das eventuell für dich prüfen."
+          ],
+          "src": [
+            "google-imei",
+            "gsma-imei-db"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Nutze nur Prüfungen der GSMA oder eines Mobilfunkbetreibers. Seiten, die für eine „IMEI-Prüfung“ Geld oder eine Installation verlangen, sind nicht die Sperrliste."
+        }
+      ]
+    },
+    {
+      "id": "refurbished-and-marketplaces",
+      "h2": "Generalüberholt, „vorinstalliert“ und Marktplatz-Verkäufer",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ein generalüberholtes Handy aus einem Laden ist in Ordnung, solange es denselben Test besteht: Die OEM-Entsperrung lässt sich einschalten, und die IMEI stimmt überein. Verlange den Test vor dem Bezahlen, oder kauf dort, wo du das Handy zurückgeben kannst."
+        },
+        {
+          "type": "p",
+          "text": "Manche Verkäufer bieten Pixels mit bereits installiertem GrapheneOS an. Die GrapheneOS-Lizenz erlaubt das, aber das Projekt unterstützt keinen dieser Verkäufer. Seine offizielle Empfehlung lautet, ein unterstütztes Handy zu kaufen und GrapheneOS selbst zu installieren.",
+          "src": [
+            "gos-faq-preinstalled"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Wenn du trotzdem eins kaufst, <a href=\"/guide/preinstalled-and-back-to-stock\">prüfe und setze es zuerst zurück</a>: Vergleiche den Hash des Boot-Schlüssels, setze es im Recovery-Modus auf Werkseinstellungen zurück und richte dann Auditor ein.",
+          "src": [
+            "gos-faq-preinstalled"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end-of-support",
+      "h2": "Ende des Supports: was du wirklich kaufst",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS kann nur so lange vollständige Sicherheitsupdates liefern, wie der Hersteller sie noch veröffentlicht. Danach bietet es eventuell eine Zeit lang erweiterte Versionen an, aber die können nicht jede Korrektur enthalten und sind nur als letzter Ausweg gedacht.",
+          "src": [
+            "gos-faq-lifetime"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Der wahre Preis eines gebrauchten Handys hängt also vom Ende seines Supports ab. Zum Beispiel werden das Pixel 8 und 8 Pro bis Oktober 2030 unterstützt. Beim Pixel 7 und 7 Pro endet der Support im Oktober 2027, beim Pixel 6a im Juli 2027. Beim Pixel 6 und 6 Pro endete der Mindestsupport des Herstellers im Oktober 2026.",
+          "src": [
+            "gos-faq-lifetime"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Prüfe das Datum für dein Modell am Tag des Kaufs in der offiziellen Tabelle. Die Tabelle ändert sich, wenn neue Modelle erscheinen.",
+          "src": [
+            "gos-faq-lifetime"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-faq-recommended",
+      "title": "GrapheneOS-FAQ: Welche Geräte werden empfohlen?",
+      "url": "https://grapheneos.org/faq#recommended-devices"
+    },
+    {
+      "id": "gos-web-prereq",
+      "title": "GrapheneOS-Web-Installer: Voraussetzungen",
+      "url": "https://grapheneos.org/install/web#prerequisites"
+    },
+    {
+      "id": "gos-web-oem",
+      "title": "GrapheneOS-Web-Installer: OEM-Entsperrung aktivieren",
+      "url": "https://grapheneos.org/install/web#enabling-oem-unlocking"
+    },
+    {
+      "id": "gos-faq-frp",
+      "title": "GrapheneOS-FAQ: Bietet GrapheneOS Factory Reset Protection?",
+      "url": "https://grapheneos.org/faq#anti-theft"
+    },
+    {
+      "id": "google-frp",
+      "title": "Pixel-Hilfe: Verhindern, dass andere dein Gerät ohne Erlaubnis nutzen",
+      "url": "https://support.google.com/pixelphone/answer/6172890"
+    },
+    {
+      "id": "google-specs",
+      "title": "Pixel-Hilfe: Technische Daten der Pixel-Hardware",
+      "url": "https://support.google.com/pixelphone/answer/7158570"
+    },
+    {
+      "id": "gos-usage-carrier",
+      "title": "GrapheneOS-Nutzungsanleitung: Mobilfunkfunktionen",
+      "url": "https://grapheneos.org/usage#carrier-functionality"
+    },
+    {
+      "id": "google-imei",
+      "title": "Pixel-Hilfe: IMEI und andere Pixel-ID-Nummern finden",
+      "url": "https://support.google.com/pixelphone/answer/10402530"
+    },
+    {
+      "id": "gsma-imei-db",
+      "title": "GSMA: IMEI-Datenbank, Device Registry und Device Check",
+      "url": "https://www.gsma.com/get-involved/working-groups/terminal-steering-group/imei-database/"
+    },
+    {
+      "id": "gos-faq-preinstalled",
+      "title": "GrapheneOS-FAQ: Kann ich ein Gerät mit vorinstalliertem GrapheneOS kaufen?",
+      "url": "https://grapheneos.org/faq#preinstalled-devices"
+    },
+    {
+      "id": "gos-faq-lifetime",
+      "title": "GrapheneOS-FAQ: Wie lange kann GrapheneOS mein Gerät unterstützen?",
+      "url": "https://grapheneos.org/faq#device-lifetime"
+    }
+  ]
+}

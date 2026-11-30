@@ -1,0 +1,173 @@
+---
+/**
+ * GrapheneOS install visualizer (/install/visual): ten scenes that SHOW the official web
+ * installer's steps. It never talks to USB and never flashes anything; every scene links back to
+ * the official installer where the real work happens.
+ *
+ * Without JS: a static, illustrated step list (every scene, its figure and its text).
+ * With JS (visualizer.ts): a toolbar (Prev / Next, step rail, checklist mode, fullscreen), the
+ * active scene animates (CSS; code rain on a canvas in scene 6), wide screens scroll scene by
+ * scene with the figure pinned, narrow screens and fullscreen show one scene at a time (swipe,
+ * buttons, arrow keys). Step changes are announced in an aria-live region. Checklist ticks live
+ * in sessionStorage only. `prefers-reduced-motion: reduce` keeps every figure static.
+ */
+import type { Tr } from '../../lib/i18n';
+import Stage from './Stage.astro';
+import {
+  INSTALLER_SCENES,
+  OFFICIAL_INSTALLER,
+  OFFICIAL_INSTALLER_SHORT,
+  OFFICIAL_VERIFY,
+} from './tokens';
+import './visualizer.css';
+
+interface Scene {
+  nav: string;
+  h: string;
+  p: string;
+  alt: string;
+  items: string[];
+  warn?: string;
+  note?: string;
+}
+interface Props {
+  tr: Tr;
+}
+const { tr } = Astro.props;
+const { t, list, href } = tr;
+const K = 'visualizer';
+const scenes = list<Scene>(`${K}.scenes`);
+const total = scenes.length - 1;
+const nf = new Intl.NumberFormat('en', { minimumIntegerDigits: 2 });
+const label = (i: number) =>
+  i === 0
+    ? t(`${K}.controls.liveZero`, { title: scenes[i]!.nav })
+    : t(`${K}.controls.live`, { n: i, total, title: scenes[i]!.nav });
+const installer = (i: number) => (INSTALLER_SCENES as readonly number[]).includes(i);
+---
+
+<div class="vz" data-vz data-fx="off" data-total={total}>
+  <div class="vz-start" data-vz-start-wrap hidden>
+    <button type="button" class="btn btn--eye vz-start__btn" data-vz-start>
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9-5.5Z" fill="currentColor" /></svg>
+      {t(`${K}.fullscreen.start`)}
+    </button>
+    <p class="vz-start__lead">{t(`${K}.fullscreen.startLead`)}</p>
+  </div>
+
+  <div class="vz-bar" role="group" aria-label={t(`${K}.controls.label`)} data-vz-bar hidden>
+    <button type="button" class="vz-bar__btn" data-vz-prev>
+      <span class="arrow" aria-hidden="true">←</span><span class="vz-bar__t">{t(`${K}.controls.prev`)}</span>
+    </button>
+    <ol class="vz-rail" aria-label={t(`${K}.controls.rail`)}>
+      {scenes.map((_, i) => (
+        <li>
+          <button type="button" class="vz-rail__b" data-vz-go={i} aria-label={label(i)}>
+            <span dir="ltr">{nf.format(i)}</span>
+          </button>
+        </li>
+      ))}
+    </ol>
+    <button type="button" class="vz-bar__btn" data-vz-next>
+      <span class="vz-bar__t">{t(`${K}.controls.next`)}</span><span class="arrow" aria-hidden="true">→</span>
+    </button>
+    <span class="vz-bar__sep" aria-hidden="true"></span>
+    <button type="button" class="vz-bar__btn vz-bar__btn--mode" data-vz-check aria-pressed="false">
+      <span class="vz-bar__box" aria-hidden="true"></span>{t(`${K}.controls.checklist`)}
+    </button>
+    <button type="button" class="vz-bar__btn vz-bar__btn--exit" data-vz-exit hidden>
+      {t(`${K}.fullscreen.exit`)}
+    </button>
+    <p class="vz-bar__hint" aria-hidden="true">{t(`${K}.controls.hint`)}</p>
+  </div>
+  <p class="sr-only" aria-live="polite" aria-atomic="true" data-vz-live></p>
+
+  <ol class="vz-scenes" data-vz-scenes>
+    {scenes.map((sc, i) => (
+      <li
+        class:list={['vz-scene', { 'vz-scene--installer': installer(i) }]}
+        id={`scene-${i}`}
+        data-vz-scene={i}
+        aria-labelledby={`scene-${i}-h`}
+      >
+        <figure class="vz-scene__fig hud">
+          <Stage tr={tr} s={i} total={total} />
+          <figcaption class="vz-scene__cap">{sc.alt}</figcaption>
+        </figure>
+        <div class="vz-scene__txt">
+          <p class="counter">
+            <span class="sr-only">{label(i)}</span>
+            <span aria-hidden="true">{t('ui.stepShort')} <b dir="ltr">{nf.format(i)}</b> / <span dir="ltr">{nf.format(total)}</span></span>
+          </p>
+          <h2 id={`scene-${i}-h`} tabindex="-1">{sc.h}</h2>
+          <p class="vz-scene__p" set:html={sc.p} />
+          {sc.warn && (
+            <div class="callout callout--warn vz-scene__warn" role="note">
+              <span class="chip chip--warning">{t('ui.chip.warning')}</span>
+              <p>{sc.warn}</p>
+            </div>
+          )}
+          {sc.note && <p class="vz-scene__note">{sc.note}</p>}
+          {i === 8 && (
+            <p class="vz-scene__links">
+              <a href={OFFICIAL_VERIFY} target="_blank" rel="noopener noreferrer">
+                {t(`${K}.official.verify`)}<span class="sr-only"> {t(`${K}.official.newTab`)}</span>
+              </a>
+            </p>
+          )}
+          {i === total && (
+            <div class="vz-next">
+              <a class="btn btn--eye" href={href('/guide/esim')}>{t(`${K}.next.esim`)} <span class="arrow" aria-hidden="true">→</span></a>
+              <a class="btn" href={href('/guide/download')}>{t(`${K}.next.download`)}</a>
+              <div class="vz-next__apps">
+                <p>{t(`${K}.next.appsTeaser`)}</p>
+                <a class="btn" href={href('/apps')} data-vz-apps>{t(`${K}.next.apps`)} <span class="arrow" aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          )}
+          {installer(i) && (
+            <div class="vz-off" data-vz-official>
+              <p class="vz-off__l"><span>{t(`${K}.official.label`)}:</span> <span dir="ltr">{OFFICIAL_INSTALLER_SHORT}</span></p>
+              <a class="btn btn--eye vz-off__btn" href={OFFICIAL_INSTALLER} target="_blank" rel="noopener noreferrer">
+                {t(`${K}.official.open`)}<span class="sr-only"> {t(`${K}.official.newTab`)}</span>
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 2h5v5M14 2 7 9" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+              </a>
+              <p class="vz-off__alt"><span>{t(`${K}.ours.label`)}:</span> <a class="vz-off__ours" href={href('/install')} data-vz-ours>{t(`${K}.ours.open`)} <span class="arrow" aria-hidden="true">→</span></a></p>
+            </div>
+          )}
+        </div>
+      </li>
+    ))}
+  </ol>
+
+  <section class="vz-check" data-vz-checklist hidden aria-labelledby="vz-check-h">
+    <h2 id="vz-check-h" tabindex="-1">{t(`${K}.checklist.title`)}</h2>
+    <p class="vz-check__lede">{t(`${K}.checklist.lede`)}</p>
+    <div class="vz-off vz-off--check">
+      <p class="vz-off__l"><span>{t(`${K}.official.label`)}:</span> <span dir="ltr">{OFFICIAL_INSTALLER_SHORT}</span></p>
+      <a class="btn btn--eye vz-off__btn" href={OFFICIAL_INSTALLER} target="_blank" rel="noopener noreferrer">
+        {t(`${K}.official.open`)}<span class="sr-only"> {t(`${K}.official.newTab`)}</span>
+      </a>
+      <p class="vz-off__alt"><span>{t(`${K}.ours.label`)}:</span> <a class="vz-off__ours" href={href('/install')} data-vz-ours>{t(`${K}.ours.open`)} <span class="arrow" aria-hidden="true">→</span></a></p>
+    </div>
+    <ol class="vz-check__list">
+      {scenes.map((sc, i) => (
+        <li class="vz-check__step">
+          <h3><span class="vz-check__n" dir="ltr">{nf.format(i)}</span> {sc.nav}</h3>
+          <ul>
+            {sc.items.map((it, j) => (
+              <li>
+                <input type="checkbox" id={`vz-c-${i}-${j}`} data-vz-item={`${i}-${j}`} />
+                <label for={`vz-c-${i}-${j}`}>{it}</label>
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ol>
+    <p class="vz-check__saved">{t(`${K}.checklist.saved`)}</p>
+    <button type="button" class="btn btn--sm" data-vz-reset>{t(`${K}.checklist.reset`)}</button>
+  </section>
+</div>
+
+<script src="./visualizer.ts"></script>

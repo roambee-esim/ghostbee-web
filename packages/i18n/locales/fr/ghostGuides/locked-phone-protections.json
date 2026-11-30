@@ -1,0 +1,234 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Protéger le téléphone quand il est verrouillé",
+  "summary": "Phrase secrète ou code, empreinte avec un deuxième code, code mélangé, redémarrage automatique et réglage du port USB-C.",
+  "lede": "À la fin, vous avez choisi comment le téléphone se déverrouille, réglé le redémarrage automatique et le port USB-C comme vous le voulez, et vous savez contre quoi chaque réglage protège.",
+  "keywords": "écran de verrouillage, code PIN, phrase secrète, mot de passe, empreinte, déverrouillage à deux facteurs, PIN scrambling, Auto reboot, redémarrage automatique, Before First Unlock, BFU, AFU, USB-C port, charge seule, données au repos, recharge publique",
+  "sections": [
+    {
+      "id": "before-first-unlock",
+      "h2": "Avant et après le premier déverrouillage",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Les clés de chiffrement de vos données sont protégées par une clé que le téléphone tire de votre code ou de votre phrase secrète, et cette clé n’est jamais enregistrée. Après un redémarrage, vos données ne peuvent pas être déchiffrées tant que vous ne déverrouillez pas. Cet état s’appelle Before First Unlock (BFU), et vos données sont au repos.",
+          "src": ["gos-faq-encryption"]
+        },
+        {
+          "type": "p",
+          "text": "Après un premier déverrouillage, les clés restent en mémoire, même quand l’écran se verrouille de nouveau. C’est l’état After First Unlock (AFU). Un téléphone verrouillé en AFU est plus exposé qu’un téléphone qui vient de redémarrer. Plusieurs réglages ci-dessous réduisent cette exposition ou ramènent le téléphone en BFU.",
+          "src": ["gos-faq-encryption", "gos-features-auto-reboot"]
+        }
+      ]
+    },
+    {
+      "id": "unlock-method",
+      "h2": "Code, phrase secrète, ou empreinte et code",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "La puce de sécurité du téléphone limite les essais. Elle ajoute des délais croissants après chaque erreur et n’autorise que 20 essais au total. Grâce à cela, même un code aléatoire à 6 chiffres offre un haut niveau de protection, selon GrapheneOS.",
+          "src": ["gos-faq-encryption", "gos-features-passwords"]
+        },
+        {
+          "type": "p",
+          "text": "Une longue phrase secrète protège vos données même si la puce de sécurité était un jour cassée. GrapheneOS accepte des mots de passe jusqu’à 128 caractères, au lieu des 16 habituels d’Android. Quelques mots pris au hasard donnent une phrase longue mais facile à taper.",
+          "src": ["gos-features-passwords", "gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "Taper une longue phrase secrète de nombreuses fois par jour est pénible. <strong>Two-factor fingerprint unlock</strong> règle ce problème. La phrase secrète reste votre déverrouillage principal, et au quotidien vous utilisez votre empreinte suivie d’un code court. Un code faux compte dans la limite normale d’essais.",
+          "src": ["gos-features-2fa-fingerprint"]
+        },
+        {
+          "type": "p",
+          "text": "Sur GrapheneOS, le déverrouillage par empreinte autorise 5 essais au total. Pour le couper exprès, échouez 5 fois avec un doigt non enregistré. Le téléphone demande ensuite votre code ou votre phrase secrète principale.",
+          "src": ["gos-features-fingerprint"]
+        },
+        {
+          "type": "tip",
+          "text": "Trouvez ces options avec la recherche des Paramètres : cherchez <strong>Verrouillage de l’écran</strong> ou <strong>empreinte</strong>."
+        }
+      ]
+    },
+    {
+      "id": "pin-scrambling",
+      "h2": "Code mélangé",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Avec PIN scrambling, les chiffres du clavier changent de place à chaque ouverture. Quelqu’un qui regarde votre main en apprend moins sur votre code. Cela vaut pour l’écran de verrouillage et quand le téléphone demande le code PIN ou PUK de la SIM.",
+          "src": ["gos-features-pin-scrambling", "gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "Le prix, c’est la vitesse : il faut chercher chaque chiffre. Cherchez <strong>scramble</strong> dans les Paramètres pour trouver l’interrupteur."
+        },
+        {
+          "type": "shot",
+          "shot": "pin-scrambling",
+          "caption": "L’interrupteur PIN scrambling dans les réglages de l’écran de verrouillage"
+        }
+      ]
+    },
+    {
+      "id": "auto-reboot",
+      "h2": "Redémarrage automatique : 18 heures, ou à votre choix",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Auto reboot redémarre un téléphone verrouillé après un délai donné sans déverrouillage réussi. Le redémarrage remet vos données au repos, en BFU. Le minuteur démarre à chaque verrouillage, et le déverrouillage de n’importe quel profil l’arrête.",
+          "src": ["gos-features-auto-reboot"]
+        },
+        {
+          "type": "p",
+          "text": "La valeur par défaut est de 18 heures. Vous pouvez choisir de 10 minutes à 72 heures, ou le désactiver. En BFU il ne se passe rien, donc le téléphone ne redémarre pas en boucle.",
+          "src": ["gos-features-auto-reboot"]
+        },
+        {
+          "type": "p",
+          "text": "Un délai plus court remet vos données au repos plus tôt. Le prix : vous tapez votre code ou votre phrase secrète plus souvent. Changer ce réglage demande votre méthode de verrouillage.",
+          "src": ["gos-features-auto-reboot", "gos-releases"]
+        },
+        {
+          "type": "shot",
+          "shot": "auto-reboot-setting",
+          "caption": "Le réglage Auto reboot avec sa liste de durées"
+        }
+      ]
+    },
+    {
+      "id": "usb-c-port",
+      "h2": "Le réglage du port USB-C",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ce réglage protège le téléphone contre les attaques par le port USB-C pendant que le système tourne. Il a 5 modes :",
+          "src": ["gos-usage-usb", "gos-features-usb"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Off</strong> : pas de données, et pas de charge non plus tant que le téléphone est allumé.",
+            "<strong>Charging-only</strong> : jamais de données, toujours la charge.",
+            "<strong>Charging-only when locked</strong> : le mode par défaut. Les données passent tant que le téléphone est déverrouillé.",
+            "<strong>Charging-only when locked, except before first unlock</strong> : comme le mode par défaut, mais les données passent aussi en BFU.",
+            "<strong>On</strong> : données toujours autorisées."
+          ],
+          "src": ["gos-usage-usb", "gos-features-usb"]
+        },
+        {
+          "type": "p",
+          "text": "Avec le mode par défaut, verrouiller le téléphone bloque aussitôt toute nouvelle connexion USB. Une connexion déjà ouverte continue jusqu’à ce que vous débranchiez. Le téléphone coupe alors les lignes de données USB au niveau matériel.",
+          "src": ["gos-usage-usb", "gos-features-usb"]
+        },
+        {
+          "type": "p",
+          "text": "<strong>Off</strong> n’arrête la charge que pendant le fonctionnement normal du téléphone. Éteint, il charge toujours : vous ne pouvez pas vous priver de recharge.",
+          "src": ["gos-features-usb"]
+        },
+        {
+          "type": "p",
+          "text": "La documentation de GrapheneOS place ce réglage dans <strong>Paramètres › Sécurité › Exploit protection › USB-C port</strong>. Sur les versions récentes, le menu du haut s’appelle peut-être <strong>Sécurité et confidentialité</strong>.",
+          "src": ["gos-usage-usb", "gos-faq-file-transfer"]
+        },
+        {
+          "type": "shot",
+          "shot": "usb-c-port-setting",
+          "caption": "Le réglage USB-C port avec ses 5 modes"
+        }
+      ]
+    },
+    {
+      "id": "public-charging",
+      "h2": "Recharger dans les lieux publics",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Un chargeur USB dans un aéroport ou un café pourrait être plus qu’un chargeur. En mode par défaut, un téléphone verrouillé n’accepte de lui aucune nouvelle connexion de données : il ne fait que charger. Gardez le téléphone verrouillé pendant qu’il charge sur une prise que vous ne connaissez pas.",
+          "src": ["gos-usage-usb", "gos-features-usb"]
+        },
+        {
+          "type": "p",
+          "text": "Copier des fichiers sur un ordinateur marche toujours avec le mode par défaut : déverrouillez le téléphone, branchez-le et choisissez le transfert de fichiers dans la notification USB.",
+          "src": ["gos-faq-file-transfer"]
+        }
+      ]
+    },
+    {
+      "id": "everyday-setup",
+      "h2": "Un réglage raisonnable au quotidien",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Une phrase secrète de quelques mots au hasard comme déverrouillage principal, ou au moins un code aléatoire à 6 chiffres.",
+            "L’empreinte plus un code court au quotidien, si vous utilisez une phrase secrète.",
+            "Auto reboot sur les 18 heures par défaut, ou moins si vous laissez souvent le téléphone seul.",
+            "Le port USB-C sur <strong>Charging-only when locked</strong>, la valeur par défaut.",
+            "PIN scrambling activé, si des gens se tiennent souvent près de vous quand vous déverrouillez."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ces réglages rendent plus difficile l’accès à un téléphone verrouillé. Ils n’aident plus une fois que quelqu’un tient le téléphone déverrouillé, et ils ne changent pas ce que les applis ou les réseaux voient pendant que vous l’utilisez."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-features-auto-reboot",
+      "title": "Fonctionnalités de GrapheneOS : redémarrage automatique",
+      "url": "https://grapheneos.org/features#auto-reboot"
+    },
+    {
+      "id": "gos-features-usb",
+      "title": "Fonctionnalités de GrapheneOS : réduction de la surface d’attaque (contrôle du port USB-C et des broches pogo)",
+      "url": "https://grapheneos.org/features#attack-surface-reduction"
+    },
+    {
+      "id": "gos-usage-usb",
+      "title": "Guide d’utilisation de GrapheneOS : contrôle du port USB-C et des broches pogo",
+      "url": "https://grapheneos.org/usage#usb-c-port-and-pogo-pins-control"
+    },
+    {
+      "id": "gos-features-pin-scrambling",
+      "title": "Fonctionnalités de GrapheneOS : code mélangé",
+      "url": "https://grapheneos.org/features#pin-scrambling"
+    },
+    {
+      "id": "gos-features-2fa-fingerprint",
+      "title": "Fonctionnalités de GrapheneOS : déverrouillage par empreinte à deux facteurs",
+      "url": "https://grapheneos.org/features#two-factor-fingerprint-unlock"
+    },
+    {
+      "id": "gos-features-fingerprint",
+      "title": "Fonctionnalités de GrapheneOS : déverrouillage par empreinte plus sûr",
+      "url": "https://grapheneos.org/features#more-secure-fingerprint-unlock"
+    },
+    {
+      "id": "gos-features-passwords",
+      "title": "Fonctionnalités de GrapheneOS : mots de passe plus longs",
+      "url": "https://grapheneos.org/features#supports-longer-passwords"
+    },
+    {
+      "id": "gos-faq-encryption",
+      "title": "GrapheneOS FAQ : comment le chiffrement du disque est-il mis en œuvre ?",
+      "url": "https://grapheneos.org/faq#encryption"
+    },
+    {
+      "id": "gos-faq-file-transfer",
+      "title": "GrapheneOS FAQ : comment transférer des fichiers vers un autre appareil ?",
+      "url": "https://grapheneos.org/faq#file-transfer"
+    },
+    {
+      "id": "gos-releases",
+      "title": "Versions de GrapheneOS et changelogs",
+      "url": "https://grapheneos.org/releases"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+---
+import GuideLayout from '../../../components/GuideLayout.astro';
+import Prose from '../../../components/Prose.astro';
+import Shot from '../../../components/Shot.astro';
+import { type GhostLocale, localeParams, tr as makeTr } from '../../../lib/i18n';
+
+export const getStaticPaths = () => localeParams();
+const { locale } = Astro.props as { locale: GhostLocale };
+const tr = makeTr(locale);
+const K = 'guide.before';
+---
+
+<GuideLayout locale={locale} step="before">
+  <Prose tr={tr} k={`${K}.need`} />
+  <Prose tr={tr} k={`${K}.backup`} chip="warning" />
+  <Prose tr={tr} k={`${K}.devopts`}>
+    <Shot tr={tr} id="about-build-number" />
+  </Prose>
+  <Prose tr={tr} k={`${K}.oem`}>
+    <Shot tr={tr} id="dev-oem-unlocking" />
+  </Prose>
+</GuideLayout>

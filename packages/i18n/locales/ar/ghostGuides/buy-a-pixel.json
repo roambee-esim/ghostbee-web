@@ -1,0 +1,299 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "شراء هاتف Pixel لنظام GrapheneOS بلا مفاجآت",
+  "summary": "جديد أو مستعمل أو مُجدَّد: كيف تتأكد قبل الدفع من أن هاتف Pixel يقبل تثبيت GrapheneOS.",
+  "metaDescription": "جديد أو مستعمل أو مُجدَّد: تأكد قبل الدفع من أن هاتف Pixel يقبل GrapheneOS. قفل المشغّل وفتح OEM وفحص IMEI ومدة التحديثات.",
+  "lede": "في النهاية، ستتمكن خلال دقائق من التحقق مما إذا كان هاتف Pixel يقبل GrapheneOS، وهل أُبلغ عن سرقته، وكم سيبقى يتلقى التحديثات.",
+  "keywords": "شراء Pixel, Pixel مستعمل, يد ثانية, مُجدَّد, مقفل من المشغّل, OEM unlocking, رمادي غير متاح, SKU, رقم الطراز, IMEI, هاتف مسروق, قائمة الحظر, Factory Reset Protection, FRP, نهاية الدعم",
+  "sections": [
+    {
+      "id": "which-model",
+      "h2": "أي طراز، في دقيقة واحدة",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "تسرد خطوة <a href=\"/guide/pixel\">اختيار هاتف Pixel</a> الطرازات المدعومة وتشرح لماذا يُعد Pixel 8 أو أحدث الخيار الأفضل. أما هذا الدليل فيجيب عن السؤال التالي: هل يقبل الهاتف الذي أمامك تثبيت GrapheneOS فعلًا؟"
+        },
+        {
+          "type": "p",
+          "text": "توصي الأسئلة الشائعة لـ GrapheneOS بهاتف Pixel 8 وما بعده. تحصل هذه الطرازات على 7 سنوات على الأقل من الدعم منذ إطلاقها، وفيها وسم الذاكرة على مستوى العتاد الذي يستخدمه GrapheneOS ضد الاستغلال.",
+          "src": [
+            "gos-faq-recommended"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shop-or-carrier",
+      "h2": "جديد من متجر أم من مشغّل اتصالات",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "العتاد هو نفسه في الحالتين. الفرق في إعداد واحد: قد يأتي الهاتف الذي يبيعه مشغّل الاتصالات وقد مُنع فيه فتح محمّل الإقلاع، وعندها لا يمكنك تثبيت GrapheneOS.",
+          "src": [
+            "gos-faq-recommended",
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "يقول GrapheneOS إن هذا يحدث غالبًا مع هواتف تبيعها بعض شركات الاتصالات في الولايات المتحدة، وهو غير شائع في أماكن أخرى. الخيار الآمن هو هاتف يُباع غير مقفل، من الشركة المصنّعة أو من متجر، لا ضمن عقد مع مشغّل.",
+          "src": [
+            "gos-faq-recommended"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "«غير مقفل على شريحة» و«محمّل إقلاع قابل للفتح» أمران مختلفان. قد يقبل الهاتف أي شريحة SIM ويرفض مع ذلك OEM unlocking. اسأل عن OEM unlocking، لا عن الشريحة."
+        }
+      ]
+    },
+    {
+      "id": "carrier-locked",
+      "h2": "الهواتف المقفلة من المشغّل وOEM unlocking",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "في هاتف المشغّل، يكتب المصنع معرّفًا للمشغّل على الهاتف. يقرأه النظام الأصلي ويوقف فتح محمّل الإقلاع. قد يستطيع المشغّل إزالة هذا القفل عن بُعد، لكن GrapheneOS ينبّه إلى أن موظفي الدعم كثيرًا ما لا يعرفون كيف.",
+          "src": [
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "في الطرازات التي يمكن بيعها مقفلة، يحتاج النظام الأصلي إلى اتصال بالإنترنت قبل أن تتمكن من تشغيل OEM unlocking. يستخدم الاتصال ليتحقق مما إذا كان الهاتف قد بيع مقفلًا. لذا اربط الهاتف بشبكة Wi-Fi قبل أن تجرب المفتاح.",
+          "src": [
+            "gos-web-oem"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "هاتف Pixel 6a حالة خاصة. برنامج المصنع فيه لا يستطيع تشغيل OEM unlocking. حدّثه لاسلكيًا إلى إصدار يونيو 2022 أو أحدث، ثم أعد ضبطه على إعدادات المصنع، فيعمل المفتاح.",
+          "src": [
+            "gos-web-oem"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "oem-unlocking-greyed",
+          "caption": "خيارات المطوّرين على هاتف Pixel بالنظام الأصلي، حيث يظهر OEM unlocking باللون الرمادي ولا يمكن تشغيله"
+        }
+      ]
+    },
+    {
+      "id": "five-minute-test",
+      "h2": "فحص هاتف مستعمل وجهًا لوجه: اختبار الدقائق الخمس",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "افعل هذا مع البائع، على الهاتف نفسه، قبل أن تدفع. تحتاج إلى Wi-Fi، مثل نقطة اتصال من هاتفك."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "اطلب من البائع إزالة حسابه على Google وقفل الشاشة، ثم إعادة ضبط الهاتف على إعدادات المصنع أمامك. الهاتف الذي ما زال مرتبطًا بحساب شخص آخر قد يبقى مقفلًا بعد إعادة الضبط (انظر أدناه).",
+            "تابع شاشات الإعداد الأولى واتصل بشبكة Wi-Fi. لا تُضف حسابًا على Google.",
+            "افتح <strong>الإعدادات › لمحة عن الهاتف</strong> وانقر على <strong>رقم الإصدار</strong> عدة مرات، حتى يخبرك الهاتف بأن خيارات المطوّرين قد فُعّلت.",
+            "افتح <strong>الإعدادات › النظام › خيارات المطوّرين</strong> وتأكد من أن <strong>OEM unlocking</strong> يمكن تشغيله. إذا كان رماديًا وشبكة Wi-Fi متصلة، فلا تشترِ هذا الهاتف لـ GrapheneOS.",
+            "دوّن رقم IMEI ورقم الطراز من <strong>الإعدادات › لمحة عن الهاتف</strong> للفحوص التالية."
+          ],
+          "src": [
+            "gos-web-oem",
+            "google-frp"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "dev-oem-unlocking",
+          "caption": "خيارات المطوّرين، مع تشغيل OEM unlocking"
+        },
+        {
+          "type": "p",
+          "text": "سبب الخطوة الأولى هو Factory Reset Protection. في Android الأصلي، يطلب الهاتف الذي أُعيد ضبطه دون موافقة مالكه قفل الشاشة أو حسابًا على Google كان عليه من قبل. إن لم تستطع تقديم أي منهما، فلن تتمكن من استخدام الهاتف إطلاقًا.",
+          "src": [
+            "google-frp"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "بعد تثبيت GrapheneOS لا يعود لهذا أهمية: لا يوجد في GrapheneOS Factory Reset Protection. الفحص يحميك قبل التثبيت، ما دام الهاتف يعمل بالنظام الأصلي.",
+          "src": [
+            "gos-faq-frp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "model-and-sku",
+      "h2": "فحص الطراز وSKU",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "لكل طراز Pixel عدة نسخ لمناطق مختلفة، ولكل نسخة رقم طراز خاص. تسرد صفحة المواصفات التقنية من Google هذه النسخ مع نطاقات الشبكة التي تدعمها كل منها.",
+          "src": [
+            "google-specs"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "في النظام الأصلي، يوجد رقم الطراز في <strong>الإعدادات › لمحة عن الهاتف</strong>. بعد التثبيت، يعرضه GrapheneOS في <strong>الإعدادات › لمحة عن الهاتف › Model › Hardware SKU</strong>.",
+          "src": [
+            "gos-usage-carrier"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "لماذا يهم هذا: بعض المشغّلين يقيّدون ميزات مثل VoLTE على هواتف Pixel المستوردة من منطقة أخرى، لأنهم لا يسمحون إلا بنطاقات IMEI للنسخ المبيعة محليًا. إن كنت تحتاج إلى المكالمات عبر مشغّل محلي، فالنسخة المبيعة في منطقتك هي الخيار الأسلم. أما لبيانات GhostBee وحدها، فهذا الفحص أقل أهمية.",
+          "src": [
+            "gos-usage-carrier"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "about-model-sku",
+          "caption": "الإعدادات › لمحة عن الهاتف › الطراز في GrapheneOS، مع سطر Hardware SKU (الرقم التسلسلي مخفي)"
+        }
+      ]
+    },
+    {
+      "id": "stolen-phones",
+      "h2": "الهواتف المسروقة وفحص IMEI",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "رقم IMEI هو الرقم الذي يعرّف الهاتف في شبكات الجوال. يعرضه هاتف Pixel في <strong>الإعدادات › لمحة عن الهاتف</strong>، وهو مطبوع أيضًا على العلبة وعلى درج الشريحة. للهواتف التي فيها منفذ شريحة وeSIM معًا رقمان IMEI.",
+          "src": [
+            "google-imei"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "تأكد من أن رقم IMEI في الإعدادات يطابق الرقم على العلبة والدرج. إن لم يتطابق، فلا تشترِ الهاتف.",
+            "يتبادل مشغّلو الجوال أرقام IMEI للهواتف المبلّغ عن فقدانها أو سرقتها عبر GSMA Device Registry. وبذلك يمكن حظر الهاتف المسروق في دول أخرى أيضًا.",
+            "تدير GSMA أيضًا Device Check، وهي خدمة تبحث عن رقم IMEI في قائمة الحظر تلك. وقد يستطيع مشغّل الجوال لديك فحصه لك أيضًا."
+          ],
+          "src": [
+            "google-imei",
+            "gsma-imei-db"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "استخدم فقط الفحوص التي تقدمها GSMA أو مشغّل جوال. المواقع التي تطلب منك الدفع أو تثبيت شيء «لفحص IMEI» ليست قائمة الحظر."
+        }
+      ]
+    },
+    {
+      "id": "refurbished-and-marketplaces",
+      "h2": "المُجدَّدة و«المثبّت عليها مسبقًا» وبائعو المنصات",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "الهاتف المُجدَّد من متجر لا بأس به ما دام يجتاز الاختبار نفسه: يمكن تشغيل OEM unlocking، ورقم IMEI متطابق. اطلب الاختبار قبل الدفع، أو اشترِ من مكان يسمح بإرجاع الهاتف."
+        },
+        {
+          "type": "p",
+          "text": "يعرض بعض البائعين هواتف Pixel وعليها GrapheneOS مثبتًا مسبقًا. ترخيص GrapheneOS يسمح بذلك، لكن المشروع لا يزكّي أيًا من هؤلاء البائعين. نصيحته الرسمية هي شراء هاتف مدعوم وتثبيت GrapheneOS بنفسك.",
+          "src": [
+            "gos-faq-preinstalled"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "إن اشتريت واحدًا رغم ذلك، <a href=\"/guide/preinstalled-and-back-to-stock\">افحصه وأعد ضبطه أولًا</a>: قارن تجزئة مفتاح الإقلاع، وأعد ضبطه على إعدادات المصنع من وضع الاسترداد، ثم أعدّ Auditor.",
+          "src": [
+            "gos-faq-preinstalled"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end-of-support",
+      "h2": "نهاية الدعم: ما الذي تشتريه فعلًا",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "لا يستطيع GrapheneOS تقديم تحديثات أمان كاملة إلا ما دامت الشركة المصنّعة تصدرها. بعد ذلك قد يقدّم إصدارات دعم ممتد لفترة، لكنها لا تتضمن كل الإصلاحات وهي ملاذ أخير فقط.",
+          "src": [
+            "gos-faq-lifetime"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "لذا يتوقف السعر الحقيقي للهاتف المستعمل على تاريخ نهاية دعمه. مثلًا، يُدعم Pixel 8 و8 Pro حتى أكتوبر 2030. وينتهي دعم Pixel 7 و7 Pro في أكتوبر 2027، وPixel 6a في يوليو 2027. أما Pixel 6 و6 Pro فقد انتهى الحد الأدنى لدعم الشركة المصنّعة لهما في أكتوبر 2026.",
+          "src": [
+            "gos-faq-lifetime"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "تحقق من تاريخ طرازك في الجدول الرسمي يوم الشراء. يتغير الجدول عند صدور طرازات جديدة.",
+          "src": [
+            "gos-faq-lifetime"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-faq-recommended",
+      "title": "الأسئلة الشائعة لـ GrapheneOS: ما الأجهزة الموصى بها؟",
+      "url": "https://grapheneos.org/faq#recommended-devices"
+    },
+    {
+      "id": "gos-web-prereq",
+      "title": "مثبّت GrapheneOS على الويب: المتطلبات",
+      "url": "https://grapheneos.org/install/web#prerequisites"
+    },
+    {
+      "id": "gos-web-oem",
+      "title": "مثبّت GrapheneOS على الويب: تفعيل OEM unlocking",
+      "url": "https://grapheneos.org/install/web#enabling-oem-unlocking"
+    },
+    {
+      "id": "gos-faq-frp",
+      "title": "الأسئلة الشائعة لـ GrapheneOS: هل يوفر GrapheneOS ميزة Factory Reset Protection؟",
+      "url": "https://grapheneos.org/faq#anti-theft"
+    },
+    {
+      "id": "google-frp",
+      "title": "مساعدة هاتف Pixel: منع الآخرين من استخدام جهازك دون إذن",
+      "url": "https://support.google.com/pixelphone/answer/6172890"
+    },
+    {
+      "id": "google-specs",
+      "title": "مساعدة هاتف Pixel: المواصفات التقنية لعتاد هواتف Pixel",
+      "url": "https://support.google.com/pixelphone/answer/7158570"
+    },
+    {
+      "id": "gos-usage-carrier",
+      "title": "دليل استخدام GrapheneOS: وظائف المشغّل",
+      "url": "https://grapheneos.org/usage#carrier-functionality"
+    },
+    {
+      "id": "google-imei",
+      "title": "مساعدة هاتف Pixel: العثور على IMEI وأرقام التعريف الأخرى لهاتف Pixel",
+      "url": "https://support.google.com/pixelphone/answer/10402530"
+    },
+    {
+      "id": "gsma-imei-db",
+      "title": "GSMA: قاعدة بيانات IMEI وDevice Registry وDevice Check",
+      "url": "https://www.gsma.com/get-involved/working-groups/terminal-steering-group/imei-database/"
+    },
+    {
+      "id": "gos-faq-preinstalled",
+      "title": "الأسئلة الشائعة لـ GrapheneOS: هل يمكنني شراء جهاز مثبّت عليه GrapheneOS مسبقًا؟",
+      "url": "https://grapheneos.org/faq#preinstalled-devices"
+    },
+    {
+      "id": "gos-faq-lifetime",
+      "title": "الأسئلة الشائعة لـ GrapheneOS: إلى متى يمكن لـ GrapheneOS دعم جهازي؟",
+      "url": "https://grapheneos.org/faq#device-lifetime"
+    }
+  ]
+}

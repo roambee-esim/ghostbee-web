@@ -1,0 +1,202 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "关闭、删除和迁移 eSIM",
+  "summary": "关闭还是删除，为什么删除不能撤销，换新手机时会怎样，以及清除手机会对 eSIM 做什么。",
+  "lede": "读完后，你知道什么时候该关闭或删除 eSIM，以及重置、清除或卖掉手机会对它产生什么影响。",
+  "keywords": "关闭 eSIM, 停用 eSIM, 删除 eSIM, 清除 eSIM, 移除 eSIM, 新手机, 转移 eSIM, 恢复出厂设置, 胁迫清除, 卖手机, 重命名 eSIM, 名称",
+  "sections": [
+    {
+      "id": "off-or-delete",
+      "h2": "关闭还是删除",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "eSIM 芯片有两个不同的操作。关闭配置文件会把它留在芯片上，随时可以再打开。删除会把配置文件从芯片上移除。",
+          "src": [
+            "gsma-sgp22"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "打开 <strong>设置 › 网络和互联网 › SIM 卡</strong>，点按这张 eSIM。",
+            "想暂停时，关闭 <strong>使用 SIM 卡</strong>。需要时再打开。",
+            "想彻底移除时，选择 <strong>清除 eSIM</strong> 并确认。"
+          ],
+          "src": [
+            "pixel-dual"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "esim-turn-off",
+          "caption": "一张 eSIM 的设置，使用 SIM 卡已关闭"
+        },
+        {
+          "type": "note",
+          "text": "只要手机上有 eSIM，就保持 <strong>eSIM 支持</strong> 开启。从 2026 年 3 月起，eSIM 支持关闭时，GrapheneOS 不再允许关闭 eSIM。因为这样关闭后，eSIM 可能一直被锁住，只能用开发者工具恢复。",
+          "src": [
+            "gos-releases"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "delete-when-done",
+      "h2": "用完了再删除",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "删除是最终的。激活码只能用一次，不能把配置文件找回来。删除的配置文件能否重新签发，由签发它的公司决定。",
+          "src": [
+            "gsma-sgp22"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "两次旅行之间，关闭 eSIM，而不是删除。",
+            "你可能会充值的 eSIM 要留着。如果套餐支持，充值会把流量和天数加到你已有的 eSIM 上。",
+            "流量用完或时间到期、且不打算再充值时，再删除它。"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "如果是 GhostBee eSIM，有任何不清楚的地方，删除前先通过应用联系我们。删除后能否恢复取决于供应商，所以要在删除前问，而不是之后。"
+        },
+        {
+          "type": "shot",
+          "shot": "esim-erase-confirm",
+          "caption": "清除 eSIM 前的确认界面"
+        }
+      ]
+    },
+    {
+      "id": "offline-delete",
+      "h2": "离线时删除",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "在某些操作之后，比如删除，芯片会为提供该配置文件的服务器生成一条简短报告。手机会在下次联网时发送它。",
+          "src": [
+            "gsma-sgp22"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "规范把这条报告视为“尽力而为”：没有网络或芯片存储已满都可能让它送不到。这样服务器可能不知道配置文件已经没了。",
+          "src": [
+            "gsma-sgp22"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "在手机联网时删除 eSIM，用 Wi-Fi 或移动数据都可以。"
+        }
+      ]
+    },
+    {
+      "id": "new-phone",
+      "h2": "新手机：通常需要新的 eSIM",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "下载时，配置文件只为一块芯片加密。你不能像复制文件一样把它复制到另一部手机。",
+          "src": [
+            "gsma-sgp22"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "有些本地运营商提供换机转移，但那是他们自己的服务。对于 GhostBee eSIM，请为新手机准备一张新的 eSIM；如果当前套餐还有流量，先写信给我们。"
+        }
+      ]
+    },
+    {
+      "id": "reset-and-wipe",
+      "h2": "恢复出厂设置和胁迫清除",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS 上的胁迫 PIN 码或密码会清除手机以及所有已安装的 eSIM。清除无法中断，也无法撤销。",
+          "src": [
+            "gos-duress"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "彻底重置 eSIM 芯片会删除上面的所有配置文件，不论它们处于什么状态。",
+          "src": [
+            "gsma-sgp22"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "在设置中清除所有数据时，确认前读清楚每个界面，看看 eSIM 是否也会被清除。<a href=\"/guide/duress-pin\">胁迫 PIN 码和密码</a> 说明了清除会让你失去什么。"
+        }
+      ]
+    },
+    {
+      "id": "selling",
+      "h2": "卖掉或送出手机",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "交出手机前，在联网状态下清除所有 eSIM。eSIM 绑定的是芯片而不是你，否则买家可能会用掉上面剩余的流量。"
+        },
+        {
+          "type": "p",
+          "text": "然后清除手机。<a href=\"/guide/preinstalled-and-back-to-stock\">恢复原厂系统</a> 介绍了先把手机刷回 Google 系统的情况。"
+        }
+      ]
+    },
+    {
+      "id": "labels",
+      "h2": "给 eSIM 起名字",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "eSIM 多了以后，列表里全是网络名称。给每张卡起一个你认得出的名字。"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "打开 <strong>设置 › 网络和互联网 › SIM 卡</strong>，点按这张 eSIM。",
+            "点按顶部的名称或编辑图标，输入新名称，比如“GhostBee 日本”。",
+            "保存新名称。"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "esim-rename",
+          "caption": "在 eSIM 设置中重命名"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gsma-sgp22",
+      "title": "GSMA SGP.22，RSP 技术规范，2.6 版（PDF）",
+      "url": "https://www.gsma.com/solutions-and-impact/technologies/esim/wp-content/uploads/2024/09/SGP.22-v2.6.pdf"
+    },
+    {
+      "id": "pixel-dual",
+      "title": "Pixel 手机帮助：如何在 Google Pixel 手机上使用双 SIM 卡",
+      "url": "https://support.google.com/pixelphone/answer/9449293?hl=en"
+    },
+    {
+      "id": "gos-releases",
+      "title": "GrapheneOS 版本说明：2026030100",
+      "url": "https://grapheneos.org/releases#2026030100"
+    },
+    {
+      "id": "gos-duress",
+      "title": "GrapheneOS 功能：胁迫 PIN 码/密码",
+      "url": "https://grapheneos.org/features#duress"
+    }
+  ]
+}

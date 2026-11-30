@@ -1,0 +1,375 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "移动网络能看到什么",
+  "summary": "IMEI、IMSI、ICCID、EID、基站位置和流量：各自是什么，谁能读取，以及换一张新 eSIM 会改变什么。",
+  "lede": "读完后，你知道哪些号码能识别你的手机和套餐，新 eSIM 会改变什么，以及哪些设置有帮助。",
+  "keywords": "IMEI, IMSI, ICCID, EID, SUCI, 基站, 位置, 跟踪, IMSI 捕获器, Stingray, 伪基站, 2G, 仅 LTE, 飞行模式, 元数据",
+  "sections": [
+    {
+      "id": "identifiers",
+      "h2": "四个号码，以及换新 eSIM 时哪些会变",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "在移动网络上的手机带着四个标识。两个属于硬件，两个属于套餐。"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>IMEI</strong>：手机自己的号码，15 位。前 8 位表示型号，接下来 6 位对应这台具体设备，最后一位是校验位。",
+            "<strong>IMSI</strong>：你订阅的号码，最多 15 位。它以国家代码和网络代码开头，这样外国网络就知道该把关于你的查询发到哪里。",
+            "<strong>ICCID</strong>：一个 SIM 配置文件的序列号。你添加的每张 eSIM 都有自己的 ICCID。",
+            "<strong>EID</strong>：eSIM 芯片（eUICC）本身的号码，32 位。无论你添加什么 eSIM，它都不变。"
+          ],
+          "src": [
+            "tgpp-23003",
+            "gsma-sgp22"
+          ]
+        },
+        {
+          "type": "table",
+          "head": [
+            "号码",
+            "属于",
+            "换新 eSIM 会变吗？",
+            "谁能看到"
+          ],
+          "rows": [
+            [
+              "IMEI",
+              "手机",
+              "不会",
+              "手机连接的每一个移动网络"
+            ],
+            [
+              "IMSI",
+              "订阅",
+              "会",
+              "你连接的网络，以及签发 eSIM 的公司"
+            ],
+            [
+              "ICCID",
+              "SIM 配置文件",
+              "会",
+              "签发 eSIM 的公司，以及卖家"
+            ],
+            [
+              "EID",
+              "eSIM 芯片",
+              "不会",
+              "为你下载的每张 eSIM 提供配置文件的服务器"
+            ]
+          ],
+          "src": [
+            "tgpp-23003",
+            "gsma-sgp22",
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "所以，新 eSIM 给网络的是一个新的订阅号码，但手机还是同一部。网络在日常运行中会检查 IMEI，不管用的是哪张 SIM 卡或 eSIM。",
+          "src": [
+            "tgpp-23003",
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "不要尝试修改 IMEI。GrapheneOS 指出，量产 Pixel 的硬件不允许这样做。在一些国家，比如英国，修改手机的识别码是刑事犯罪。",
+          "src": [
+            "gos-carrier",
+            "uk-imei"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "identifiers",
+          "kind": "diagram",
+          "caption": "四个标识：IMEI 和 EID 跟着手机，IMSI 和 ICCID 跟着每张 eSIM"
+        }
+      ]
+    },
+    {
+      "id": "cell-location",
+      "h2": "基站位置：为什么网络大致知道你在哪里",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "为了联系到你的手机，网络必须知道附近是它的哪个小区（基站）。连接网络，就意味着要告诉它你是谁。",
+          "src": [
+            "gos-cellular"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "这不需要打电话或发短信。无论有没有发消息，网络都能根据手机使用的小区估算它的位置。",
+          "src": [
+            "gos-cellular"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "任何 SIM 卡或 eSIM 都改变不了这一点。只有飞行模式能阻止移动网络通过无线电跟踪手机。",
+          "src": [
+            "gos-cellular"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apps",
+      "h2": "应用读不到什么",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "从 Android 10 开始，普通应用无法获取 IMEI、序列号、SIM 卡序列号或用户标识。为旧版 Android 编写的应用只会得到空值。",
+          "src": [
+            "gos-hwids"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "一个例外：设为默认短信和彩信应用的那个应用，可以读取某些标识，包括 IMEI。在 GrapheneOS 上，它通常是系统自带的信息应用，除非你更换。",
+          "src": [
+            "gos-hwids"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "应用仍能看到一些通用设置，比如你的时区和网络的国家代码。它们也能知道自己运行在哪款手机上。",
+          "src": [
+            "gos-hwids"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "suci",
+      "h2": "5G 的隐藏标识，以及它解决不了的问题",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "5G 为订阅号码增加了一层保护。手机不会在 5G 无线链路上明文发送它，而是发送一个一次性的隐藏版本 SUCI，用你本地网络的密钥加密。",
+          "src": [
+            "tgpp-33501"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "这种保护有局限。它只覆盖 5G 无线链路。如果本地网络没有把密钥写进 SIM 卡，手机会使用“空方案”，什么都不隐藏。",
+          "src": [
+            "tgpp-33501"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "SUCI 只是对窃听者隐藏订阅号码，而不是对网络。网络仍然知道你是谁，以及你使用了哪些小区。",
+          "src": [
+            "tgpp-33501",
+            "gos-cellular"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fake-base-stations",
+      "h2": "伪基站、2G 和仅 LTE 模式",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "伪基站（也叫 IMSI 捕获器或基站模拟器）会假装成真正的基站。附近的手机会连上它。之后它可以记录这些手机的 IMSI，并估算它们的位置。",
+          "src": [
+            "eff-css"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "更大的风险来自 2G。2G 网络不会向手机证明自己是真的，伪基站还能把手机强制降到 2G。在 2G 下，它可能读取未加密的通话和短信。",
+          "src": [
+            "google-2g",
+            "eff-css"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Android 12 加入了一个在调制解调器层面关闭 2G 的开关。GrapheneOS 允许你在 Pixel 6 及更新机型上关闭 2G。请在 SIM 卡设置中找到 <strong>允许 2G</strong>。",
+          "src": [
+            "google-2g",
+            "gos-carrier"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "GrapheneOS 还有仅 LTE 模式。它会关闭 2G、3G 和 5G，让手机运行的无线电代码少得多。在 <strong>设置 › 网络和互联网 › SIM 卡 › SIM › 首选网络类型</strong> 中设置。",
+          "src": [
+            "gos-lte"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "preferred-network-type",
+          "caption": "一张 SIM 卡的首选网络类型，带仅 LTE 选项"
+        },
+        {
+          "type": "note",
+          "text": "仅 LTE 模式是为了减少攻击者在无线电软件中能触及的部分。它不会让网络变得可信，也不是防跟踪措施。在只有 2G 或 3G 的地方，你会没有信号。",
+          "src": [
+            "gos-lte",
+            "gos-cellular"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "声称能检测伪基站的应用不一定准确。只接收信号的被动窃听者，根本无法被发现。",
+          "src": [
+            "eff-css"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "airplane-mode",
+      "h2": "飞行模式，以及只用 Wi-Fi",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "在 GrapheneOS 支持的 Pixel 上，飞行模式会完全关闭移动无线电，发射和接收都关闭。网络无法通过它联系或跟踪手机。",
+          "src": [
+            "gos-cellular"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "你可以在保持飞行模式的同时重新打开 Wi-Fi。移动无线电保持关闭，手机就成了只用 Wi-Fi 的设备。这时 Wi-Fi 网络会看到它自己那一套信息：见 <a href=\"/guide/hotel-wifi-vs-esim\">用酒店 Wi-Fi 还是你的 eSIM？</a>",
+          "src": [
+            "gos-cellular"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic",
+      "h2": "流量：内容已加密，元数据可见",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "把每个移动网络都当作不可信的。用 HTTPS 或端到端加密聊天应用发送的内容，在传输途中无法被读取。",
+          "src": [
+            "gos-cellular"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "有些东西网络仍然看得到：你连接的 IP 地址，你用了多少流量，以及什么时候用的。即使使用加密 DNS，网站名称通常也会泄露，因为建立连接时仍会写明是哪个网站。",
+          "src": [
+            "gos-dns-visited",
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "普通电话和短信只受网络本身的保护。凡是私密的内容，请改用通过数据工作的端到端加密应用。",
+          "src": [
+            "gos-cellular"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "VPN 会把这部分视野从移动网络转移到 VPN 服务商。设置方法见 <a href=\"/guide/vpn-and-private-dns\">VPN 和私人 DNS</a>。"
+        }
+      ]
+    },
+    {
+      "id": "ghostbee",
+      "h2": "这对 GhostBee eSIM 意味着什么",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "移动网络得到一个新的 IMSI 和 ICCID，背后没有任何来自我们的姓名、电子邮件地址或电话号码。",
+            "它仍然能看到你手机的 IMEI 和你使用的小区，也就是你的大致位置。",
+            "我们的 eSIM 供应商能看到这张 eSIM 用了多少流量，以及连接了哪些网络。",
+            "我们把 eSIM 的 ICCID 和你的订单一起保存。我们不保存你的 IP 地址、设备或位置。"
+          ],
+          "src": [
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "如果同一部手机里还有一张登记在你名下的 SIM 卡，两个套餐共用同一个 IMEI。能同时看到两个网络记录的人可能把它们关联起来。<a href=\"/guide/threat-models\">威胁模型</a> 可以帮你判断这对你是否重要。",
+          "src": [
+            "tgpp-23003",
+            "ghostbee-home"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "tgpp-23003",
+      "title": "3GPP TS 23.003：编号、寻址和标识（IMSI、IMEI）",
+      "url": "https://www.3gpp.org/DynaReport/23003.htm"
+    },
+    {
+      "id": "tgpp-33501",
+      "title": "3GPP TS 33.501：5G 系统的安全架构和流程（SUCI）",
+      "url": "https://www.3gpp.org/DynaReport/33501.htm"
+    },
+    {
+      "id": "gsma-sgp22",
+      "title": "GSMA SGP.22，RSP 技术规范，2.6 版（PDF）",
+      "url": "https://www.gsma.com/solutions-and-impact/technologies/esim/wp-content/uploads/2024/09/SGP.22-v2.6.pdf"
+    },
+    {
+      "id": "gos-cellular",
+      "title": "GrapheneOS 常见问题：蜂窝网络跟踪、窃听和静默短信",
+      "url": "https://grapheneos.org/faq#cellular-tracking"
+    },
+    {
+      "id": "gos-hwids",
+      "title": "GrapheneOS 常见问题：应用能访问硬件标识吗？",
+      "url": "https://grapheneos.org/faq#hardware-identifiers"
+    },
+    {
+      "id": "gos-carrier",
+      "title": "GrapheneOS 使用指南：运营商功能",
+      "url": "https://grapheneos.org/usage#carrier-functionality"
+    },
+    {
+      "id": "gos-lte",
+      "title": "GrapheneOS 使用指南：仅 LTE 模式",
+      "url": "https://grapheneos.org/usage#lte-only-mode"
+    },
+    {
+      "id": "gos-dns-visited",
+      "title": "GrapheneOS 常见问题：DNS-over-TLS（私人 DNS）能隐藏访问了哪些网站吗？",
+      "url": "https://grapheneos.org/faq#private-dns-visited"
+    },
+    {
+      "id": "google-2g",
+      "title": "Google 在线安全博客：Android 14 的蜂窝网络安全功能（2G、空加密）",
+      "url": "https://security.googleblog.com/2023/08/android-14-introduces-first-of-its-kind.html"
+    },
+    {
+      "id": "eff-css",
+      "title": "EFF Street Level Surveillance：基站模拟器 / IMSI 捕获器",
+      "url": "https://sls.eff.org/technologies/cell-site-simulators-imsi-catchers"
+    },
+    {
+      "id": "uk-imei",
+      "title": "英国法律：Mobile Telephones (Re-programming) Act 2002，第 1 条",
+      "url": "https://www.legislation.gov.uk/ukpga/2002/31/section/1"
+    },
+    {
+      "id": "ghostbee-home",
+      "title": "GhostBee：我们保存什么，别人仍能看到什么",
+      "url": "https://ghostbee.io/"
+    }
+  ]
+}

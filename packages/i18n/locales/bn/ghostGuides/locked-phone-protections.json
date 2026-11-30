@@ -1,0 +1,234 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "ফোন লক থাকা অবস্থায় সুরক্ষা",
+  "summary": "পাসফ্রেজ বা PIN, দ্বিতীয় PIN-সহ ফিঙ্গারপ্রিন্ট, PIN scrambling, auto reboot আর USB-C পোর্টের সেটিং।",
+  "lede": "শেষে আপনি ঠিক করে ফেলবেন ফোন কীভাবে আনলক হবে, auto reboot আর USB-C পোর্ট নিজের মতো সেট করবেন, আর জানবেন প্রতিটি সেটিং কী থেকে বাঁচায়।",
+  "keywords": "lock screen, লক স্ক্রিন, PIN, passphrase, পাসফ্রেজ, পাসওয়ার্ড, fingerprint, ফিঙ্গারপ্রিন্ট, two-factor fingerprint unlock, PIN scrambling, auto reboot, before first unlock, BFU, AFU, USB-C port, charging only, data at rest, পাবলিক চার্জিং",
+  "sections": [
+    {
+      "id": "before-first-unlock",
+      "h2": "প্রথম আনলকের আগে ও পরে",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "আপনার ডেটার এনক্রিপশন কী সুরক্ষিত থাকে এমন একটি কী দিয়ে, যা ফোন আপনার PIN বা পাসফ্রেজ থেকে তৈরি করে, আর সেই কী কখনো সেভ হয় না। রিস্টার্টের পর আনলক না করা পর্যন্ত আপনার ডেটা ডিক্রিপ্ট করা যায় না। এই অবস্থাকে বলে Before First Unlock (BFU), আর আপনার ডেটা বিশ্রামে (at rest) থাকে।",
+          "src": ["gos-faq-encryption"]
+        },
+        {
+          "type": "p",
+          "text": "একবার আনলক করার পর স্ক্রিন আবার লক হলেও কীগুলো মেমরিতে থাকে। এটি After First Unlock (AFU)। AFU-তে লক করা ফোন সদ্য রিস্টার্ট হওয়া ফোনের চেয়ে বেশি ঝুঁকিতে থাকে। নিচের কয়েকটি সেটিং এই ঝুঁকি কমায়, বা ফোনকে আবার BFU-তে ফেরায়।",
+          "src": ["gos-faq-encryption", "gos-features-auto-reboot"]
+        }
+      ]
+    },
+    {
+      "id": "unlock-method",
+      "h2": "PIN, পাসফ্রেজ, নাকি ফিঙ্গারপ্রিন্ট আর PIN",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "ফোনের সিকিউরিটি চিপ অনুমানের চেষ্টা সীমিত করে। প্রতিটি ভুলের পর সে বাড়তে থাকা অপেক্ষা যোগ করে, আর মোট 20 বার চেষ্টা করতে দেয়। তাই GrapheneOS-এর মতে, একটি র‍্যান্ডম 6 অঙ্কের PIN-ও ভালো সুরক্ষা দেয়।",
+          "src": ["gos-faq-encryption", "gos-features-passwords"]
+        },
+        {
+          "type": "p",
+          "text": "লম্বা পাসফ্রেজ আপনার ডেটা বাঁচায়, এমনকি সিকিউরিটি চিপ কখনো ভেঙে গেলেও। GrapheneOS Android-এর সাধারণ 16-এর বদলে 128 অক্ষর পর্যন্ত পাসওয়ার্ড নেয়। কয়েকটি র‍্যান্ডম শব্দে এমন পাসফ্রেজ হয় যা লম্বা, তবু টাইপ করা সহজ।",
+          "src": ["gos-features-passwords", "gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "দিনে অনেকবার লম্বা পাসফ্রেজ টাইপ করা ক্লান্তিকর। <strong>Two-factor fingerprint unlock</strong> এর সমাধান। পাসফ্রেজ থাকে আপনার মূল আনলক, আর রোজকার আনলকে আপনি ফিঙ্গারপ্রিন্ট আর তারপর একটি ছোট PIN ব্যবহার করেন। ভুল PIN সাধারণ চেষ্টার সীমায় গোনা হয়।",
+          "src": ["gos-features-2fa-fingerprint"]
+        },
+        {
+          "type": "p",
+          "text": "GrapheneOS-এ ফিঙ্গারপ্রিন্ট আনলক মোট 5 বার চেষ্টা করতে দেয়। ইচ্ছে করে এটি বন্ধ করতে, রেজিস্টার না করা আঙুল দিয়ে 5 বার ব্যর্থ হন। এরপর ফোন আপনার মূল PIN বা পাসফ্রেজ চায়।",
+          "src": ["gos-features-fingerprint"]
+        },
+        {
+          "type": "tip",
+          "text": "এই অপশনগুলো Settings-এর সার্চে খুঁজুন: <strong>screen lock</strong> বা <strong>fingerprint</strong> লিখে সার্চ করুন।"
+        }
+      ]
+    },
+    {
+      "id": "pin-scrambling",
+      "h2": "PIN scrambling",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "PIN scrambling চালু থাকলে PIN প্যাড খোলার প্রতিবার অঙ্কগুলো নতুন জায়গায় যায়। আপনার হাতের দিকে তাকানো কেউ আপনার PIN সম্পর্কে কম জানতে পারে। এটি লক স্ক্রিনে কাজ করে, আর ফোন যখন SIM PIN বা PUK চায় তখনও।",
+          "src": ["gos-features-pin-scrambling", "gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "দাম হলো গতি: প্রতিটি অঙ্ক খুঁজতে হয়। সুইচটি খুঁজতে Settings-এ <strong>scramble</strong> সার্চ করুন।"
+        },
+        {
+          "type": "shot",
+          "shot": "pin-scrambling",
+          "caption": "লক স্ক্রিন সেটিংয়ে PIN scrambling সুইচ"
+        }
+      ]
+    },
+    {
+      "id": "auto-reboot",
+      "h2": "Auto reboot: 18 ঘণ্টা, বা আপনার পছন্দ",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Auto reboot নির্দিষ্ট সময় সফল আনলক না হলে লক করা ফোন রিস্টার্ট করে। রিস্টার্ট আপনার ডেটাকে আবার বিশ্রামে, BFU-তে ফেরায়। প্রতিবার ফোন লক করলে টাইমার শুরু হয়, আর যেকোনো প্রোফাইল আনলক করলে সেটি থামে।",
+          "src": ["gos-features-auto-reboot"]
+        },
+        {
+          "type": "p",
+          "text": "ডিফল্ট 18 ঘণ্টা। আপনি 10 মিনিট থেকে 72 ঘণ্টা বেছে নিতে পারেন, বা এটি বন্ধ রাখতে পারেন। BFU-তে কিছুই হয় না, তাই ফোন বারবার রিস্টার্ট হতে থাকে না।",
+          "src": ["gos-features-auto-reboot"]
+        },
+        {
+          "type": "p",
+          "text": "কম সময় দিলে আপনার ডেটা তাড়াতাড়ি বিশ্রামে ফেরে। দাম হলো PIN বা পাসফ্রেজ বেশি বার টাইপ করা। এই সেটিং বদলাতে ফোন আপনার লক পদ্ধতি চায়।",
+          "src": ["gos-features-auto-reboot", "gos-releases"]
+        },
+        {
+          "type": "shot",
+          "shot": "auto-reboot-setting",
+          "caption": "Auto reboot সেটিং, সময়ের তালিকাসহ"
+        }
+      ]
+    },
+    {
+      "id": "usb-c-port",
+      "h2": "USB-C পোর্টের সেটিং",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "সিস্টেম চলার সময় USB-C পোর্ট দিয়ে আসা আক্রমণ থেকে এই সেটিং ফোনকে বাঁচায়। এর 5টি মোড আছে:",
+          "src": ["gos-usage-usb", "gos-features-usb"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Off</strong>: কোনো ডেটা নয়, আর ফোন চালু থাকলে চার্জিংও নয়।",
+            "<strong>Charging-only</strong>: কখনো ডেটা নয়, চার্জিং সবসময়।",
+            "<strong>Charging-only when locked</strong>: ডিফল্ট। ফোন আনলক থাকলে ডেটা চলে।",
+            "<strong>Charging-only when locked, except before first unlock</strong>: ডিফল্টের মতো, তবে BFU-তেও ডেটা চলে।",
+            "<strong>On</strong>: ডেটা সবসময় চালু।"
+          ],
+          "src": ["gos-usage-usb", "gos-features-usb"]
+        },
+        {
+          "type": "p",
+          "text": "ডিফল্টে ফোন লক হওয়ামাত্র নতুন যেকোনো USB কানেকশন আটকে যায়। আগে থেকে খোলা কানেকশন আপনি খুলে না ফেলা পর্যন্ত চলে। তারপর ফোন হার্ডওয়্যারে USB ডেটা লাইন বন্ধ করে দেয়।",
+          "src": ["gos-usage-usb", "gos-features-usb"]
+        },
+        {
+          "type": "p",
+          "text": "<strong>Off</strong> শুধু ফোন স্বাভাবিকভাবে চলার সময় চার্জিং থামায়। বন্ধ অবস্থায় ফোন তবু চার্জ হয়, তাই আপনি নিজেকে চার্জিং থেকে আটকে ফেলতে পারবেন না।",
+          "src": ["gos-features-usb"]
+        },
+        {
+          "type": "p",
+          "text": "GrapheneOS ডকুমেন্টেশন এই সেটিং রাখে <strong>Settings › Security › Exploit protection › USB-C port</strong>-এ। নতুন ভার্সনে ওপরের মেনুর নাম হতে পারে <strong>Security & privacy</strong>।",
+          "src": ["gos-usage-usb", "gos-faq-file-transfer"]
+        },
+        {
+          "type": "shot",
+          "shot": "usb-c-port-setting",
+          "caption": "USB-C port সেটিং, 5টি মোডসহ"
+        }
+      ]
+    },
+    {
+      "id": "public-charging",
+      "h2": "পাবলিক জায়গায় চার্জ দেওয়া",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "এয়ারপোর্ট বা ক্যাফের USB চার্জার শুধু চার্জারের চেয়ে বেশি কিছু হতে পারে। ডিফল্ট মোডে লক করা ফোন তার কাছ থেকে নতুন কোনো ডেটা কানেকশন নেয় না, শুধু চার্জ হয়। অচেনা পোর্টে চার্জ দেওয়ার সময় ফোন লক রাখুন।",
+          "src": ["gos-usage-usb", "gos-features-usb"]
+        },
+        {
+          "type": "p",
+          "text": "ডিফল্টে কম্পিউটারে ফাইল কপি করা এখনো চলে: ফোন আনলক করুন, লাগান, আর USB নোটিফিকেশনে ফাইল ট্রান্সফার বেছে নিন।",
+          "src": ["gos-faq-file-transfer"]
+        }
+      ]
+    },
+    {
+      "id": "everyday-setup",
+      "h2": "রোজকার জন্য একটি যুক্তিসঙ্গত সেটআপ",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "মূল আনলক হিসেবে কয়েকটি র‍্যান্ডম শব্দের পাসফ্রেজ, বা অন্তত একটি র‍্যান্ডম 6 অঙ্কের PIN।",
+            "পাসফ্রেজ ব্যবহার করলে রোজকার আনলকে ফিঙ্গারপ্রিন্ট আর ছোট PIN।",
+            "Auto reboot ডিফল্ট 18 ঘণ্টায়, বা কম, যদি প্রায়ই ফোন একা রেখে যান।",
+            "USB-C পোর্ট <strong>Charging-only when locked</strong>-এ, যা ডিফল্ট।",
+            "আনলক করার সময় প্রায়ই কাছে লোকজন দাঁড়িয়ে থাকলে PIN scrambling চালু।"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "এই সেটিংগুলো লক করা ফোনে ঢোকা কঠিন করে। কারও হাতে আনলক করা ফোন চলে গেলে এগুলো আর সাহায্য করে না, আর ব্যবহারের সময় অ্যাপ বা নেটওয়ার্ক কী দেখে তাও বদলায় না।"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-features-auto-reboot",
+      "title": "GrapheneOS ফিচার: Auto reboot",
+      "url": "https://grapheneos.org/features#auto-reboot"
+    },
+    {
+      "id": "gos-features-usb",
+      "title": "GrapheneOS ফিচার: অ্যাটাক সারফেস কমানো (USB-C পোর্ট আর pogo পিন নিয়ন্ত্রণ)",
+      "url": "https://grapheneos.org/features#attack-surface-reduction"
+    },
+    {
+      "id": "gos-usage-usb",
+      "title": "GrapheneOS ব্যবহার গাইড: USB-C পোর্ট আর pogo পিন নিয়ন্ত্রণ",
+      "url": "https://grapheneos.org/usage#usb-c-port-and-pogo-pins-control"
+    },
+    {
+      "id": "gos-features-pin-scrambling",
+      "title": "GrapheneOS ফিচার: PIN scrambling",
+      "url": "https://grapheneos.org/features#pin-scrambling"
+    },
+    {
+      "id": "gos-features-2fa-fingerprint",
+      "title": "GrapheneOS ফিচার: Two-factor fingerprint unlock",
+      "url": "https://grapheneos.org/features#two-factor-fingerprint-unlock"
+    },
+    {
+      "id": "gos-features-fingerprint",
+      "title": "GrapheneOS ফিচার: আরও নিরাপদ ফিঙ্গারপ্রিন্ট আনলক",
+      "url": "https://grapheneos.org/features#more-secure-fingerprint-unlock"
+    },
+    {
+      "id": "gos-features-passwords",
+      "title": "GrapheneOS ফিচার: লম্বা পাসওয়ার্ডের সাপোর্ট",
+      "url": "https://grapheneos.org/features#supports-longer-passwords"
+    },
+    {
+      "id": "gos-faq-encryption",
+      "title": "GrapheneOS FAQ: ডিস্ক এনক্রিপশন কীভাবে করা হয়?",
+      "url": "https://grapheneos.org/faq#encryption"
+    },
+    {
+      "id": "gos-faq-file-transfer",
+      "title": "GrapheneOS FAQ: অন্য ডিভাইসে ফাইল কীভাবে পাঠাব?",
+      "url": "https://grapheneos.org/faq#file-transfer"
+    },
+    {
+      "id": "gos-releases",
+      "title": "GrapheneOS রিলিজ আর changelog",
+      "url": "https://grapheneos.org/releases"
+    }
+  ]
+}

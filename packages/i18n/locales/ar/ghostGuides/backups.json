@@ -1,0 +1,214 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "النسخ الاحتياطي لهاتف GrapheneOS",
+  "summary": "ما الذي يحفظه Seedvault، وأين تحتفظ بالنسخة، وما لا تحويه أي نسخة: شرائح eSIM، وتطبيق GhostBee، وعبارتك.",
+  "lede": "في النهاية ستكون لديك نسخة احتياطية مشفّرة في مكان تتحكم فيه، ورمزها محفوظ بأمان، وقائمة واضحة بما ستظل مضطرًا إلى إعداده يدويًا.",
+  "keywords": "نسخ احتياطي, استعادة, Seedvault, نسخة مشفّرة, ذاكرة USB, WebDAV, DAVx5, نسخ احتياطي سحابي, رمز الاسترداد, هاتف جديد, نقل, ملفات, allowBackup",
+  "sections": [
+    {
+      "id": "seedvault",
+      "h2": "Seedvault ومستقبله",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "يتضمن GrapheneOS تطبيق Seedvault للنسخ الاحتياطي المشفّر. وهو يحفظ بيانات التطبيقات ويمكنه حفظ ملفاتك أيضًا. ويمكن أن يعمل وحده مرة يوميًا في الخلفية.",
+          "src": ["gos-features-backups", "seedvault-readme"]
+        },
+        {
+          "type": "p",
+          "text": "Seedvault مدمج في النظام ولا يمكن تثبيته كتطبيق عادي. ويقول GrapheneOS إنه يخطط لاستبداله بنظام نسخ احتياطي جديد خاص به. وهو حاليًا خيار النسخ الاحتياطي الذي يقدّمه النظام.",
+          "src": ["seedvault-readme", "gos-features-backups", "gos-faq-google"]
+        },
+        {
+          "type": "p",
+          "text": "للعثور عليه، ابحث في الإعدادات عن <strong>النسخ الاحتياطي</strong>. ويطلب تفعيل النسخ الاحتياطي طريقة القفل الخاصة بك.",
+          "src": ["gos-releases"]
+        },
+        {
+          "type": "shot",
+          "shot": "seedvault-setup",
+          "caption": "إعدادات النسخ الاحتياطي في Seedvault، مع اختيار مكان النسخة"
+        }
+      ]
+    },
+    {
+      "id": "usb-drive",
+      "h2": "النسخ إلى ذاكرة USB",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "ذاكرة USB أبسط مكان للنسخة الاحتياطية. لا شيء يغادر يديك.",
+          "src": ["seedvault-readme"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "افتح قفل الهاتف ثم صِل الذاكرة. فتح القفل أولًا مهم: مع الإعداد التلقائي لمنفذ USB-C لا يقبل الهاتف المقفل أي جهاز USB جديد.",
+            "في إعدادات Seedvault اختر الذاكرة مكانًا للنسخة.",
+            "اكتب رمز الاسترداد الذي يعرضه Seedvault (انظر أدناه).",
+            "شغّل أول نسخة، واحفظ الذاكرة في مكان غير المكان الذي تضع فيه الهاتف."
+          ],
+          "src": ["seedvault-readme", "gos-faq-file-transfer"]
+        },
+        {
+          "type": "p",
+          "text": "تُحفظ النسخة في مجلد اسمه <code>.SeedVaultAndroidBackup</code>. وتُخفيه بعض الحواسيب بسبب النقطة في أوله.",
+          "src": ["seedvault-faq"]
+        },
+        {
+          "type": "shot",
+          "shot": "seedvault-usb",
+          "caption": "ذاكرة USB مختارة مكانًا لنسخ Seedvault"
+        }
+      ]
+    },
+    {
+      "id": "cloud-storage",
+      "h2": "النسخ إلى تخزين سحابي",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "يمكن لـ Seedvault أيضًا الحفظ في أي تخزين سحابي له تطبيق مزوّد تخزين على الهاتف. مثال ذلك DAVx⁵، الذي يسمح GrapheneOS بمزوّد WebDAV الخاص به لنسخ Seedvault. ولإصدارات Seedvault الحديثة خيار WebDAV خاص بها أيضًا.",
+          "src": ["gos-features-backups", "gos-releases", "seedvault-readme"]
+        },
+        {
+          "type": "p",
+          "text": "تُشفَّر النسخة قبل أن تغادر الهاتف.",
+          "src": ["seedvault-readme"]
+        },
+        {
+          "type": "p",
+          "text": "ومع ذلك تستطيع خدمة التخزين أن ترى متى تصل النسخ وما حجمها."
+        }
+      ]
+    },
+    {
+      "id": "recovery-code",
+      "h2": "رمز الاسترداد: احفظه كما تحفظ عبارتك",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "يشفّر Seedvault نسختك بمفتاح مصنوع من قائمة كلمات، هي رمز الاسترداد الخاص به. ويستخدم قائمة كلمات BIP39، مثل كثير من محافظ العملات المشفّرة. ودون الرمز لا يستطيع أحد استعادة النسخة، ولا أنت.",
+          "src": ["seedvault-readme"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "اكتبه على ورق أو انقشه على معدن، واحفظه بعيدًا عن الهاتف.",
+            "لا تحفظه في النسخة نفسها، ولا في صورة، ولا في ملاحظة سحابية.",
+            "إنه قائمة مختلفة عن عبارة الاسترداد في GhostBee. ضع على كل واحدة علامة حتى لا تخلط بينهما أبدًا."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "not-in-a-backup",
+      "h2": "ما الذي لا تحويه النسخة الاحتياطية",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>شرائح eSIM.</strong> يعيش ملف eSIM في شريحة eSIM داخل الهاتف، لا في بيانات التطبيقات، فلا تحويه أي نسخة للتطبيقات. وعلى الهاتف الجديد تحتاج إلى شريحة eSIM جديدة.",
+            "<strong>التطبيقات التي ترفض النسخ.</strong> يسمح Android للتطبيق برفض النسخ الاحتياطي، ويفرض النظام ذلك، على Seedvault أيضًا. وكثير من التطبيقات التي تتعامل مع بيانات حساسة تفعل ذلك.",
+            "<strong>تطبيق GhostBee.</strong> يرفض تمامًا: بياناته لا تدخل أبدًا في نسخة احتياطية ولا في نقل من جهاز إلى جهاز.",
+            "<strong>التطبيقات التي لم تفتحها منذ تثبيتها أو إيقافها قسرًا.</strong> يتخطاها Android حتى تستخدمها من جديد.",
+            "<strong>معظم بيانات متصفح Vanadium.</strong> يستثنيها GrapheneOS من النسخ في الوقت الحالي."
+          ],
+          "src": ["android-esim", "android-autobackup", "seedvault-faq", "gos-features-vanadium"]
+        },
+        {
+          "type": "warn",
+          "text": "استعادة نسخة احتياطية لا تعيد تسجيل دخولك إلى GhostBee. سجّل الدخول من جديد باسمك المستعار وعبارة الاسترداد، أو بمفتاح مرور أضفته. ومكان عبارة الاسترداد الورق أو المعدن، لا النسخة الاحتياطية ولا السحابة ولا مدير كلمات المرور."
+        }
+      ]
+    },
+    {
+      "id": "restore",
+      "h2": "الاستعادة على هاتف جديد",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "ثبّت GrapheneOS على الهاتف الجديد.",
+            "أثناء الإعداد اختر الاستعادة، وصِل الذاكرة أو مزوّد التخزين الذي فيه نسختك.",
+            "أدخل رمز الاسترداد.",
+            "انتظر حتى تُثبَّت تطبيقاتك من جديد وتعود بياناتها.",
+            "سجّل الدخول إلى GhostBee باسمك المستعار وعبارة الاسترداد، وأضف شريحة eSIM جديدة في ملف المالك."
+          ],
+          "src": ["seedvault-faq", "gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "إذا كنت أنهيت الإعداد، فإصدارات Seedvault الأحدث تستطيع الاستعادة من القائمة في شاشتها الرئيسية.",
+          "src": ["seedvault-faq"]
+        }
+      ]
+    },
+    {
+      "id": "files",
+      "h2": "الملفات: احتفظ بنسختك الخاصة أيضًا",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "للصور والمستندات، احتفظ أيضًا بنسخة عادية تستطيع فتحها في أي مكان دون Seedvault. صِل ذاكرة USB بالهاتف المفتوح القفل وانسخ المجلدات بتطبيق الملفات.",
+          "src": ["gos-faq-file-transfer"]
+        },
+        {
+          "type": "p",
+          "text": "يمكنك أيضًا نسخ الملفات إلى حاسوب عبر USB بنقل الملفات (MTP). وهذا يمنح الحاسوب وصولًا إلى كل ملفاتك في ذلك الملف، لذلك تفضّل GrapheneOS FAQ ذاكرة USB.",
+          "src": ["gos-faq-file-transfer"]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-features-backups",
+      "title": "ميزات GrapheneOS: النسخ الاحتياطي المشفّر",
+      "url": "https://grapheneos.org/features#encrypted-backups"
+    },
+    {
+      "id": "gos-faq-google",
+      "title": "GrapheneOS FAQ: هل سيدعم GrapheneOS خدمات Google؟",
+      "url": "https://grapheneos.org/faq#google-services"
+    },
+    {
+      "id": "gos-faq-file-transfer",
+      "title": "GrapheneOS FAQ: كيف أنقل الملفات إلى جهاز آخر؟",
+      "url": "https://grapheneos.org/faq#file-transfer"
+    },
+    {
+      "id": "gos-features-vanadium",
+      "title": "ميزات GrapheneOS: ‏Vanadium",
+      "url": "https://grapheneos.org/features#vanadium"
+    },
+    {
+      "id": "gos-releases",
+      "title": "إصدارات GrapheneOS وسجلات التغييرات",
+      "url": "https://grapheneos.org/releases"
+    },
+    {
+      "id": "seedvault-readme",
+      "title": "Seedvault على GitHub: ملف README",
+      "url": "https://github.com/seedvault-app/seedvault"
+    },
+    {
+      "id": "seedvault-faq",
+      "title": "ويكي Seedvault: الأسئلة الشائعة",
+      "url": "https://github.com/seedvault-app/seedvault/wiki/FAQ"
+    },
+    {
+      "id": "android-autobackup",
+      "title": "Android Developers: نسخ بيانات المستخدم احتياطيًا باستخدام Auto Backup",
+      "url": "https://developer.android.com/identity/data/autobackup"
+    },
+    {
+      "id": "android-esim",
+      "title": "Android Open Source Project: تنفيذ eSIM",
+      "url": "https://source.android.com/docs/core/connect/esim-overview"
+    }
+  ]
+}

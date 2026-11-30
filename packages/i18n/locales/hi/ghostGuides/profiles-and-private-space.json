@@ -1,0 +1,229 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "यूज़र प्रोफ़ाइल और Private Space",
+  "summary": "एक ही फ़ोन पर ज़िंदगी के हिस्से अलग रखें: कब दूसरी प्रोफ़ाइल, कब Private Space, और कब दोनों में से कुछ नहीं।",
+  "lede": "आखिर तक आप जानेंगे कि प्रोफ़ाइल क्या अलग रखती है, कब दूसरी प्रोफ़ाइल या Private Space फ़ायदेमंद है, और किसी प्रोफ़ाइल को वापस आराम की स्थिति में कैसे लाएँ।",
+  "keywords": "user profile, यूज़र प्रोफ़ाइल, secondary user, multiple users, Owner, Private Space, end session, लॉग आउट, notification forwarding, अलग पहचान, Google Play प्रोफ़ाइल, work profile, एन्क्रिप्शन कुंजी",
+  "sections": [
+    {
+      "id": "what-a-profile-separates",
+      "h2": "प्रोफ़ाइल क्या अलग रखती है",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "यूज़र प्रोफ़ाइल फ़ोन पर एक अलग जगह है। इसके अपने ऐप, अपना ऐप डेटा, और अपने कॉन्टैक्ट, फ़ोटो और फ़ाइलें होती हैं। ऐप दूसरी प्रोफ़ाइल के ऐप नहीं देख सकते, और सिर्फ़ अपनी प्रोफ़ाइल के ऐप से बात कर सकते हैं, जब दोनों राज़ी हों।",
+          "src": ["gos-features-profiles"]
+        },
+        {
+          "type": "p",
+          "text": "हर प्रोफ़ाइल की अपनी एन्क्रिप्शन कुंजियाँ भी होती हैं, जो उसके अपने लॉक तरीके से जुड़ी हैं। जिस प्रोफ़ाइल को आपने अनलॉक नहीं किया, वह एन्क्रिप्टेड रहती है, भले ही दूसरी इस्तेमाल हो रही हो।",
+          "src": ["gos-features-profiles", "gos-faq-encryption"]
+        },
+        {
+          "type": "p",
+          "text": "GrapheneOS 31 सेकेंडरी प्रोफ़ाइल और एक गेस्ट तक की इजाज़त देता है, सामान्य 3 और एक गेस्ट की जगह। इन्हें आप <strong>Settings › System › Users</strong> में संभालते हैं।",
+          "src": ["gos-features-more-profiles"]
+        },
+        {
+          "type": "shot",
+          "shot": "users",
+          "caption": "Settings › System › Users, प्रोफ़ाइल की सूची और Add user के साथ"
+        }
+      ]
+    },
+    {
+      "id": "owner-profile",
+      "h2": "Owner प्रोफ़ाइल खास है",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "फ़ोन की पहली प्रोफ़ाइल Owner है। इसमें वह डेटा भी होता है जिसकी पूरे सिस्टम को ज़रूरत है। इसीलिए हर रीस्टार्ट के बाद पहले Owner अनलॉक होता है, तभी कोई दूसरी प्रोफ़ाइल इस्तेमाल हो सकती है।",
+          "src": ["gos-faq-encryption"]
+        },
+        {
+          "type": "p",
+          "text": "Owner दूसरी प्रोफ़ाइल के अंदर का डेटा नहीं पढ़ सकता। वह किसी प्रोफ़ाइल को बिना अनलॉक किए मिटा सकता है।",
+          "src": ["gos-faq-encryption"]
+        }
+      ]
+    },
+    {
+      "id": "second-profile",
+      "h2": "Google Play या शोर मचाने वाले ऐप के लिए दूसरी प्रोफ़ाइल",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS FAQ प्रोफ़ाइल को अलग-अलग पहचान की तरह इस्तेमाल करने का सुझाव देता है। एक प्रोफ़ाइल के ऐप के पास खुद को दूसरी प्रोफ़ाइल के ऐप से जोड़ने का कोई सीधा तरीका नहीं होता। किसी एक काम के लिए बनाई प्रोफ़ाइल काम खत्म होने पर मिटाई जा सकती है।",
+          "src": ["gos-faq-identifiers"]
+        },
+        {
+          "type": "p",
+          "text": "एक आम सेटअप: Owner को उन ऐप के लिए रखें जिन पर आपको सबसे ज़्यादा भरोसा है, और जिन ऐप को Google Play चाहिए या जिन पर कम भरोसा है, उन्हें दूसरी प्रोफ़ाइल में रखें। Sandboxed Google Play हर प्रोफ़ाइल में अलग इंस्टॉल होता है, इसलिए वह वहीं होता है जहाँ आप उसे जोड़ें।",
+          "src": ["gos-faq-google", "gos-faq-identifiers"]
+        },
+        {
+          "type": "tip",
+          "text": "Owner से आप Owner में पहले से मौजूद ऐप को दूसरी प्रोफ़ाइल में बिना दोबारा डाउनलोड किए इंस्टॉल कर सकते हैं। आप किसी सेकेंडरी प्रोफ़ाइल को खुद ऐप इंस्टॉल करने से भी रोक सकते हैं।",
+          "src": ["gos-features-install-available", "gos-features-disable-install"]
+        }
+      ]
+    },
+    {
+      "id": "private-space",
+      "h2": "Private Space, और उसे छिपाने से क्या नहीं होता",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Private Space Android 15 का फ़ीचर है, और GrapheneOS इसे सपोर्ट करता है। यह आपकी मुख्य प्रोफ़ाइल के अंदर एक अलग प्रोफ़ाइल है। इसके ऐप ऐप ड्रॉअर में अपने अलग हिस्से में दिखते हैं, और इसका अपना लॉक होता है या यह आपका मुख्य लॉक इस्तेमाल करता है।",
+          "src": ["android-private-space", "gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "जब आप इसे लॉक करते हैं, Android प्रोफ़ाइल को रोक देता है: इसके ऐप न चल सकते हैं, न नोटिफ़िकेशन दिखा सकते हैं। इसकी फ़ाइलें और अकाउंट आपकी मुख्य जगह से अलग रहते हैं।",
+          "src": ["android-private-space"]
+        },
+        {
+          "type": "warn",
+          "text": "Android Private Space को छिपा भी सकता है। GrapheneOS Settings में चेतावनी जोड़ता है कि यह छिपाना सिर्फ़ ऊपरी है, और इसे पहचानने के जाने-माने तरीके हैं। फ़ोन देखने वाले किसी व्यक्ति से कुछ छिपाने के लिए इस पर भरोसा न करें।",
+          "src": ["gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "Private Space को सुविधा के लिए इस्तेमाल करें, जैसे उन ऐप के लिए जिन्हें आप खोलने तक नज़र से दूर और चुप रखना चाहते हैं। ज़्यादा मज़बूत अलगाव के लिए पूरी सेकेंडरी प्रोफ़ाइल इस्तेमाल करें।"
+        },
+        {
+          "type": "shot",
+          "shot": "private-space-setup",
+          "caption": "Private Space सेट करना, लॉक के विकल्प के साथ"
+        }
+      ]
+    },
+    {
+      "id": "end-session",
+      "h2": "सेशन खत्म करना, और यह क्यों ज़रूरी है",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "किसी प्रोफ़ाइल से हटने पर वह चलती रहती है। <strong>End session</strong> उसे लॉग आउट करता है: उसके ऐप रुक जाते हैं, और उसकी एन्क्रिप्शन कुंजियाँ मेमोरी से हटा दी जाती हैं। प्रोफ़ाइल का डेटा फिर से आराम की स्थिति में आ जाता है, जैसे फ़ोन अभी रीस्टार्ट हुआ हो।",
+          "src": ["gos-features-end-session", "gos-faq-encryption"]
+        },
+        {
+          "type": "p",
+          "text": "<strong>End session</strong> पावर बटन दबाकर रखने पर खुलने वाले मेन्यू में और यूज़र स्विचर में मिलता है। यह सेकेंडरी प्रोफ़ाइल के लिए काम करता है। Owner को सिर्फ़ फ़ोन रीस्टार्ट करके ही आराम की स्थिति में लाया जा सकता है।",
+          "src": ["gos-faq-encryption", "gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "तो एक तरीका यह है कि रोज़ के काम सेकेंडरी प्रोफ़ाइल में करें, और फ़ोन रखते समय उसका सेशन खत्म कर दें। Owner अनलॉक रहता है, पर आपका रोज़ का डेटा नहीं।",
+          "src": ["gos-faq-encryption"]
+        },
+        {
+          "type": "shot",
+          "shot": "end-session-menu",
+          "caption": "पावर बटन मेन्यू, End session के साथ"
+        }
+      ]
+    },
+    {
+      "id": "notification-forwarding",
+      "h2": "दूसरी प्रोफ़ाइल से नोटिफ़िकेशन",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "बैकग्राउंड में चल रही प्रोफ़ाइल अपने नोटिफ़िकेशन उस प्रोफ़ाइल तक भेज सकती है जिसे आप इस्तेमाल कर रहे हैं। यह डिफ़ॉल्ट रूप से बंद है। जिस प्रोफ़ाइल के नोटिफ़िकेशन देखने हैं, उसके अंदर इसे चालू करें।",
+          "src": ["gos-features-notification-forwarding"]
+        },
+        {
+          "type": "p",
+          "text": "जिस प्रोफ़ाइल का सेशन आपने खत्म किया, वह कुछ नहीं भेजती, क्योंकि उसके ऐप नहीं चल रहे।",
+          "src": ["gos-features-end-session"]
+        }
+      ]
+    },
+    {
+      "id": "esim-and-ghostbee",
+      "h2": "अलग-अलग प्रोफ़ाइल में eSIM और GhostBee",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS सेकेंडरी प्रोफ़ाइल में eSIM मैनेज करने वाले ऐप बंद कर देता है। eSIM Owner प्रोफ़ाइल में जोड़ें और संभालें।",
+          "src": ["gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "अगर आप GhostBee ऐप किसी दूसरी प्रोफ़ाइल में इस्तेमाल करते हैं, तो eSIM जोड़ने के लिए Owner पर जाएँ। Owner में भी GhostBee खोलें, या वहाँ <strong>Settings › Network & internet › SIMs</strong> में एक्टिवेशन कोड टाइप करें। स्टेप <a href=\"/guide/esim\">eSIM वाले स्टेप</a> में हैं।"
+        },
+        {
+          "type": "p",
+          "text": "हर प्रोफ़ाइल की अपनी VPN सेटिंग होती है। एक प्रोफ़ाइल में सेट किया VPN दूसरी प्रोफ़ाइल को कवर नहीं करता।",
+          "src": ["gos-features-vpn-leaks"]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-features-profiles",
+      "title": "GrapheneOS फ़ीचर: बेहतर यूज़र प्रोफ़ाइल",
+      "url": "https://grapheneos.org/features#improved-user-profiles"
+    },
+    {
+      "id": "gos-features-more-profiles",
+      "title": "GrapheneOS फ़ीचर: ज़्यादा यूज़र प्रोफ़ाइल",
+      "url": "https://grapheneos.org/features#more-user-profiles"
+    },
+    {
+      "id": "gos-features-end-session",
+      "title": "GrapheneOS फ़ीचर: End session",
+      "url": "https://grapheneos.org/features#end-session"
+    },
+    {
+      "id": "gos-features-notification-forwarding",
+      "title": "GrapheneOS फ़ीचर: नोटिफ़िकेशन फ़ॉरवर्डिंग",
+      "url": "https://grapheneos.org/features#notification-forwarding"
+    },
+    {
+      "id": "gos-features-install-available",
+      "title": "GrapheneOS फ़ीचर: उपलब्ध ऐप इंस्टॉल करने का बेहतर तरीका",
+      "url": "https://grapheneos.org/features#install-available-apps"
+    },
+    {
+      "id": "gos-features-disable-install",
+      "title": "GrapheneOS फ़ीचर: ऐप इंस्टॉल करना बंद करना",
+      "url": "https://grapheneos.org/features#disabling-app-installation"
+    },
+    {
+      "id": "gos-features-vpn-leaks",
+      "title": "GrapheneOS फ़ीचर: VPN लीक की बेहतर रोक",
+      "url": "https://grapheneos.org/features#improved-vpn-leak-blocking"
+    },
+    {
+      "id": "gos-faq-encryption",
+      "title": "GrapheneOS FAQ: डिस्क एन्क्रिप्शन कैसे लागू है?",
+      "url": "https://grapheneos.org/faq#encryption"
+    },
+    {
+      "id": "gos-faq-identifiers",
+      "title": "GrapheneOS FAQ: हार्डवेयर से न जुड़े पहचानकर्ताओं का क्या?",
+      "url": "https://grapheneos.org/faq#non-hardware-identifiers"
+    },
+    {
+      "id": "gos-faq-google",
+      "title": "GrapheneOS FAQ: क्या GrapheneOS Google सेवाओं को सपोर्ट करेगा?",
+      "url": "https://grapheneos.org/faq#google-services"
+    },
+    {
+      "id": "android-private-space",
+      "title": "Android Developers: Android 15 फ़ीचर, Private space",
+      "url": "https://developer.android.com/about/versions/15/features#private-space"
+    },
+    {
+      "id": "gos-releases",
+      "title": "GrapheneOS रिलीज़ और changelog",
+      "url": "https://grapheneos.org/releases"
+    }
+  ]
+}

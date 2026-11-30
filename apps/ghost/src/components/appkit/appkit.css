@@ -1,0 +1,1395 @@
+/*
+ * App Kit (ghostbee.io/apps): HUD look of the GrapheneOS install visualizer, tokens from
+ * src/styles/ghost.css. Page mode (step 1 inline, side log ≥ 900 px) and session mode
+ * (`.ak--session` + `.ak-fs`: fullscreen or window-filling overlay, step rail, nav bar).
+ * Logical properties only (RTL); motion only under prefers-reduced-motion: no-preference.
+ */
+
+.ak-wrap {
+  padding-block: 24px 48px;
+}
+.ak {
+  --ak-ok: #6fd99a;
+  --ak-warn: #f2c14e;
+  --ak-term: #050607;
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  /* one column that never grows past the screen (the step rail scrolls; phones had a sideways scroll) */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+.ak [hidden] {
+  display: none !important;
+}
+
+/* ---- top bar + rail (session only) ----------------------------------------------------------- */
+
+.ak-top {
+  display: none;
+  border-block-end: 1px solid var(--gh-line);
+  background: rgb(7 8 10 / 0.86);
+  backdrop-filter: blur(10px);
+}
+.ak--session .ak-top {
+  display: block;
+}
+.ak-top__in {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px var(--gh-gutter);
+}
+.ak-top__brand {
+  font-family: var(--gh-mono);
+  font-size: var(--gh-fs-xs);
+  letter-spacing: var(--gh-track);
+  color: var(--gh-muted);
+  display: none;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+@media (min-width: 1100px) {
+  .ak-top__brand {
+    display: flex;
+  }
+}
+.ak-top__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gh-red);
+  box-shadow: 0 0 10px var(--gh-red-glow);
+}
+.ak-rail {
+  display: flex;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ak-rail li {
+  flex: 1 0 auto;
+}
+.ak-rail__b {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 12px;
+  background: transparent;
+  color: var(--gh-muted);
+  border: 1px solid var(--gh-line);
+  font: inherit;
+  font-size: var(--gh-fs-sm);
+  cursor: pointer;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.ak-rail__n {
+  font-family: var(--gh-mono);
+  font-size: var(--gh-fs-xs);
+  color: var(--gh-dim);
+}
+.ak-rail__b[aria-current="step"] {
+  color: var(--gh-fg);
+  border-color: var(--gh-red);
+  box-shadow:
+    inset 0 -2px 0 var(--gh-red),
+    0 0 14px var(--gh-red-glow);
+}
+.ak-rail__b[aria-current="step"] .ak-rail__n {
+  color: var(--gh-red);
+}
+.ak-rail__b.is-done {
+  color: var(--gh-fg);
+}
+.ak-rail__b.is-done .ak-rail__n::after {
+  content: " ✓";
+  color: var(--ak-ok);
+}
+.ak-rail__b:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+@media (max-width: 719px) {
+  .ak-rail__t {
+    display: none;
+  }
+  .ak-rail__b[aria-current="step"] .ak-rail__t {
+    display: inline;
+  }
+}
+.ak-top__x {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: var(--gh-panel);
+  color: var(--gh-fg);
+  border: 1px solid var(--gh-line-2);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+.ak-top__x:hover {
+  border-color: var(--gh-red);
+  color: var(--gh-red);
+}
+
+/* ---- body: main + side terminal ------------------------------------------------------------- */
+
+.ak-body {
+  display: grid;
+  gap: 24px;
+  min-height: 0;
+}
+@media (min-width: 900px) {
+  .ak-body {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+    align-items: start;
+  }
+  .ak-term {
+    position: sticky;
+    inset-block-start: 76px;
+  }
+}
+@media (min-width: 1280px) {
+  .ak-body {
+    grid-template-columns: minmax(0, 1fr) 420px;
+  }
+}
+.ak-main {
+  min-width: 0;
+  outline: none;
+}
+.ak-step > * + * {
+  margin-block-start: 20px;
+}
+.ak-intro h1 {
+  margin-block: 6px 10px;
+}
+.ak-intro__start {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-block-start: 20px;
+}
+.ak-intro__lead {
+  color: var(--gh-muted);
+  font-size: var(--gh-fs-sm);
+  max-width: 46ch;
+}
+.ak-lede {
+  color: var(--gh-muted);
+  max-width: var(--gh-prose);
+}
+.ak-note {
+  border-inline-start: 3px solid var(--gh-line-2);
+  padding: 10px 14px;
+  background: var(--gh-panel);
+  color: var(--gh-fg);
+  font-size: var(--gh-fs-sm);
+  max-width: var(--gh-prose);
+}
+.ak-note--ghost,
+.ak-note--warn {
+  border-color: var(--ak-warn);
+}
+.ak-note--err {
+  border-color: var(--gh-red);
+}
+.ak-note--honest {
+  border-color: var(--ak-ok);
+}
+.ak-small {
+  font-size: var(--gh-fs-sm);
+  color: var(--gh-muted);
+}
+
+/* ---- recommended ----------------------------------------------------------------------------- */
+
+.ak-rec {
+  padding: 20px;
+}
+.ak-rec__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-block-end: 16px;
+}
+.ak-rec__head p {
+  color: var(--gh-muted);
+  margin-block-start: 4px;
+}
+.ak-rec__grid,
+.ak-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.ak-rec__grid {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+.ak-grid {
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+}
+.ak-how {
+  margin-block-start: 16px;
+  font-size: var(--gh-fs-sm);
+  color: var(--gh-muted);
+}
+.ak-how summary {
+  cursor: pointer;
+  color: var(--gh-fg);
+  font-family: var(--gh-mono);
+  font-size: var(--gh-fs-xs);
+  letter-spacing: var(--gh-track);
+  text-transform: uppercase;
+}
+.ak-how ul {
+  margin: 10px 0;
+  padding-inline-start: 20px;
+}
+.ak-how li + li {
+  margin-block-start: 4px;
+}
+.ak-rec .ak-note--ghost {
+  margin-block-start: 12px;
+}
+
+/* ---- search + filters ------------------------------------------------------------------------ */
+
+.ak-all {
+  margin-block-start: 32px;
+}
+.ak-all h2 {
+  margin-block-end: 14px;
+}
+.ak-tools {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 5;
+  padding-block: 10px;
+  margin-block-end: 12px;
+  /* Solid, so cards never show through the sticky block (it was a fade to transparent). */
+  background: var(--gh-bg);
+  border-block-end: 1px solid var(--gh-line);
+  display: grid;
+  gap: 10px;
+}
+.ak-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--gh-line-2);
+  background: var(--gh-panel);
+  border-radius: 8px;
+  padding-inline: 12px 6px;
+}
+.ak-search:focus-within {
+  border-color: var(--gh-red);
+  box-shadow: 0 0 0 4px var(--gh-red-glow);
+}
+.ak-search__p {
+  font-family: var(--gh-mono);
+  color: var(--gh-red);
+  font-size: var(--gh-fs-sm);
+}
+.ak-search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  background: transparent;
+  border: 0;
+  color: var(--gh-fg);
+  font: inherit;
+  font-size: var(--gh-fs-md);
+  outline: none;
+}
+.ak-search input::placeholder {
+  color: var(--gh-dim);
+}
+.ak-search input::-webkit-search-cancel-button {
+  display: none;
+}
+.ak-search__x {
+  width: 36px;
+  height: 36px;
+  background: none;
+  border: 0;
+  color: var(--gh-muted);
+  cursor: pointer;
+}
+.ak-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+/* Phones: with 25 categories a wrapped filter block filled half the screen, so it is one row that
+   scrolls sideways (the sticky block stays about 2 rows tall). */
+@media (max-width: 699px) {
+  .ak-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding-block-end: 2px;
+  }
+  .ak-filters::-webkit-scrollbar {
+    display: none;
+  }
+  .ak-filters > * {
+    flex: none;
+  }
+  .ak-pill {
+    white-space: nowrap;
+  }
+}
+.ak-filters__l {
+  font-family: var(--gh-mono);
+  font-size: var(--gh-fs-xs);
+  color: var(--gh-dim);
+  letter-spacing: var(--gh-track);
+  text-transform: uppercase;
+  margin-inline-end: 4px;
+}
+.ak-pill {
+  min-height: 34px;
+  padding: 4px 12px;
+  border: 1px solid var(--gh-line-2);
+  background: var(--gh-panel);
+  color: var(--gh-muted);
+  border-radius: 999px;
+  font: inherit;
+  font-size: var(--gh-fs-sm);
+  cursor: pointer;
+}
+.ak-pill:hover {
+  color: var(--gh-fg);
+  border-color: var(--gh-fg);
+}
+.ak-pill[aria-pressed="true"] {
+  color: var(--gh-on-red);
+  background: var(--gh-red);
+  border-color: var(--gh-red);
+}
+.ak-pill--preset {
+  border-style: dashed;
+}
+.ak-count {
+  font-family: var(--gh-mono);
+  font-size: var(--gh-fs-xs);
+  color: var(--gh-dim);
+}
+.ak-empty {
+  padding: 24px;
+  border: 1px dashed var(--gh-line-2);
+  color: var(--gh-muted);
+  text-align: center;
+}
+
+/* ---- app card -------------------------------------------------------------------------------- */
+
+.akc {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  background: var(--gh-panel);
+  border: 1px solid var(--gh-line);
+  border-radius: var(--gh-corner);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.akc--on {
+  border-color: var(--gh-red);
+  box-shadow:
+    0 0 0 1px var(--gh-red) inset,
+    0 0 18px var(--gh-red-glow);
+}
+.akc--ghost {
+  background: linear-gradient(160deg, rgb(255 68 56 / 0.08), var(--gh-panel) 55%);
+}
+.akc__check {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.akc__label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+.akc__check:focus-visible + .akc__label {
+  outline: 2px solid var(--gh-red);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.akc__logo {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--gh-panel-2);
+  display: grid;
+  place-items: center;
+}
+.akc--rec .akc__logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+.akc__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.akc__mono {
+  font-family: var(--gh-display);
+  font-size: 1.4rem;
+  color: var(--gh-muted);
+}
+.akc__id {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+}
+.akc__name {
+  font-weight: 600;
+  font-size: var(--gh-fs-lg);
+  line-height: 1.2;
+}
+.akc--rec .akc__name {
+  font-size: var(--gh-fs-md);
+}
+.akc__dev {
+  font-size: var(--gh-fs-xs);
+  color: var(--gh-muted);
+}
+.akc__box {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid var(--gh-line-2);
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  background: var(--gh-bg);
+}
+.akc--on .akc__box {
+  background: var(--gh-red);
+  border-color: var(--gh-red);
+}
+.akc--on .akc__box::after {
+  content: "";
+  width: 10px;
+  height: 6px;
+  /* A check mark is not mirrored in RTL: physical sides on purpose. */
+  border-left: 2px solid var(--gh-on-red);
+  border-bottom: 2px solid var(--gh-on-red);
+  transform: translateY(-1px) rotate(-45deg);
+}
+.akc__why {
+  font-size: var(--gh-fs-sm);
+  color: var(--gh-muted);
+}
+.akc--rec .akc__why {
+  color: var(--gh-fg);
+}
+.akc__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.akc__chip {
+  font-family: var(--gh-mono);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  padding: 2px 7px;
+  border: 1px solid var(--gh-line-2);
+  border-radius: 4px;
+  color: var(--gh-muted);
+}
+.akc__chip--rec {
+  color: var(--gh-red);
+  border-color: var(--gh-red);
+}
+.akc__chip--lic-foss,
+.akc__chip--play-no {
+  color: var(--ak-ok);
+  border-color: rgb(111 217 154 / 0.5);
+}
+.akc__chip--play-yes,
+.akc__chip--lic-proprietary {
+  color: var(--ak-warn);
+  border-color: rgb(242 193 78 / 0.5);
+}
+.akc__chip--dim {
+  color: var(--gh-dim);
+}
+.akc__meta {
+  font-family: var(--gh-mono);
+  font-size: var(--gh-fs-xs);
+  color: var(--gh-fg);
+}
+.akc__date {
+  color: var(--gh-dim);
+}
+.akc__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: var(--gh-fs-sm);
+  margin-block-start: auto;
+}
+.akc__host {
+  color: var(--gh-dim);
+  font-family: var(--gh-mono);
+  font-size: var(--gh-fs-xs);
+}
+.akc__cert summary {
+  cursor: pointer;
+  font-size: var(--gh-fs-xs);
+  color: var(--gh-muted);
+}
+.akc__fp,
+.ak-rv code,
+.ak-fpline code {
+  display: block;
+  margin-block-start: 6px;
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  word-break: break-all;
+  white-space: normal;
+  text-align: start;
+}
+
+/* ---- review / method / install / finish ----------------------------------------------------- */
+
+.ak-review {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.ak-rv {
+  display: flex;
+  gap: 12px;
+  align-items: start;
+  padding: 12px;
+  background: var(--gh-panel);
+  border: 1px solid var(--gh-line);
+  border-radius: 8px;
+}
+.ak-rv img {
+  flex: none;
+  border-radius: 8px;
+}
+.ak-rv__b {
+  flex: 1;
+  min-width: 0;
+}
+.ak-rv__h {
+  font-weight: 600;
+}
+.ak-rv__m {
+  font-size: var(--gh-fs-sm);
+  color: var(--gh-muted);
+}
+.ak-rv__x {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  background: none;
+  border: 1px solid var(--gh-line-2);
+  color: var(--gh-muted);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.ak-rv__x:hover {
+  color: var(--gh-red);
+  border-color: var(--gh-red);
+}
+.ak-total {
+  font-family: var(--gh-mono);
+  font-size: var(--gh-fs-sm);
+}
+.ak-methods {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+@media (min-width: 720px) {
+  .ak-methods {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.ak-mcard {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  padding: 18px;
+  background: var(--gh-panel);
+  border: 1px solid var(--gh-line-2);
+  border-radius: var(--gh-corner);
+  cursor: pointer;
+}
+.ak-mcard input {
+  position: absolute;
+  inset-block-start: 18px;
+  inset-inline-end: 18px;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--gh-red);
+}
+.ak-mcard:has(input:checked) {
+  border-color: var(--gh-red);
+  box-shadow:
+    0 0 0 1px var(--gh-red) inset,
+    0 0 18px var(--gh-red-glow);
+}
+.ak-mcard:has(input:disabled) {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.ak-mcard:has(input:focus-visible) {
+  outline: 2px solid var(--gh-red);
+  outline-offset: 3px;
+}
+.ak-mcard__k {
+  font-family: var(--gh-mono);
+  font-size: var(--gh-fs-xs);
+  letter-spacing: var(--gh-track);
+  text-transform: uppercase;
+  color: var(--ak-ok);
+}
+.ak-mcard__k--adv {
+  color: var(--ak-warn);
+}
+.ak-mcard__h {
+  font-family: var(--gh-display);
+  font-size: var(--gh-fs-lg);
+  font-weight: 700;
+}
+.ak-mcard__b {
+  color: var(--gh-muted);
+  font-size: var(--gh-fs-sm);
+}
+.ak-mcard__warn {
+  color: var(--ak-warn);
+  font-size: var(--gh-fs-sm);
+}
+.ak-terms,
+.ak-check {
+  display: flex;
+  gap: 10px;
+  align-items: start;
+  flex-wrap: wrap;
+}
+.ak-terms input,
+.ak-check input {
+  width: 20px;
+  height: 20px;
+  margin-block-start: 2px;
+  accent-color: var(--gh-red);
+  flex: none;
+}
+.ak-terms label,
+.ak-check label {
+  flex: 1;
+  min-width: 0;
+}
+.ak-terms__need {
+  flex-basis: 100%;
+  color: var(--ak-warn);
+  font-size: var(--gh-fs-sm);
+}
+.ak-osteps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.ak-osteps > li,
+.ak-usbprep,
+.ak-step > .hud {
+  padding: 18px;
+}
+.ak-osteps > li > * + *,
+.ak-usbprep > * + *,
+.ak-step > .hud > * + * {
+  margin-block-start: 10px;
+}
+.ak-list {
+  margin: 0;
+  padding-inline-start: 22px;
+}
+.ak-list li + li {
+  margin-block-start: 6px;
+}
+.ak-fpline__k {
+  font-size: var(--gh-fs-xs);
+  color: var(--gh-muted);
+}
+.ak-qr {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+.ak-qr__svg {
+  width: 168px;
+  height: 168px;
+  flex: none;
+  border-radius: 6px;
+}
+.ak-qr__bg {
+  fill: #fff;
+}
+.ak-qr__fg {
+  fill: #000;
+}
+.ak-qr .ak-small {
+  flex: 1;
+  min-width: 180px;
+}
+.ak-olinks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ak-olink {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid var(--gh-line-2);
+  border-radius: 999px;
+  font-size: var(--gh-fs-sm);
+  text-decoration: none;
+}
+.ak-olink--all {
+  border-color: var(--gh-red);
+}
+.ak-prog {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  font-family: var(--gh-mono);
+  font-size: var(--gh-fs-sm);
+}
+.ak-pr {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--gh-line);
+  border-radius: 6px;
+  background: var(--gh-panel);
+}
+.ak-pr__s {
+  color: var(--gh-muted);
+}
+.ak-pr--run .ak-pr__s {
+  color: var(--ak-warn);
+}
+.ak-pr--ok .ak-pr__s {
+  color: var(--ak-ok);
+}
+.ak-pr--fail {
+  border-color: var(--gh-red);
+}
+.ak-pr--fail .ak-pr__s {
+  color: var(--gh-red);
+}
+.ak-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.ak-btn-row {
+  display: flex;
+  gap: 10px;
+}
+
+/* ---- terminal -------------------------------------------------------------------------------- */
+
+.ak-term {
+  min-width: 0;
+  border: 1px solid var(--gh-line-2);
+  border-radius: var(--gh-corner);
+  background: var(--ak-term);
+  overflow: hidden;
+}
+.ak-term__s {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-block-end: 1px solid var(--gh-line);
+  cursor: pointer;
+  list-style: none;
+}
+.ak-term__s::-webkit-details-marker {
+  display: none;
+}
+.ak-term__h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--gh-mono);
+  font-size: var(--gh-fs-xs);
+  letter-spacing: var(--gh-track);
+  text-transform: uppercase;
+}
+.ak-term__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ak-ok);
+  box-shadow: 0 0 8px rgb(111 217 154 / 0.6);
+}
+.ak-term__show {
+  font-size: var(--gh-fs-xs);
+  color: var(--gh-muted);
+}
+.ak-term__d[open] .ak-term__show {
+  display: none;
+}
+@media (min-width: 900px) {
+  .ak-term__show {
+    display: none;
+  }
+}
+.ak-term__body {
+  max-height: min(62vh, 640px);
+  overflow-y: auto;
+  padding: 10px 0;
+  scrollbar-color: var(--gh-line-2) transparent;
+}
+.akt {
+  list-style: none;
+  margin: 0;
+  padding: 0 14px;
+  font-family: var(--gh-mono);
+  font-size: 0.75rem;
+  line-height: 1.55;
+  text-align: left;
+}
+.akt__l {
+  display: flex;
+  gap: 8px;
+  padding-block: 1px;
+  color: var(--gh-fg);
+}
+.akt__tag {
+  flex: none;
+  white-space: pre;
+  color: var(--gh-dim);
+}
+.akt__x {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.akt__l--run .akt__tag {
+  color: var(--ak-warn);
+}
+.akt__l--ok .akt__tag {
+  color: var(--ak-ok);
+}
+.akt__l--pass .akt__tag,
+.akt__l--pass .akt__x {
+  color: var(--ak-ok);
+  font-weight: 700;
+}
+.akt__l--fail .akt__tag,
+.akt__l--fail .akt__x {
+  color: var(--gh-red);
+  font-weight: 700;
+}
+.akt__l--warn .akt__tag {
+  color: var(--ak-warn);
+}
+.akt__l--info .akt__x,
+.akt__l--hint {
+  color: var(--gh-muted);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .akt__l {
+    animation: ak-line 0.18s var(--gh-ease);
+  }
+  @keyframes ak-line {
+    from {
+      opacity: 0;
+      transform: translateY(3px);
+    }
+  }
+}
+.ak-term__tools {
+  padding: 8px 14px;
+  border-block-start: 1px solid var(--gh-line);
+}
+.ak-term__copy {
+  background: none;
+  border: 1px solid var(--gh-line-2);
+  color: var(--gh-muted);
+  font: inherit;
+  font-size: var(--gh-fs-xs);
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* ---- nav bar --------------------------------------------------------------------------------- */
+
+.ak-nav {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-start: 24px;
+  padding: 10px var(--gh-gutter);
+  background: rgb(13 15 18 / 0.92);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--gh-line-2);
+  border-radius: var(--gh-corner);
+}
+.ak-nav__sel {
+  flex: 1;
+  font-family: var(--gh-mono);
+  font-size: var(--gh-fs-xs);
+  color: var(--gh-muted);
+  text-align: center;
+}
+.ak-nav [data-ak-next] {
+  margin-inline-start: auto;
+}
+
+/* ---- session (fullscreen or window-filling overlay) ----------------------------------------- */
+
+:root.ak-lock,
+:root.ak-lock body {
+  overflow: hidden;
+}
+/* <main> isolates its stacking context (background effects); while the window-filling fallback
+   is on, it must not, or the overlay (z-index 200) stays under the site header and footer. */
+:root.ak-lock main {
+  isolation: auto;
+}
+.ak.ak-fs {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--gh-bg);
+  grid-template-rows: auto 1fr auto;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.ak.ak-fs .ak-body {
+  min-height: 0;
+  padding: 16px var(--gh-gutter) 0;
+  overflow: hidden;
+}
+.ak.ak-fs .ak-main {
+  height: 100%;
+  overflow-y: auto;
+  padding-block-end: 24px;
+  padding-inline-end: 4px;
+}
+.ak.ak-fs .ak-nav {
+  margin: 0;
+  border-radius: 0;
+  border-inline: 0;
+  border-block-end: 0;
+}
+@media (min-width: 900px) {
+  /* min-height: 0 down the chain, so the log body (not the panel) is the box that scrolls:
+     otherwise it grows with its content, gets clipped, and auto-scroll has nothing to scroll. */
+  .ak.ak-fs .ak-term {
+    position: static;
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .ak.ak-fs .ak-term__d {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+  .ak.ak-fs .ak-term__d::details-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+  }
+  .ak.ak-fs .ak-term__body {
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+  }
+}
+@media (max-width: 899px) {
+  .ak.ak-fs .ak-body {
+    grid-template-rows: 1fr auto;
+    gap: 10px;
+  }
+  .ak.ak-fs .ak-term__body {
+    max-height: 34vh;
+  }
+}
+.ak:fullscreen {
+  background: var(--gh-bg);
+}
+.ak::backdrop {
+  background: var(--gh-bg);
+}
+
+/* ---- dialogs --------------------------------------------------------------------------------- */
+
+.ak-dlg {
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  border: 1px solid var(--gh-line-2);
+  border-radius: var(--gh-corner);
+  background: var(--gh-panel);
+  color: var(--gh-fg);
+  box-shadow:
+    0 0 0 1px rgb(255 68 56 / 0.25),
+    0 30px 80px rgb(0 0 0 / 0.6);
+}
+.ak-dlg::backdrop {
+  background: rgb(3 4 5 / 0.72);
+  backdrop-filter: blur(4px);
+}
+.ak-dlg__in {
+  padding: 22px;
+  display: grid;
+  gap: 12px;
+}
+.ak-dlg__btns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-block-start: 6px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ak-dlg[open] {
+    animation: ak-in 0.2s var(--gh-ease);
+  }
+  @keyframes ak-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+  }
+}
+@media (forced-colors: active) {
+  .akc--on,
+  .ak-rail__b[aria-current="step"] {
+    outline: 2px solid Highlight;
+  }
+}
+.akc__chip--acc {
+  color: var(--gh-fg);
+  border-color: var(--gh-fg);
+}
+.akc__warn,
+.akc__risk {
+  margin-block-start: 8px;
+  font-size: var(--gh-fs-xs);
+  color: var(--gh-muted);
+}
+.akc__warn {
+  color: var(--ak-warn);
+}
+.akc__cert p a {
+  font-size: var(--gh-fs-xs);
+}
+.ak-builtins {
+  margin-block-start: 28px;
+}
+.ak-builtins ul {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ak-builtins li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 4px;
+  border: 1px solid var(--gh-line);
+  border-radius: 999px;
+  background: var(--gh-panel);
+  font-size: var(--gh-fs-sm);
+}
+.ak-builtins img {
+  border-radius: 50%;
+}
+.ak-builtins p {
+  color: var(--gh-muted);
+  font-size: var(--gh-fs-sm);
+}
+.ak-acc {
+  padding: 18px;
+}
+.ak-acc > * + * {
+  margin-block-start: 10px;
+}
+.ak-note--big {
+  border-color: var(--ak-warn);
+}
+.ak-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-block: 24px;
+}
+.ak-link__lead {
+  color: var(--gh-muted);
+  font-size: var(--gh-fs-sm);
+  max-width: 52ch;
+}
+
+/* ---- setup wizard: two parts in one session ---------------------------------------------- */
+
+/* /install: the wizard is hidden until Start (the page shows the installer intro). */
+.ak--deferred:not(.ak--session):not(.ak-fs) {
+  display: none;
+}
+.ak--session .ak-intro__start {
+  display: none !important;
+}
+.ak-rail__b.is-skipped {
+  color: var(--gh-muted);
+}
+.ak-rail__b.is-skipped .ak-rail__n::after {
+  content: " –";
+  color: var(--gh-dim);
+}
+.ak-sub {
+  display: flex;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0 var(--gh-gutter) 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ak-sub__b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 4px 10px;
+  background: transparent;
+  color: var(--gh-muted);
+  border: 0;
+  border-block-end: 2px solid transparent;
+  font: inherit;
+  font-size: var(--gh-fs-xs);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ak-sub__n {
+  font-family: var(--gh-mono);
+  color: var(--gh-dim);
+}
+.ak-sub__b[aria-current="step"] {
+  color: var(--gh-fg);
+  border-block-end-color: var(--gh-red);
+}
+.ak-sub__b.is-done .ak-sub__n::after {
+  content: " ✓";
+  color: var(--ak-ok);
+}
+.ak-sub__b:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.ak-top__fs {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 12px;
+  background: var(--gh-panel);
+  color: var(--gh-fg);
+  border: 1px solid var(--gh-red);
+  border-radius: 6px;
+  font: inherit;
+  font-size: var(--gh-fs-sm);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ak-top__fs:hover {
+  background: var(--gh-panel-2);
+}
+@media (max-width: 599px) {
+  .ak-top__fs span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+.ak-fsnote {
+  margin: 0;
+  padding: 6px var(--gh-gutter);
+  border-block-start: 1px solid var(--gh-line);
+  font-size: var(--gh-fs-xs);
+  color: var(--gh-muted);
+}
+.ak-top__x[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* the question */
+.ak-q__opts {
+  display: grid;
+  gap: 12px;
+}
+@media (min-width: 720px) {
+  .ak-q__opts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.ak-q__o {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-height: 120px;
+  padding: 18px;
+  text-align: start;
+  background: var(--gh-panel);
+  color: var(--gh-fg);
+  border: 1px solid var(--gh-line-2);
+  border-radius: var(--gh-corner);
+  font: inherit;
+  cursor: pointer;
+}
+.ak-q__o:hover:not(:disabled),
+.ak-q__o[aria-pressed="true"] {
+  border-color: var(--gh-red);
+  box-shadow: 0 0 14px var(--gh-red-glow);
+}
+.ak-q__o:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.ak-q__h {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--gh-fs-lg);
+  font-weight: 700;
+}
+.ak-q__b {
+  color: var(--gh-muted);
+  font-size: var(--gh-fs-sm);
+}
+.ak-q__beta {
+  padding: 1px 7px;
+  border: 1px solid var(--gh-red);
+  color: var(--gh-red);
+  font-family: var(--gh-mono);
+  font-size: var(--gh-fs-xs);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.ak-q__rec,
+.ak-verify {
+  padding: 18px;
+}
+.ak-q__rec > * + *,
+.ak-verify > * + * {
+  margin-block-start: 10px;
+}
+.ak-q__rec h3 {
+  font-size: var(--gh-fs-md, 1.0625rem);
+}
+
+/* the bridge step */
+.ak-setup {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.ak-setup > li {
+  position: relative;
+  padding: 14px 18px;
+  padding-inline-start: 58px;
+}
+.ak-setup__n {
+  position: absolute;
+  inset-inline-start: 18px;
+  inset-block-start: 15px;
+  font-family: var(--gh-mono);
+  font-size: var(--gh-fs-sm);
+  color: var(--gh-red);
+}
+.ak-setup h3 {
+  font-size: var(--gh-fs-md, 1.0625rem);
+}
+.ak-setup p {
+  margin-block-start: 4px;
+  color: var(--gh-muted);
+}
+/* the installer part sits in the wizard's scrolling main column */
+.ak-os .ins-step__grid {
+  margin-top: 10px;
+}
+.gw-cmd {
+  white-space: nowrap;
+  font-family: var(--gh-mono);
+  font-size: 0.92em;
+}

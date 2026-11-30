@@ -1,0 +1,33 @@
+---
+/**
+ * /wallpapers (and /<locale>/wallpapers): the GhostBee wallpaper gallery.
+ * Component, client script and styles: src/components/wallpapers/ (images:
+ * scripts/wallpapers/generate.mjs → public/wallpapers).
+ */
+import Gallery from '../../../components/wallpapers/Gallery.astro';
+import Base from '../../../layouts/Base.astro';
+import { type GhostLocale, localeParams, tr as makeTr } from '../../../lib/i18n';
+
+export const getStaticPaths = () => localeParams();
+const { locale } = Astro.props as { locale: GhostLocale };
+const tr = makeTr(locale);
+const { t, href } = tr;
+---
+
+<Base
+  locale={locale}
+  path="/wallpapers"
+  title={t('wallpapers.meta.title')}
+  description={t('wallpapers.meta.description')}
+  seo={{ kind: 'page', crumbs: [{ name: t('wallpapers.meta.breadcrumb'), path: '/wallpapers' }] }}
+>
+  <div class="wrap">
+    <nav class="crumbs" aria-label={t('ui.breadcrumb')}>
+      <ol>
+        <li><a href={href('/')}>{t('site.name')}</a></li>
+        <li><span aria-current="page">{t('wallpapers.meta.breadcrumb')}</span></li>
+      </ol>
+    </nav>
+    <Gallery tr={tr} />
+  </div>
+</Base>

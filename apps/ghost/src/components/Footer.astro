@@ -1,0 +1,173 @@
+---
+/**
+ * Cinematic HUD footer: identity band (c4 bee mark), link columns (guides: "Start here" and the
+ * library categories of src/data/guides.ts; product, trust, legal, support), language switcher,
+ * a static "system status" readout (build date, app version from release.json when there is one) and the legal lines.
+ * Phones: each column is a native <details> accordion. Wide screens: a grid with every column
+ * shown (CSS `::details-content`, and src/scripts/fx.ts opens them where that is unsupported).
+ */
+import { type GhostLocale, LOCALES_BUILT, localePath, nativeName, type Tr } from '../lib/i18n';
+import { LIBRARY_CATEGORIES, ui } from '../lib/library';
+import { RELEASE } from '../lib/release';
+import { BUILD_DATE, MAIN_URL, SECURITY_EMAIL, SUPPORT_EMAIL } from '../lib/site';
+import { ANDROID_CERT_SHA256 } from '../worker/assetlinks';
+import { appsTr } from './appkit/i18n';
+
+interface Props {
+  tr: Tr;
+  /** Page path without the locale prefix (language links keep the page). */
+  path: string;
+}
+const { tr, path } = Astro.props;
+const { t, href, locale } = tr;
+/** Guides column: "Start here" (the 8-step path) and the 8 library categories on the hub. */
+const u = ui(locale);
+/** roambee.io legal pages at their canonical (EN, binding) URLs: linked from every page. */
+const LEGAL = {
+  privacy: `${MAIN_URL}/legal/privacy`,
+  terms: `${MAIN_URL}/legal/terms`,
+  refund: `${MAIN_URL}/legal/refund`,
+  notices: `${MAIN_URL}/legal/notices`,
+} as const;
+// "Contact: {{email}}" with the address as a link; the li is a flex row with a gap, so the parts
+// are trimmed.
+const [contactBefore = '', contactAfter = ''] = t('footer.contactLine', { email: '\u0000' })
+  .split('\u0000')
+  .map((x) => x.trim());
+const cert = RELEASE?.certSha256 ?? ANDROID_CERT_SHA256[0];
+const certShort = cert ? `${cert.slice(0, 5)}…${cert.slice(-5)}` : undefined;
+const langPath = (l: GhostLocale) => localePath(l, path === '/404' ? '/' : path);
+---
+
+<footer class="foot">
+  <div class="foot__beam" aria-hidden="true"></div>
+  <div class="wrap foot__in">
+    <div class="foot__id hud">
+      <a class="foot__mark" href={href('/')} aria-label={t('site.homeLabel')}>
+        <img src="/brand/ghost-mark-512.png" width="96" height="96" alt="" loading="lazy" decoding="async" />
+        <span class="foot__word" dir="ltr">{t('site.wordmark')}<span class="mark__cur" aria-hidden="true">_</span></span>
+      </a>
+      <div class="foot__about">
+        <p class="foot__tag">{t('site.tagline')}</p>
+        <p>{t('footer.about')}</p>
+        <p class="foot__notrack">{t('footer.noTracking')}</p>
+      </div>
+    </div>
+
+    <nav class="foot__cols" aria-label={t('footer.linksLabel')}>
+      <details class="fcol fcol--guides">
+        <summary><h2 class="fcol__h">{t('footer.cols.guides')}</h2></summary>
+        <div class="fcol__body">
+          <ul>
+            <li><a href={`${href('/guide')}#start`}>{u('hub.startShort')}</a></li>
+            {LIBRARY_CATEGORIES.map((c) => (
+              <li><a href={`${href('/guide')}#lib-${c}`}>{u(`categories.${c}.name`)}</a></li>
+            ))}
+          </ul>
+          <p class="fcol__all"><a href={href('/guide')}>{t('footer.allGuides')} <span class="arrow" aria-hidden="true">→</span></a></p>
+        </div>
+      </details>
+
+      <details class="fcol">
+        <summary><h2 class="fcol__h">{t('footer.cols.product')}</h2></summary>
+        <div class="fcol__body">
+          <ul>
+            <li><a href={`${href('/')}#plans`}>{t('footer.product.plans')}</a></li>
+            <li><a href={`${href('/')}#nonstop`}>{t('footer.product.nonstop')}</a></li>
+            <li><a href={`${href('/guide/account')}#h-credit`}>{t('footer.product.credit')}</a></li>
+            <li><a href={href('/guide/download')}>{t('footer.product.download')}</a></li>
+            <li><a href={href('/install')}>{t('footer.product.wizard')}</a></li>
+            <li><a href={href('/apps')}>{appsTr(locale).t('meta.breadcrumb')}</a></li>
+            <li><a href={href('/wallpapers')}>{t('wallpapers.footer')}</a></li>
+            <li><a href={`${href('/guide/download')}#h-check`}>{t('footer.product.verify')}</a></li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="fcol">
+        <summary><h2 class="fcol__h">{t('footer.cols.trust')}</h2></summary>
+        <div class="fcol__body">
+          <ul>
+            <li><a href={`${href('/')}#table-h`}>{t('footer.trust.keep')}</a></li>
+            <li><a href={href('/guide/privacy')}>{t('footer.trust.faq')}</a></li>
+            <li><a href={LEGAL.notices} hreflang="en">{t('footer.trust.security')}</a></li>
+            <li><a href={`mailto:${SECURITY_EMAIL}`}>{t('footer.trust.report')}</a></li>
+            <li><a href="/.well-known/security.txt" type="text/plain" translate="no">security.txt</a></li>
+            <li><a href="/licenses.txt" type="text/plain">{t('footer.licenses')}</a></li>
+            <li>
+              <a href={`${href('/guide/download')}#h-check`}>{t('footer.trust.fingerprint')}</a>
+              {certShort && <code class="fcol__fp" dir="ltr" translate="no">{certShort}</code>}
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="fcol">
+        <summary><h2 class="fcol__h">{t('footer.cols.legal')}</h2></summary>
+        <div class="fcol__body">
+          <ul>
+            <li><a href={LEGAL.privacy} hreflang="en">{t('footer.legal.privacy')}</a></li>
+            <li><a href={LEGAL.terms} hreflang="en">{t('footer.legal.terms')}</a></li>
+            <li><a href={LEGAL.refund} hreflang="en">{t('footer.legal.refund')}</a></li>
+          </ul>
+          <p class="fcol__note">{t('footer.legal.note')}</p>
+        </div>
+      </details>
+
+      <details class="fcol">
+        <summary><h2 class="fcol__h">{t('footer.cols.support')}</h2></summary>
+        <div class="fcol__body">
+          <ul>
+            <li>
+              <span class="fcol__k">{t('footer.support.email')}</span>
+              <a href={`mailto:${SUPPORT_EMAIL}`} dir="ltr" translate="no">{SUPPORT_EMAIL}</a>
+            </li>
+            <li><a href={MAIN_URL} translate="no">{t('footer.main')}</a></li>
+            <li><a href={href('/donate')}>{t('donate.footer')}</a></li>
+          </ul>
+          <p class="fcol__warn" role="note">{t('footer.support.phrase')}</p>
+        </div>
+      </details>
+    </nav>
+
+    <nav class="foot__langs" aria-label={t('ui.language')}>
+      <p class="label" aria-hidden="true">{t('ui.language')}</p>
+      <ul>
+        {LOCALES_BUILT.map((l) => (
+          <li>
+            <a href={langPath(l)} hreflang={l} lang={l} aria-current={l === locale ? 'true' : undefined}>
+              <span class="foot__lc" aria-hidden="true">{l.toUpperCase()}</span>
+              {nativeName(l)}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="foot__sys">
+      <p class="foot__sys-lead"><span class="status__dot eye-pulse" aria-hidden="true"></span>{t('footer.sys.label')}</p>
+      <dl>
+      <div><dt>{t('footer.sys.build')}</dt><dd dir="ltr">{BUILD_DATE}</dd></div>
+      <div><dt>{t('footer.sys.app')}</dt><dd dir="ltr">{RELEASE ? RELEASE.version : <span dir="auto">{t('footer.sys.appNone')}</span>}</dd></div>
+      <div><dt>{t('footer.sys.cookies')}</dt><dd dir="ltr">0</dd></div>
+      <div><dt>{t('footer.sys.trackers')}</dt><dd dir="ltr">0</dd></div>
+      <div><dt>{t('footer.sys.csp')}</dt><dd>{t('footer.sys.strict')}</dd></div>
+      </dl>
+    </div>
+
+    <div class="foot__legal">
+      <ul class="foot__must" aria-label={t('footer.cols.legal')}>
+        <li><a href={LEGAL.privacy} hreflang="en">{t('footer.legal.privacy')}</a></li>
+        <li><a href={LEGAL.terms} hreflang="en">{t('footer.legal.terms')}</a></li>
+        <li><a href={LEGAL.refund} hreflang="en">{t('footer.legal.refund')}</a></li>
+        <li>
+          {contactBefore && <span>{contactBefore}</span>}
+          <a href={`mailto:${SUPPORT_EMAIL}`} dir="ltr" translate="no">{SUPPORT_EMAIL}</a>
+          {contactAfter && <span>{contactAfter}</span>}
+        </li>
+      </ul>
+      <p>{t('footer.trademark')}</p>
+      <p>{t('footer.company')}</p>
+    </div>
+  </div>
+</footer>

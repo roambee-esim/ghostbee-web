@@ -1,0 +1,188 @@
+{
+  "meta": {
+    "status": "draft",
+    "level": "intermediate",
+    "factsChecked": "2026-11-29",
+    "related": ["locked-phone-protections", "profiles-and-private-space", "threat-models", "before-you-fly"]
+  },
+  "title": "Phones at border inspections: what to know",
+  "summary": "A short, calm guide: where to read the official rules for searches of phones at the border, and how to travel with less on your phone. Not legal advice.",
+  "lede": "By the end, you know where each country publishes its own rules on phone searches, what a restart means for your data, and why you should never obstruct an inspection.",
+  "keywords": "border, customs, inspection, phone search, device search, CBP, CBSA, Schedule 7, Schedule 3, travel, passcode, privacy, legal",
+  "sections": [
+    {
+      "id": "rules-not-tricks",
+      "h2": "Why this is about rules, not tricks",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "In many countries, border and customs officers may inspect phones and other devices. The rules differ by country, and they change. Only the official texts tell you what applies to you."
+        },
+        {
+          "type": "p",
+          "text": "This page doesn't summarise any law, and it isn't legal advice. It points you to each authority's own pages, and it explains a few facts about your phone."
+        }
+      ]
+    },
+    {
+      "id": "united-states",
+      "h2": "United States: official pages",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "U.S. Customs and Border Protection (CBP) publishes a page on searches of electronic devices at ports of entry. It links CBP Directive 3340-049B and a tear sheet for travellers. Links checked 29 November 2026.",
+          "src": ["cbp-page", "cbp-directive", "cbp-tearsheet"]
+        }
+      ]
+    },
+    {
+      "id": "united-kingdom",
+      "h2": "United Kingdom: official pages",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The powers for port and border examinations are in two laws. They are Schedule 7 to the Terrorism Act 2000 and Schedule 3 to the Counter-Terrorism and Border Security Act 2019. The Home Office publishes the codes of practice for officers who use these powers. Links checked 29 November 2026.",
+          "src": ["uk-tact-sch7", "uk-ctbsa-sch3", "uk-codes"]
+        }
+      ]
+    },
+    {
+      "id": "canada",
+      "h2": "Canada: official page",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The Canada Border Services Agency (CBSA) explains when its officers may examine personal digital devices, and what travellers can expect. Link checked 29 November 2026.",
+          "src": ["cbsa-page"]
+        }
+      ]
+    },
+    {
+      "id": "other-countries",
+      "h2": "Schengen, the EU and other countries",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "For EU and Schengen countries, and for any other country on your route, look for the official website of its border police or customs authority. Read what it says about devices before you travel."
+        }
+      ]
+    },
+    {
+      "id": "travel-with-less",
+      "h2": "Travelling with less",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Data you don't carry can't come up at a border. Before a trip, think about what you need on the phone for these days."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Leave at home what you don't need on this trip, such as old photo archives or work files you won't use.",
+            "Sign out of accounts you won't use while you travel. You can sign in again later.",
+            "Keep your recovery phrase at home, on paper or metal, not in your luggage."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "These are choices about what you pack, made at home. They don't change what an officer may ask at the border."
+        }
+      ]
+    },
+    {
+      "id": "before-first-unlock",
+      "h2": "What a restart means for your data",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "On GrapheneOS, the data in each user profile is encrypted with keys that are derived from your PIN or passphrase when you unlock. After a restart, the data stays encrypted until you unlock for the first time. This state is called before first unlock (BFU).",
+          "src": ["gos-faq-encryption", "gos-features-auto-reboot"]
+        },
+        {
+          "type": "p",
+          "text": "GrapheneOS also restarts a locked phone by itself after a set time, 18 hours by default, to put the data back at rest. See <a href=\"/guide/locked-phone-protections\">Protecting the phone while it's locked</a>.",
+          "src": ["gos-features-auto-reboot"]
+        },
+        {
+          "type": "p",
+          "text": "These are facts about how the phone stores data. They are not a way to refuse a lawful request."
+        }
+      ]
+    },
+    {
+      "id": "what-not-to-do",
+      "h2": "What not to do",
+      "blocks": [
+        {
+          "type": "warn",
+          "text": "Don't wipe or destroy data during an inspection, don't lie to officers, and don't obstruct them. In some countries, that can be an offence in itself. Read the official rules before you travel, and get legal advice if you are unsure."
+        }
+      ]
+    },
+    {
+      "id": "real-advice",
+      "h2": "Where to get real advice",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "A lawyer who knows the law of the country you are travelling to.",
+            "Your own government's official travel advice for that country.",
+            "Your employer's security or legal team, if you carry work data."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "If your situation carries a higher risk, see <a href=\"/guide/threat-models\">Threat models</a> for where GhostBee and GrapheneOS don't help."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "cbp-page",
+      "title": "U.S. Customs and Border Protection: Border Search of Electronic Devices at Ports of Entry",
+      "url": "https://www.cbp.gov/travel/cbp-search-authority/border-search-electronic-devices"
+    },
+    {
+      "id": "cbp-directive",
+      "title": "CBP Directive No. 3340-049B: Border Search of Electronic Devices",
+      "url": "https://www.cbp.gov/document/directives/cbp-directive-no-3340-049b-border-search-electronic-devices"
+    },
+    {
+      "id": "cbp-tearsheet",
+      "title": "CBP: Border Search of Electronic Devices tear sheet",
+      "url": "https://www.cbp.gov/document/guidance/border-search-electronic-devices-tear-sheet"
+    },
+    {
+      "id": "uk-tact-sch7",
+      "title": "legislation.gov.uk: Terrorism Act 2000, Schedule 7 (Port and Border Controls)",
+      "url": "https://www.legislation.gov.uk/ukpga/2000/11/schedule/7"
+    },
+    {
+      "id": "uk-ctbsa-sch3",
+      "title": "legislation.gov.uk: Counter-Terrorism and Border Security Act 2019, Schedule 3 (Border security)",
+      "url": "https://www.legislation.gov.uk/ukpga/2019/3/schedule/3"
+    },
+    {
+      "id": "uk-codes",
+      "title": "GOV.UK (Home Office): Codes of practice for officers using examination powers at ports",
+      "url": "https://www.gov.uk/government/publications/codes-of-practice-for-officers-using-examination-powers-at-ports"
+    },
+    {
+      "id": "cbsa-page",
+      "title": "Canada Border Services Agency: Examining personal digital devices at the Canadian border",
+      "url": "https://www.cbsa-asfc.gc.ca/travel-voyage/edd-ean-eng.html"
+    },
+    {
+      "id": "gos-faq-encryption",
+      "title": "GrapheneOS FAQ: How is disk encryption implemented?",
+      "url": "https://grapheneos.org/faq#encryption"
+    },
+    {
+      "id": "gos-features-auto-reboot",
+      "title": "GrapheneOS features: Auto reboot",
+      "url": "https://grapheneos.org/features#auto-reboot"
+    }
+  ]
+}

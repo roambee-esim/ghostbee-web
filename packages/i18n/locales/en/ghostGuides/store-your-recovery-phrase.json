@@ -1,0 +1,209 @@
+{
+  "meta": {
+    "status": "published",
+    "level": "basic",
+    "factsChecked": "2026-11-29",
+    "related": ["account", "passkey-providers", "sign-in-and-sessions", "duress-pin", "backups"]
+  },
+  "title": "Storing your recovery phrase",
+  "summary": "Paper or metal, two places, no photos: keeping your 12 words readable for years, and testing that you wrote them down correctly.",
+  "lede": "By the end, your recovery phrase is written down, kept in two safe places, and tested once.",
+  "keywords": "recovery phrase, seed phrase, 12 words, mnemonic, BIP39, backup, paper, metal plate, steel, lost phrase, new phrase, rotate, check phrase",
+  "sections": [
+    {
+      "id": "what-it-is",
+      "h2": "What the phrase is",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Your recovery phrase is 12 English words. The app makes it on your phone when you create the account and shows it once. Together with your handle, it signs you in on any phone."
+        },
+        {
+          "type": "p",
+          "text": "The words come from BIP39, a public standard with a fixed list of 2048 words. Each word stands for 11 bits, so 12 words hold 128 bits of randomness plus a 4-bit checksum. Because of the checksum, a wrong word usually makes the phrase fail the check.",
+          "src": ["bip39"]
+        },
+        {
+          "type": "p",
+          "text": "The English list was chosen so that the first four letters of a word are enough to tell it apart from every other word.",
+          "src": ["bip39", "bip39-english"]
+        },
+        {
+          "type": "shot",
+          "shot": "app-phrase",
+          "caption": "The GhostBee app showing a demo recovery phrase once, with screenshots blocked"
+        }
+      ]
+    },
+    {
+      "id": "why-we-cant-recover",
+      "h2": "Why we can't recover it",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The phrase never leaves your phone. The app sends only a one-way proof made from your handle and the phrase, and our server keeps a keyed hash of that proof. Nothing we hold turns back into your words."
+        },
+        {
+          "type": "p",
+          "text": "There is no email or phone number to reset the account with. If you lose the phrase and have no passkey, nobody can get you back in, not even us. Any credit in the account is lost with it."
+        }
+      ]
+    },
+    {
+      "id": "paper",
+      "h2": "Paper: writing it so it stays readable",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Use plain, sturdy paper and a pen that doesn't smudge.",
+            "Write the words in capital block letters, numbered 1 to 12, in the order the app shows.",
+            "Write your handle on the same sheet. You need both to sign in.",
+            "Compare every word with the screen, letter by letter, before you tap <strong>I wrote it down</strong>.",
+            "Make a second copy the same way, by hand."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The phrase screen blocks screenshots and has no Copy button, on purpose. Your copies are on paper only."
+        }
+      ]
+    },
+    {
+      "id": "metal",
+      "h2": "Metal: for fire and water",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Paper burns, fades and gets wet. Letters stamped or engraved into a steel plate last much longer. Plates and capsules for this are sold by several makers; we don't recommend one."
+        },
+        {
+          "type": "p",
+          "text": "Because the first four letters identify each word, some plates have room for only four letters per word. When you sign in, you type the full words, and the app suggests them from the list.",
+          "src": ["bip39", "bip39-english"]
+        },
+        {
+          "type": "tip",
+          "text": "Check the metal copy against your paper copy once it is done. A stamping mistake is easy to miss."
+        },
+        {
+          "type": "shot",
+          "shot": "phrase-on-metal",
+          "kind": "photo",
+          "caption": "A steel plate with an example phrase stamped into it, marked EXAMPLE, not a real phrase"
+        }
+      ]
+    },
+    {
+      "id": "where-to-keep",
+      "h2": "Where to keep it, and why not to split it",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Keep two full copies in two places you control, for example at home and with a person you trust.",
+            "At home, choose a place where it won't be thrown away, and not next to the phone.",
+            "Think twice before you take a copy on a trip. Without it, a signed-in app or a passkey still works, but actions that ask for the phrase must wait until you are home."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Don't split the 12 words into parts. Someone who finds one half has far fewer words to guess. And if you lose either half, the phrase is gone. Two full copies are simpler and safer.",
+          "src": ["bip39"]
+        }
+      ]
+    },
+    {
+      "id": "never",
+      "h2": "Never store it like this",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "A photo or a screenshot.",
+            "A cloud note, a cloud drive or a document on your computer.",
+            "A password manager. If your passkey lives there too, one break-in would give away both ways into your account.",
+            "An email, a chat message or a message to yourself.",
+            "Any website or app other than GhostBee."
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "We never ask for your recovery phrase. Anyone who asks for it is not us, whatever they say."
+        }
+      ]
+    },
+    {
+      "id": "test-it",
+      "h2": "Test it",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Test your paper copy while you are still signed in. If a word is wrong, you can still fix it."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "In the app, open <strong>Account</strong> and tap <strong>Check your recovery phrase</strong>.",
+            "Type the 12 words from your paper. Nothing is stored; the check signs you in again with the phrase.",
+            "If the app says the phrase is correct, you are done.",
+            "If it doesn't match, check the paper for a misspelled or swapped word. If you can't find the mistake, create a new phrase (see below)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The real test is signing in on a second phone, or after you reinstall the app. Use your handle and the paper copy."
+        }
+      ]
+    },
+    {
+      "id": "family",
+      "h2": "If someone else might need it",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Someone who needs to get into the account, a family member for example, needs your handle and the phrase. Anyone who has both can use the account, credit included."
+        },
+        {
+          "type": "p",
+          "text": "One way is a sealed envelope with your important papers. Put the handle, the phrase and a short note in it: what GhostBee is and where to get the app. Tell the person where the envelope is, not what is in it."
+        }
+      ]
+    },
+    {
+      "id": "rotate",
+      "h2": "Replacing the phrase",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Make a new phrase if someone may have seen yours, or if a copy is lost."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Open <strong>Account</strong> and tap <strong>Create a new phrase</strong> under <strong>New recovery phrase</strong>.",
+            "Enter your current phrase.",
+            "Write the new words down on paper, as above, and check them.",
+            "Destroy every copy of the old phrase."
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "A new phrase signs out every other session and removes all your passkeys. Add a passkey again afterwards if you use one."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "bip39",
+      "title": "BIP39: Mnemonic code for generating deterministic keys",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki"
+    },
+    {
+      "id": "bip39-english",
+      "title": "BIP39 English wordlist",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0039/english.txt"
+    }
+  ]
+}

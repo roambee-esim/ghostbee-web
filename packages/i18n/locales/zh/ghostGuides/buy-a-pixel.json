@@ -1,0 +1,299 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "为 GrapheneOS 购买 Pixel，避免意外",
+  "summary": "新机、二手或翻新：付款前如何确认一台 Pixel 能装 GrapheneOS。",
+  "metaDescription": "新机、二手还是翻新：付款前确认 Pixel 能装 GrapheneOS。涵盖运营商锁、OEM 解锁、IMEI 检查以及系统更新能持续多久。",
+  "lede": "读完后，你能在几分钟内确认一台 Pixel 能否装 GrapheneOS、是否被报失窃，以及还能获得多久的更新。",
+  "keywords": "购买 Pixel, 二手 Pixel, 二手机, 翻新机, 运营商锁, OEM 解锁, 灰色不可用, SKU, 型号, IMEI, 被盗手机, 黑名单, Factory Reset Protection, FRP, 支持结束",
+  "sections": [
+    {
+      "id": "which-model",
+      "h2": "一分钟选好型号",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<a href=\"/guide/pixel\">选择 Pixel</a>这一步列出了受支持的型号，并说明为什么 Pixel 8 或更新的机型更值得买。本指南回答下一个问题：你面前这台手机到底能不能装 GrapheneOS。"
+        },
+        {
+          "type": "p",
+          "text": "GrapheneOS 常见问题推荐 Pixel 8 及更新机型。这些型号从发布起至少获得 7 年支持，并具备硬件内存标记，GrapheneOS 用它来防御漏洞利用。",
+          "src": [
+            "gos-faq-recommended"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shop-or-carrier",
+      "h2": "在商店买新机，还是从运营商买",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "两种情况下硬件都一样。区别在于一项设置：运营商销售的手机可能禁止解锁引导加载程序，这样就无法安装 GrapheneOS。",
+          "src": [
+            "gos-faq-recommended",
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "GrapheneOS 表示，这种情况主要出现在美国部分运营商销售的手机上，在其他地方并不常见。稳妥的做法是买无锁版手机，从厂商或商店购买，而不是随运营商合约购买。",
+          "src": [
+            "gos-faq-recommended"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "“无 SIM 卡锁”和“引导加载程序可解锁”是两回事。一台手机可以接受任何 SIM 卡，却仍然不允许 OEM 解锁。要问的是 OEM 解锁，而不是 SIM 卡。"
+        }
+      ]
+    },
+    {
+      "id": "carrier-locked",
+      "h2": "运营商锁定的手机与 OEM 解锁",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "运营商版手机在出厂时会写入一个运营商 ID。原厂系统读取它后会关闭引导加载程序解锁。运营商也许能远程解除这个限制，但 GrapheneOS 提醒，客服往往不知道该怎么做。",
+          "src": [
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "在可能以锁定状态出售的型号上，原厂系统需要先联网，你才能开启 OEM 解锁。它用这个连接检查手机是否以锁定状态售出。所以测试开关前，先把手机连上 Wi-Fi。",
+          "src": [
+            "gos-web-oem"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Pixel 6a 是个特例。它的出厂软件无法开启 OEM 解锁。先通过无线更新升级到 2022 年 6 月或更新的版本，再恢复出厂设置，开关就能用了。",
+          "src": [
+            "gos-web-oem"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "oem-unlocking-greyed",
+          "caption": "原厂系统的 Pixel 上的开发者选项，OEM 解锁显示为灰色，无法开启"
+        }
+      ]
+    },
+    {
+      "id": "five-minute-test",
+      "h2": "当面检查二手手机：5 分钟测试",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "付款前，和卖家一起在手机上完成这些检查。你需要 Wi-Fi，比如用自己手机开的热点。"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "请卖家移除他的 Google 账号和屏幕锁，然后当着你的面恢复出厂设置。仍绑定他人账号的手机，恢复出厂后可能仍被锁住（见下文）。",
+            "完成最初的设置页面并连接 Wi-Fi。不要添加 Google 账号。",
+            "打开 <strong>设置 › 关于手机</strong>，多次点按 <strong>版本号</strong>，直到手机提示开发者选项已开启。",
+            "打开 <strong>设置 › 系统 › 开发者选项</strong>，确认 <strong>OEM 解锁</strong> 可以开启。如果连着 Wi-Fi 时它仍是灰色，就不要为 GrapheneOS 买这台手机。",
+            "从 <strong>设置 › 关于手机</strong> 记下 IMEI 和型号，供下面的检查使用。"
+          ],
+          "src": [
+            "gos-web-oem",
+            "google-frp"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "dev-oem-unlocking",
+          "caption": "开发者选项，OEM 解锁已开启"
+        },
+        {
+          "type": "p",
+          "text": "第一步是因为 Factory Reset Protection（恢复出厂保护）。在原厂 Android 上，未经机主同意被重置的手机会要求输入屏幕锁，或之前登录过的 Google 账号。如果两者都提供不了，这台手机就完全无法使用。",
+          "src": [
+            "google-frp"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "装上 GrapheneOS 之后，这就不再重要：GrapheneOS 没有 Factory Reset Protection。这项检查保护的是安装之前、手机仍运行原厂系统的阶段。",
+          "src": [
+            "gos-faq-frp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "model-and-sku",
+      "h2": "检查型号和 SKU",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "每款 Pixel 都有面向不同地区的多个版本，各有自己的型号。Google 的技术规格页面列出了它们，以及每个版本支持的移动频段。",
+          "src": [
+            "google-specs"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "在原厂系统中，型号位于 <strong>设置 › 关于手机</strong>。安装后，GrapheneOS 会在 <strong>设置 › 关于手机 › Model › Hardware SKU</strong> 中显示它。",
+          "src": [
+            "gos-usage-carrier"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "为什么重要：一些运营商会限制从其他地区进口的 Pixel 使用 VoLTE 等功能，因为它们只放行本地销售版本的 IMEI 号段。如果你需要用本地运营商打电话，在你所在地区销售的版本更稳妥。如果只用 GhostBee 数据，这项检查没那么重要。",
+          "src": [
+            "gos-usage-carrier"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "about-model-sku",
+          "caption": "GrapheneOS 中的 设置 › 关于手机 › 型号，显示 Hardware SKU 一行（序列号已隐藏）"
+        }
+      ]
+    },
+    {
+      "id": "stolen-phones",
+      "h2": "被盗手机与 IMEI 检查",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "IMEI 是手机在移动网络中的身份号码。Pixel 在 <strong>设置 › 关于手机</strong> 中显示它，包装盒和 SIM 卡托上也印有这个号码。同时有 SIM 卡槽和 eSIM 的手机有 2 个 IMEI 号码。",
+          "src": [
+            "google-imei"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "确认设置中的 IMEI 与包装盒、卡托上的一致。不一致就别买。",
+            "移动运营商通过 GSMA Device Registry 共享被报丢失或被盗手机的 IMEI。这样被盗手机在其他国家也能被封锁。",
+            "GSMA 还运营 Device Check，这项服务可以在该黑名单中查询 IMEI。你的移动运营商也可能帮你查。"
+          ],
+          "src": [
+            "google-imei",
+            "gsma-imei-db"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "只使用 GSMA 或移动运营商提供的查询。要求付费或安装软件才能“查 IMEI”的网站，并不是那份黑名单。"
+        }
+      ]
+    },
+    {
+      "id": "refurbished-and-marketplaces",
+      "h2": "翻新机、“预装”手机和电商平台卖家",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "商店里的翻新机没问题，只要它通过同样的测试：OEM 解锁可以开启，IMEI 一致。付款前要求测试，或在可以退货的地方购买。"
+        },
+        {
+          "type": "p",
+          "text": "有些卖家出售已装好 GrapheneOS 的 Pixel。GrapheneOS 的许可证允许这样做，但项目不为任何此类卖家背书。它的官方建议是买一台受支持的手机，自己安装 GrapheneOS。",
+          "src": [
+            "gos-faq-preinstalled"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "如果你还是买了，<a href=\"/guide/preinstalled-and-back-to-stock\">请先检查并重置</a>：比对启动密钥哈希，在恢复模式中恢复出厂设置，然后设置 Auditor。",
+          "src": [
+            "gos-faq-preinstalled"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end-of-support",
+      "h2": "支持结束：你真正买到的是什么",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "只有在厂商仍发布安全更新时，GrapheneOS 才能提供完整的安全更新。之后它可能会在一段时间内提供延长支持版本，但这些版本无法包含所有修复，只应作为最后手段。",
+          "src": [
+            "gos-faq-lifetime"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "所以二手手机的真实价格取决于它的支持结束日期。例如，Pixel 8 和 8 Pro 的支持到 2030 年 10 月。Pixel 7 和 7 Pro 在 2027 年 10 月结束，Pixel 6a 在 2027 年 7 月结束。Pixel 6 和 6 Pro 的厂商最低支持已于 2026 年 10 月结束。",
+          "src": [
+            "gos-faq-lifetime"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "购买当天在官方表格中查看你的型号的日期。新机型发布时表格会更新。",
+          "src": [
+            "gos-faq-lifetime"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-faq-recommended",
+      "title": "GrapheneOS 常见问题：推荐哪些设备？",
+      "url": "https://grapheneos.org/faq#recommended-devices"
+    },
+    {
+      "id": "gos-web-prereq",
+      "title": "GrapheneOS 网页安装程序：前提条件",
+      "url": "https://grapheneos.org/install/web#prerequisites"
+    },
+    {
+      "id": "gos-web-oem",
+      "title": "GrapheneOS 网页安装程序：开启 OEM 解锁",
+      "url": "https://grapheneos.org/install/web#enabling-oem-unlocking"
+    },
+    {
+      "id": "gos-faq-frp",
+      "title": "GrapheneOS 常见问题：GrapheneOS 提供 Factory Reset Protection 吗？",
+      "url": "https://grapheneos.org/faq#anti-theft"
+    },
+    {
+      "id": "google-frp",
+      "title": "Pixel 手机帮助：防止他人未经许可使用你的设备",
+      "url": "https://support.google.com/pixelphone/answer/6172890"
+    },
+    {
+      "id": "google-specs",
+      "title": "Pixel 手机帮助：Pixel 手机硬件技术规格",
+      "url": "https://support.google.com/pixelphone/answer/7158570"
+    },
+    {
+      "id": "gos-usage-carrier",
+      "title": "GrapheneOS 使用指南：运营商功能",
+      "url": "https://grapheneos.org/usage#carrier-functionality"
+    },
+    {
+      "id": "google-imei",
+      "title": "Pixel 手机帮助：查找 IMEI 和其他 Pixel 手机识别号",
+      "url": "https://support.google.com/pixelphone/answer/10402530"
+    },
+    {
+      "id": "gsma-imei-db",
+      "title": "GSMA：IMEI 数据库、Device Registry 和 Device Check",
+      "url": "https://www.gsma.com/get-involved/working-groups/terminal-steering-group/imei-database/"
+    },
+    {
+      "id": "gos-faq-preinstalled",
+      "title": "GrapheneOS 常见问题：可以购买预装 GrapheneOS 的设备吗？",
+      "url": "https://grapheneos.org/faq#preinstalled-devices"
+    },
+    {
+      "id": "gos-faq-lifetime",
+      "title": "GrapheneOS 常见问题：GrapheneOS 能支持我的设备多久？",
+      "url": "https://grapheneos.org/faq#device-lifetime"
+    }
+  ]
+}

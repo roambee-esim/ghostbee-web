@@ -1,0 +1,242 @@
+{
+  "meta": {
+    "status": "published",
+    "level": "intermediate",
+    "factsChecked": "2026-11-29",
+    "related": [
+      "setup",
+      "duress-pin",
+      "on-arrival",
+      "border-inspections",
+      "profiles-and-private-space"
+    ]
+  },
+  "title": "Protecting the phone while it's locked",
+  "summary": "Passphrase or PIN, fingerprint with a second PIN, PIN scrambling, auto reboot and the USB-C port setting.",
+  "lede": "By the end, you have chosen how the phone unlocks, set auto reboot and the USB-C port the way you want, and you know what each setting protects against.",
+  "keywords": "lock screen, PIN, passphrase, password, fingerprint, two-factor fingerprint unlock, PIN scrambling, auto reboot, before first unlock, BFU, AFU, USB-C port, charging only, data at rest, public charging",
+  "sections": [
+    {
+      "id": "before-first-unlock",
+      "h2": "Before and after the first unlock",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Your data's encryption keys are locked with a key that the phone derives from your PIN or passphrase, and that key is never stored. After a restart, your data can't be decrypted until you unlock. This state is called Before First Unlock (BFU), and your data is at rest.",
+          "src": ["gos-faq-encryption"]
+        },
+        {
+          "type": "p",
+          "text": "After you unlock once, the keys stay in memory, even when the screen locks again. That is After First Unlock (AFU). A locked phone in AFU is more exposed than one that was just restarted. Several settings below exist to cut down that exposure, or to bring the phone back to BFU.",
+          "src": ["gos-faq-encryption", "gos-features-auto-reboot"]
+        }
+      ]
+    },
+    {
+      "id": "unlock-method",
+      "h2": "PIN, passphrase, or fingerprint and PIN",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The phone's secure element limits guessing. It adds growing delays after wrong attempts and allows 20 attempts in total. Because of this, even a random 6-digit PIN gives a high level of protection, according to GrapheneOS.",
+          "src": ["gos-faq-encryption", "gos-features-passwords"]
+        },
+        {
+          "type": "p",
+          "text": "A long passphrase protects your data even if the secure element were ever broken. GrapheneOS accepts passwords of up to 128 characters, instead of Android's usual 16. A few random words make a passphrase that is long but still easy to type.",
+          "src": ["gos-features-passwords", "gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "A long passphrase is tiring to type many times a day. <strong>Two-factor fingerprint unlock</strong> solves this. You keep the passphrase as your main unlock, and for everyday unlocking you use your fingerprint followed by a short PIN. A wrong PIN counts toward the normal attempt limit.",
+          "src": ["gos-features-2fa-fingerprint"]
+        },
+        {
+          "type": "p",
+          "text": "Fingerprint unlock on GrapheneOS allows 5 attempts in total. To turn it off on purpose, fail 5 times with a finger that isn't enrolled. After that, the phone needs your main PIN or passphrase.",
+          "src": ["gos-features-fingerprint"]
+        },
+        {
+          "type": "tip",
+          "text": "Find these options with the search field in Settings: search for <strong>screen lock</strong> or <strong>fingerprint</strong>."
+        }
+      ]
+    },
+    {
+      "id": "pin-scrambling",
+      "h2": "PIN scrambling",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "With PIN scrambling on, the digits on the PIN pad move to new places each time it opens. Someone watching your hand learns less about your PIN. It works on the lock screen and when the phone asks for the SIM PIN or PUK.",
+          "src": ["gos-features-pin-scrambling", "gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "The cost is speed: you have to look for each digit. Search Settings for <strong>scramble</strong> to find the switch."
+        },
+        {
+          "type": "shot",
+          "shot": "pin-scrambling",
+          "caption": "The PIN scrambling switch in the lock screen settings"
+        }
+      ]
+    },
+    {
+      "id": "auto-reboot",
+      "h2": "Auto reboot: 18 hours, or your choice",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Auto reboot restarts a locked phone after a set time without a successful unlock. The restart puts your data back at rest, in BFU. The timer starts each time you lock the phone, and an unlock of any profile stops it.",
+          "src": ["gos-features-auto-reboot"]
+        },
+        {
+          "type": "p",
+          "text": "The default is 18 hours. You can choose from 10 minutes to 72 hours, or turn it off. In BFU nothing happens, so the phone never keeps restarting.",
+          "src": ["gos-features-auto-reboot"]
+        },
+        {
+          "type": "p",
+          "text": "A shorter time brings your data back to rest sooner. The cost is that you type your PIN or passphrase more often. Changing this setting asks for your lock method.",
+          "src": ["gos-features-auto-reboot", "gos-releases"]
+        },
+        {
+          "type": "shot",
+          "shot": "auto-reboot-setting",
+          "caption": "The auto reboot setting with its list of times"
+        }
+      ]
+    },
+    {
+      "id": "usb-c-port",
+      "h2": "The USB-C port setting",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "This setting protects the phone from attacks through the USB-C port while the system is running. It has 5 modes:",
+          "src": ["gos-usage-usb", "gos-features-usb"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Off</strong>: no data, and no charging either while the phone is on.",
+            "<strong>Charging-only</strong>: never data, always charging.",
+            "<strong>Charging-only when locked</strong>: the default. Data works while the phone is unlocked.",
+            "<strong>Charging-only when locked, except before first unlock</strong>: like the default, but data also works in BFU.",
+            "<strong>On</strong>: data always allowed."
+          ],
+          "src": ["gos-usage-usb", "gos-features-usb"]
+        },
+        {
+          "type": "p",
+          "text": "With the default, locking the phone blocks any new USB connection at once. A connection that was already open keeps working until you unplug it. The phone then turns the USB data lines off in hardware.",
+          "src": ["gos-usage-usb", "gos-features-usb"]
+        },
+        {
+          "type": "p",
+          "text": "<strong>Off</strong> stops charging only while the phone is running normally. It still charges when it is switched off, so you can't lock yourself out of charging.",
+          "src": ["gos-features-usb"]
+        },
+        {
+          "type": "p",
+          "text": "The GrapheneOS docs place the setting at <strong>Settings › Security › Exploit protection › USB-C port</strong>. On newer releases the top menu may be called <strong>Security & privacy</strong>.",
+          "src": ["gos-usage-usb", "gos-faq-file-transfer"]
+        },
+        {
+          "type": "shot",
+          "shot": "usb-c-port-setting",
+          "caption": "The USB-C port setting with its 5 modes"
+        }
+      ]
+    },
+    {
+      "id": "public-charging",
+      "h2": "Charging in public places",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A USB charger at an airport or a café could be more than a charger. With the default mode, a locked phone accepts no new data connection from it, so it only charges. Keep the phone locked while it charges from a port you don't know.",
+          "src": ["gos-usage-usb", "gos-features-usb"]
+        },
+        {
+          "type": "p",
+          "text": "Copying files to a computer still works with the default: unlock the phone, plug it in, and choose file transfer in the USB notification.",
+          "src": ["gos-faq-file-transfer"]
+        }
+      ]
+    },
+    {
+      "id": "everyday-setup",
+      "h2": "A sensible everyday setup",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "A passphrase of a few random words as your main unlock, or at least a random 6-digit PIN.",
+            "Fingerprint plus a short PIN for everyday unlocking, if you use a passphrase.",
+            "Auto reboot at the default 18 hours, or shorter if you often leave the phone alone.",
+            "The USB-C port at <strong>Charging-only when locked</strong>, the default.",
+            "PIN scrambling on, if people often stand close to you when you unlock."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "These settings make a locked phone harder to get into. They don't help once someone has the phone unlocked in their hands, and they don't change what apps or networks see while you use it."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-features-auto-reboot",
+      "title": "GrapheneOS features: Auto reboot",
+      "url": "https://grapheneos.org/features#auto-reboot"
+    },
+    {
+      "id": "gos-features-usb",
+      "title": "GrapheneOS features: Attack surface reduction (USB-C port and pogo pins control)",
+      "url": "https://grapheneos.org/features#attack-surface-reduction"
+    },
+    {
+      "id": "gos-usage-usb",
+      "title": "GrapheneOS usage guide: USB-C port and pogo pins control",
+      "url": "https://grapheneos.org/usage#usb-c-port-and-pogo-pins-control"
+    },
+    {
+      "id": "gos-features-pin-scrambling",
+      "title": "GrapheneOS features: PIN scrambling",
+      "url": "https://grapheneos.org/features#pin-scrambling"
+    },
+    {
+      "id": "gos-features-2fa-fingerprint",
+      "title": "GrapheneOS features: Two-factor fingerprint unlock",
+      "url": "https://grapheneos.org/features#two-factor-fingerprint-unlock"
+    },
+    {
+      "id": "gos-features-fingerprint",
+      "title": "GrapheneOS features: More secure fingerprint unlock",
+      "url": "https://grapheneos.org/features#more-secure-fingerprint-unlock"
+    },
+    {
+      "id": "gos-features-passwords",
+      "title": "GrapheneOS features: Supports longer passwords",
+      "url": "https://grapheneos.org/features#supports-longer-passwords"
+    },
+    {
+      "id": "gos-faq-encryption",
+      "title": "GrapheneOS FAQ: How is disk encryption implemented?",
+      "url": "https://grapheneos.org/faq#encryption"
+    },
+    {
+      "id": "gos-faq-file-transfer",
+      "title": "GrapheneOS FAQ: How do I transfer files to another device?",
+      "url": "https://grapheneos.org/faq#file-transfer"
+    },
+    {
+      "id": "gos-releases",
+      "title": "GrapheneOS releases and changelogs",
+      "url": "https://grapheneos.org/releases"
+    }
+  ]
+}

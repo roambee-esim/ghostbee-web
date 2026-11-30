@@ -1,0 +1,95 @@
+---
+/**
+ * The guide library on the hub (`/guide`, docs/plans/ghost-guides.md §3), below the 8-step path.
+ * Without JS: jump links to the 8 categories, then one `<section id="lib-<cat>">` per category
+ * with its built guides as cards (planned ones hidden; an empty category says so, so every
+ * `#lib-*` anchor exists in every locale). With JS (src/scripts/guide-search.ts, self-hosted,
+ * CSP-safe): the search box and the category / difficulty filters appear and filter the cards in
+ * place. The per-locale index (`index.json`) is fetched on the first focus of the search box;
+ * queries never leave the browser.
+ */
+import { type GhostLocale, localePath, tr as makeTr } from '../../lib/i18n';
+import { categoryGuides, LEVELS, LIBRARY_CATEGORIES, rich, ui } from '../../lib/library';
+import { SUPPORT_EMAIL } from '../../lib/site';
+import '../../styles/library.css';
+import GuideCard from './GuideCard.astro';
+
+interface Props {
+  locale: GhostLocale;
+}
+const { locale } = Astro.props;
+const tr = makeTr(locale);
+const u = ui(locale);
+const cats = LIBRARY_CATEGORIES.map((id) => ({ id, guides: categoryGuides(id) }));
+const results = Object.fromEntries(
+  new Intl.PluralRules(tr.intl)
+    .resolvedOptions()
+    .pluralCategories.map((c) => [
+      c,
+      u(`hub.results_${c}`, { count: 999_999_999 }).replace('999999999', '{n}'),
+    ]),
+);
+const nf = new Intl.NumberFormat(tr.intl, { minimumIntegerDigits: 2 });
+const feedback = rich(u('hub.feedback', { email: SUPPORT_EMAIL }), locale, tr.dir);
+---
+
+<section class="lib" id="library" aria-labelledby="lib-h" data-lib>
+  <header class="lib__head">
+    <h2 id="lib-h">{u('hub.title')}</h2>
+    <p class="lede">{u('hub.lede')}</p>
+  </header>
+
+  <nav class="lib__jump" aria-label={u('hub.categoriesLabel')}>
+    <ul>
+      {cats.map((c) => <li><a href={`#lib-${c.id}`}>{u(`categories.${c.id}.name`)}</a></li>)}
+    </ul>
+  </nav>
+
+  <form
+    class="lib__search"
+    role="search"
+    hidden
+    data-index={localePath(locale, '/guide/index.json')}
+    data-locale={tr.intl}
+    data-results={JSON.stringify(results)}
+  >
+    <label for="lib-q" class="label">{u('hub.searchLabel')}</label>
+    <input id="lib-q" type="search" name="q" autocomplete="off" spellcheck="false" placeholder={u('hub.searchPlaceholder')} aria-describedby="lib-q-note" />
+    <p id="lib-q-note" class="lib__note">{u('hub.searchNote')}</p>
+    <div class="lib__filters" role="group" aria-label={u('hub.filtersLabel')}>
+      <div class="lib__chips" role="group" aria-label={u('hub.category')}>
+        <button type="button" class="lib__chip" data-cat="all" aria-pressed="true">{u('hub.all')}</button>
+        {cats.map((c) => <button type="button" class="lib__chip" data-cat={c.id} aria-pressed="false">{u(`categories.${c.id}.name`)}</button>)}
+      </div>
+      <div class="lib__chips" role="group" aria-label={u('hub.level')}>
+        {LEVELS.map((l) => <button type="button" class="lib__chip" data-level={l} aria-pressed="false">{u(`levels.${l}`)}</button>)}
+      </div>
+    </div>
+    <p class="lib__status" role="status" aria-live="polite"></p>
+    <p class="lib__none" hidden>{u('hub.none')} <button type="button" class="btn btn--sm" data-clear>{u('hub.clear')}</button></p>
+  </form>
+
+  {cats.map((c, i) => (
+    <section class="libcat" id={`lib-${c.id}`} aria-labelledby={`lib-${c.id}-h`} data-cat={c.id}>
+      <h3 id={`lib-${c.id}-h`} class="libcat__h">
+        <span class="hubcat__k" aria-hidden="true">{nf.format(i + 1)}</span>
+        {u(`categories.${c.id}.name`)}
+      </h3>
+      <p class="libcat__blurb">{u(`categories.${c.id}.blurb`)}</p>
+      {c.guides.length ? (
+        <ul class="libcards">
+          {c.guides.map((g) => (
+            <li data-slug={g.slug} data-cat={g.cat} data-level={g.en?.meta.level}>
+              <GuideCard locale={locale} guide={g} hl={4} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="libcat__empty">{u('hub.empty')}</p>
+      )}
+    </section>
+  ))}
+
+  <p class="lib__feedback" set:html={feedback} />
+</section>
+<script src="../../scripts/guide-search.ts"></script>

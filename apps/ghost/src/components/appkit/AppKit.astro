@@ -1,0 +1,480 @@
+---
+/**
+ * The GhostBee setup wizard: one fullscreen session that installs GrapheneOS when the phone
+ * doesn't have it yet (the GhostBee Pixel installer, ../installer/), then the App Kit: apps,
+ * wallpapers, finish. Same HUD look as the GrapheneOS install visualizer. Used by two pages:
+ *
+ *   /install  (`page="install"`)  starts at the question "Is GrapheneOS already on your Pixel?";
+ *             the wizard stays hidden until Start (the page shows the installer intro)
+ *   /apps     (`page="apps"`)     deep link into the apps part: the catalog is on the page,
+ *             Start → entry dialog → the session opens at Review
+ *
+ * Rail: GrapheneOS · Set up · Apps (Choose · Review · Method · Install) · Wallpapers · Finish
+ * (wizard.ts). The GrapheneOS part is the installer with ALL its gates: browser check, the gate
+ * dialog (official installer first, Terms + Privacy) before anything touches the phone,
+ * confirm dialogs for every erase. Then the "Set up the phone" bridge step.
+ *
+ * App Kit steps:
+ *
+ *   1 Choose   Recommended by GhostBee (GhostBee pre-selected) + instant search, categories,
+ *              quick picks over the whole catalog
+ *   2 Review   the selection, total size, sources and pinned signing certificates
+ *   3 Method   Obtainium (recommended) or USB (WebUSB + ya-webadb, Installer Terms required)
+ *   4 Install  Obtainium: import file (Blob) + QR + deep links, real steps only in the log;
+ *              USB: connect, authorise, per app fetch → verify v2/v3 signature → install
+ *   5 Wallpapers  optional: pick GhostBee wallpapers; USB pushes them and opens Set wallpaper
+ *              (WallpaperStep.astro, wallpaper-ui.ts); Obtainium: QR to /wallpapers + how-to
+ *   6 Finish   USB: turn USB debugging off + revoke authorisations (required); tips
+ *
+ * Without JS: the page shows the catalog with official links (step 1 only) and a note.
+ * With JS (appkit.ts): entry <dialog> → Start → fullscreen (Fullscreen API, fallback: fills the
+ * window); side terminal ≥ 900 px, a collapsible log panel on phones. All in this origin: no
+ * third-party request at runtime, no cookies, sessionStorage only for the terms acceptance.
+ */
+import type { Tr } from '../../lib/i18n';
+import { localePath } from '../../lib/i18n';
+import { SITE_URL } from '../../lib/site';
+import DonateCard from '../donate/DonateCard.astro';
+import Gate from '../installer/Gate.astro';
+import Installer from '../installer/Installer.astro';
+import { AUDITOR_TUTORIAL, OFFICIAL_INSTALLER, OFFICIAL_VERIFY } from '../installer/links';
+import '../installer/installer.css';
+import BrowserSupport from '../support/BrowserSupport.astro';
+import AppCard from './AppCard.astro';
+import { builtinApps, CATALOG_CHECKED, kitApps, recommendedApps, usedCategories } from './catalog';
+import { appsTr } from './i18n';
+import { PRESET_IDS } from './selection';
+import WallpaperStep from './WallpaperStep.astro';
+import { APP_STEPS, PARTS } from './wizard';
+import './appkit.css';
+
+interface Props {
+  tr: Tr;
+  /** Which page hosts the wizard: /install (starts at the question) or /apps (apps part). */
+  page: 'install' | 'apps';
+}
+const { tr, page } = Astro.props;
+const I = 'installer.steps';
+const atr = appsTr(tr.locale);
+const en = appsTr('en');
+const { t, list } = atr;
+const apps = kitApps();
+const rec = recommendedApps(apps);
+const builtins = builtinApps().filter((b) => b.id !== 'com.google.android.gms');
+const CATS = Object.keys(en.tree('categories'));
+const cats = usedCategories(apps, CATS);
+const ANSWERS = ['yes', 'no', 'unsure'] as const;
+const nf = new Intl.NumberFormat(tr.intl, { minimumIntegerDigits: 2 });
+const H1 = page === 'apps' ? 'h1' : 'h2';
+const obtainium = apps.find((a) => a.id === 'dev.imranr.obtainium');
+const OBTAINIUM_RELEASES = 'https://github.com/ImranR98/Obtainium/releases/latest';
+const termsUrl = tr.href('/legal/installer-terms');
+const privacyUrl = tr.href('/legal/installer-privacy');
+const links = (s: string) =>
+  s
+    .replace(/<a1>(.*?)<\/a1>/g, `<a href="${termsUrl}" target="_blank">$1</a>`)
+    .replace(/<a2>(.*?)<\/a2>/g, `<a href="${privacyUrl}" target="_blank">$1</a>`);
+const shareBase = `${SITE_URL}${localePath(tr.locale, '/apps')}`;
+// Client strings: the subtrees the browser needs (EN filled in), as one JSON data attribute.
+const strings = Object.fromEntries(
+  [
+    'term',
+    'verifyErr',
+    'installErr',
+    'search',
+    'bar',
+    'review',
+    'modal',
+    'steps',
+    'usb',
+    'method',
+    'obtainium',
+    'card',
+    'rec',
+    'accrescent',
+    'wallpaper',
+    'wizard',
+  ].map((k) => [k, atr.tree(k)]),
+);
+const checked = CATALOG_CHECKED
+  ? new Intl.DateTimeFormat(tr.intl, { dateStyle: 'medium', timeZone: 'UTC' }).format(
+      new Date(`${CATALOG_CHECKED}T12:00:00Z`),
+    )
+  : '';
+---
+
+<section
+  class:list={['ak', { 'ak--deferred': page === 'install' }]}
+  data-ak
+  data-page={page}
+  data-fx="off"
+  data-locale={tr.locale}
+  data-intl={tr.intl}
+  data-share={shareBase}
+  data-checked={checked}
+  data-strings={JSON.stringify(strings)}
+  aria-labelledby={page === 'apps' ? 'ak-h' : 'ak-start-h'}
+>
+  <header class="ak-top">
+    <div class="ak-top__in">
+      <p class="ak-top__brand" aria-hidden="true"><span class="ak-top__dot eye-pulse"></span>GHOSTBEE://SETUP</p>
+      <ol class="ak-rail" aria-label={t('wizard.rail')} data-ak-rail>
+        {PARTS.map((p, i) => (
+          <li>
+            <button type="button" class="ak-rail__b" data-ak-part={p} disabled>
+              <span class="ak-rail__n" dir="ltr">{nf.format(i + 1)}</span>
+              <span class="ak-rail__t">{t(`wizard.parts.${p}`)}</span>
+              <span class="sr-only" data-ak-part-st></span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      <button type="button" class="ak-top__fs" data-ak-fsback hidden>
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+        <span>{t('wizard.fs.back')}</span>
+      </button>
+      <button type="button" class="ak-top__x" data-ak-exit hidden>
+        <span aria-hidden="true">✕</span><span class="sr-only">{t('steps.close')}</span>
+      </button>
+    </div>
+    <ol class="ak-sub" aria-label={t('steps.label')} data-ak-sub hidden>
+      {APP_STEPS.map((s, i) => (
+        <li>
+          <button type="button" class="ak-sub__b" data-ak-go={s} aria-current={i === 0 ? 'step' : undefined} disabled={i > 0}>
+            <span class="ak-sub__n" dir="ltr">{nf.format(i + 1)}</span>
+            <span class="ak-sub__t">{t(`steps.${s}`)}</span>
+          </button>
+        </li>
+      ))}
+    </ol>
+    <p class="ak-fsnote" role="status" data-ak-fsnote hidden></p>
+  </header>
+  <p class="sr-only" aria-live="polite" data-ak-live></p>
+
+  <div class="ak-body">
+    <div class="ak-main" data-ak-main tabindex="-1">
+      <!-- 0 Is GrapheneOS already on the phone? -->
+      <section class="ak-step ak-q" data-step="start" hidden aria-labelledby="ak-start-h">
+        <p class="label">{t('wizard.start.label')}</p>
+        <h2 id="ak-start-h" tabindex="-1">{t('wizard.start.h')}</h2>
+        <p class="ak-lede">{t('wizard.start.lede')}</p>
+        <div class="ak-q__opts" role="group" aria-labelledby="ak-start-h">
+          {ANSWERS.map((a) => (
+            <button type="button" class="ak-q__o" data-ak-answer={a} aria-pressed="false">
+              <span class="ak-q__h">
+                {t(`wizard.start.${a}.h`)}
+                {a !== 'yes' && <span class="ak-q__beta" title={tr.t('installer.beta.note')}>{tr.t('installer.beta.badge')}</span>}
+              </span>
+              <span class="ak-q__b">{t(`wizard.start.${a}.b`)}</span>
+            </button>
+          ))}
+        </div>
+        <p class="ak-note ak-note--warn" data-ak-noos role="note" hidden>{t('wizard.start.noOs')}</p>
+        <BrowserSupport tr={tr} kind="installer" path="/install" level={3} idSuffix="wizard" />
+        <div class="hud ak-q__rec">
+          <h3>{t('wizard.start.recH')}</h3>
+          <p>{t('wizard.start.recP')}</p>
+          <p>
+            <a class="btn btn--sm" href={OFFICIAL_INSTALLER} target="_blank" rel="noopener noreferrer">
+              {t('wizard.start.official')}<span aria-hidden="true"> ↗</span><span class="sr-only"> ({tr.t('installer.gate.newTab')})</span>
+            </a>
+          </p>
+        </div>
+        <p class="ak-small" set:html={links(t('entry.legal'))} />
+      </section>
+
+      <!-- GrapheneOS: the GhostBee Pixel installer (its own sub-steps) -->
+      <section class="ak-step ak-os" data-step="os" hidden aria-label={t('wizard.parts.os')}>
+        <Installer tr={tr} />
+      </section>
+
+      <!-- Set up the phone (bridge between the two parts) -->
+      <section class="ak-step" data-step="setup" hidden aria-labelledby="ak-setup-h">
+        <p class="label">{t('wizard.setup.label')}</p>
+        <h2 id="ak-setup-h" tabindex="-1">{t('wizard.setup.h')}</h2>
+        <p class="ak-lede">{t('wizard.setup.lede')}</p>
+        <p class="ak-note ak-note--warn" data-ak-notlocked role="note" hidden>{tr.t(`${I}.finish.notLocked`)}</p>
+        <ol class="ak-setup">
+          {list<{ h: string; b: string }>('wizard.setup.items').map((x, i) => (
+            <li class="hud">
+              <span class="ak-setup__n" aria-hidden="true" dir="ltr">{nf.format(i + 1)}</span>
+              <h3>{x.h}</h3>
+              <p set:html={x.b} />
+            </li>
+          ))}
+        </ol>
+        <p class="ak-small">{t('wizard.setup.obtainium')}</p>
+        <p class="ak-check"><input type="checkbox" id="ak-phone" data-ak-phoneready /><label for="ak-phone">{t('wizard.setup.ready')}</label></p>
+        <div class="hud ak-verify">
+          <p>{t('wizard.setup.verify')}</p>
+          <ul class="ak-list">
+            <li><a href={OFFICIAL_VERIFY} target="_blank" rel="noopener noreferrer">{tr.t(`${I}.finish.verify`)}<span aria-hidden="true"> ↗</span></a></li>
+            <li><a href={AUDITOR_TUTORIAL} target="_blank" rel="noopener noreferrer">{tr.t(`${I}.finish.auditor`)}<span aria-hidden="true"> ↗</span></a></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Apps 1 Choose -->
+      <section class="ak-step" data-step="choose" aria-labelledby="ak-h">
+        <div class="ak-intro">
+          <p class="label">{t('head.label')}</p>
+          <H1 id="ak-h" tabindex="-1">{t('head.h')}</H1>
+          <p class="lede">{t('head.lede')}</p>
+          <div class="ak-intro__start" data-ak-start-wrap hidden>
+            <button type="button" class="btn btn--eye" data-ak-start>
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9-5.5Z" fill="currentColor" /></svg>
+              {t('head.start')}
+            </button>
+            <p class="ak-intro__lead">{t('head.startLead')}</p>
+          </div>
+          <noscript><p class="ak-note">{t('head.noscript')}</p></noscript>
+        </div>
+
+        <section class="ak-rec hud" aria-labelledby="ak-rec-h">
+          <div class="ak-rec__head">
+            <div>
+              <h2 id="ak-rec-h">{t('rec.h')}</h2>
+              <p>{t('rec.lede')}</p>
+            </div>
+            <button type="button" class="btn btn--sm" data-ak-recall hidden>{t('rec.selectAll')}</button>
+          </div>
+          <ul class="ak-rec__grid" role="list">
+            {rec.map((a) => (
+              <AppCard app={a} tr={tr} atr={atr} variant="rec" categoryEn={en.t(`categories.${a.category}`)} />
+            ))}
+          </ul>
+          <p class="ak-note ak-note--ghost" data-ak-ghostnote role="status" hidden>{t('ghostNote')}</p>
+          <details class="ak-how">
+            <summary>{t('rec.howH')}</summary>
+            <ul>
+              {list<string>('rec.how').map((x) => <li>{x}</li>)}
+            </ul>
+            <p>{t('rec.howNote')}</p>
+          </details>
+        </section>
+
+        <section class="ak-all" aria-labelledby="ak-all-h">
+          <h2 id="ak-all-h">{t('search.h')}</h2>
+          <div class="ak-tools" data-ak-tools hidden>
+            <div class="ak-search" role="search">
+              <label class="sr-only" for="ak-q">{t('search.label')}</label>
+              <span class="ak-search__p" aria-hidden="true">&gt;_</span>
+              <input id="ak-q" type="search" autocomplete="off" spellcheck="false" placeholder={t('search.placeholder')} data-ak-q enterkeyhint="search" />
+              <button type="button" class="ak-search__x" data-ak-qclear hidden><span aria-hidden="true">✕</span><span class="sr-only">{t('search.clear')}</span></button>
+            </div>
+            <div class="ak-filters" role="group" aria-label={t('search.categories')}>
+              <button type="button" class="ak-pill" data-ak-cat="" aria-pressed="true">{t('search.all')}</button>
+              {cats.map((c) => <button type="button" class="ak-pill" data-ak-cat={c} aria-pressed="false">{t(`categories.${c}`)}</button>)}
+            </div>
+            <div class="ak-filters ak-filters--presets" role="group" aria-label={t('search.presets')}>
+              <span class="ak-filters__l" aria-hidden="true">{t('search.presets')}</span>
+              {PRESET_IDS.map((p) => <button type="button" class="ak-pill ak-pill--preset" data-ak-preset={p}>+ {t(`presets.${p}`)}</button>)}
+            </div>
+            <p class="ak-count" aria-live="polite" data-ak-count></p>
+          </div>
+          <ul class="ak-grid" role="list" data-ak-grid>
+            {apps.map((a) => (
+              <AppCard app={a} tr={tr} atr={atr} categoryEn={en.t(`categories.${a.category}`)} />
+            ))}
+          </ul>
+          <p class="ak-empty" data-ak-empty hidden></p>
+        </section>
+
+        {builtins.length > 0 && (
+          <section class="ak-builtins" aria-labelledby="ak-bi-h">
+            <h2 id="ak-bi-h">{t('builtins.h')}</h2>
+            <p>{t('builtins.lede')}</p>
+            <ul>
+              {builtins.map((b) => (
+                <li>
+                  {b.logoFile && <img src={b.logoFile} width="24" height="24" alt="" loading="lazy" decoding="async" />}
+                  <a href={b.site} rel="noopener noreferrer" target="_blank" translate="no">{b.name}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        <p class="ak-small">{t('trademarks')} <a href="/apps/NOTICE.txt" type="text/plain">{t('notice')}</a></p>
+      </section>
+
+      <!-- 2 Review -->
+      <section class="ak-step" data-step="review" hidden aria-labelledby="ak-review-h">
+        <h2 id="ak-review-h" tabindex="-1">{t('review.h')}</h2>
+        <p class="ak-lede">{t('review.lede')}</p>
+        <ol class="ak-review" data-ak-review></ol>
+        <p class="ak-total" data-ak-total></p>
+        <p class="ak-note ak-note--big" data-ak-big role="note" hidden></p>
+      </section>
+
+      <!-- 3 Method -->
+      <section class="ak-step" data-step="method" hidden aria-labelledby="ak-method-h">
+        <h2 id="ak-method-h" tabindex="-1">{t('method.h')}</h2>
+        <fieldset class="ak-methods">
+          <legend class="sr-only">{t('method.h')}</legend>
+          <label class="ak-mcard ak-mcard--rec">
+            <input type="radio" name="ak-method" value="obtainium" checked data-ak-method />
+            <span class="ak-mcard__k">{t('method.obtainium.badge')}</span>
+            <span class="ak-mcard__h">{t('method.obtainium.h')}</span>
+            <span class="ak-mcard__b">{t('method.obtainium.b')}</span>
+          </label>
+          <label class="ak-mcard">
+            <input type="radio" name="ak-method" value="usb" data-ak-method data-ak-usb-radio />
+            <span class="ak-mcard__k ak-mcard__k--adv">{t('method.usb.badge')}</span>
+            <span class="ak-mcard__h">{t('method.usb.h')}</span>
+            <span class="ak-mcard__b">{t('method.usb.b')}</span>
+            <span class="ak-mcard__warn" data-ak-usb-unsupported hidden>{t('method.usb.unsupported')}</span>
+          </label>
+        </fieldset>
+        <BrowserSupport tr={tr} kind="appkit" path="/apps" level={3} />
+        <div class="ak-terms" data-ak-terms hidden>
+          <input type="checkbox" id="ak-terms" data-ak-terms-box />
+          <label for="ak-terms" set:html={links(t('method.usb.terms'))} />
+          <p class="ak-terms__need" data-ak-terms-need hidden role="alert">{t('method.usb.termsNeeded')}</p>
+        </div>
+      </section>
+
+      <!-- 4 Install -->
+      <section class="ak-step" data-step="install" hidden aria-labelledby="ak-install-h">
+        <div data-ak-panel="obtainium">
+          <h2 id="ak-install-h" tabindex="-1">{t('obtainium.h')}</h2>
+          <section class="hud ak-acc" data-ak-acc hidden aria-labelledby="ak-acc-h">
+            <h3 id="ak-acc-h">{t('accrescent.h')}</h3>
+            <p>{t('accrescent.b')}</p>
+            <ul class="ak-olinks" data-ak-acclinks></ul>
+          </section>
+          <ol class="ak-osteps">
+            <li class="hud">
+              <h3>{t('obtainium.s1.h')}</h3>
+              <p>{t('obtainium.s1.b')}</p>
+              <p><a class="btn btn--sm" href={OBTAINIUM_RELEASES} rel="noopener noreferrer" target="_blank">{t('obtainium.s1.link')} <span class="arrow" aria-hidden="true">↗</span></a></p>
+              {obtainium && (
+                <p class="ak-fpline"><span class="ak-fpline__k">{t('obtainium.s1.fp')}</span><code dir="ltr" translate="no">{obtainium.certs[0]}</code></p>
+              )}
+              <p class="ak-small">{t('obtainium.s1.verify')}</p>
+            </li>
+            <li class="hud">
+              <h3>{t('obtainium.s2.h')}</h3>
+              <p>{t('obtainium.s2.b')}</p>
+              <p><button type="button" class="btn btn--eye btn--sm" data-ak-dl>{t('obtainium.s2.download')}</button></p>
+              <div class="ak-qr">
+                <svg class="ak-qr__svg" data-ak-qr role="img" aria-label={t('obtainium.s2.qrAlt')} viewBox="0 0 10 10"></svg>
+                <p class="ak-small">{t('obtainium.s2.qr')}</p>
+              </div>
+              <p class="ak-small">{t('obtainium.s2.links')}</p>
+              <ul class="ak-olinks" data-ak-olinks></ul>
+              <p class="ak-small">{t('obtainium.pins')}</p>
+            </li>
+            <li class="hud">
+              <h3>{t('obtainium.s3.h')}</h3>
+              <ol class="ak-list" data-ak-s3>
+                {list<string>('obtainium.s3.items', { file: 'ghostbee-apps.json' }).map((x) => <li set:html={x} />)}
+              </ol>
+            </li>
+          </ol>
+          <p class="ak-note ak-note--honest">{t('obtainium.honest')}</p>
+        </div>
+
+        <div data-ak-panel="usb" hidden>
+          <h2 tabindex="-1">{t('usb.h')}</h2>
+          <p class="ak-note ak-note--warn" role="note">{t('usb.warn')}</p>
+          <div class="hud ak-usbprep" data-ak-usbprep>
+            <h3>{t('usb.enableH')}</h3>
+            <ol class="ak-list">{list<string>('usb.enable').map((x) => <li set:html={x} />)}</ol>
+            <p class="ak-small">{t('usb.unlocked')}</p>
+            <p class="ak-check"><input type="checkbox" id="ak-ready" data-ak-ready /><label for="ak-ready">{t('usb.ready')}</label></p>
+            <p><button type="button" class="btn btn--eye" data-ak-usbgo disabled>{t('usb.start')}</button></p>
+            <p class="ak-note ak-note--err" data-ak-usberr role="alert" hidden></p>
+          </div>
+          <h3>{t('usb.progressH')}</h3>
+          <ol class="ak-prog" data-ak-prog></ol>
+          <p class="ak-note" data-ak-usbdone hidden role="status">{t('usb.doneOk')}</p>
+        </div>
+      </section>
+
+      <!-- 5 Wallpapers (optional) -->
+      <WallpaperStep tr={tr} atr={atr} />
+
+      <!-- 6 Finish -->
+      <section class="ak-step" data-step="finish" hidden aria-labelledby="ak-finish-h">
+        <h2 id="ak-finish-h" tabindex="-1">{t('finish.h')}</h2>
+        <div class="hud ak-off" data-ak-off hidden>
+          <h3>{t('finish.usbH')}</h3>
+          <ol class="ak-list">{list<string>('finish.usb').map((x) => <li set:html={x} />)}</ol>
+          <p class="ak-check"><input type="checkbox" id="ak-offok" data-ak-offok /><label for="ak-offok">{t('finish.usbConfirm')}</label></p>
+        </div>
+        <div class="hud">
+          <h3>{t('finish.tipsH')}</h3>
+          <ul class="ak-list">{list<string>('finish.tips').map((x) => <li>{x}</li>)}</ul>
+          <p class="ak-small"><a href={tr.href('/wallpapers')}>{tr.t('wallpapers.finish.btn')} <span class="arrow" aria-hidden="true">→</span></a></p>
+        </div>
+        <p class="ak-small"><a href={tr.href('/guide/esim')}>{tr.t(`${I}.finish.esim`)} <span class="arrow" aria-hidden="true">→</span></a></p>
+        <p class="ak-actions">
+          <button type="button" class="btn btn--eye" data-ak-done>{t('finish.done')}</button>
+          <button type="button" class="btn" data-ak-again>{t('finish.again')}</button>
+        </p>
+        <DonateCard tr={tr} id="ak-donate" />
+      </section>
+    </div>
+
+    <aside class="ak-term" aria-labelledby="ak-term-h" data-ak-term hidden>
+      <details class="ak-term__d" data-ak-term-d open>
+        <summary class="ak-term__s">
+          <span id="ak-term-h" class="ak-term__h"><span class="ak-term__dot" aria-hidden="true"></span>{t('term.title')}</span>
+          <span class="ak-term__show">{t('term.show')}</span>
+        </summary>
+        <div class="ak-term__body" data-ak-term-scroll>
+          <ol class="akt" role="log" aria-live="polite" aria-relevant="additions" dir="ltr" data-ak-log>
+            <li class="akt__l akt__l--hint">{t('term.empty')}</li>
+          </ol>
+        </div>
+        <p class="ak-term__tools"><button type="button" class="ak-term__copy" data-ak-copy>{t('term.copy')}</button></p>
+      </details>
+    </aside>
+  </div>
+
+  <footer class="ak-nav" data-ak-nav hidden>
+    <button type="button" class="btn btn--sm" data-ak-back><span class="arrow" aria-hidden="true">←</span> {t('bar.back')}</button>
+    <p class="ak-nav__sel"><span data-ak-selcount></span><span class="ak-nav__size" data-ak-selsize></span></p>
+    <button type="button" class="btn btn--eye btn--sm" data-ak-next>{t('bar.next')} <span class="arrow" aria-hidden="true">→</span></button>
+  </footer>
+
+  <dialog class="ak-dlg" data-ak-entry aria-labelledby="ak-entry-h">
+    <form method="dialog" class="ak-dlg__in">
+      <p class="label">GHOSTBEE://APP-KIT</p>
+      <h2 id="ak-entry-h">{t('entry.h')}</h2>
+      <p>{t('entry.lead')}</p>
+      <ol class="ak-list">{list<string>('entry.items').map((x) => <li>{x}</li>)}</ol>
+      <p class="ak-note">{t('entry.obtainium')}</p>
+      <p class="ak-small" set:html={links(t('entry.legal'))} />
+      <p class="ak-dlg__btns">
+        <button type="submit" value="cancel" class="btn btn--sm">{t('entry.cancel')}</button>
+        <button type="submit" value="start" class="btn btn--eye" data-ak-entry-start>{t('entry.start')}</button>
+      </p>
+    </form>
+  </dialog>
+
+  <dialog class="ak-dlg" data-ak-confirm aria-labelledby="ak-confirm-h">
+    <form method="dialog" class="ak-dlg__in">
+      <h2 id="ak-confirm-h">{t('modal.usbH')}</h2>
+      <p data-ak-confirm-text></p>
+      <p class="ak-dlg__btns">
+        <button type="submit" value="cancel" class="btn btn--sm">{t('modal.cancel')}</button>
+        <button type="submit" value="ok" class="btn btn--eye">{t('modal.confirm')}</button>
+      </p>
+    </form>
+  </dialog>
+
+  <Gate tr={tr} />
+
+  <dialog class="ak-dlg" data-ak-exitdlg aria-labelledby="ak-exit-h">
+    <form method="dialog" class="ak-dlg__in">
+      <h2 id="ak-exit-h">{t('modal.exitH')}</h2>
+      <p>{t('modal.exit')}</p>
+      <p class="ak-dlg__btns">
+        <button type="submit" value="leave" class="btn btn--sm">{t('modal.exitLeave')}</button>
+        <button type="submit" value="stay" class="btn btn--eye">{t('modal.exitStay')}</button>
+      </p>
+    </form>
+  </dialog>
+</section>
+<script src="./appkit.ts"></script>

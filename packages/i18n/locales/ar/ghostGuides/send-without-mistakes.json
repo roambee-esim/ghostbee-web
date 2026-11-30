@@ -1,0 +1,293 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "إرسال العملات المشفرة دون خسارتها",
+  "summary": "طابق العملة والشبكة والعنوان، وأضف تعليق TON، وتحقق من العنوان كاملًا بعد لصقه، واعرف ما ترسله إلينا إذا حدث خطأ.",
+  "lede": "في النهاية ستستطيع التحقق من دفعة بالعملات المشفرة قبل إرسالها، وستعرف أي الأخطاء لا يمكن التراجع عنها.",
+  "keywords": "شبكة خاطئة, عنوان خاطئ, عملات مشفرة مفقودة, إرسال العملات المشفرة, memo, تعليق, وسم, tag, تعليق TON, الحافظة, clipper, تبديل العنوان, برمجية خبيثة, لصق, التحقق من العنوان, السحب من منصة تداول, معرّف المعاملة, تجزئة المعاملة, TXID, استرداد",
+  "sections": [
+    {
+      "id": "three-things",
+      "h2": "الأمور الثلاثة التي يجب أن تتطابق",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "قبل الإرسال، قارن محفظتك بشاشة الدفع في GhostBee. يجب أن تتطابق ثلاثة أمور:",
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "<strong>العملة</strong>: مثلًا USDT وليس USDC.",
+            "<strong>الشبكة</strong>: مثلًا TRON وليس Ethereum أو BNB Chain.",
+            "<strong>العنوان</strong>: كل حرف كما يظهر لهذا الطلب."
+          ],
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "على TON هناك أمر رابع: التعليق (memo). والمبلغ مهم أيضًا، لكن الخطأ فيه يمكن إصلاحه، كما يشرح دليل <a href=\"/guide/how-crypto-checkout-works\">كيف يتم الدفع بالعملات المشفرة في GhostBee</a>.",
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "لا يمكن عكس معاملات سلسلة الكتل بعد تأكيدها. وحده المستلم يستطيع إعادة العملات، وفقط إذا كان يتحكم في العنوان الذي وصلت إليه.",
+          "src": [
+            "btc-wrong-address"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wrong-network",
+      "h2": "الإرسال على الشبكة الخاطئة",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "تستخدم شبكات كثيرة عناوين متشابهة. فـ Ethereum والشبكات المصممة للعمل مثلها (شبكات EVM، مثل BNB Chain أو Polygon) تشترك في صيغة عنوان واحدة. لذلك قد تقبل المحفظة عنوانًا وترسل على الشبكة الخاطئة دون أي تحذير.",
+          "src": [
+            "metamask-address"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "لا يراقب نظامنا إلا الشبكة المعروضة لطلبك. الدفع على شبكة أخرى أو بعملة أخرى لا يصل إلى الطلب. وتصف منصات التداول المشكلة نفسها: الإيداعات على شبكة غير مدعومة لا تُضاف إلى الحساب، ولا يمكن استرداد كل منها.",
+          "src": [
+            "terms-crypto",
+            "kraken-recovery"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "إذا حدث ذلك، فراسلنا مع معرّف المعاملة. نتحقق يدويًا مما إذا كانت العملات قد وصلت إلى عنوان نتحكم فيه. أحيانًا نجدها، لكننا لا نستطيع أن نعد باستردادها.",
+          "src": [
+            "terms-crypto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "memo-and-comment",
+      "h2": "التعليقات والمذكرات والوسوم",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "تستقبل بعض الخدمات دفعات كثيرة على عنوان واحد. وتميّز بينها بنص قصير يُرسل مع كل تحويل، يُسمى تعليقًا أو memo أو وسمًا (tag).",
+          "src": [
+            "ton-deposits",
+            "kraken-recovery"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "في GhostBee لا تحتاجه إلا مدفوعات TON. كل طلبات TON تشترك في عنوان واحد، والتعليق هو ما يربط تحويلك بطلبك. على كل الشبكات الأخرى لطلبك عنوان خاص ولا يحتاج إلى تعليق.",
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "على TON أضف التعليق دائمًا كما يظهر تمامًا. يملؤه زر <strong>فتح في تطبيق المحفظة</strong> نيابة عنك. بدونه لا نستطيع ربط الدفعة تلقائيًا، وتُعامل كدفعة إلى عنوان خاطئ.",
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "يشير توثيق TON إلى أن بعض تطبيقات المحافظ لا تستطيع إضافة تعليقات. إذا كانت محفظتك كذلك، فاختر شبكة أخرى.",
+          "src": [
+            "ton-deposits"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check-the-address",
+      "h2": "تحقق من العنوان كاملًا، لا من طرفيه فقط",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "يتحقق معظم الناس من الأحرف الأولى والأخيرة. هذا لا يكفي: ينصح Bitcoin.org بالتحقق من عنوان الاستلام كاملًا قبل الإرسال.",
+          "src": [
+            "btc-wrong-address"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "تعتمد البرمجيات الخبيثة التي تبدّل العناوين على هذه العادة. في 2026 وصفت Microsoft برمجية استبدلت العناوين المنسوخة بعناوين مشابهة. في بعض أنواع العناوين طابق العنوان المزيف أول حرفين، وفي أنواع أخرى طابق الحرف الأخير.",
+          "src": [
+            "ms-clipper"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "الصق العنوان في محفظتك.",
+            "قارنه بشاشة GhostBee في مجموعات من أربعة أحرف، من البداية إلى النهاية.",
+            "تحقق من الشبكة والمبلغ مرة أخرى، ثم أرسل."
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "address-check",
+          "kind": "diagram",
+          "caption": "عنوان حقيقي وآخر مشابه له الأحرف الأولى والأخيرة نفسها: الوسط وحده مختلف"
+        }
+      ]
+    },
+    {
+      "id": "clipboard-malware",
+      "h2": "برمجيات خبيثة تبدّل محتوى الحافظة",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "الـ clipper برمجية خبيثة تراقب الحافظة. عندما تنسخ عنوان عملة مشفرة تضع عنوان المهاجم مكانه. عثرت ESET على واحدة في Google Play عام 2019 متنكرة في صورة تطبيق محفظة.",
+          "src": [
+            "eset-clipper"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "يحدّ Android من ذلك. منذ Android 10 لا يستطيع التطبيق قراءة الحافظة إلا وهو على الشاشة أو إذا كان لوحة المفاتيح الافتراضية. ومنذ Android 12 تظهر رسالة قصيرة عندما يقرأ تطبيق ما نسخه تطبيق آخر.",
+          "src": [
+            "ms-android-clipboard"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "ثبّت تطبيقات المحافظ ولوحات المفاتيح من مصادر تثق بها فقط.",
+            "إذا ظهرت رسالة الحافظة لتطبيق لم تتوقعه، فافترض أن الحافظة قُرئت، وافحص ذلك التطبيق.",
+            "قارن دائمًا العنوان الملصق بشاشة GhostBee، كما سبق."
+          ],
+          "src": [
+            "ms-android-clipboard"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-copy-address",
+          "caption": "شاشة الدفع مع زرَّي النسخ للعنوان والمبلغ"
+        }
+      ]
+    },
+    {
+      "id": "from-an-exchange",
+      "h2": "الدفع من منصة تداول",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "عند السحب من منصة تداول تختار الشبكة على شاشة السحب <em>الخاصة بها</em>. وغالبًا ما تُسمّى الشبكات بمعيار رموزها، مثل TRC-20 لـ TRON أو ERC-20 لـ Ethereum.",
+          "src": [
+            "kraken-networks",
+            "tether-protocols"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "اختر الشبكة التي تطابق شاشة الدفع في GhostBee.",
+            "الصق العنوان وتحقق منه كاملًا.",
+            "على TON الصق التعليق في الحقل الذي تسميه المنصة memo أو تعليقًا أو وسمًا.",
+            "تأكد من أن المبلغ الذي يصل يغطي عرض السعر. أضف رسوم المنصة إذا كانت تُخصم من المبلغ الذي تكتبه."
+          ],
+          "src": [
+            "terms-crypto",
+            "kraken-recovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "if-something-went-wrong",
+      "h2": "إذا حدث خطأ: ما الذي ترسله إلينا",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "راسلنا على <a href=\"mailto:{{supportEmail}}\">{{supportEmail}}</a> واذكر:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "رقم الطلب من التطبيق؛",
+            "معرّف المعاملة (يُسمى أيضًا تجزئة المعاملة أو TXID)؛",
+            "العملة والشبكة اللتين أرسلت عليهما؛",
+            "المبلغ، والعنوان الذي أرسلت إليه."
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "لا ترسل أبدًا عبارة الاسترداد أو المفاتيح الخاصة لمحفظتك إلى أي أحد، ولا إلينا. من يطلبها بحجة «استرداد» دفعة يحاول الاستيلاء على أموالك.",
+          "src": [
+            "btc-scams"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "terms-crypto",
+      "title": "شروط الاستخدام: الدفع بالعملات المشفرة",
+      "url": "https://roambee.io/legal/terms#paying-with-crypto"
+    },
+    {
+      "id": "btc-wrong-address",
+      "title": "الأسئلة الشائعة في Bitcoin.org: ماذا يحدث إذا أرسلت بيتكوين إلى عنوان خاطئ؟",
+      "url": "https://bitcoin.org/en/faq#what-happens-if-i-send-bitcoins-to-the-wrong-address"
+    },
+    {
+      "id": "btc-scams",
+      "title": "الأسئلة الشائعة في Bitcoin.org: كيف أحمي نفسي من الاحتيال؟",
+      "url": "https://bitcoin.org/en/faq#how-do-i-protect-myself-from-scams"
+    },
+    {
+      "id": "kraken-recovery",
+      "title": "دعم Kraken: استرداد إيداعات الأصول المشفرة",
+      "url": "https://support.kraken.com/articles/crypto-assets-deposit-recovery"
+    },
+    {
+      "id": "kraken-networks",
+      "title": "دعم Kraken: شبكات وطرق متعددة للإيداع والسحب",
+      "url": "https://support.kraken.com/articles/multiple-networks-and-methods-on-kraken"
+    },
+    {
+      "id": "metamask-address",
+      "title": "مركز مساعدة MetaMask: صيغة عنوان Ethereum وسبب أهميتها",
+      "url": "https://support.metamask.com/more-web3/learn/the-ethereum-address-format-and-why-it-matters-when-using-metamask/"
+    },
+    {
+      "id": "tether-protocols",
+      "title": "Tether: البروتوكولات المدعومة وإرشادات التكامل",
+      "url": "https://tether.to/en/supported-protocols/"
+    },
+    {
+      "id": "ton-deposits",
+      "title": "توثيق TON: معالجة مدفوعات Gram",
+      "url": "https://docs.ton.org/applications/payments/gram"
+    },
+    {
+      "id": "ms-clipper",
+      "title": "Microsoft Security Blog: برمجية Crypto Clipper تستخدم Tor وتنتشر كالدودة (يونيو 2026)",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/06/17/crypto-clipper-uses-tor-worm-like-propagation-for-persistence-control/"
+    },
+    {
+      "id": "ms-android-clipboard",
+      "title": "Microsoft Security Blog: حماية محتوى حافظة Android من الكشف غير المقصود",
+      "url": "https://www.microsoft.com/en-us/security/blog/2023/03/06/protecting-android-clipboard-content-from-unintended-exposure/"
+    },
+    {
+      "id": "eset-clipper",
+      "title": "ESET Research: أول برمجية clipper تُكتشف في Google Play",
+      "url": "https://www.welivesecurity.com/2019/02/08/first-clipper-malware-google-play/"
+    }
+  ]
+}

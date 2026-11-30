@@ -1,0 +1,223 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "डुअल सिम: एक ही फ़ोन पर आपका नंबर और GhostBee डेटा",
+  "summary": "कॉल और SMS के लिए अपना सामान्य सिम रखें, डेटा के लिए GhostBee इस्तेमाल करें, और रोमिंग का खर्च काबू में रखें।",
+  "lede": "अंत तक, आपका घरेलू सिम कॉल और SMS संभालेगा, GhostBee eSIM डेटा संभालेगा, और आप जानेंगे कि कौन-सी सेटिंग किसका काम तय करती है।",
+  "keywords": "डुअल सिम, DSDS, दो सिम, eSIM और सिम कार्ड, घरेलू सिम, मोबाइल डेटा सिम, कॉल और SMS, रोमिंग, डेटा रोमिंग, automatic data switching, Backup Calling, cross-SIM calling",
+  "sections": [
+    {
+      "id": "dsds",
+      "h2": "Pixel पर डुअल सिम का मतलब",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Pixel 3a या उससे नया फ़ोन एक साथ एक सिम कार्ड और एक eSIM इस्तेमाल कर सकता है। Google इसे डुअल सिम, डुअल स्टैंडबाय (DSDS) कहता है: दोनों सिम तैयार रहते हैं, और आप तय करते हैं कि कौन क्या करेगा।",
+          "src": [
+            "pixel-dual"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Pixel 7 से, अगर नेटवर्क अनुमति दें, तो दो eSIM एक साथ चालू रह सकते हैं। यानी आपका घरेलू प्लान भी eSIM हो सकता है।",
+          "src": [
+            "pixel-dual"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "GhostBee eSIM सिर्फ़ डेटा के लिए है। इसका अपना कोई फ़ोन नंबर नहीं है, इसलिए यह कॉल या SMS नहीं पा सकता। यह काम आपका घरेलू सिम करता है।",
+          "src": [
+            "ghostbee-home"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "defaults",
+      "h2": "डेटा, कॉल और SMS के लिए सिम चुनना",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "<strong>Settings › Network & internet › SIMs</strong> खोलें।",
+            "अपने primary SIMs में <strong>Mobile data</strong> को GhostBee eSIM पर सेट करें। डेटा के लिए सिर्फ़ एक सिम हो सकता है।",
+            "<strong>Calls</strong> और <strong>Texts</strong> को अपने घरेलू सिम पर सेट करें।"
+          ],
+          "src": [
+            "pixel-dual"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "sims-preferences",
+          "caption": "SIMs, जिसमें मोबाइल डेटा के लिए eSIM और कॉल व SMS के लिए घरेलू सिम चुना गया है"
+        },
+        {
+          "type": "note",
+          "text": "Pixel 8 और पुराने फ़ोन पर, कॉल चलने तक डेटा उसी सिम से जाता है जिससे आप कॉल कर रहे हैं। अगर उस सिम पर डेटा रोमिंग बंद है, तो कॉल ख़त्म होने तक डेटा रुक सकता है।",
+          "src": [
+            "pixel-dual"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roaming",
+      "h2": "रोमिंग: GhostBee के लिए चालू, घरेलू सिम के लिए बंद",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "<strong>SIMs</strong> में GhostBee eSIM खोलें और <strong>Roaming</strong> चालू करें। GhostBee eSIM को डेटा रोमिंग चाहिए।",
+            "अपना घरेलू सिम खोलें और <strong>Roaming</strong> बंद करें, ताकि वह विदेश में मोबाइल डेटा इस्तेमाल न कर सके।"
+          ],
+          "src": [
+            "ghostbee-esim"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "sims-data-roaming",
+          "caption": "अभी जोड़ा गया eSIM, जिसमें Roaming चालू है"
+        },
+        {
+          "type": "p",
+          "text": "यह रोमिंग स्विच डेटा के लिए है। घरेलू सिम के कॉल और SMS फिर भी विदेशी नेटवर्क से जाते हैं, और उन पर आपके घरेलू ऑपरेटर की दरें लगती हैं।"
+        },
+        {
+          "type": "p",
+          "text": "अगर आपका घरेलू सिम किसी EU देश का है और आप EU में यात्रा करते हैं, तो आम तौर पर Roam Like at Home लागू होता है: कॉल, SMS और डेटा का दाम घर जैसा ही रहता है। यह आइसलैंड, लिख्टेनश्टाइन, नॉर्वे, यूक्रेन और मोल्दोवा में भी लागू है, लेकिन UK में नहीं।",
+          "src": [
+            "eu-roaming"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "इन नियमों के बाहर, यात्रा से पहले अपने घरेलू ऑपरेटर की रोमिंग दरें देख लें। कुछ प्लान में विदेश में कॉल उठाने पर भी पैसे लगते हैं।"
+        }
+      ]
+    },
+    {
+      "id": "auto-switch",
+      "h2": "Automatic data switching और Backup Calling",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS cross-SIM calling सपोर्ट करता है, जिसे Android Backup Calling कहता है। इसके लिए <strong>Settings › Network & internet › SIMs</strong> में <strong>Automatic data switching</strong> चालू होना चाहिए।",
+          "src": [
+            "gos-cross-sim"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Backup Calling से आपका घरेलू सिम GhostBee eSIM के डेटा पर कॉल कर सकता है, Wi-Fi calling की तरह। यह तब काम आता है जब विदेश में घरेलू सिम को सिग्नल न मिले। चालू होने पर नेटवर्क के नाम के पास \"Backup Calling\" दिखता है।",
+          "src": [
+            "gos-cross-sim"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "अगर आपके ऑपरेटर के लिए यह विकल्प नहीं है, तो GrapheneOS इसे <strong>Settings › Network & internet › SIMs › SIM › Carrier settings overrides</strong> में ज़बरदस्ती चालू कर सकता है। फिर भी यह तभी चलेगा जब ऑपरेटर इसे सपोर्ट करे।",
+          "src": [
+            "gos-carrier-overrides"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Pixel 8a और नए फ़ोन पर, यही स्विच एक सिम पर कॉल के दौरान दूसरे सिम की कॉल उठाने देता है। ऑपरेटर को उस सिम के लिए Wi-Fi calling सपोर्ट करना होगा।",
+          "src": [
+            "pixel-dual"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "auto-data-switch",
+          "caption": "SIMs, जिसमें Automatic data switching दिख रहा है"
+        }
+      ]
+    },
+    {
+      "id": "home-sim-off",
+      "h2": "घरेलू सिम पूरी तरह बंद करना",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "आप घरेलू सिम कुछ समय के लिए बंद कर सकते हैं: उसे <strong>SIMs</strong> में खोलें और <strong>Use SIM</strong> बंद करें। वह फ़ोन में रहता है, और आप उसे बाद में फिर चालू कर सकते हैं।",
+          "src": [
+            "pixel-dual"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "जब तक वह बंद है, कोई आपके नंबर पर संपर्क नहीं कर सकता। कॉल और SMS नहीं आते, SMS से आने वाले साइन-इन कोड भी नहीं, और Backup Calling काम नहीं करता। <a href=\"/guide/keep-your-number\">अपना नंबर बनाए रखना</a> बताता है कि इसका आपके लिए क्या मतलब है।"
+        }
+      ]
+    },
+    {
+      "id": "messages",
+      "h2": "विदेश में रहते हुए घरेलू नंबर पर आने वाले संदेश",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "घरेलू सिम चालू हो, तो विदेश में सिग्नल रहने तक आपके नंबर पर SMS आते रहते हैं। इसका खर्च आपका ऑपरेटर तय करता है, इसलिए उसकी रोमिंग शर्तें देख लें।"
+        },
+        {
+          "type": "p",
+          "text": "डेटा पर चलने वाले मैसेजिंग ऐप GhostBee eSIM इस्तेमाल करते हैं, चाहे SMS कोई भी सिम संभाले। <a href=\"/guide/messengers-without-numbers\">नंबर दिए बिना मैसेज और कॉल</a> में उदाहरण हैं।"
+        }
+      ]
+    },
+    {
+      "id": "battery-signal",
+      "h2": "बैटरी और सिग्नल",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "दो सिम स्टैंडबाय पर हों, तो फ़ोन दोनों के लिए नेटवर्क से जुड़ा रहता है। अगर कुछ समय घरेलू नंबर की ज़रूरत नहीं है, तो उसे बंद करना एक विकल्प है।"
+        },
+        {
+          "type": "p",
+          "text": "हर सिम अपने सिग्नल बार दिखाता है। GhostBee eSIM, GhostBee की जगह स्थानीय नेटवर्क का नाम दिखा सकता है, जो रोमिंग में सामान्य है।",
+          "src": [
+            "ghostbee-esim"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "pixel-dual",
+      "title": "Pixel Phone Help: Google Pixel फ़ोन पर दो सिम कैसे इस्तेमाल करें",
+      "url": "https://support.google.com/pixelphone/answer/9449293?hl=en"
+    },
+    {
+      "id": "gos-cross-sim",
+      "title": "GrapheneOS उपयोग गाइड: Cross-SIM calling",
+      "url": "https://grapheneos.org/usage#cross-sim-calling"
+    },
+    {
+      "id": "gos-carrier-overrides",
+      "title": "GrapheneOS उपयोग गाइड: Carrier settings overrides",
+      "url": "https://grapheneos.org/usage#carrier-settings-overrides"
+    },
+    {
+      "id": "eu-roaming",
+      "title": "यूरोपीय आयोग: रोमिंग (Roam like at home)",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/roaming"
+    },
+    {
+      "id": "ghostbee-esim",
+      "title": "GhostBee गाइड: GrapheneOS पर eSIM",
+      "url": "https://ghostbee.io/guide/esim"
+    },
+    {
+      "id": "ghostbee-home",
+      "title": "GhostBee: GhostBee क्या है (सिर्फ़ डेटा, कोई फ़ोन नंबर नहीं)",
+      "url": "https://ghostbee.io/"
+    }
+  ]
+}

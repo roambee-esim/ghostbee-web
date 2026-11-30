@@ -1,0 +1,223 @@
+{
+  "meta": {
+    "status": "draft",
+    "level": "basic",
+    "factsChecked": "2026-11-29",
+    "related": ["dual-sim", "messengers-without-numbers", "two-factor-without-sms", "esim"]
+  },
+  "title": "Keeping your number, and emergency calls",
+  "summary": "Ways to keep a phone number for banks and family without carrying it everywhere, and what a data-only eSIM means for emergency calls.",
+  "lede": "By the end, you know which accounts need your number, where to keep it, how to protect it, and how you will make an emergency call.",
+  "keywords": "phone number, keep number, home SIM, second phone, dual SIM, number recycling, SIM PIN, SIM lock, PUK, port-out, SIM swap, account lock, emergency call, 112, 999, 911, no SIM, data only, backup calling, cross-SIM calling",
+  "sections": [
+    {
+      "id": "inventory",
+      "h2": "Do you need the number at all? An inventory",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A GhostBee eSIM is data only and has no phone number. Before you decide where your old number lives, list what still depends on it.",
+          "src": ["ghostbee-home"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Banks and payment apps that send SMS codes or call you to confirm payments.",
+            "Accounts that use the number for two-factor sign-in or account recovery.",
+            "Messengers registered with the number, such as Signal.",
+            "People and services who call or text you: family, doctors, work, delivery companies."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Move what you can first. <a href=\"/guide/two-factor-without-sms\">Two-factor sign-in without SMS</a> covers the sign-in side. Whatever is left decides which option below fits you."
+        }
+      ]
+    },
+    {
+      "id": "home-sim-same-phone",
+      "h2": "Option A: the home SIM in the same phone",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Your Pixel can hold your home SIM and the GhostBee eSIM at the same time. Your number keeps working for calls and texts, and GhostBee carries the data. <a href=\"/guide/dual-sim\">Dual SIM</a> shows how to set it up.",
+          "src": ["ghostbee-home"]
+        },
+        {
+          "type": "p",
+          "text": "Abroad, GrapheneOS can also place calls on your home SIM over the data of the other SIM, like Wi-Fi calling. This is called backup calling (cross-SIM calling). It needs <strong>Automatic data switching</strong> on in <strong>Settings › Network & internet › SIMs</strong>, and your carrier has to support it.",
+          "src": ["gos-cross-sim", "gos-carrier"]
+        },
+        {
+          "type": "note",
+          "text": "With the home SIM in the phone, your home carrier still sees that phone on its network, as before. If you want the number away from the phone, see option B."
+        }
+      ]
+    },
+    {
+      "id": "second-device",
+      "h2": "Option B: the number on a cheap plan in a second device",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Move the number to a low-cost plan and put that SIM in a simple second phone that stays at home. You check it when a bank sends a code, and you carry only the GrapheneOS phone with GhostBee data."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Keep the plan active. Ask your carrier how long a number can go unused before it is cut off.",
+            "Set a SIM PIN on that phone too (see below).",
+            "Tell the people who matter how to reach you while you are away, for example in a messenger from <a href=\"/guide/messengers-without-numbers\">this guide</a>."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "number-recycling",
+      "h2": "Number recycling: why letting a number lapse is risky",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "When you give up a number, the carrier can later hand it to a new customer. The new owner then receives the texts and calls meant for you, including sign-in codes.",
+          "src": ["princeton-recycling"]
+        },
+        {
+          "type": "p",
+          "text": "Researchers at Princeton studied this in the US in 2021. Of 259 numbers that 2 major carriers offered to new customers, 171 were still linked to accounts at popular websites. A new owner could have taken those accounts over.",
+          "src": ["princeton-recycling"]
+        },
+        {
+          "type": "p",
+          "text": "So before you let a number go, remove it from every account that uses it, and switch those accounts to another sign-in method first. Signal also advises keeping ownership of the number you registered with.",
+          "src": ["princeton-recycling", "signal-protect"]
+        }
+      ]
+    },
+    {
+      "id": "sim-pin-and-port-out",
+      "h2": "SIM PIN and port-out protection",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A SIM PIN stops someone who takes your SIM from using your number in another phone. The phone asks for it each time it starts, and whenever the SIM goes into a different phone.",
+          "src": ["google-theft"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Open <strong>Settings › Security & privacy › More security & privacy</strong>.",
+            "Open <strong>SIM lock</strong> and turn on <strong>Lock SIM</strong>.",
+            "Enter the current PIN from your carrier, then change it to one only you know."
+          ],
+          "src": ["google-theft"]
+        },
+        {
+          "type": "shot",
+          "shot": "sim-pin-setting",
+          "caption": "The SIM lock settings, with Lock SIM turned on"
+        },
+        {
+          "type": "warn",
+          "text": "If you forget a SIM PIN, you need the SIM's PUK code from your carrier to get back in. Find the PUK before you change the PIN. If you lock an eSIM with a PIN, GrapheneOS advises leaving eSIM support on. Then you can still turn that eSIM off from the lock screen.",
+          "src": ["gos-esim"]
+        },
+        {
+          "type": "p",
+          "text": "A SIM PIN doesn't stop someone from talking your carrier into moving your number to their SIM or to another carrier. Ask your carrier for an account PIN and a lock on SIM changes and number transfers (port-outs).",
+          "src": ["fcc-sim-swap"]
+        },
+        {
+          "type": "p",
+          "text": "In the US, the FCC adopted rules in November 2023 on this. Carriers must offer a free lock against SIM changes and port-outs, and must tell customers about such requests. Elsewhere, ask your carrier what it offers.",
+          "src": ["fcc-sim-swap"]
+        }
+      ]
+    },
+    {
+      "id": "emergency-calls",
+      "h2": "Emergency calls",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GhostBee is data only. It is not a voice plan, and we don't say it can make emergency calls.",
+          "src": ["ghostbee-home"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "In the EU, 112 is free and works from fixed and mobile phones in every member state.",
+            "In the UK, Ofcom says calls to 999 and 112 are free, work without credit, and go through another network if yours is down.",
+            "In many countries a phone can reach emergency numbers even without a working SIM. This varies by country and network, and it isn't guaranteed."
+          ],
+          "src": ["eu-112", "ofcom-emergency"]
+        },
+        {
+          "type": "warn",
+          "text": "Where it matters, carry a way to make a normal phone call: your home SIM in the phone (option A), a local SIM, or a second phone. Don't rely on a data-only eSIM or on calls in an app for emergencies."
+        }
+      ]
+    },
+    {
+      "id": "calls-over-internet",
+      "h2": "Calls and texts over the internet",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "For everyday calls and messages, apps work over your GhostBee data. <a href=\"/guide/messengers-without-numbers\">Messaging and calls without giving out a number</a> compares what each one needs at sign-up and what it shows to others."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghostbee-home",
+      "title": "GhostBee: what GhostBee is (data only, no phone number)",
+      "url": "https://ghostbee.io/"
+    },
+    {
+      "id": "gos-cross-sim",
+      "title": "GrapheneOS usage guide: Cross-SIM calling",
+      "url": "https://grapheneos.org/usage#cross-sim-calling"
+    },
+    {
+      "id": "gos-carrier",
+      "title": "GrapheneOS usage guide: Carrier functionality",
+      "url": "https://grapheneos.org/usage#carrier-functionality"
+    },
+    {
+      "id": "princeton-recycling",
+      "title": "Lee and Narayanan, \"Security and Privacy Risks of Number Recycling at Mobile Carriers in the United States\", eCrime 2021",
+      "url": "https://recyclednumbers.cs.princeton.edu/"
+    },
+    {
+      "id": "signal-protect",
+      "title": "Signal Support: How to protect yourself on Signal",
+      "url": "https://support.signal.org/hc/en-us/articles/9932632052378-How-to-protect-yourself-on-Signal"
+    },
+    {
+      "id": "google-theft",
+      "title": "Pixel Phone Help: Protect your personal data against theft (SIM PIN)",
+      "url": "https://support.google.com/pixelphone/answer/15146908"
+    },
+    {
+      "id": "gos-esim",
+      "title": "GrapheneOS usage guide: eSIM support",
+      "url": "https://grapheneos.org/usage#esim-support"
+    },
+    {
+      "id": "fcc-sim-swap",
+      "title": "FCC: Protecting Consumers from SIM Swap and Port-Out Fraud, Report and Order FCC-23-95 (November 2023)",
+      "url": "https://www.fcc.gov/document/fcc-adopts-rules-protect-consumers-cell-phone-accounts-0"
+    },
+    {
+      "id": "eu-112",
+      "title": "European Commission: 112, the European emergency number",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/112"
+    },
+    {
+      "id": "ofcom-emergency",
+      "title": "Ofcom: Stay connected in severe weather (calling 999 and 112)",
+      "url": "https://www.ofcom.org.uk/phones-and-broadband/vulnerable-customers/stay-connected-in-severe-weather"
+    }
+  ]
+}

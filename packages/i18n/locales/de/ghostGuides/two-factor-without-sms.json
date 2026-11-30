@@ -1,0 +1,223 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Zwei-Faktor-Anmeldung ohne SMS",
+  "summary": "Authenticator-Apps, Passkeys und Hardware-Sicherheitsschlüssel funktionieren auf einem reinen Datenhandy. SMS-Codes nicht, und sie sind ohnehin die schwächste Option.",
+  "lede": "Am Ende nutzt dein zweiter Anmeldeschritt statt SMS eine Authenticator-App, einen Passkey oder einen Sicherheitsschlüssel, mit Backup-Codes auf Papier.",
+  "keywords": "Zwei-Faktor, 2FA, MFA, Multi-Faktor, SMS-Code, Einmalcode, OTP, TOTP, Authenticator-App, Passkey, Sicherheitsschlüssel, FIDO, WebAuthn, NFC, Backup-Codes, Wiederherstellungscodes, Phishing, SIM-Swap, neues Handy",
+  "sections": [
+    {
+      "id": "why-not-sms",
+      "h2": "Warum SMS-Codes ohnehin die schwächste Option sind",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Eine GhostBee-eSIM ist nur für Daten und hat keine Telefonnummer, sie kann also keine SMS-Codes empfangen. Das ist weniger schlimm, als es klingt.",
+          "src": [
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "NIST, die US-Normungsbehörde, stuft per SMS oder Anruf gesendete Codes als <em>eingeschränkten</em> Authentifikator ein: als einzigen in ihren aktuellen Richtlinien. Sie verlangt von Diensten, vorher auf Warnzeichen zu achten, etwa einen SIM-Wechsel oder eine zu einem anderen Anbieter mitgenommene Nummer. Außerdem sollen Dienste andere Optionen anbieten.",
+          "src": [
+            "nist-63b"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Trotzdem ist jeder zweite Schritt besser als keiner. CISA, die US-Behörde für Cybersicherheit, sagt das klar. Ersetze SMS also durch etwas Stärkeres, statt es nur abzuschalten.",
+          "src": [
+            "cisa-mfa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "authenticator-apps",
+      "h2": "Authenticator-Apps (TOTP) unter GrapheneOS",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Eine Authenticator-App zeigt einen kurzen Code, der sich alle 30 Sekunden ändert. App und Dienst teilen bei der Einrichtung ein Geheimnis, meist durch Scannen eines QR-Codes. Danach braucht die App weder Netz noch Telefonnummer. Das Verfahren heißt TOTP (zeitbasiertes Einmalpasswort).",
+          "src": [
+            "rfc-6238"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Installiere eine Authenticator-App aus einer Quelle, der du vertraust. Es gibt viele Open-Source-Apps; jede App mit TOTP funktioniert.",
+            "Wähle in den Sicherheitseinstellungen des Dienstes die Option für eine Authenticator-App. Er zeigt einen QR-Code.",
+            "Scanne den Code mit der App und gib zur Bestätigung den Code ein, den die App anzeigt.",
+            "Speichere die Backup-Codes, die der Dienst anbietet (siehe unten), und entferne dann SMS als Anmeldeoption, wenn der Dienst das erlaubt."
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Eine Authenticator-App funktioniert auch mit ausgeschalteter Berechtigung Network, weil die Codes aus der Uhr kommen. Siehe <a href=\"/guide/network-and-sensors-permissions\">Die Berechtigungen Network und Sensors</a>.",
+          "src": [
+            "rfc-6238"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Eingetippte Codes lassen sich trotzdem abfischen: Eine gefälschte Anmeldeseite kann nach einem fragen und ihn sofort verwenden. Laut NIST sind Einmalcodes, die du eintippst, nicht phishing-resistent.",
+          "src": [
+            "nist-63b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "passkeys",
+      "h2": "Passkeys",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ein Passkey ersetzt ein Passwort durch ein Schlüsselpaar. Du bestätigst jede Anmeldung mit deiner Displaysperre: Fingerabdruck, PIN oder Muster. Die FIDO Alliance, die den Standard schreibt, beschreibt Passkeys als phishing-resistent.",
+          "src": [
+            "fido-passkeys"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ein Passkey kann von einem Passwortmanager zwischen deinen Geräten synchronisiert werden oder an ein Gerät gebunden sein. Welche Apps unter GrapheneOS Passkeys speichern können, steht in <a href=\"/guide/passkey-providers\">Passkeys unter GrapheneOS</a>.",
+          "src": [
+            "fido-passkeys"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Dein GhostBee-Konto selbst nutzt nie SMS. Es besteht aus einem Handle und einer Wiederherstellungsphrase, ein Passkey ist optional.",
+          "src": [
+            "ghostbee-account"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security-keys",
+      "h2": "Hardware-Sicherheitsschlüssel über NFC oder USB-C",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ein Hardware-Sicherheitsschlüssel ist ein kleines Gerät, das Passkeys oder Anmeldeschlüssel auf einem eigenen Chip speichert. Die FIDO Alliance nennt gerätegebundene Passkeys auf einem Sicherheitsschlüssel ihre höchste Vertrauensstufe.",
+          "src": [
+            "fido-passkeys"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Schlüssel verbinden sich über USB oder NFC. Bei einem Pixel heißt das: über den USB-C-Anschluss oder indem du den Schlüssel an die Rückseite hältst, je nach Schlüssel.",
+          "src": [
+            "fido-passkeys"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Registriere bei jedem wichtigen Konto 2 Schlüssel und bewahre den zweiten zu Hause auf. Wenn du einen verlierst, kommst du mit dem anderen weiter rein."
+        }
+      ]
+    },
+    {
+      "id": "backup-codes",
+      "h2": "Backup-Codes: druck sie aus",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Viele Dienste geben dir eine Liste mit Einmal-Backup-Codes, wenn du die Zwei-Faktor-Anmeldung einschaltest. Sie sind für den Tag gedacht, an dem dein Handy oder Schlüssel verloren geht.",
+          "src": [
+            "nist-63b"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Druck sie aus oder schreib sie ab, und bewahre das Papier zu Hause an einem sicheren Ort auf.",
+            "Streich jeden Code durch, sobald du ihn benutzt hast. Jeder funktioniert nur einmal.",
+            "Bewahre sie nicht nur auf dem Handy auf, das sie schützen."
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Backup-Codes werden wie andere Codes eingetippt, also kann eine gefälschte Seite auch sie abfischen. Gib sie nur auf der echten Seite ein.",
+          "src": [
+            "nist-63b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sms-only-services",
+      "h2": "Dienste, die auf SMS bestehen",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Manche Banken und Dienste akzeptieren immer noch nur SMS-Codes. Das ist ihre Regel, und du kannst sie vom Handy aus nicht ändern. Du kannst für sie eine Nummer behalten, ohne sie auf deinem GrapheneOS-Handy dabeizuhaben."
+        },
+        {
+          "type": "p",
+          "text": "<a href=\"/guide/keep-your-number\">Deine Nummer behalten</a> zeigt die Möglichkeiten: deine Heim-SIM im selben Handy oder die Nummer in einem zweiten Gerät zu Hause."
+        }
+      ]
+    },
+    {
+      "id": "new-phone",
+      "h2": "Zwei-Faktor-Anmeldung auf ein neues Handy umziehen",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Bevor du das alte Handy löschst, schreib eine Liste der Konten, die deine Authenticator-App nutzen.",
+            "Richte den Authenticator auf dem neuen Handy ein. Nutze entweder den Export und Import der App, oder melde dich bei jedem Konto an und richte den Authenticator neu ein.",
+            "Teste für jedes Konto einen Code vom neuen Handy, bevor du etwas vom alten entfernst.",
+            "Füge dort, wo du sie brauchst, die Passkeys des neuen Handys oder deine Sicherheitsschlüssel hinzu, und prüfe, ob deine Backup-Codes noch griffbereit sind."
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Lösch das alte Handy erst, wenn jedes Konto mit dem neuen funktioniert. Ohne die alten Codes bräuchtest du Backup-Codes oder den Wiederherstellungsweg des Dienstes."
+        },
+        {
+          "type": "p",
+          "text": "Du kommst von einem iPhone oder einem Android-Handy mit Originalsystem? <a href=\"/guide/move-to-grapheneos\">Umstieg auf GrapheneOS</a> zeigt den Rest des Umzugs."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghostbee-home",
+      "title": "GhostBee: was GhostBee ist (nur Daten, keine Telefonnummer)",
+      "url": "https://ghostbee.io/"
+    },
+    {
+      "id": "ghostbee-account",
+      "title": "GhostBee-Anleitung: Dein Konto (Handle, Wiederherstellungsphrase, optionaler Passkey)",
+      "url": "https://ghostbee.io/guide/account"
+    },
+    {
+      "id": "nist-63b",
+      "title": "NIST SP 800-63B-4, Richtlinien zur digitalen Identität: Authentifizierung und Verwaltung von Authentifikatoren (§3.1.2, §3.1.3.3, §3.2.9)",
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+    },
+    {
+      "id": "cisa-mfa",
+      "title": "CISA: More than a Password (Multi-Faktor-Authentifizierung)",
+      "url": "https://www.cisa.gov/mfa"
+    },
+    {
+      "id": "rfc-6238",
+      "title": "IETF RFC 6238: TOTP, Algorithmus für zeitbasierte Einmalpasswörter",
+      "url": "https://www.rfc-editor.org/rfc/rfc6238"
+    },
+    {
+      "id": "fido-passkeys",
+      "title": "FIDO Alliance: Passkeys",
+      "url": "https://fidoalliance.org/passkeys/"
+    }
+  ]
+}

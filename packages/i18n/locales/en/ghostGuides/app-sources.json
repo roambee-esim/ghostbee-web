@@ -1,0 +1,240 @@
+{
+  "meta": {
+    "status": "published",
+    "level": "intermediate",
+    "factsChecked": "2026-11-29",
+    "related": ["download", "verify-an-apk", "reproducible-builds", "sandboxed-google-play"]
+  },
+  "title": "Where to get apps on GrapheneOS",
+  "summary": "The GrapheneOS App Store, the Play Store, Accrescent, Obtainium, F-Droid, IzzyOnDroid and direct APKs: who signs each app, and what you trust.",
+  "lede": "By the end, you can tell for any app source who builds and signs the apps, what you have to trust, and what Android checks for you on every update.",
+  "keywords": "app store, Play Store, Accrescent, Obtainium, F-Droid, IzzyOnDroid, APK, sideload, signing key, updates, repository, open source",
+  "sections": [
+    {
+      "id": "who-signs",
+      "h2": "The question that matters: who signs the app",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Every Android app is signed with a key before it can be installed. When an update arrives, Android compares its signing certificate with the one of the installed app, and allows the update only if they match.",
+          "src": ["android-app-signing"]
+        },
+        {
+          "type": "p",
+          "text": "So for each source, ask who builds the file, who holds the signing key, and who could swap the app for another one. Each source below gets the same three points: what it is, who signs, and what you trust. They describe; they don't rank."
+        },
+        {
+          "type": "note",
+          "text": "The apps and stores named here are examples, not recommendations."
+        }
+      ]
+    },
+    {
+      "id": "grapheneos-app-store",
+      "h2": "GrapheneOS App Store",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>What it is:</strong> the app store client that comes with GrapheneOS, for the project's own repository.",
+            "<strong>What it offers:</strong> GrapheneOS's own apps and a mirror of Google Play for the sandboxed Google Play feature.",
+            "<strong>What you trust:</strong> the GrapheneOS project, which you already trust for the operating system."
+          ],
+          "src": ["gos-features-repo"]
+        }
+      ]
+    },
+    {
+      "id": "play-store",
+      "h2": "Google Play Store (through sandboxed Play)",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>What it is:</strong> Google's store, installed as an ordinary sandboxed app. You need a Google account to install apps from it.",
+            "<strong>Who signs:</strong> for apps created since August 2021, Google holds the app signing key and signs the APKs it delivers (Play App Signing). The developer signs only the upload.",
+            "<strong>What you trust:</strong> the developer and Google. The Play Store asks for your consent as an app source and for each install."
+          ],
+          "src": ["android-app-signing", "gos-usage-installation", "gos-features-play"]
+        },
+        {
+          "type": "p",
+          "text": "See <a href=\"/guide/sandboxed-google-play\">Sandboxed Google Play</a> for where to install it and what it can access."
+        }
+      ]
+    },
+    {
+      "id": "accrescent",
+      "h2": "Accrescent",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>What it is:</strong> a separate app store focused on security and privacy, for Android 10 and newer, with no account needed. It describes itself as alpha software.",
+            "<strong>Who signs:</strong> the developers keep their own signing keys. Accrescent signs the store's metadata and says it checks the key even on the first install.",
+            "<strong>What you trust:</strong> the developer and Accrescent's metadata signing."
+          ],
+          "src": ["accrescent-home"]
+        },
+        {
+          "type": "p",
+          "text": "Accrescent isn't taking new allowlist requests from developers right now. GhostBee isn't on it.",
+          "src": ["accrescent-new-app"]
+        }
+      ]
+    },
+    {
+      "id": "obtainium",
+      "h2": "Obtainium (straight from the developer's releases)",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>What it is:</strong> an app that installs and updates APKs from where a developer publishes them. That can be a GitHub, GitLab, Forgejo or SourceHut release page, a repository, or a web page that links an APK.",
+            "<strong>Who signs:</strong> the developer. Obtainium doesn't build or sign anything.",
+            "<strong>What you trust:</strong> the developer and the release page you added. Some sources are read by scraping web pages, which can break when a site changes."
+          ],
+          "src": ["obtainium"]
+        },
+        {
+          "type": "warn",
+          "text": "On the first install, Android has nothing to compare the key with. Check the signing certificate yourself before you install, for example with AppVerifier. See <a href=\"/guide/verify-an-apk\">Checking an APK</a>.",
+          "src": ["android-app-signing", "appverifier"]
+        }
+      ]
+    },
+    {
+      "id": "fdroid-izzyondroid",
+      "h2": "F-Droid and IzzyOnDroid",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "F-Droid"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>What it is:</strong> a repository of free and open-source apps, used through the F-Droid client or another compatible client.",
+            "<strong>Who builds and signs:</strong> F-Droid builds apps from source. By default, it signs each app with a key it holds for that app, on an offline machine. When an app's build is reproducible, F-Droid can ship the developer's own signed APK instead.",
+            "<strong>What you trust:</strong> F-Droid's build and signing process, or the developer for apps shipped with their signature, plus the repository's signing key."
+          ],
+          "src": ["fdroid-security", "fdroid-rb"]
+        },
+        {
+          "type": "h3",
+          "text": "IzzyOnDroid"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>What it is:</strong> a repository that works with F-Droid clients and offers the developers' own APKs, mostly taken from their release pages.",
+            "<strong>Who signs:</strong> the developer. IzzyOnDroid records the signing key when an app is added and drops any update signed with another key.",
+            "<strong>What you trust:</strong> the developer and IzzyOnDroid's checks, which include scans for libraries and trackers. Some apps carry a reproducible-build badge."
+          ],
+          "src": ["izzy-info"]
+        },
+        {
+          "type": "note",
+          "text": "An app from one source can't simply update an app from another source if the two are signed with different keys. Pick one source for each app and stay with it.",
+          "src": ["android-app-signing"]
+        }
+      ]
+    },
+    {
+      "id": "direct-apks",
+      "h2": "Direct APKs (like GhostBee)",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>What it is:</strong> an APK file you download from the developer's own website.",
+            "<strong>Who signs:</strong> the developer.",
+            "<strong>What you trust:</strong> the developer and the website. You check the file and the certificate yourself, and you look for updates yourself, unless you add the page to Obtainium."
+          ],
+          "src": ["android-app-signing"]
+        },
+        {
+          "type": "p",
+          "text": "GhostBee is published this way: an APK signed by us, with its SHA-256 and the certificate fingerprint on the <a href=\"/guide/download\">Download</a> page."
+        }
+      ]
+    },
+    {
+      "id": "updates-and-keys",
+      "h2": "Updates and signing keys: what Android checks for you",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "After the first install, Android protects you on every update: an APK signed with a different key can't replace the app. A developer who loses their key can't publish updates to the same app at all.",
+          "src": ["android-app-signing"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "The first install is the moment that counts. Check the certificate then.",
+            "Android can't tell you whether the developer is honest. A matching key proves the update comes from the same key holder as before, nothing more.",
+            "If you want to move an installed app to a source that signs it with another key, you have to uninstall it first."
+          ],
+          "src": ["android-app-signing"]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "android-app-signing",
+      "title": "Android Developers: Sign your app",
+      "url": "https://developer.android.com/studio/publish/app-signing"
+    },
+    {
+      "id": "gos-features-repo",
+      "title": "GrapheneOS features: GrapheneOS app repository",
+      "url": "https://grapheneos.org/features#grapheneos-app-repository"
+    },
+    {
+      "id": "gos-features-play",
+      "title": "GrapheneOS features: Sandboxed Google Play",
+      "url": "https://grapheneos.org/features#sandboxed-google-play"
+    },
+    {
+      "id": "gos-usage-installation",
+      "title": "GrapheneOS usage guide: Sandboxed Google Play, Installation",
+      "url": "https://grapheneos.org/usage#sandboxed-google-play-installation"
+    },
+    {
+      "id": "accrescent-home",
+      "title": "Accrescent",
+      "url": "https://accrescent.app/"
+    },
+    {
+      "id": "accrescent-new-app",
+      "title": "Accrescent docs: Publishing a new app",
+      "url": "https://accrescent.app/docs/guide/getting-started/new-app/"
+    },
+    {
+      "id": "obtainium",
+      "title": "Obtainium on GitHub",
+      "url": "https://github.com/ImranR98/Obtainium"
+    },
+    {
+      "id": "appverifier",
+      "title": "AppVerifier on GitHub",
+      "url": "https://github.com/soupslurpr/AppVerifier"
+    },
+    {
+      "id": "fdroid-security",
+      "title": "F-Droid docs: Security Model",
+      "url": "https://f-droid.org/en/docs/Security_Model/"
+    },
+    {
+      "id": "fdroid-rb",
+      "title": "F-Droid docs: Reproducible Builds",
+      "url": "https://f-droid.org/en/docs/Reproducible_Builds/"
+    },
+    {
+      "id": "izzy-info",
+      "title": "IzzyOnDroid: Information on this repository",
+      "url": "https://apt.izzysoft.de/fdroid/index/info"
+    }
+  ]
+}

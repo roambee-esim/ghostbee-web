@@ -1,0 +1,53 @@
+---
+import Code from '../../../components/Code.astro';
+import GuideLayout from '../../../components/GuideLayout.astro';
+import Prose from '../../../components/Prose.astro';
+import Shot from '../../../components/Shot.astro';
+import { type GhostLocale, localeParams, tr as makeTr } from '../../../lib/i18n';
+
+export const getStaticPaths = () => localeParams();
+const { locale } = Astro.props as { locale: GhostLocale };
+const tr = makeTr(locale);
+const { t, list } = tr;
+const K = 'guide.esim';
+const trouble = list<{ q: string; a: string }>(`${K}.trouble.items`);
+---
+
+<GuideLayout locale={locale} step="esim">
+  <Prose tr={tr} k={`${K}.toggle`}>
+    <Shot tr={tr} id="esim-support" />
+  </Prose>
+  <Prose tr={tr} k={`${K}.code`}>
+    <Code tr={tr} id="lpa-example" code="LPA:1$…" label={t('ui.example')} copy={false} />
+  </Prose>
+  <Prose tr={tr} k={`${K}.add`}>
+    <div class="shots">
+      <Shot tr={tr} id="sims-add" />
+      <Shot tr={tr} id="esim-manual" />
+      <Shot tr={tr} id="esim-code-entry" />
+    </div>
+  </Prose>
+  <Prose tr={tr} k={`${K}.data`}>
+    <Shot tr={tr} id="sims-data-roaming" />
+  </Prose>
+  <Prose tr={tr} k={`${K}.pin`} chip="warning" />
+  <section aria-labelledby="h-trouble" class="sec">
+    <h2 id="h-trouble">{t(`${K}.trouble.h`)}</h2>
+    <div class="faq">
+      {trouble.map((q, i) => (
+        <details open={i === 0}>
+          <summary>{q.q}</summary>
+          <div class="faq__a">
+            <p set:html={q.a} />
+            {i === 0 && (
+              <>
+                <Code tr={tr} id="dsds-code" code="*#*#4636#*#*" />
+                <Shot tr={tr} id="dsds-toggle" />
+              </>
+            )}
+          </div>
+        </details>
+      ))}
+    </div>
+  </section>
+</GuideLayout>

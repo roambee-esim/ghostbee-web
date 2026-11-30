@@ -1,0 +1,257 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Plateforme d’échange ou votre propre portefeuille ?",
+  "summary": "Ce qui change quand vous payez depuis un compte de plateforme ou depuis un portefeuille que vous contrôlez : qui détient les clés, qui garde des traces, et où peut aller un remboursement.",
+  "lede": "À la fin, vous savez qui détient vos cryptos dans chaque cas, ce que chaque partie apprend, et quelle adresse de remboursement nous donner.",
+  "keywords": "plateforme d’échange, custodial, non custodial, auto-conservation, propre portefeuille, app de portefeuille, portefeuille chaud, portefeuille froid, clés privées, phrase seed, phrase de récupération, KYC, identité, déclaration fiscale, CARF, adresse de remboursement, retrait",
+  "sections": [
+    {
+      "id": "custody",
+      "h2": "La garde en une phrase",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Celui qui détient les clés privées contrôle les fonds. Sur une plateforme, c’est elle qui les détient pour vous (garde). Dans votre propre portefeuille, vous les détenez vous-même (auto-conservation).",
+          "src": [
+            "btc-self-custody",
+            "btc-keys"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "custody-diagram",
+          "kind": "diagram",
+          "caption": "Deux chemins vers la même adresse GhostBee : depuis une plateforme qui détient les clés pour vous, et depuis un portefeuille où vous détenez les clés"
+        }
+      ]
+    },
+    {
+      "id": "from-an-exchange",
+      "h2": "Payer depuis une plateforme d’échange",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Payer depuis une plateforme est souvent le plus simple : vos cryptos y sont déjà, et son app se charge de l’envoi. Vous choisissez quand même le réseau et vérifiez l’adresse vous-même."
+        },
+        {
+          "type": "p",
+          "text": "La plateforme sait qui vous êtes et enregistre le retrait : l’adresse, le montant et l’heure. Au Royaume-Uni, par exemple, vous devez donner à chaque service crypto utilisé votre nom complet, votre date de naissance, votre adresse et votre numéro fiscal. Ces services transmettent des déclarations au HMRC, selon des règles qui incluent un accord international d’échange de données entre pays.",
+          "src": [
+            "hmrc-carf"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Tant que vos cryptos sont sur une plateforme, vous dépendez de cette entreprise. Une plateforme peut être piratée, faire faillite ou bloquer les retraits. Le régulateur britannique, la FCA, avertit qu’il n’existe aucune protection en cas de problème avec les cryptos.",
+          "src": [
+            "btc-online",
+            "fca-crypto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "own-wallet",
+      "h2": "Payer depuis votre propre portefeuille",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Dans votre propre portefeuille, aucune entreprise ne se place entre vous et vos fonds : aucune plateforme ne peut les perdre ni bloquer un retrait. En contrepartie, les erreurs sont les vôtres. Une transaction confirmée ne peut pas être annulée, et personne ne peut restaurer une clé perdue pour vous.",
+          "src": [
+            "btc-self-custody",
+            "btc-wrong-address"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "L’auto-conservation ne change pas les règles d’un stablecoin. Tether et Circle peuvent bloquer une adresse, de sorte que leurs jetons qui s’y trouvent (USDT ou USDC) ne peuvent plus bouger, quel que soit le détenteur des clés.",
+          "src": [
+            "tether-terms",
+            "circle-terms"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Une app de portefeuille sur un téléphone est un portefeuille « chaud » : ses clés sont sur un appareil connecté. N’y gardez que de petites sommes pour dépenser, comme de l’argent liquide dans une poche.",
+          "src": [
+            "btc-hot-cold",
+            "btc-everyday"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wallet-apps",
+      "h2": "Choisir une app de portefeuille sur GrapheneOS",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nous ne recommandons pas d’app de portefeuille. Voici les questions à poser pour n’importe laquelle :"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Prend-elle en charge la cryptomonnaie <em>et</em> le réseau sur lesquels vous allez payer ?",
+            "Pour les paiements TON : peut-elle ajouter un commentaire (mémo) à un virement ?",
+            "Affiche-t-elle les frais de réseau avant que vous confirmiez ?",
+            "L’obtenez-vous par le canal de publication du développeur lui-même, et pouvez-vous vérifier qu’elle est authentique ?",
+            "Permet-elle de sauvegarder le portefeuille avec une phrase de récupération que vous notez ?"
+          ],
+          "src": [
+            "ton-deposits",
+            "btc-fee",
+            "btc-backup"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seed-phrases",
+      "h2": "La phrase de votre portefeuille n’est pas votre phrase GhostBee",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "La plupart des portefeuilles vous donnent une phrase de récupération (phrase seed) à la création. Quiconque la possède peut prendre les fonds de ce portefeuille.",
+          "src": [
+            "btc-recovery-phrase"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Votre phrase de récupération GhostBee est autre chose. Elle vous connecte à votre compte GhostBee et ne contient aucun fonds. N’utilisez jamais l’une à la place de l’autre."
+        },
+        {
+          "type": "warn",
+          "text": "Écrivez chaque phrase sur papier ou gravez-la dans du métal, et gardez-la hors ligne. Ne la stockez pas en photo, dans un service cloud ou dans un gestionnaire de mots de passe. Personne de légitime, y compris l’assistance GhostBee, ne vous la demandera jamais.",
+          "src": [
+            "btc-backup",
+            "btc-recovery-phrase"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refund-addresses",
+      "h2": "Adresses de remboursement et plateformes",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Le remboursement d’une commande va à une adresse que vous indiquez dans l’app. Il est payé dans la même cryptomonnaie, sur le même réseau que votre paiement. Ce n’est pas forcément l’adresse d’où vous avez payé.",
+          "src": [
+            "ghostbee-pay",
+            "refund-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Si vous donnez une adresse de dépôt de plateforme, vérifiez qu’elle accepte cette cryptomonnaie sur ce réseau. Les adresses de dépôt des plateformes peuvent expirer, et un dépôt sur une adresse périmée peut être perdu.",
+          "src": [
+            "kraken-recovery"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Le crédit inutilisé n’est remboursé qu’à l’adresse d’où vient la recharge. Si vous rechargez depuis une plateforme, c’est en général une adresse de la plateforme, qui risque de ne pas vous recréditer les fonds. Pour garder cette option, rechargez depuis un portefeuille que vous contrôlez.",
+          "src": [
+            "ghostbee-credit"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "btc-self-custody",
+      "title": "FAQ Bitcoin.org : Qu’est-ce que l’auto-conservation ?",
+      "url": "https://bitcoin.org/en/faq#what-is-self-custody"
+    },
+    {
+      "id": "btc-keys",
+      "title": "FAQ Bitcoin.org : Pourquoi dit-on « not your keys, not your coins » ?",
+      "url": "https://bitcoin.org/en/faq#not-your-keys-not-your-coins"
+    },
+    {
+      "id": "btc-hot-cold",
+      "title": "FAQ Bitcoin.org : portefeuille chaud et portefeuille froid",
+      "url": "https://bitcoin.org/en/faq#hot-wallet-vs-cold-wallet"
+    },
+    {
+      "id": "btc-wrong-address",
+      "title": "FAQ Bitcoin.org : Que se passe-t-il si j’envoie des bitcoins à la mauvaise adresse ?",
+      "url": "https://bitcoin.org/en/faq#what-happens-if-i-send-bitcoins-to-the-wrong-address"
+    },
+    {
+      "id": "btc-recovery-phrase",
+      "title": "FAQ Bitcoin.org : Qu’est-ce qu’une phrase de récupération (phrase seed) ?",
+      "url": "https://bitcoin.org/en/faq#what-is-a-recovery-phrase"
+    },
+    {
+      "id": "btc-backup",
+      "title": "FAQ Bitcoin.org : Comment sauvegarder mon portefeuille ?",
+      "url": "https://bitcoin.org/en/faq#how-do-i-back-up-my-wallet"
+    },
+    {
+      "id": "btc-fee",
+      "title": "FAQ Bitcoin.org : Combien coûteront les frais de transaction ?",
+      "url": "https://bitcoin.org/en/faq#how-much-will-the-transaction-fee-be"
+    },
+    {
+      "id": "btc-online",
+      "title": "Bitcoin.org : protéger votre portefeuille, prudence avec les services en ligne",
+      "url": "https://bitcoin.org/en/secure-your-wallet#online"
+    },
+    {
+      "id": "btc-everyday",
+      "title": "Bitcoin.org : protéger votre portefeuille, de petites sommes pour le quotidien",
+      "url": "https://bitcoin.org/en/secure-your-wallet#everyday"
+    },
+    {
+      "id": "hmrc-carf",
+      "title": "GOV.UK (HMRC) : informations à fournir aux prestataires de cryptoactifs britanniques",
+      "url": "https://www.gov.uk/guidance/information-youll-need-to-give-to-uk-cryptoasset-service-providers"
+    },
+    {
+      "id": "fca-crypto",
+      "title": "FCA InvestSmart : les bases de la crypto",
+      "url": "https://www.fca.org.uk/investsmart/crypto-basics"
+    },
+    {
+      "id": "ton-deposits",
+      "title": "Documentation TON : traitement des paiements en Gram",
+      "url": "https://docs.ton.org/applications/payments/gram"
+    },
+    {
+      "id": "kraken-recovery",
+      "title": "Assistance Kraken : récupération des dépôts de cryptoactifs",
+      "url": "https://support.kraken.com/articles/crypto-assets-deposit-recovery"
+    },
+    {
+      "id": "ghostbee-pay",
+      "title": "Compte GhostBee : payer en crypto",
+      "url": "https://ghostbee.io/guide/account#h-pay"
+    },
+    {
+      "id": "ghostbee-credit",
+      "title": "Compte GhostBee : crédit prépayé",
+      "url": "https://ghostbee.io/guide/account#h-credit"
+    },
+    {
+      "id": "refund-crypto",
+      "title": "Politique de remboursement : paiements en crypto",
+      "url": "https://roambee.io/legal/refund#crypto-refunds"
+    },
+    {
+      "id": "tether-terms",
+      "title": "Tether : conditions d’utilisation",
+      "url": "https://tether.to/en/legal/"
+    },
+    {
+      "id": "circle-terms",
+      "title": "Circle : conditions de l’USDC",
+      "url": "https://www.circle.com/legal/usdc-terms"
+    }
+  ]
+}

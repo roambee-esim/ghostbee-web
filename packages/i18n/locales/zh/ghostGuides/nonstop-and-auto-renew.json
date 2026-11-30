@@ -1,0 +1,169 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Nonstop 套餐、自动续期和自动续订",
+  "summary": "Nonstop 每日流量，以及两项需你主动开启、只用余额付款（从不用加密货币）的功能：它们如何运作、有哪些限制、怎样停止。",
+  "lede": "读完后，你会了解 Nonstop 套餐的运作方式，并能放心地开启或关闭自动续期和自动续订。",
+  "keywords": "Nonstop, 日套餐, 每日流量, 合理使用, 降速, 限速, 自动续期, 自动续订, 续订, 续期, 加天数, 自动, 余额, 暂停",
+  "sections": [
+    {
+      "id": "nonstop",
+      "h2": "一段话了解 Nonstop",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nonstop 套餐在每个套餐日都给你一份全速流量的每日额度。额度用完后，当天剩下的时间里流量仍可使用，只是速度降低。下一个套餐日又会重新获得完整额度。",
+          "src": [
+            "terms-nonstop"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "付款前，应用会显示每个目的地的每日额度和降速后的速度。这个速度是上限，而不是承诺：它取决于网络和你所在的位置。",
+          "src": [
+            "terms-nonstop"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nonstop 仅供在一部手机上个人使用。通过热点分享给你自己的设备没问题。转售流量、运行服务器或把它当作长期热点则不允许。",
+          "src": [
+            "terms-nonstop"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "days",
+      "h2": "选择天数",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "购买 Nonstop 套餐时，你从该目的地提供的时长中选一个。应用会显示每个时长的总价和每天的价格。"
+        },
+        {
+          "type": "p",
+          "text": "应用里没有手动加天数的按钮。如果之后想要更多天数，请在套餐结束前开启自动续期，或购买一个新的 Nonstop 套餐。"
+        },
+        {
+          "type": "shot",
+          "shot": "app-nonstop-days",
+          "caption": "GhostBee 应用：为 Nonstop 套餐选择天数，并显示每天的价格"
+        }
+      ]
+    },
+    {
+      "id": "auto-extend",
+      "h2": "Nonstop 的自动续期",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "自动续期会在套餐结束前用你的余额为 Nonstop eSIM 增加天数。在你开启之前它是<strong>关闭</strong>的，每张 eSIM 单独设置。"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "打开<strong>我的 eSIM</strong>，选择这张 Nonstop eSIM。",
+            "在<strong>用余额自动续期</strong>下选择<strong>每次续期天数</strong>。应用会显示价格。",
+            "打开开关。如果你上次登录已超过 10 分钟，应用会先要求输入恢复短语。"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "在套餐结束前大约 6 小时，GhostBee 会给同一张 eSIM 增加你选择的天数，并按当天的 Nonstop 价格从余额中扣款。这只在 eSIM 正在使用时进行，并且每次只续期一次。"
+        },
+        {
+          "type": "note",
+          "text": "有些 eSIM 无法从网络获得更多天数。这时应用会告诉你，你可以在当前套餐结束时购买一个新的 Nonstop 套餐。"
+        },
+        {
+          "type": "shot",
+          "shot": "app-auto-extend-toggle",
+          "caption": "GhostBee 应用：Nonstop eSIM 上的自动续期开关，处于关闭状态，这是默认设置"
+        }
+      ]
+    },
+    {
+      "id": "auto-renew",
+      "h2": "流量套餐的自动续订",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "自动续订会用你的余额再次购买同一个流量套餐。它同样在你开启之前是<strong>关闭</strong>的，每张 eSIM 单独设置。你可以选择何时续订："
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>流量用完时</strong>：套餐流量用完后。",
+            "<strong>到期之前</strong>：在套餐最后一天结束前不久。",
+            "<strong>以先到者为准</strong>：两者中先发生的那个。"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "续订的是同一个套餐，按当天价格。如果网络允许，流量和天数会加到你已有的 eSIM 上。否则，续订会以一张新 eSIM 的形式到来，应用会显示“需要安装新的 eSIM”。"
+        },
+        {
+          "type": "p",
+          "text": "开启自动续订同样需要最近 10 分钟内的登录。"
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "h2": "保护你余额的限制",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "每次套餐用完或到期只续订一次。对同一时刻的再次检查不会重复购买。",
+            "每张 eSIM 在 30 天内最多自动续订 3 次。之后自动续订会暂停，直到你重新开启。",
+            "自动续期每次只给一张 eSIM 续期一次。",
+            "从不使用加密货币扣款。两项功能都只使用你的余额。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "short-credit",
+      "h2": "余额不足时",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "如果余额不够下一次续订或续期，就不会购买任何东西。该功能会显示为已暂停，并说明原因。"
+        },
+        {
+          "type": "p",
+          "text": "充值后，一旦充值到账，它会自动恢复。你不需要重新开启。"
+        },
+        {
+          "type": "p",
+          "text": "如果该套餐或时长已不再销售，功能也会暂停。这时请选择新的套餐或时长，然后重新开启。"
+        }
+      ]
+    },
+    {
+      "id": "turn-off",
+      "h2": "关闭",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "在<strong>我的 eSIM</strong>中打开这张 eSIM，关闭开关。随时都可以关闭，而且从不需要输入恢复短语。已经购买的内容会保留在 eSIM 上。"
+        },
+        {
+          "type": "p",
+          "text": "删除账户时，这些设置会随账户一起删除，之后不会再有任何续订。"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "terms-nonstop",
+      "title": "Roambee 使用条款：Nonstop 日套餐",
+      "url": "https://roambee.io/legal/terms#nonstop-daily-plans"
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "meta": {
+    "status": "published",
+    "level": "basic",
+    "factsChecked": "2026-11-29",
+    "related": ["esim", "keep-your-number", "esim-troubleshooting", "before-you-fly"]
+  },
+  "title": "Dual SIM: your number and GhostBee data on one phone",
+  "summary": "Keep your usual SIM for calls and texts, use GhostBee for data, and keep roaming charges under control.",
+  "lede": "By the end, your home SIM handles calls and texts, the GhostBee eSIM handles data, and you know which settings decide what each one does.",
+  "keywords": "dual SIM, DSDS, two SIMs, eSIM and SIM card, home SIM, mobile data SIM, calls and texts, roaming, data roaming, automatic data switching, backup calling, cross-SIM calling",
+  "sections": [
+    {
+      "id": "dsds",
+      "h2": "What dual SIM means on a Pixel",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A Pixel 3a or newer can use a SIM card and an eSIM at the same time. Google calls this dual SIM, dual standby (DSDS): both SIMs stay ready, and you choose which one does what.",
+          "src": ["pixel-dual"]
+        },
+        {
+          "type": "p",
+          "text": "From the Pixel 7, two eSIMs can be active at once, if the networks allow it. So your home plan can also be an eSIM.",
+          "src": ["pixel-dual"]
+        },
+        {
+          "type": "p",
+          "text": "A GhostBee eSIM is data only. It has no phone number of its own, so it can't receive calls or SMS. Your home SIM keeps those.",
+          "src": ["ghostbee-home"]
+        }
+      ]
+    },
+    {
+      "id": "defaults",
+      "h2": "Choosing the SIM for data, calls and texts",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Open <strong>Settings › Network & internet › SIMs</strong>.",
+            "Under your primary SIMs, set <strong>Mobile data</strong> to the GhostBee eSIM. Only one SIM can be the data SIM.",
+            "Set <strong>Calls</strong> and <strong>Texts</strong> to your home SIM."
+          ],
+          "src": ["pixel-dual"]
+        },
+        {
+          "type": "shot",
+          "shot": "sims-preferences",
+          "caption": "SIMs, with the eSIM chosen for mobile data and the home SIM for calls and texts"
+        },
+        {
+          "type": "note",
+          "text": "On Pixel 8 and older, data goes through the SIM you are calling with while the call lasts. If that SIM has data roaming off, data may pause until the call ends.",
+          "src": ["pixel-dual"]
+        }
+      ]
+    },
+    {
+      "id": "roaming",
+      "h2": "Roaming: on for GhostBee, off for the home SIM",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Open the GhostBee eSIM in <strong>SIMs</strong> and turn <strong>Roaming</strong> on. GhostBee eSIMs need data roaming.",
+            "Open your home SIM and turn <strong>Roaming</strong> off, so that it can't use mobile data abroad."
+          ],
+          "src": ["ghostbee-esim"]
+        },
+        {
+          "type": "shot",
+          "shot": "sims-data-roaming",
+          "caption": "The eSIM you just added, with Roaming switched on"
+        },
+        {
+          "type": "p",
+          "text": "The roaming switch is for data. Calls and texts on the home SIM still go through a foreign network, and your home carrier's prices for them apply."
+        },
+        {
+          "type": "p",
+          "text": "If your home SIM is from an EU country and you travel in the EU, Roam Like at Home usually applies: calls, texts and data cost the same as at home. It also covers Iceland, Liechtenstein, Norway, Ukraine and Moldova, but not the UK.",
+          "src": ["eu-roaming"]
+        },
+        {
+          "type": "warn",
+          "text": "Outside those rules, check your home carrier's roaming prices before you travel. Even receiving a call abroad can cost money with some plans."
+        }
+      ]
+    },
+    {
+      "id": "auto-switch",
+      "h2": "Automatic data switching and backup calling",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS supports cross-SIM calling, which Android calls backup calling. It needs <strong>Automatic data switching</strong> on, in <strong>Settings › Network & internet › SIMs</strong>.",
+          "src": ["gos-cross-sim"]
+        },
+        {
+          "type": "p",
+          "text": "Backup calling lets your home SIM make calls over the GhostBee eSIM's data, much like Wi-Fi calling. It helps when the home SIM has no signal abroad. When it is active, \"Backup Calling\" appears next to the network name.",
+          "src": ["gos-cross-sim"]
+        },
+        {
+          "type": "p",
+          "text": "If your carrier lacks the option, GrapheneOS can force it in <strong>Settings › Network & internet › SIMs › SIM › Carrier settings overrides</strong>. It still works only if the carrier supports it.",
+          "src": ["gos-carrier-overrides"]
+        },
+        {
+          "type": "p",
+          "text": "On Pixel 8a and newer, the same switch also lets you take a call on one SIM while on a call on the other. The carrier must support Wi-Fi calling for that SIM.",
+          "src": ["pixel-dual"]
+        },
+        {
+          "type": "shot",
+          "shot": "auto-data-switch",
+          "caption": "SIMs, with Automatic data switching"
+        }
+      ]
+    },
+    {
+      "id": "home-sim-off",
+      "h2": "Turning the home SIM fully off",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "You can turn the home SIM off for a while: open it in <strong>SIMs</strong> and switch off <strong>Use SIM</strong>. It stays on the phone, and you can turn it on again later.",
+          "src": ["pixel-dual"]
+        },
+        {
+          "type": "p",
+          "text": "While it is off, nobody can reach your number. Calls and texts don't arrive, including sign-in codes sent by SMS, and backup calling doesn't work. <a href=\"/guide/keep-your-number\">Keeping your number</a> covers what that means for you."
+        }
+      ]
+    },
+    {
+      "id": "messages",
+      "h2": "Messages to your home number while abroad",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "With the home SIM on, texts to your number arrive as long as it has a signal abroad. Your carrier decides what that costs, so check its roaming terms."
+        },
+        {
+          "type": "p",
+          "text": "Messaging apps that work over data use the GhostBee eSIM, whichever SIM handles texts. <a href=\"/guide/messengers-without-numbers\">Messaging without giving out a number</a> has examples."
+        }
+      ]
+    },
+    {
+      "id": "battery-signal",
+      "h2": "Battery and signal",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "With two SIMs on standby, the phone keeps in touch with the network for each of them. If you don't need the home number for a while, turning it off is an option."
+        },
+        {
+          "type": "p",
+          "text": "Each SIM shows its own signal bars. The GhostBee eSIM may show the local network's name rather than GhostBee, which is normal when roaming.",
+          "src": ["ghostbee-esim"]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "pixel-dual",
+      "title": "Pixel Phone Help: How to use dual SIMs on your Google Pixel phone",
+      "url": "https://support.google.com/pixelphone/answer/9449293?hl=en"
+    },
+    {
+      "id": "gos-cross-sim",
+      "title": "GrapheneOS usage guide: Cross-SIM calling",
+      "url": "https://grapheneos.org/usage#cross-sim-calling"
+    },
+    {
+      "id": "gos-carrier-overrides",
+      "title": "GrapheneOS usage guide: Carrier settings overrides",
+      "url": "https://grapheneos.org/usage#carrier-settings-overrides"
+    },
+    {
+      "id": "eu-roaming",
+      "title": "European Commission: Roaming (Roam like at home)",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/roaming"
+    },
+    {
+      "id": "ghostbee-esim",
+      "title": "GhostBee guide: eSIM on GrapheneOS",
+      "url": "https://ghostbee.io/guide/esim"
+    },
+    {
+      "id": "ghostbee-home",
+      "title": "GhostBee: what GhostBee is (data only, no phone number)",
+      "url": "https://ghostbee.io/"
+    }
+  ]
+}

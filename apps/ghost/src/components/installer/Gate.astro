@@ -1,0 +1,56 @@
+---
+/**
+ * The installer gate (gate.ts), shown by the setup wizard before the GrapheneOS part touches the
+ * phone: recommend the official installer, read + accept the Installer Terms of Use and read the
+ * Privacy Policy. Continue stays disabled until both boxes are ticked; Back returns to the
+ * wizard's first question.
+ */
+import type { Tr } from '../../lib/i18n';
+import { OFFICIAL_INSTALLER } from './links';
+
+interface Props {
+  tr: Tr;
+}
+const { tr } = Astro.props;
+const { t, href } = tr;
+const K = 'installer.gate';
+---
+
+<dialog class="ins-gate hud" id="ins-gate" aria-labelledby="ins-gate-h" aria-describedby="ins-gate-intro">
+  <div class="ins-gate__in">
+    <p class="label">{t('installer.app.unofficial')}</p>
+    <h2 id="ins-gate-h" tabindex="-1" data-gate="focus">{t(`${K}.title`)}</h2>
+    <p id="ins-gate-intro">{t(`${K}.intro`)}</p>
+    <p class="ins-beta"><span class="chip chip--soon">{t('installer.beta.badge')}</span> <span>{t('installer.beta.note')}</span></p>
+
+    <section class="ins-gate__rec" aria-labelledby="ins-gate-rec">
+      <h3 id="ins-gate-rec">{t(`${K}.recommendH`)}</h3>
+      <p>{t(`${K}.recommendP`)}</p>
+      <a class="btn btn--eye" href={OFFICIAL_INSTALLER} target="_blank" rel="noopener noreferrer">
+        {t(`${K}.officialBtn`)}
+      </a>
+    </section>
+
+    <section class="ins-gate__read" aria-labelledby="ins-gate-read">
+      <h3 id="ins-gate-read">{t(`${K}.readH`)}</h3>
+      <ul class="ins-gate__docs">
+        <li><a href={href('/legal/installer-terms')} target="_blank" rel="noopener">{t(`${K}.terms`)}<span class="sr-only"> ({t(`${K}.newTab`)})</span></a></li>
+        <li><a href={href('/legal/installer-privacy')} target="_blank" rel="noopener">{t(`${K}.privacy`)}<span class="sr-only"> ({t(`${K}.newTab`)})</span></a></li>
+      </ul>
+      <label class="ins-check">
+        <input type="checkbox" data-gate="terms" />
+        <span>{t(`${K}.acceptTerms`)}</span>
+      </label>
+      <label class="ins-check">
+        <input type="checkbox" data-gate="privacy" />
+        <span>{t(`${K}.acceptPrivacy`)}</span>
+      </label>
+      <p class="ins-gate__hint" id="ins-gate-hint">{t(`${K}.hint`)}</p>
+    </section>
+
+    <div class="ins-gate__act">
+      <button type="button" class="btn" data-gate="continue" aria-describedby="ins-gate-hint" disabled>{t(`${K}.continue`)}</button>
+      <button type="button" class="btn btn--ghost" data-gate="cancel">{t('installer.app.back')}</button>
+    </div>
+  </div>
+</dialog>

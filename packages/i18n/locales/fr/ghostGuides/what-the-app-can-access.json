@@ -1,0 +1,203 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-30"
+  },
+  "title": "Ce à quoi l’application GhostBee a accès, et ce à quoi elle n’a pas accès",
+  "summary": "Les autorisations de l’application, où elle se connecte, ce qu’elle garde sur votre téléphone et ce qu’elle ne touche jamais, avec les moyens de le vérifier vous-même.",
+  "lede": "À la fin, vous savez quelles autorisations a l’appli GhostBee, avec quel serveur elle communique, ce qu’elle stocke sur le téléphone, et comment tout vérifier sur votre propre appareil.",
+  "keywords": "application GhostBee, autorisations, permissions, INTERNET, REQUEST_INSTALL_PACKAGES, confidentialité, vie privée, manifeste, aapt2, Infos sur l’appli, accès réseau, stockage, sauvegarde, IMEI, position, localisation, caméra, contacts, notifications",
+  "sections": [
+    {
+      "id": "permissions",
+      "h2": "Autorisations : internet et installation des mises à jour",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "L’appli GhostBee demande deux autorisations à Android. <code>INTERNET</code> lui permet de joindre notre serveur ; Android l’accorde à l’installation sans rien demander, comme pour toute appli qui se connecte. <code>REQUEST_INSTALL_PACKAGES</code> lui permet d’installer ses propres mises à jour. L’appli ne s’en sert que lorsque vous touchez <strong>Mettre à jour</strong>, et Android ne l’autorise qu’une fois que vous l’avez permis vous-même, dans <strong>Paramètres › Applications › Accès spéciaux des applis › Installer des applis inconnues</strong>.",
+          "src": [
+            "android-permissions",
+            "android-internet",
+            "android-install-packages"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Avant d’installer une mise à jour, l’appli vérifie le fichier téléchargé. Sa taille et son SHA-256 doivent correspondre à <code>https://ghostbee.io/download/latest.json</code>, il doit s’agir de GhostBee, plus récent que votre version et signé avec notre clé, dont l’empreinte est intégrée à l’appli. Si quelque chose ne correspond pas, le fichier est supprimé. Ensuite, Android vous demande de confirmer l’installation. La recherche d’une nouvelle version a lieu au plus une fois par jour, n’envoie rien sur vous ni sur votre téléphone, et vous pouvez la désactiver dans <strong>Réglages › À propos</strong>."
+        },
+        {
+          "type": "p",
+          "text": "Notre build retire toutes les autres autorisations, y compris celles que des bibliothèques ajoutent d’elles-mêmes. L’application ne contient ni services Google Play, ni Firebase, ni outil d’analyse, ni rapports de plantage, ni identifiant publicitaire, ni service push."
+        },
+        {
+          "type": "note",
+          "text": "Un outil qui liste les autorisations de l’APK affiche aussi une entrée de plus, qui se termine par <code>DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code>. Une bibliothèque de support Android l’ajoute. C’est une autorisation que l’application définit pour elle-même, au niveau signature : seules des applications signées avec notre clé pourraient l’utiliser. Elle ne donne à l’application accès à rien.",
+          "src": [
+            "android-permissions"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "where-it-connects",
+      "h2": "Où elle se connecte",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "L’appli communique avec un seul site, ghostbee.io : l’API à <code>https://ghostbee.io/api</code>, et <code>https://ghostbee.io/download/</code> pour chercher et télécharger les mises à jour. Elle n’accepte que des connexions chiffrées, et seulement les certificats de la liste de confiance du système. Une autorité de certification ajoutée à la main sur le téléphone ne peut pas lire le trafic de l’appli."
+        },
+        {
+          "type": "p",
+          "text": "Notre site transmet les requêtes de l’application à l’API sous forme de nouvelles requêtes, avec une courte liste d’en-têtes. Ce sont votre session, le format des données, un identifiant de requête et la version de l’application. Il retire votre adresse IP, votre pays, le user agent, la langue, les cookies et tout le reste avant que la requête n’atteigne l’API. Nous ne stockons pas les adresses IP."
+        },
+        {
+          "type": "note",
+          "text": "Ce n’est pas l’application GhostBee qui télécharge l’eSIM elle-même. Le composant eSIM d’Android la récupère sur le serveur du fournisseur (le SM-DP+). Voir <a href=\"/guide/how-esim-works\">Comment une eSIM arrive sur votre téléphone</a>."
+        }
+      ]
+    },
+    {
+      "id": "what-it-stores",
+      "h2": "Ce qu’elle stocke sur le téléphone",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Votre jeton de session et votre pseudo, dans un stockage chiffré dont la clé est gardée par l’Android Keystore.",
+            "Votre choix de langue.",
+            "Si vous avez vérifié votre phrase de récupération, sous forme de oui ou non. Jamais la phrase elle-même."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "L’application désactive les sauvegardes Android et le transfert d’appareil à appareil pour toutes ses données. Ainsi, le jeton de session ne se retrouve ni dans une sauvegarde cloud, ni sur un autre téléphone."
+        },
+        {
+          "type": "p",
+          "text": "Tant que la phrase de récupération ou un code d’activation est à l’écran, l’application bloque les captures et l’enregistrement d’écran. Son aperçu dans les applis récentes reste vide. Quand vous copiez un code d’activation, l’application le marque comme sensible, puis vide le presse-papiers plus tard si le code s’y trouve encore."
+        }
+      ]
+    },
+    {
+      "id": "never-touches",
+      "h2": "Ce qu’elle ne touche jamais",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Les contacts, les photos, les fichiers, la caméra et le micro.",
+            "Votre position.",
+            "L’état du téléphone : votre numéro, vos appels et les détails de la SIM."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "L’application ne pourrait pas lire votre IMEI ni le numéro de série du téléphone, même si elle essayait. Depuis Android 10, les applications ordinaires ne peuvent pas obtenir ces identifiants matériels.",
+          "src": [
+            "gos-faq-identifiers"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "L’application n’enregistre aucun lien par lequel d’autres applications ou des sites web pourraient l’ouvrir."
+        }
+      ]
+    },
+    {
+      "id": "open-esim-settings",
+      "h2": "Ouvrir les paramètres eSIM : un raccourci, pas une autorisation",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Le bouton « Ouvrir les paramètres SIM » demande à Android d’ouvrir l’écran des SIM dans les Paramètres. Ouvrir l’écran d’une autre application ne demande aucune autorisation. C’est toujours vous qui ajoutez l’eSIM, dans les Paramètres."
+        },
+        {
+          "type": "p",
+          "text": "Avant d’afficher ce bouton, l’application pose à Android deux questions, à réponse oui ou non : la prise en charge de l’eSIM est-elle activée, et êtes-vous dans le profil Propriétaire (Owner) ? Aucune des deux réponses ne demande d’autorisation, et l’application ne lit rien sur vos SIM ou eSIM."
+        }
+      ]
+    },
+    {
+      "id": "coming-later",
+      "h2": "Plus tard : des notifications locales",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nous prévoyons des notifications comme « votre eSIM est prête » ou « données presque épuisées ». L’application interrogerait notre serveur de temps en temps, sans service push. Il faut pour cela trois autorisations de plus, que nous ajouterons seulement avec la fonction :"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<code>ACCESS_NETWORK_STATE</code> : vérifier seulement quand le téléphone est en ligne.",
+            "<code>RECEIVE_BOOT_COMPLETED</code> : programmer à nouveau la vérification après un redémarrage.",
+            "<code>POST_NOTIFICATIONS</code> : afficher des notifications. Android vous demande d’abord, et l’application ne le demande que quand vous activez les notifications."
+          ],
+          "src": [
+            "android-permissions"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Quand une version les ajoutera, cette page et la page <a href=\"/guide/download\">Téléchargement</a> le diront."
+        }
+      ]
+    },
+    {
+      "id": "check-yourself",
+      "h2": "Comment vérifier tout cela vous-même",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Sur le téléphone, appuyez longuement sur l’icône GhostBee et ouvrez <strong>Infos sur l’appli › Autorisations</strong>. Vous voyez Réseau et Capteurs autorisés, et Appareils à proximité sous « Autorisé pour que l’appli fonctionne ». GhostBee ne demande aucun des deux derniers : GrapheneOS affiche son interrupteur Capteurs pour chaque appli, et Android 17 ajoute l’accès au réseau local, affiché comme Appareils à proximité, pour les applis qui vont en ligne. GhostBee ne lit aucun capteur et n’utilise pas le réseau local ; vous pouvez désactiver Capteurs. L’installation des mises à jour a son propre interrupteur, dans <strong>Paramètres › Applis › Accès spécifiques des applis › Installer des applis inconnues</strong>, et il reste désactivé tant que vous ne l’activez pas. Plus d’infos sur ces interrupteurs : <a href=\"/guide/network-and-sensors-permissions\">Autorisations Réseau et Capteurs</a>.",
+            "Sur un ordinateur, listez les autorisations de l’APK avec <code>aapt2</code>, qui fait partie des Android SDK Build Tools.",
+            "Lisez le code source dans le dépôt public, une fois publié lors de la sortie, et comparez-le avec ce que dit cette page."
+          ]
+        },
+        {
+          "type": "code",
+          "code": "aapt2 dump permissions ghostbee.apk",
+          "label": "Lister les autorisations de l’APK",
+          "command": true
+        },
+        {
+          "type": "shot",
+          "shot": "ghostbee-app-info-permissions",
+          "caption": "Les autorisations de GhostBee sur GrapheneOS : Réseau et Capteurs autorisés, Appareils à proximité ajouté par Android"
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "h2": "Ce que cette page ne couvre pas",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cette page parle de l’application. Elle ne change pas ce que les autres voient : le réseau mobile voit toujours votre téléphone et où il se connecte, et le fournisseur de l’eSIM voit votre consommation de données. Voir la <a href=\"/guide/privacy\">FAQ confidentialité</a>."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "android-permissions",
+      "title": "Android Developers : les autorisations sur Android",
+      "url": "https://developer.android.com/guide/topics/permissions/overview"
+    },
+    {
+      "id": "android-internet",
+      "title": "Android Developers : Manifest.permission, INTERNET",
+      "url": "https://developer.android.com/reference/android/Manifest.permission#INTERNET"
+    },
+    {
+      "id": "android-install-packages",
+      "title": "Android Developers : Manifest.permission, REQUEST_INSTALL_PACKAGES",
+      "url": "https://developer.android.com/reference/android/Manifest.permission#REQUEST_INSTALL_PACKAGES"
+    },
+    {
+      "id": "gos-faq-identifiers",
+      "title": "FAQ GrapheneOS : les applications peuvent-elles accéder aux identifiants matériels ?",
+      "url": "https://grapheneos.org/faq#hardware-identifiers"
+    }
+  ]
+}

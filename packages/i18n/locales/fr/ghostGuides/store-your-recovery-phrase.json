@@ -1,0 +1,217 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Conserver votre phrase de récupération",
+  "summary": "Papier ou métal, deux endroits, pas de photos : garder vos 12 mots lisibles pendant des années, et vérifier que vous les avez bien notés.",
+  "lede": "À la fin, votre phrase de récupération est notée, rangée en deux endroits sûrs et vérifiée une fois.",
+  "keywords": "phrase de récupération, seed, phrase secrète, 12 mots, mnémonique, BIP39, sauvegarde, papier, plaque en métal, acier, phrase perdue, nouvelle phrase, remplacer, vérifier la phrase",
+  "sections": [
+    {
+      "id": "what-it-is",
+      "h2": "Ce qu’est la phrase",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Votre phrase de récupération compte 12 mots anglais. L’app la crée sur votre téléphone quand vous créez le compte et ne l’affiche qu’une fois. Avec votre pseudo, elle vous connecte sur n’importe quel téléphone."
+        },
+        {
+          "type": "p",
+          "text": "Les mots viennent de BIP39, une norme publique avec une liste fixe de 2048 mots. Chaque mot vaut 11 bits : 12 mots contiennent donc 128 bits d’aléa plus une somme de contrôle de 4 bits. Grâce à elle, un mot faux fait en général échouer la vérification.",
+          "src": [
+            "bip39"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "La liste anglaise a été choisie pour que les quatre premières lettres d’un mot suffisent à le distinguer de tous les autres.",
+          "src": [
+            "bip39",
+            "bip39-english"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-phrase",
+          "caption": "L’app GhostBee affiche une seule fois une phrase de démonstration, captures d’écran bloquées"
+        }
+      ]
+    },
+    {
+      "id": "why-we-cant-recover",
+      "h2": "Pourquoi nous ne pouvons pas la retrouver",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "La phrase ne quitte jamais votre téléphone. L’app envoie seulement une preuve à sens unique calculée à partir de votre pseudo et de la phrase, et notre serveur garde un hachage à clé de cette preuve. Rien de ce que nous gardons ne permet de retrouver vos mots."
+        },
+        {
+          "type": "p",
+          "text": "Il n’y a ni e-mail ni numéro de téléphone pour réinitialiser le compte. Si vous perdez la phrase et n’avez pas de clé d’accès, personne ne peut vous faire rentrer, pas même nous. Le crédit du compte est alors perdu aussi."
+        }
+      ]
+    },
+    {
+      "id": "paper",
+      "h2": "Papier : l’écrire pour qu’elle reste lisible",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Prenez du papier simple et solide, et un stylo qui ne bave pas.",
+            "Écrivez les mots en capitales d’imprimerie, numérotés de 1 à 12, dans l’ordre affiché par l’app.",
+            "Écrivez votre pseudo sur la même feuille. Il vous faut les deux pour vous connecter.",
+            "Comparez chaque mot avec l’écran, lettre par lettre, avant de toucher <strong>Je l’ai notée</strong>.",
+            "Faites une deuxième copie de la même façon, à la main."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "L’écran de la phrase bloque les captures d’écran et n’a pas de bouton Copier, exprès. Vos copies sont uniquement sur papier."
+        }
+      ]
+    },
+    {
+      "id": "metal",
+      "h2": "Métal : contre le feu et l’eau",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Le papier brûle, s’efface et se mouille. Des lettres frappées ou gravées dans une plaque d’acier durent bien plus longtemps. Plusieurs fabricants vendent des plaques et des capsules pour cela ; nous n’en recommandons aucun."
+        },
+        {
+          "type": "p",
+          "text": "Comme les quatre premières lettres identifient chaque mot, certaines plaques n’ont de place que pour quatre lettres par mot. À la connexion, vous tapez les mots en entier, et l’app vous les propose dans la liste.",
+          "src": [
+            "bip39",
+            "bip39-english"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Une fois la copie en métal terminée, comparez-la à votre copie papier. Une erreur de frappe passe facilement inaperçue."
+        },
+        {
+          "type": "shot",
+          "shot": "phrase-on-metal",
+          "kind": "photo",
+          "caption": "Une plaque d’acier avec une phrase d’exemple frappée, marquée EXAMPLE, pas une vraie phrase"
+        }
+      ]
+    },
+    {
+      "id": "where-to-keep",
+      "h2": "Où la ranger, et pourquoi ne pas la découper",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Gardez deux copies complètes dans deux endroits que vous maîtrisez, par exemple chez vous et chez une personne de confiance.",
+            "Chez vous, choisissez un endroit où elle ne sera pas jetée, et pas à côté du téléphone.",
+            "Réfléchissez avant d’emporter une copie en voyage. Sans elle, une app connectée ou une clé d’accès fonctionne toujours, mais les actions qui demandent la phrase devront attendre votre retour."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ne coupez pas les 12 mots en plusieurs parties. Quelqu’un qui trouve une moitié a beaucoup moins de mots à deviner. Et si vous perdez une moitié, la phrase est perdue. Deux copies complètes sont plus simples et plus sûres.",
+          "src": [
+            "bip39"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "never",
+      "h2": "Ne jamais la conserver ainsi",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "En photo ou en capture d’écran.",
+            "Dans une note ou un stockage dans le cloud, ou un document sur votre ordinateur.",
+            "Dans un gestionnaire de mots de passe. Si votre clé d’accès s’y trouve aussi, une seule intrusion livrerait les deux accès à votre compte.",
+            "Dans un e-mail, un message de chat ou un message à vous-même.",
+            "Sur un site ou dans une app autre que GhostBee."
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Nous ne vous demandons jamais votre phrase de récupération. Quiconque la demande n’est pas nous, quoi qu’il dise."
+        }
+      ]
+    },
+    {
+      "id": "test-it",
+      "h2": "La vérifier",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Vérifiez votre copie papier pendant que vous êtes encore connecté. Si un mot est faux, vous pourrez encore le corriger."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Dans l’app, ouvrez <strong>Compte</strong> et touchez <strong>Vérifier votre phrase de récupération</strong>.",
+            "Tapez les 12 mots de votre feuille. Rien n’est enregistré ; la vérification vous reconnecte avec la phrase.",
+            "Si l’app indique que la phrase est correcte, c’est terminé.",
+            "Si elle ne correspond pas, cherchez sur la feuille un mot mal écrit ou inversé. Si vous ne trouvez pas l’erreur, créez une nouvelle phrase (voir plus bas)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Le vrai test, c’est la connexion sur un deuxième téléphone ou après avoir réinstallé l’app. Utilisez votre pseudo et la copie papier."
+        }
+      ]
+    },
+    {
+      "id": "family",
+      "h2": "Si quelqu’un d’autre pourrait en avoir besoin",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Une personne qui doit accéder au compte, un proche par exemple, a besoin de votre pseudo et de la phrase. Toute personne qui a les deux peut utiliser le compte, crédit compris."
+        },
+        {
+          "type": "p",
+          "text": "Une solution est une enveloppe scellée rangée avec vos papiers importants. Mettez-y le pseudo, la phrase et une courte note : ce qu’est GhostBee et où trouver l’app. Dites à la personne où se trouve l’enveloppe, pas ce qu’elle contient."
+        }
+      ]
+    },
+    {
+      "id": "rotate",
+      "h2": "Remplacer la phrase",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Créez une nouvelle phrase si quelqu’un a pu voir la vôtre ou si une copie est perdue."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Ouvrez <strong>Compte</strong> et touchez <strong>Créer une nouvelle phrase</strong> sous <strong>Nouvelle phrase de récupération</strong>.",
+            "Saisissez votre phrase actuelle.",
+            "Notez les nouveaux mots sur papier, comme ci-dessus, et vérifiez-les.",
+            "Détruisez toutes les copies de l’ancienne phrase."
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Une nouvelle phrase déconnecte toutes les autres sessions et supprime toutes vos clés d’accès. Ajoutez ensuite à nouveau une clé d’accès si vous en utilisez une."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "bip39",
+      "title": "BIP39 : code mnémonique pour générer des clés déterministes",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki"
+    },
+    {
+      "id": "bip39-english",
+      "title": "BIP39 : liste de mots anglaise",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0039/english.txt"
+    }
+  ]
+}

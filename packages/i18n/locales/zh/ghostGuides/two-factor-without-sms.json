@@ -1,0 +1,223 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "不用短信的两步验证",
+  "summary": "身份验证器应用、通行密钥和硬件安全密钥都能在纯数据手机上使用。短信验证码不行，而且它本来就是最弱的选项。",
+  "lede": "读完后，你的第二步登录将改用身份验证器应用、通行密钥或安全密钥，而不是短信，备用码则记在纸上。",
+  "keywords": "两步验证, 2FA, MFA, 多因素认证, 短信验证码, 一次性验证码, OTP, TOTP, 身份验证器, 通行密钥, passkey, 安全密钥, FIDO, WebAuthn, NFC, 备用码, 恢复码, 网络钓鱼, SIM 卡劫持, 新手机",
+  "sections": [
+    {
+      "id": "why-not-sms",
+      "h2": "为什么短信验证码本来就是最弱的选项",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GhostBee eSIM 只有数据，没有电话号码，所以收不到短信验证码。这个损失比听起来小。",
+          "src": [
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "美国标准机构 NIST 把通过短信或语音电话发送的验证码列为<em>受限</em>认证方式，这是它现行指南中唯一的一种。它要求服务先留意警示信号，比如更换 SIM 卡或号码被转到其他运营商。它还要求服务提供其他选项。",
+          "src": [
+            "nist-63b"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "即便如此，有第二步总比没有好。美国网络安全机构 CISA 明确这样说。所以要用更强的方式替换短信，而不是直接关掉。",
+          "src": [
+            "cisa-mfa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "authenticator-apps",
+      "h2": "GrapheneOS 上的身份验证器（TOTP）应用",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "身份验证器应用会显示一个每 30 秒变化一次的短码。设置时，应用和服务共享一个密钥，通常通过扫描二维码完成。之后，应用既不需要网络，也不需要电话号码。这种方法叫 TOTP（基于时间的一次性密码）。",
+          "src": [
+            "rfc-6238"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "从你信任的来源安装一个身份验证器应用。开源的有很多；任何支持 TOTP 的应用都可以。",
+            "在服务的安全设置中选择身份验证器应用选项。它会显示一个二维码。",
+            "用应用扫描二维码，然后输入应用显示的验证码进行确认。",
+            "保存服务提供的备用码（见下文），如果服务允许，再把短信从登录方式中移除。"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "关闭 Network 权限后，身份验证器应用照样能用，因为验证码来自时钟。请看 <a href=\"/guide/network-and-sensors-permissions\">Network（网络）和 Sensors（传感器）权限</a>。",
+          "src": [
+            "rfc-6238"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "手动输入的验证码仍可能被钓鱼：假冒的登录页面可以索要一个验证码并立即使用。NIST 指出，需要你手动输入的一次性验证码不能抵御钓鱼。",
+          "src": [
+            "nist-63b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "passkeys",
+      "h2": "通行密钥",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "通行密钥用一对密钥取代密码。每次登录都用屏幕锁确认：指纹、PIN 码或图案。制定该标准的 FIDO 联盟称通行密钥能抵御钓鱼。",
+          "src": [
+            "fido-passkeys"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "通行密钥可以由密码管理器在你的设备之间同步，也可以绑定在一台设备上。GrapheneOS 上哪些应用能存储通行密钥，请看 <a href=\"/guide/passkey-providers\">GrapheneOS 上的通行密钥</a>。",
+          "src": [
+            "fido-passkeys"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "你的 GhostBee 账户本身从不使用短信。它就是一个用户名加一组恢复短语，通行密钥可选。",
+          "src": [
+            "ghostbee-account"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security-keys",
+      "h2": "通过 NFC 或 USB-C 使用硬件安全密钥",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "硬件安全密钥是一个小设备，在自己的芯片上存储通行密钥或登录密钥。FIDO 联盟把绑定在安全密钥上的通行密钥视为其最高保障级别。",
+          "src": [
+            "fido-passkeys"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "密钥通过 USB 或 NFC 连接。对 Pixel 来说，就是插入 USB-C 接口，或把密钥贴近手机背面，取决于密钥类型。",
+          "src": [
+            "fido-passkeys"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "为每个重要账户注册 2 个密钥，把第二个放在家里。丢了一个，另一个还能让你登录。"
+        }
+      ]
+    },
+    {
+      "id": "backup-codes",
+      "h2": "备用码：打印出来",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "许多服务在你开启两步验证时会给你一组一次性备用码。它们是为手机或密钥丢失那天准备的。",
+          "src": [
+            "nist-63b"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "把它们打印或抄写下来，纸张放在家里安全的地方。",
+            "每用掉一个就划掉。每个码只能用一次。",
+            "不要只把它们存在它们所保护的那台手机上。"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "备用码和其他验证码一样是手动输入的，所以假网站也能钓走它们。只在真正的网站上输入。",
+          "src": [
+            "nist-63b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sms-only-services",
+      "h2": "坚持使用短信的服务",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "有些银行和服务仍然只接受短信验证码。这是它们的规定，你无法在手机上改变。你可以为它们保留一个号码，而不必把它放在 GrapheneOS 手机上随身带着。"
+        },
+        {
+          "type": "p",
+          "text": "<a href=\"/guide/keep-your-number\">保留你的号码</a>介绍了几种做法：把原来的 SIM 卡放在同一台手机里，或把号码放在家里的第二台设备上。"
+        }
+      ]
+    },
+    {
+      "id": "new-phone",
+      "h2": "把两步验证迁移到新手机",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "清除旧手机之前，先列出所有使用身份验证器应用的账户。",
+            "在新手机上设置身份验证器。可以用应用自带的导出和导入功能，也可以逐个登录账户重新设置。",
+            "在移除旧手机上的任何东西之前，先用新手机为每个账户测试一个验证码。",
+            "在需要的地方添加新手机的通行密钥或你的安全密钥，并确认备用码仍在手边。"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "在每个账户都能用新手机登录之前，不要清除旧手机。没有旧的验证码，你就需要备用码或服务的恢复流程。"
+        },
+        {
+          "type": "p",
+          "text": "从 iPhone 或原厂 Android 换过来？<a href=\"/guide/move-to-grapheneos\">迁移到 GrapheneOS</a> 涵盖了其余的迁移步骤。"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghostbee-home",
+      "title": "GhostBee：GhostBee 是什么（只有数据，没有电话号码）",
+      "url": "https://ghostbee.io/"
+    },
+    {
+      "id": "ghostbee-account",
+      "title": "GhostBee 指南：你的账户（用户名、恢复短语、可选的通行密钥）",
+      "url": "https://ghostbee.io/guide/account"
+    },
+    {
+      "id": "nist-63b",
+      "title": "NIST SP 800-63B-4，数字身份指南：认证与认证器管理（§3.1.2、§3.1.3.3、§3.2.9）",
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+    },
+    {
+      "id": "cisa-mfa",
+      "title": "CISA：More than a Password（多因素认证）",
+      "url": "https://www.cisa.gov/mfa"
+    },
+    {
+      "id": "rfc-6238",
+      "title": "IETF RFC 6238：TOTP，基于时间的一次性密码算法",
+      "url": "https://www.rfc-editor.org/rfc/rfc6238"
+    },
+    {
+      "id": "fido-passkeys",
+      "title": "FIDO 联盟：通行密钥（passkeys）",
+      "url": "https://fidoalliance.org/passkeys/"
+    }
+  ]
+}

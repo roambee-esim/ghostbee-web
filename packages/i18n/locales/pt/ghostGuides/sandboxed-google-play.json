@@ -1,0 +1,318 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Google Play em sandbox: quando e como",
+  "summary": "Se um app precisa do Google Play, instale o Play como um app comum no perfil que você escolher, e saiba o que ele pode e não pode fazer ali.",
+  "lede": "No fim, você sabe se precisa mesmo do Google Play, onde instalar, quais configurações conferir e o que ele ainda não faz no GrapheneOS.",
+  "keywords": "Google Play, serviços do Play, Play Store, GMS, Play em sandbox, apps de banco, Play Integrity, atestação, notificações push, FCM, localização, perfil",
+  "sections": [
+    {
+      "id": "you-may-not-need-it",
+      "h2": "Talvez você nem precise",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "O GrapheneOS vem sem apps e serviços do Google, e nunca vai incluí-los. Muitos apps funcionam bem sem o Google Play, e outros só perdem algumas funções.",
+          "src": [
+            "gos-faq-google"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Você não precisa do Google Play para o próprio GrapheneOS, para um eSIM ou para o GhostBee. Instale só quando um app de que você precisa não funcionar sem ele.",
+          "src": [
+            "gos-usage-esim"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "what-sandboxed-means",
+      "h2": "O que “em sandbox” significa aqui",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Na maioria dos telefones Android, os serviços do Google Play fazem parte do sistema e têm amplos acessos privilegiados. No GrapheneOS, você instala os apps oficiais do Google Play como apps comuns. Uma camada de compatibilidade ensina esses apps a funcionar dentro da sandbox normal de apps, sem acesso especial.",
+          "src": [
+            "gos-features-play"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "O Play não consegue ler os dados de outros apps. Como qualquer app, ele precisa do seu consentimento para cada permissão padrão.",
+            "O GrapheneOS não usa o Play como base para os próprios serviços, mesmo com o Play instalado.",
+            "Apps do mesmo perfil podem escolher usar o Play. Apps de outros perfis não podem."
+          ],
+          "src": [
+            "gos-features-play",
+            "gos-usage-limitations"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Em sandbox não quer dizer em silêncio. Os serviços do Google Play e os apps que os usam continuam falando com os servidores do Google, como em outros telefones. A sandbox limita o que o Play alcança no seu telefone, não o que você envia ao Google por meio dele."
+        }
+      ]
+    },
+    {
+      "id": "which-profile",
+      "h2": "Onde instalar: no perfil Proprietário ou num perfil separado",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "O Play só fica disponível no perfil em que você o instala. Isso dá duas configurações comuns.",
+          "src": [
+            "gos-features-play"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Só o perfil Proprietário.</strong> A configuração mais simples. Ali o Play fica em sandbox como qualquer outro app, mas qualquer app desse perfil pode escolher usá-lo.",
+            "<strong>Um perfil separado para apps com Play.</strong> Você mantém a maioria dos apps longe do Play e coloca os que precisam dele num perfil próprio. É preciso trocar mais de perfil, mas você tem mais controle."
+          ],
+          "src": [
+            "gos-usage-installation"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "O guia de uso do GrapheneOS sugere usar o máximo possível sem o Play e tratar os apps que precisam dele como exceção. Para entender os perfis, veja <a href=\"/guide/profiles-and-private-space\">Perfis de usuário e Private Space</a>.",
+          "src": [
+            "gos-usage-installation"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Os eSIMs só podem ser adicionados no perfil Proprietário. Isso não depende do Google Play: a configuração de eSIM funciona sem ele."
+        }
+      ]
+    },
+    {
+      "id": "install",
+      "h2": "Instalar pela App Store do GrapheneOS",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Mude para o perfil em que o Play deve ficar.",
+            "Abra o app <strong>App Store</strong> que vem com o GrapheneOS.",
+            "Selecione <strong>Google Play services</strong> e instale. Isso também instala a Google Play Store, porque os dois dependem um do outro.",
+            "Entrar numa conta Google é opcional. Você precisa de uma para instalar apps da Play Store ou comprar dentro de apps."
+          ],
+          "src": [
+            "gos-usage-installation",
+            "gos-features-repo"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-store-play",
+          "caption": "A App Store do GrapheneOS com Google Play services pronto para instalar"
+        },
+        {
+          "type": "p",
+          "text": "A App Store também mantém os serviços do Google Play e a Play Store atualizados. Os apps que você instala pela Play Store são atualizados pela Play Store, com seu consentimento como fonte de apps.",
+          "src": [
+            "gos-usage-installation",
+            "gos-features-play"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "h2": "As configurações que importam",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "O GrapheneOS adiciona um menu para a camada de compatibilidade em <strong>Configurações › Apps › Sandboxed Google Play</strong>.",
+          "src": [
+            "gos-usage-configuration"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Redirecionamento de localização.</strong> Por padrão, apps que pedem sua localização ao Play a recebem do serviço de localização do GrapheneOS. Você não precisa dar nenhuma permissão de localização ao Play para isso funcionar.",
+            "<strong>Exceção de otimização de bateria.</strong> Dê uma aos serviços do Google Play se houver apps que precisam de notificações push em segundo plano. O app Play Store não precisa dela.",
+            "<strong>Outras permissões.</strong> Dê ao Play só o que uma função que você usa precisa. Por exemplo, o compartilhamento de localização no Google Maps roda dentro dos serviços do Play e precisa, para eles, de Localização “Permitir o tempo todo” e de Atividade física."
+          ],
+          "src": [
+            "gos-usage-configuration",
+            "gos-usage-installation",
+            "gos-usage-location-sharing"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "sandboxed-play-settings",
+          "caption": "O menu Sandboxed Google Play, com o redirecionamento de localização ativado"
+        },
+        {
+          "type": "tip",
+          "text": "Você pode desativar o redirecionamento e usar o serviço de localização por rede do próprio Google. O guia de uso diz que isso raramente é necessário, porque o GrapheneOS tem sua própria função opcional de localização por rede."
+        }
+      ]
+    },
+    {
+      "id": "banking-and-attestation",
+      "h2": "Apps de banco e de pagamento, e atestação",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Muitos apps de banco dependem dos serviços do Play, então instalar o Play no mesmo perfil costuma bastar. Alguns também fazem verificações que o GrapheneOS não consegue passar sozinho.",
+          "src": [
+            "gos-usage-banking"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A mais comum é a API Play Integrity do Google. Ela aceita sistemas operacionais que o Google certifica, e o GrapheneOS não é um deles. O GrapheneOS não tenta falsificar essas verificações.",
+          "src": [
+            "gos-usage-banking",
+            "gos-attestation"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Há outro caminho para os desenvolvedores de apps. A atestação por hardware do Android permite que um app aceite o GrapheneOS pelas chaves de assinatura oficiais dele. O GrapheneOS publica um guia para desenvolvedores que querem fazer isso.",
+          "src": [
+            "gos-attestation"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Se um app de banco se recusar a funcionar, peça ao banco que dê suporte ao GrapheneOS pela atestação por hardware, e mande o link do guia do GrapheneOS.",
+            "Se você desativou <strong>Native code debugging</strong> em <strong>Configurações › Segurança e privacidade › Exploit protection</strong>, tente ativar de novo. Alguns apps de banco não funcionam sem isso."
+          ],
+          "src": [
+            "gos-usage-banking",
+            "gos-attestation"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Listas de apps de banco que funcionam são mantidas por voluntários. O GrapheneOS diz que não pode garantir essas listas, então use-as como pistas e teste o app você mesmo."
+        }
+      ]
+    },
+    {
+      "id": "notifications",
+      "h2": "Notificações com e sem o Play",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "As notificações funcionam no GrapheneOS. O que muda é como um app as recebe quando não está aberto.",
+          "src": [
+            "gos-faq-notifications"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Alguns apps mantêm a própria conexão com o servidor, mostrada como uma notificação silenciosa e permanente. Eles funcionam sem o Play.",
+            "Alguns apps verificam novidades de tempos em tempos, por um agendador padrão do Android. Eles também funcionam sem o Play, com algum atraso.",
+            "Muitos apps só recebem mensagens em segundo plano pelo serviço push do Google, o Firebase Cloud Messaging (FCM). Para isso, precisam do Play no mesmo perfil."
+          ],
+          "src": [
+            "gos-faq-notifications"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Se um app só mostra notificações enquanto está aberto, provavelmente depende do FCM. Instalar o Play no perfil dele, com a exceção de bateria, costuma resolver.",
+          "src": [
+            "gos-faq-notifications",
+            "gos-usage-installation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "h2": "O que ele ainda não faz",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Algumas funções do Play precisam de acesso privilegiado ao sistema, então a camada de compatibilidade não pode oferecê-las. Outras são adicionadas caso a caso. O Android Auto, por exemplo, só funciona por meio de chaves extras próprias.",
+          "src": [
+            "gos-usage-limitations"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Tudo o que espera que o Play seja a base do sistema não funciona, porque o GrapheneOS nunca o usa assim. Onde o Android deixa você escolher um provedor, como na conversão de texto em voz, o Play pode ser uma das opções.",
+          "src": [
+            "gos-usage-limitations"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A sandbox também não muda sua conta. Se você entrar no Google, o Google vê a atividade dessa conta, como em qualquer outro telefone."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-features-play",
+      "title": "Recursos do GrapheneOS: Sandboxed Google Play",
+      "url": "https://grapheneos.org/features#sandboxed-google-play"
+    },
+    {
+      "id": "gos-usage-installation",
+      "title": "Guia de uso do GrapheneOS: Sandboxed Google Play, instalação",
+      "url": "https://grapheneos.org/usage#sandboxed-google-play-installation"
+    },
+    {
+      "id": "gos-usage-configuration",
+      "title": "Guia de uso do GrapheneOS: Sandboxed Google Play, configuração",
+      "url": "https://grapheneos.org/usage#sandboxed-google-play-configuration"
+    },
+    {
+      "id": "gos-usage-location-sharing",
+      "title": "Guia de uso do GrapheneOS: Sandboxed Google Play, compartilhamento de localização",
+      "url": "https://grapheneos.org/usage#sandboxed-google-play-location-sharing"
+    },
+    {
+      "id": "gos-usage-limitations",
+      "title": "Guia de uso do GrapheneOS: Sandboxed Google Play, limitações",
+      "url": "https://grapheneos.org/usage#sandboxed-google-play-limitations"
+    },
+    {
+      "id": "gos-usage-banking",
+      "title": "Guia de uso do GrapheneOS: apps de banco",
+      "url": "https://grapheneos.org/usage#banking-apps"
+    },
+    {
+      "id": "gos-attestation",
+      "title": "GrapheneOS: Attestation compatibility guide",
+      "url": "https://grapheneos.org/articles/attestation-compatibility-guide"
+    },
+    {
+      "id": "gos-faq-notifications",
+      "title": "FAQ do GrapheneOS: as notificações funcionam direito no GrapheneOS?",
+      "url": "https://grapheneos.org/faq#notifications"
+    },
+    {
+      "id": "gos-faq-google",
+      "title": "FAQ do GrapheneOS: o GrapheneOS vai incluir suporte aos serviços do Google?",
+      "url": "https://grapheneos.org/faq#google-services"
+    },
+    {
+      "id": "gos-features-repo",
+      "title": "Recursos do GrapheneOS: repositório de apps do GrapheneOS",
+      "url": "https://grapheneos.org/features#grapheneos-app-repository"
+    },
+    {
+      "id": "gos-usage-esim",
+      "title": "Guia de uso do GrapheneOS: suporte a eSIM",
+      "url": "https://grapheneos.org/usage#esim-support"
+    }
+  ]
+}

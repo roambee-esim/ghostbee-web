@@ -1,0 +1,208 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "GrapheneOS के साथ बिकने वाले फ़ोन, और स्टॉक सिस्टम पर वापस जाना",
+  "summary": "अगर GrapheneOS किसी और ने इंस्टॉल किया है, तो उसे जाँचें और फ़ोन रीसेट करें। अगर आप फ़ोन बेचते या लौटाते हैं, तो स्टॉक सिस्टम सही तरीक़े से वापस लाएँ।",
+  "lede": "आख़िर तक आप हैश जाँच, रीसेट और Auditor से पहले से इंस्टॉल फ़ोन को अपना बना सकेंगे, और किसी फ़ोन को साफ़ तरीक़े से स्टॉक पर लौटा सकेंगे।",
+  "keywords": "preinstalled, पहले से इंस्टॉल, GrapheneOS के साथ ख़रीदा, विक्रेता, रीसेलर, फ़ैक्टरी रीसेट, recovery mode, रिकवरी मोड, डेटा मिटाना, back to stock, स्टॉक पर वापस, स्टॉक Android, flash.android.com, remove non-stock key, avb custom key, फ़ोन बेचना, फ़ोन लौटाना, eSIM डिलीट करना",
+  "sections": [
+    {
+      "id": "what-the-project-says",
+      "h2": "क्या इसे पहले से इंस्टॉल ख़रीदा जा सकता है? प्रोजेक्ट क्या कहता है",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "कुछ कंपनियाँ ऐसे फ़ोन बेचती हैं जिन पर GrapheneOS पहले से इंस्टॉल होता है। GrapheneOS का लाइसेंस इसकी अनुमति देता है, बशर्ते विक्रेता साफ़ बताए कि यह GrapheneOS नहीं है और आधिकारिक रूप से प्रोजेक्ट से जुड़ा नहीं है।",
+          "src": ["gos-faq-preinstalled"]
+        },
+        {
+          "type": "p",
+          "text": "प्रोजेक्ट इनमें से किसी विक्रेता से जुड़ा नहीं है और किसी का समर्थन नहीं करता। उसकी आधिकारिक सलाह है कि सपोर्टेड फ़ोन ख़रीदें और GrapheneOS ख़ुद इंस्टॉल करें, और उसके मुताबिक़ इसमें शायद ख़र्च भी कम आता है।",
+          "src": ["gos-faq-preinstalled"]
+        },
+        {
+          "type": "p",
+          "text": "अगर आप फिर भी ऐसा फ़ोन ख़रीदते हैं, तो पहले पक्का करें कि उसका सपोर्ट ख़त्म नहीं हुआ है और ख़त्म होने के क़रीब भी नहीं है: मॉडल सुझाए गए डिवाइस की सूची में होना चाहिए। फिर फ़ोन पर कुछ भी डालने से पहले नीचे की तीनों जाँचें क्रम से करें।",
+          "src": ["gos-faq-preinstalled", "gos-faq-recommended"]
+        },
+        {
+          "type": "note",
+          "text": "GhostBee फ़ोन नहीं बेचता, और न GrapheneOS प्रोजेक्ट से, न किसी विक्रेता से जुड़ा है।"
+        }
+      ]
+    },
+    {
+      "id": "check-hash",
+      "h2": "सबसे पहले बूट की हैश जाँचें",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "फ़ोन रीस्टार्ट करें और स्टार्ट-अप की पीली सूचना पर लिखी ID पढ़ें। इसे अपने सटीक मॉडल की आधिकारिक verified boot की हैश से मिलाएँ। अगर यह मेल नहीं खाती, तो फ़ोन पर असली GrapheneOS नहीं चल रहा: इसे इस्तेमाल न करें।",
+          "src": ["gos-faq-preinstalled", "gos-web-hash"]
+        },
+        {
+          "type": "p",
+          "text": "<a href=\"/guide/verify-your-install\">जाँच गाइड</a> में मिलान का पूरा तरीक़ा है। हम आधिकारिक सूची कॉपी करने के बजाय उसका लिंक देते हैं।"
+        }
+      ]
+    },
+    {
+      "id": "factory-reset",
+      "h2": "recovery से फ़ैक्टरी रीसेट",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "हैश मेल खाने के बाद, GrapheneOS FAQ कहता है कि फ़ोन को recovery से फ़ैक्टरी रीसेट करें, ताकि पक्का हो कि किसी ने उससे छेड़छाड़ नहीं की। इससे फ़ोन पर सब कुछ मिट जाता है, इसलिए कोई भी डेटा जोड़ने से पहले यह करें।",
+          "src": ["gos-faq-preinstalled"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "फ़ोन बंद करें। वॉल्यूम डाउन और पावर बटन एक साथ दबाए रखें, जब तक fastboot mode स्क्रीन न दिखे।",
+            "वॉल्यूम बटन दबाते रहें जब तक <strong>Recovery Mode</strong> न दिखे, फिर उसे चुनने के लिए पावर बटन दबाएँ।",
+            "recovery में वॉल्यूम बटन से फ़ैक्टरी रीसेट विकल्प पर जाएँ, और उसे चुनने के लिए पावर बटन दबाएँ। रीसेट की पुष्टि करें।",
+            "मिटाने का काम पूरा होने पर, फ़ोन रीस्टार्ट करने का विकल्प चुनें, और पहला सेटअप पूरा करें।"
+          ],
+          "src": ["google-fastboot-reset"]
+        },
+        {
+          "type": "shot",
+          "shot": "recovery-factory-reset",
+          "caption": "GrapheneOS वाले Pixel पर recovery मेन्यू, फ़ैक्टरी रीसेट विकल्प के साथ"
+        },
+        {
+          "type": "note",
+          "text": "ये चरण Pixel फ़ोन के लिए Google के निर्देशों पर आधारित हैं। GrapheneOS के recovery मेन्यू में नाम थोड़े अलग हो सकते हैं; वह विकल्प चुनें जो डेटा मिटाता है या फ़ोन को फ़ैक्टरी रीसेट करता है।",
+          "src": ["google-fastboot-reset"]
+        }
+      ]
+    },
+    {
+      "id": "auditor",
+      "h2": "Auditor सेट अप करें",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "रीसेट के बाद, FAQ सलाह देता है कि Auditor सेट अप करें, दूसरे फ़ोन के साथ या रिमोट attestation सेवा के साथ। पहली पेयरिंग आगे की हर जाँच के लिए आधार बन जाती है।",
+          "src": ["gos-faq-preinstalled", "gos-web-attestation"]
+        },
+        {
+          "type": "p",
+          "text": "Auditor हार्डवेयर, फ़र्मवेयर और ऑपरेटिंग सिस्टम जाँचता है। यह ऐप नहीं जाँचता, इसलिए अपने ऐप रीसेट के बाद ही, भरोसेमंद स्रोतों से इंस्टॉल करें।",
+          "src": ["gos-web-attestation"]
+        }
+      ]
+    },
+    {
+      "id": "back-to-stock",
+      "h2": "स्टॉक पर वापस जाना: कस्टम बूट की हटाएँ",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS इंस्टॉल करने से फ़ोन में उसकी अपनी verified boot की जुड़ जाती है। उसके ऊपर स्टॉक सिस्टम फ़्लैश करना साफ़ फ़ैक्टरी स्थिति के लिए काफ़ी नहीं है: आपको यह अतिरिक्त की भी मिटानी होगी।",
+          "src": ["gos-web-stock"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "जो कुछ रखना है, उसका बैकअप लें। स्टॉक पर वापस जाने से फ़ोन मिट जाता है।",
+            "फ़ोन को fastboot mode में शुरू करें और पक्का करें कि बूटलोडर अनलॉक है। अनलॉक करने से फ़ोन मिट जाता है; <a href=\"/guide/web-installer-explained\">वेब इंस्टॉलर गाइड</a> देखें।",
+            "आधिकारिक GrapheneOS वेब इंस्टॉलर में, वह बटन इस्तेमाल करें जो non-stock की हटाता है। कमांड लाइन के लिए, आधिकारिक गाइड में इसका fastboot कमांड है।",
+            "<a href=\"https://flash.android.com/back-to-public\">Google के Android Flash Tool</a> से स्टॉक सिस्टम फ़्लैश करें, और उसके बाद बूटलोडर लॉक करें।"
+          ],
+          "src": ["gos-web-stock", "gos-cli-stock", "google-flash-tool"]
+        },
+        {
+          "type": "warn",
+          "text": "ये चरण इसी क्रम में करें। कस्टम की तब हटाएँ जब बूटलोडर अनलॉक हो, और स्टॉक सिस्टम फ़्लैश और लॉक करने से पहले।"
+        }
+      ]
+    },
+    {
+      "id": "before-you-sell",
+      "h2": "बेचने से पहले: eSIM हटाना और फ़ोन मिटाना",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "eSIM प्रोफ़ाइल फ़ोन में अपनी अलग चिप पर रहती हैं, आपकी फ़ाइलों से अलग। मिटाने से पहले, हर वह eSIM ख़ुद डिलीट करें जिसकी अब ज़रूरत नहीं। <a href=\"/guide/manage-esims\">eSIM मैनेज करने की गाइड</a> बताती है कि यह कहाँ होता है।"
+        },
+        {
+          "type": "p",
+          "text": "मिटाते समय ऑनलाइन रहें। eSIM मिटाने के बाद फ़ोन प्रोवाइडर के सर्वर को सूचना भेजता है, और इसके लिए कनेक्शन चाहिए। अगर यह नहीं जा पाती, तो सर्वर प्रोफ़ाइल को अब भी सक्रिय मान सकता है, और प्रोवाइडर के नई प्रोफ़ाइल जारी करने तक वही QR कोड दोबारा काम नहीं कर सकता।",
+          "src": ["gsma-sgp22"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "GhostBee eSIM हो तो उसे डिलीट करने से पहले ऐप से हमसे संपर्क करें, ताकि दूसरे फ़ोन पर डेटा चाहिए हो तो हम मदद कर सकें।",
+            "फिर ऊपर बताए तरीक़े से स्टॉक पर वापस जाएँ, या अगर ख़रीदार GrapheneOS चाहता है तो फ़ोन फ़ैक्टरी रीसेट करें।"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "GrapheneOS में Factory Reset Protection नहीं है, इसलिए GrapheneOS पर रीसेट किया गया फ़ोन आपसे जुड़ा नहीं रहता। स्टॉक पर वापस जाने के बाद, अगर आपने Google अकाउंट जोड़ा था, तो फ़ोन सौंपने से पहले उसे हटा दें।",
+          "src": ["gos-faq-frp", "google-frp"]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-faq-preinstalled",
+      "title": "GrapheneOS FAQ: क्या GrapheneOS पहले से इंस्टॉल डिवाइस ख़रीदा जा सकता है?",
+      "url": "https://grapheneos.org/faq#preinstalled-devices"
+    },
+    {
+      "id": "gos-faq-recommended",
+      "title": "GrapheneOS FAQ: कौन-से डिवाइस सुझाए जाते हैं?",
+      "url": "https://grapheneos.org/faq#recommended-devices"
+    },
+    {
+      "id": "gos-web-hash",
+      "title": "GrapheneOS वेब इंस्टॉलर: verified boot की हैश",
+      "url": "https://grapheneos.org/install/web#verified-boot-key-hash"
+    },
+    {
+      "id": "google-fastboot-reset",
+      "title": "Pixel फ़ोन सहायता: Fastboot mode से अपना Pixel फ़ोन मैन्युअली रीसेट करें",
+      "url": "https://support.google.com/pixelphone/answer/16493042"
+    },
+    {
+      "id": "gos-web-attestation",
+      "title": "GrapheneOS वेब इंस्टॉलर: हार्डवेयर-आधारित attestation",
+      "url": "https://grapheneos.org/install/web#hardware-based-attestation"
+    },
+    {
+      "id": "gos-web-stock",
+      "title": "GrapheneOS वेब इंस्टॉलर: GrapheneOS की जगह स्टॉक OS लगाना",
+      "url": "https://grapheneos.org/install/web#replacing-grapheneos-with-the-stock-os"
+    },
+    {
+      "id": "gos-cli-stock",
+      "title": "GrapheneOS CLI इंस्टॉल: GrapheneOS की जगह स्टॉक OS लगाना",
+      "url": "https://grapheneos.org/install/cli#replacing-grapheneos-with-the-stock-os"
+    },
+    {
+      "id": "google-flash-tool",
+      "title": "Google Android Flash Tool: पब्लिक (स्टॉक) बिल्ड पर वापस",
+      "url": "https://flash.android.com/back-to-public"
+    },
+    {
+      "id": "gsma-sgp22",
+      "title": "GSMA SGP.22, RSP Technical Specification, version 2.6 (PDF)",
+      "url": "https://www.gsma.com/solutions-and-impact/technologies/esim/wp-content/uploads/2024/09/SGP.22-v2.6.pdf"
+    },
+    {
+      "id": "gos-faq-frp",
+      "title": "GrapheneOS FAQ: क्या GrapheneOS Factory Reset Protection देता है?",
+      "url": "https://grapheneos.org/faq#anti-theft"
+    },
+    {
+      "id": "google-frp",
+      "title": "Pixel फ़ोन सहायता: दूसरों को बिना अनुमति आपका डिवाइस इस्तेमाल करने से रोकें",
+      "url": "https://support.google.com/pixelphone/answer/6172890"
+    }
+  ]
+}

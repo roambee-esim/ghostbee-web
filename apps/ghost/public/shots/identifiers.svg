@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 340" width="560" height="340" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" fill="#E8E6E1">
+  <title>The four identifiers</title>
+  <defs>
+    <marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A9ADB3"/></marker>
+  </defs>
+  <rect width="560" height="340" fill="#0D0F12"/>
+  <path d="M8 24V8h16M536 8h16v16M552 316v16h-16M24 332H8v-16" fill="none" stroke="#3A3F47" stroke-width="1.5"/>
+  <text x="24" y="34" font-size="12" letter-spacing="1.5" fill="#FF4438">4 IDENTIFIERS</text>
+
+  <!-- the phone: IMEI + EID -->
+  <text x="124" y="64" font-size="12" letter-spacing="1.5" text-anchor="middle" fill="#8B9198">STAY WITH THE PHONE</text>
+  <rect x="36" y="76" width="176" height="236" rx="20" fill="#14171B" stroke="#A9ADB3" stroke-width="1.5"/>
+  <path d="M112 88h24" stroke="#3A3F47" stroke-width="3" stroke-linecap="round"/>
+  <text x="56" y="128" font-size="16" font-weight="700">IMEI</text>
+  <text x="56" y="148" font-size="12" fill="#A9ADB3">the phone</text>
+  <text x="56" y="164" font-size="12" fill="#A9ADB3">15 digits</text>
+  <rect x="56" y="196" width="136" height="88" rx="6" fill="#0D0F12" stroke="#A9ADB3" stroke-width="1.5"/>
+  <g stroke="#3A3F47" stroke-width="1.5"><path d="M48 212h8M48 228h8M48 244h8M48 260h8M192 212h8M192 228h8M192 244h8M192 260h8"/></g>
+  <text x="72" y="226" font-size="16" font-weight="700">EID</text>
+  <text x="72" y="246" font-size="12" fill="#A9ADB3">eSIM chip</text>
+  <text x="72" y="262" font-size="12" fill="#A9ADB3">32 digits</text>
+
+  <!-- the eSIMs: IMSI + ICCID -->
+  <text x="430" y="64" font-size="12" letter-spacing="1.5" text-anchor="middle" fill="#FF4438">NEW WITH EACH eSIM</text>
+  <g fill="#14171B" stroke="#FF4438" stroke-width="1.5">
+    <path d="M326 76h178l20 20v100H326z"/>
+    <path d="M334 214h178l12 12v86H334z" stroke-dasharray="5 4" stroke="#A9ADB3"/>
+  </g>
+  <text x="342" y="100" font-size="12" letter-spacing="1.5" fill="#8B9198">eSIM A</text>
+  <text x="342" y="130" font-size="16" font-weight="700">IMSI</text>
+  <text x="406" y="130" font-size="12" fill="#A9ADB3">subscription</text>
+  <text x="342" y="170" font-size="16" font-weight="700">ICCID</text>
+  <text x="406" y="170" font-size="12" fill="#A9ADB3">profile</text>
+  <text x="350" y="238" font-size="12" letter-spacing="1.5" fill="#8B9198">eSIM B</text>
+  <text x="350" y="268" font-size="16" font-weight="700">IMSI</text>
+  <text x="414" y="268" font-size="12" fill="#A9ADB3">its own</text>
+  <text x="350" y="298" font-size="16" font-weight="700">ICCID</text>
+  <text x="414" y="298" font-size="12" fill="#A9ADB3">its own</text>
+
+  <g fill="none" stroke="#A9ADB3" stroke-width="1.5" stroke-dasharray="4 4">
+    <path d="M326 150C270 150 260 220 204 226" marker-end="url(#h)"/>
+    <path d="M334 262C280 262 260 252 204 248" marker-end="url(#h)"/>
+  </g>
+  <text x="264" y="146" font-size="12" text-anchor="middle" fill="#8B9198">stored on</text>
+</svg>

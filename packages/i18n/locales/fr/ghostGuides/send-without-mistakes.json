@@ -1,0 +1,293 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Envoyer des cryptos sans les perdre",
+  "summary": "Faire correspondre la cryptomonnaie, le réseau et l’adresse, ajouter le commentaire TON, vérifier l’adresse entière après l’avoir collée, et savoir quoi nous envoyer en cas de problème.",
+  "lede": "À la fin, vous savez vérifier un paiement en crypto avant de l’envoyer, et quelles erreurs sont irréversibles.",
+  "keywords": "mauvais réseau, mauvaise adresse, cryptos perdues, envoyer des cryptos, mémo, commentaire, tag, commentaire TON, presse-papiers, clipper, adresse remplacée, malware, coller, vérifier l’adresse, retrait plateforme, ID de transaction, hash de transaction, TXID, remboursement",
+  "sections": [
+    {
+      "id": "three-things",
+      "h2": "Les trois éléments qui doivent correspondre",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Avant d’envoyer, comparez votre portefeuille à l’écran de paiement GhostBee. Trois éléments doivent être identiques :",
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "<strong>La cryptomonnaie</strong> : par exemple USDT, pas USDC.",
+            "<strong>Le réseau</strong> : par exemple TRON, pas Ethereum ni BNB Chain.",
+            "<strong>L’adresse</strong> : chaque caractère, tel qu’affiché pour cette commande."
+          ],
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Sur TON, il y en a un quatrième : le commentaire (mémo). Le montant compte aussi, mais une erreur de montant se corrige, comme l’explique <a href=\"/guide/how-crypto-checkout-works\">Comment fonctionne un paiement en crypto chez GhostBee</a>.",
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Une transaction confirmée sur une blockchain ne peut pas être annulée. Seul le destinataire peut renvoyer les fonds, et seulement s’il contrôle l’adresse où ils sont arrivés.",
+          "src": [
+            "btc-wrong-address"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wrong-network",
+      "h2": "Envoyer sur le mauvais réseau",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Beaucoup de réseaux utilisent des adresses qui se ressemblent. Ethereum et les réseaux conçus pour fonctionner comme lui (réseaux EVM, comme BNB Chain ou Polygon) partagent un même format d’adresse. Un portefeuille peut donc accepter une adresse et envoyer sur le mauvais réseau sans avertissement.",
+          "src": [
+            "metamask-address"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Notre système ne surveille que le réseau indiqué pour votre commande. Un paiement sur un autre réseau, ou dans une autre cryptomonnaie, n’atteint pas la commande. Les plateformes décrivent le même problème : les dépôts sur un réseau non pris en charge ne sont pas crédités, et tous ne peuvent pas être récupérés.",
+          "src": [
+            "terms-crypto",
+            "kraken-recovery"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Si cela arrive, écrivez-nous avec l’ID de transaction. Nous vérifions à la main si les fonds sont arrivés à une adresse que nous contrôlons. Parfois nous les retrouvons, mais nous ne pouvons pas promettre de les récupérer.",
+          "src": [
+            "terms-crypto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "memo-and-comment",
+      "h2": "Commentaires, mémos et tags",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Certains services reçoivent de nombreux paiements à une seule adresse. Ils les distinguent grâce à un court texte envoyé avec chaque virement : commentaire, mémo ou tag.",
+          "src": [
+            "ton-deposits",
+            "kraken-recovery"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Chez GhostBee, seuls les paiements TON en ont besoin. Toutes les commandes TON partagent une adresse, et le commentaire nous permet de relier votre virement à votre commande. Sur tous les autres réseaux, votre commande a sa propre adresse et n’a pas besoin de commentaire.",
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Sur TON, ajoutez toujours le commentaire exactement comme affiché. <strong>Ouvrir dans l’app de portefeuille</strong> le remplit pour vous. Sans lui, nous ne pouvons pas relier le paiement automatiquement, et il est traité comme un paiement à une mauvaise adresse.",
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "La documentation TON précise que certaines apps de portefeuille ne peuvent pas ajouter de commentaire. Si c’est le cas de la vôtre, choisissez un autre réseau.",
+          "src": [
+            "ton-deposits"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check-the-address",
+      "h2": "Vérifiez l’adresse entière, pas seulement les extrémités",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "La plupart des gens vérifient les premiers et derniers caractères. Cela ne suffit pas : Bitcoin.org conseille de vérifier toute l’adresse de réception avant d’envoyer.",
+          "src": [
+            "btc-wrong-address"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Les malwares qui remplacent les adresses comptent sur cette habitude. En 2026, Microsoft en a décrit un qui remplaçait les adresses copiées par des adresses ressemblantes. Selon le type d’adresse, la fausse avait les deux mêmes premiers caractères, ou le même dernier.",
+          "src": [
+            "ms-clipper"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Collez l’adresse dans votre portefeuille.",
+            "Comparez-la à l’écran GhostBee par groupes de quatre caractères, du début à la fin.",
+            "Vérifiez encore le réseau et le montant, puis envoyez."
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "address-check",
+          "kind": "diagram",
+          "caption": "Une vraie adresse et une adresse ressemblante avec les mêmes premiers et derniers caractères : seul le milieu diffère"
+        }
+      ]
+    },
+    {
+      "id": "clipboard-malware",
+      "h2": "Les malwares qui modifient le presse-papiers",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Un clipper est un malware qui surveille le presse-papiers. Quand vous copiez une adresse crypto, il la remplace par celle de l’attaquant. ESET en a trouvé un sur Google Play en 2019, déguisé en app de portefeuille.",
+          "src": [
+            "eset-clipper"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Android limite ce risque. Depuis Android 10, une app ne peut lire le presse-papiers que si elle est à l’écran ou si c’est le clavier par défaut. Depuis Android 12, un court message s’affiche quand une app lit ce qu’une autre a copié.",
+          "src": [
+            "ms-android-clipboard"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "N’installez des apps de portefeuille et des claviers que depuis des sources de confiance.",
+            "Si un message de presse-papiers apparaît pour une app inattendue, considérez que le presse-papiers a été lu, et vérifiez cette app.",
+            "Comparez toujours l’adresse collée avec l’écran GhostBee, comme ci-dessus."
+          ],
+          "src": [
+            "ms-android-clipboard"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-copy-address",
+          "caption": "L’écran de paiement avec les boutons Copier pour l’adresse et le montant"
+        }
+      ]
+    },
+    {
+      "id": "from-an-exchange",
+      "h2": "Payer depuis une plateforme d’échange",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Lors d’un retrait depuis une plateforme, vous choisissez le réseau sur <em>son</em> écran de retrait. Les réseaux sont souvent nommés d’après leur standard de jeton, comme TRC-20 pour TRON ou ERC-20 pour Ethereum.",
+          "src": [
+            "kraken-networks",
+            "tether-protocols"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Choisissez le réseau qui correspond à l’écran de paiement GhostBee.",
+            "Collez l’adresse et vérifiez-la en entier.",
+            "Sur TON, collez le commentaire dans le champ que la plateforme appelle mémo, commentaire ou tag.",
+            "Assurez-vous que le montant qui arrive couvre le devis. Ajoutez les frais de la plateforme si elle les déduit du montant saisi."
+          ],
+          "src": [
+            "terms-crypto",
+            "kraken-recovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "if-something-went-wrong",
+      "h2": "En cas de problème : quoi nous envoyer",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Écrivez à <a href=\"mailto:{{supportEmail}}\">{{supportEmail}}</a> en indiquant :"
+        },
+        {
+          "type": "list",
+          "items": [
+            "le numéro de commande dans l’app ;",
+            "l’ID de transaction (aussi appelé hash de transaction ou TXID) ;",
+            "la cryptomonnaie et le réseau utilisés pour l’envoi ;",
+            "le montant, et l’adresse à laquelle vous avez envoyé."
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "N’envoyez jamais votre phrase de récupération ni les clés privées de votre portefeuille à personne, nous compris. Quiconque les demande pour « récupérer » un paiement cherche à prendre vos fonds.",
+          "src": [
+            "btc-scams"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "terms-crypto",
+      "title": "Conditions d’utilisation : payer en crypto",
+      "url": "https://roambee.io/legal/terms#paying-with-crypto"
+    },
+    {
+      "id": "btc-wrong-address",
+      "title": "FAQ Bitcoin.org : Que se passe-t-il si j’envoie des bitcoins à la mauvaise adresse ?",
+      "url": "https://bitcoin.org/en/faq#what-happens-if-i-send-bitcoins-to-the-wrong-address"
+    },
+    {
+      "id": "btc-scams",
+      "title": "FAQ Bitcoin.org : Comment me protéger des arnaques ?",
+      "url": "https://bitcoin.org/en/faq#how-do-i-protect-myself-from-scams"
+    },
+    {
+      "id": "kraken-recovery",
+      "title": "Assistance Kraken : récupération des dépôts de cryptoactifs",
+      "url": "https://support.kraken.com/articles/crypto-assets-deposit-recovery"
+    },
+    {
+      "id": "kraken-networks",
+      "title": "Assistance Kraken : plusieurs réseaux et méthodes pour les dépôts et retraits",
+      "url": "https://support.kraken.com/articles/multiple-networks-and-methods-on-kraken"
+    },
+    {
+      "id": "metamask-address",
+      "title": "Centre d’aide MetaMask : le format d’adresse Ethereum et pourquoi il compte",
+      "url": "https://support.metamask.com/more-web3/learn/the-ethereum-address-format-and-why-it-matters-when-using-metamask/"
+    },
+    {
+      "id": "tether-protocols",
+      "title": "Tether : protocoles pris en charge et règles d’intégration",
+      "url": "https://tether.to/en/supported-protocols/"
+    },
+    {
+      "id": "ton-deposits",
+      "title": "Documentation TON : traitement des paiements en Gram",
+      "url": "https://docs.ton.org/applications/payments/gram"
+    },
+    {
+      "id": "ms-clipper",
+      "title": "Microsoft Security Blog : un Crypto Clipper qui utilise Tor et se propage comme un ver (juin 2026)",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/06/17/crypto-clipper-uses-tor-worm-like-propagation-for-persistence-control/"
+    },
+    {
+      "id": "ms-android-clipboard",
+      "title": "Microsoft Security Blog : protéger le presse-papiers Android contre une exposition involontaire",
+      "url": "https://www.microsoft.com/en-us/security/blog/2023/03/06/protecting-android-clipboard-content-from-unintended-exposure/"
+    },
+    {
+      "id": "eset-clipper",
+      "title": "ESET Research : premier malware clipper découvert sur Google Play",
+      "url": "https://www.welivesecurity.com/2019/02/08/first-clipper-malware-google-play/"
+    }
+  ]
+}

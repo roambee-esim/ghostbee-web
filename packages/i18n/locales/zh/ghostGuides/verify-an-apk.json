@@ -1,0 +1,245 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "安装前检查 APK",
+  "summary": "文件哈希和签名证书，如何用 apksigner 或 AppVerifier 检查两者，以及为什么首次安装最关键。",
+  "lede": "读完后，你能在电脑或手机上确认一个 APK 就是发布者发布的文件，并且是用发布者的密钥签名的。",
+  "keywords": "APK, 校验, 校验和, SHA-256, 哈希, sha256sum, shasum, certutil, apksigner, 签名证书, 指纹, AppVerifier, Obtainium, 侧载",
+  "sections": [
+    {
+      "id": "two-checks",
+      "h2": "两项检查：文件哈希和签名证书",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "发布者通常为一个 APK 提供两个值。它们回答的是不同的问题。"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>文件的 SHA-256 哈希。</strong>整个文件的简短指纹。哪怕改动一个字节，哈希也会变。一致就说明你拿到的正是发布者发布的那个文件。",
+            "<strong>签名证书的 SHA-256 指纹。</strong>为应用签名的密钥的指纹。它在每个版本中都相同，所以一致就说明是谁签的名。"
+          ],
+          "src": [
+            "android-app-signing"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "哈希一致证明你拿到的是发布者发布的文件，不证明这个应用是好的。那取决于发布者。"
+        }
+      ]
+    },
+    {
+      "id": "first-install",
+      "h2": "为什么首次安装最关键",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "安装更新时，Android 会把新 APK 的签名证书和已安装应用的证书进行比较。不一致，Android 就拒绝更新。",
+          "src": [
+            "android-app-signing"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "首次安装时没有可比较的对象。APK 带着什么密钥，Android 都会接受。所以在首次安装前检查一次证书。之后每次更新，Android 都会替你检查。"
+        },
+        {
+          "type": "warn",
+          "text": "从发布页面安装应用的工具（例如 Obtainium）也是从页面提供的内容开始的。在那里首次安装时也要检查证书。",
+          "src": [
+            "obtainium"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-a-computer",
+      "h2": "在电脑上：先查哈希，再查证书",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "在 APK 所在的文件夹打开终端。把 <code>app.apk</code> 换成文件名。每条命令都会输出文件的 SHA-256 哈希。",
+          "src": [
+            "ms-certutil"
+          ]
+        },
+        {
+          "type": "code",
+          "code": "sha256sum app.apk",
+          "label": "Linux",
+          "command": true
+        },
+        {
+          "type": "code",
+          "code": "shasum -a 256 app.apk",
+          "label": "macOS",
+          "command": true
+        },
+        {
+          "type": "code",
+          "code": "certutil -hashfile app.apk SHA256",
+          "label": "Windows",
+          "command": true
+        },
+        {
+          "type": "p",
+          "text": "把结果与发布者给出的值逐一比较，共 64 个字符。大小写无所谓。"
+        },
+        {
+          "type": "p",
+          "text": "检查证书请用 <code>apksigner</code>。它包含在 Android SDK Build Tools 中。",
+          "src": [
+            "apksigner"
+          ]
+        },
+        {
+          "type": "code",
+          "code": "apksigner verify --print-certs app.apk",
+          "label": "Linux, macOS, Windows",
+          "command": true
+        },
+        {
+          "type": "code",
+          "code": "V3.0 Signer: certificate DN: CN=…\nV3.0 Signer: certificate SHA-256 digest: 0123…cdef\nV3.0 Signer: certificate SHA-1 digest: …\nV3.0 Signer: certificate MD5 digest: …",
+          "label": "输出示例（已缩短，并非真实值）"
+        },
+        {
+          "type": "p",
+          "text": "把 <strong>SHA-256 digest</strong> 这一行与发布者给出的证书指纹比较。apksigner 用小写字母输出，不带冒号；发布者常用大写并带冒号。字符是相同的。视 apksigner 版本不同，这一行以签名方案开头（例如 <code>V3.0 Signer</code>），或以 <code>Signer #1</code> 开头。"
+        },
+        {
+          "type": "p",
+          "text": "如果签名损坏，apksigner 会显示错误而不是证书。不要安装这个文件。",
+          "src": [
+            "apksigner"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-the-phone",
+      "h2": "在手机上：AppVerifier",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "AppVerifier 会显示应用的包名和签名证书哈希。它会把这些与你粘贴的值或它自带的列表进行比较。这是示例，不是推荐。",
+          "src": [
+            "appverifier"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "复制发布者提供的包名和证书指纹。",
+            "在 AppVerifier 中打开要检查的应用，粘贴这些值。",
+            "只有 AppVerifier 显示一致时才继续。"
+          ],
+          "src": [
+            "appverifier"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "appverifier-match",
+          "caption": "AppVerifier 显示包名和证书一致"
+        },
+        {
+          "type": "warn",
+          "text": "AppVerifier 自己的文档说不要用 AppVerifier 检查它自己。请在电脑上用 apksigner 检查 AppVerifier，或者从你已经信任的来源获取它。",
+          "src": [
+            "appverifier"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "where-to-compare",
+      "h2": "拿什么来比较，以及为什么两处胜过一处",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "如果提供下载的页面和发布者不是同一处，请以发布者给出的值为准。好的来源是发布者自己的网站、源代码仓库和版本说明。"
+        },
+        {
+          "type": "p",
+          "text": "如果发布者的两处地方显示相同的指纹，想骗你的人就得同时改掉两处。这比改一处难。"
+        }
+      ]
+    },
+    {
+      "id": "ghostbee",
+      "h2": "实例：GhostBee APK",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "打开<a href=\"/guide/download\">下载</a>页面。它显示 APK 的 SHA-256 和我们签名证书的 SHA-256 指纹，都是网站构建时从发布版本中取得的。",
+            "下载 APK，运行适合你电脑的哈希命令。把结果与页面上的 APK SHA-256 比较。",
+            "对文件运行 <code>apksigner verify --print-certs</code>，把 SHA-256 digest 与页面上的证书指纹比较。",
+            "在手机上，你可以用 AppVerifier 检查包名 <code>io.ghostbee.app</code> 和同一个指纹。",
+            "安装。之后的更新必须用同一把密钥签名，否则 Android 会拒绝。"
+          ],
+          "src": [
+            "apksigner",
+            "android-app-signing"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "我们不把这些值写进本指南，这样它们不会在这里过时。应用的“关于”页面也显示指纹，但那不算检查：被改过的应用可以显示任何值。"
+        }
+      ]
+    },
+    {
+      "id": "red-flags",
+      "h2": "危险信号",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "哈希不一致。从发布者自己的网站重新下载。仍然不一致就不要安装。",
+            "证书与发布者的指纹不一致，即使哈希与下载页面上的某个值一致。",
+            "apksigner 报错，或者文件没有签名。",
+            "更新因签名冲突而失败。Android 在拒绝一把与你安装时不同的密钥。不要为了强行更新而卸载应用。",
+            "下载页面没有任何值，发布者也没有在别处公布。"
+          ],
+          "src": [
+            "apksigner",
+            "android-app-signing"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "android-app-signing",
+      "title": "Android Developers：Sign your app（签名注意事项）",
+      "url": "https://developer.android.com/studio/publish/app-signing"
+    },
+    {
+      "id": "apksigner",
+      "title": "Android Developers：apksigner",
+      "url": "https://developer.android.com/tools/apksigner"
+    },
+    {
+      "id": "ms-certutil",
+      "title": "Microsoft Learn：certutil",
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/certutil"
+    },
+    {
+      "id": "appverifier",
+      "title": "GitHub 上的 AppVerifier",
+      "url": "https://github.com/soupslurpr/AppVerifier"
+    },
+    {
+      "id": "obtainium",
+      "title": "GitHub 上的 Obtainium",
+      "url": "https://github.com/ImranR98/Obtainium"
+    }
+  ]
+}

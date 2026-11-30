@@ -1,0 +1,268 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "在 GrapheneOS 上从哪里获取应用",
+  "summary": "GrapheneOS App Store、Play 商店、Accrescent、Obtainium、F-Droid、IzzyOnDroid 和直接下载的 APK：每个应用由谁签名，你信任的是谁。",
+  "lede": "读完后，对任何应用来源，你都能说出是谁构建和签名应用、你必须信任谁，以及 Android 在每次更新时替你检查了什么。",
+  "keywords": "应用商店, Play 商店, Accrescent, Obtainium, F-Droid, IzzyOnDroid, APK, 侧载, 签名密钥, 更新, 仓库, 开源",
+  "sections": [
+    {
+      "id": "who-signs",
+      "h2": "关键问题：应用由谁签名",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "每个 Android 应用在安装前都要用密钥签名。更新到来时，Android 会把它的签名证书与已安装应用的证书比较，只有一致才允许更新。",
+          "src": [
+            "android-app-signing"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "所以对每个来源都要问：谁构建这个文件，谁持有签名密钥，谁有可能把应用换成另一个。下面每个来源都列出同样的三点：它是什么、谁签名、你信任谁。这些只是描述，不是排名。"
+        },
+        {
+          "type": "note",
+          "text": "这里提到的应用和商店都是示例，不是推荐。"
+        }
+      ]
+    },
+    {
+      "id": "grapheneos-app-store",
+      "h2": "GrapheneOS App Store",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>是什么：</strong>GrapheneOS 自带的应用商店客户端，用于该项目自己的仓库。",
+            "<strong>提供什么：</strong>GrapheneOS 自己的应用，以及为沙盒化 Google Play 功能准备的 Google Play 镜像。",
+            "<strong>你信任谁：</strong>GrapheneOS 项目，你本来就因为操作系统而信任它。"
+          ],
+          "src": [
+            "gos-features-repo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "play-store",
+      "h2": "Google Play 商店（通过沙盒化 Play）",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>是什么：</strong>Google 的商店，作为普通沙盒应用安装。从中安装应用需要 Google 账号。",
+            "<strong>谁签名：</strong>对于 2021 年 8 月以后创建的应用，Google 持有应用签名密钥，并为它分发的 APK 签名（Play App Signing）。开发者只签名上传的文件。",
+            "<strong>你信任谁：</strong>开发者和 Google。Play 商店会征求你对它作为应用来源的同意，每次安装也会征求同意。"
+          ],
+          "src": [
+            "android-app-signing",
+            "gos-usage-installation",
+            "gos-features-play"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "它该装在哪里、能访问什么，见<a href=\"/guide/sandboxed-google-play\">沙盒化 Google Play</a>。"
+        }
+      ]
+    },
+    {
+      "id": "accrescent",
+      "h2": "Accrescent",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>是什么：</strong>一个注重安全和隐私的独立应用商店，支持 Android 10 及以上，不需要账号。它自称是 alpha 阶段的软件。",
+            "<strong>谁签名：</strong>开发者保留自己的签名密钥。Accrescent 为商店的元数据签名，并表示即使在首次安装时也会检查密钥。",
+            "<strong>你信任谁：</strong>开发者以及 Accrescent 的元数据签名。"
+          ],
+          "src": [
+            "accrescent-home"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Accrescent 目前不接受开发者新的准入申请。GhostBee 不在上面。",
+          "src": [
+            "accrescent-new-app"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "obtainium",
+      "h2": "Obtainium（直接来自开发者的发布）",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>是什么：</strong>一个从开发者发布 APK 的地方安装和更新 APK 的应用。可以是 GitHub、GitLab、Forgejo 或 SourceHut 上的发布页面、一个仓库，或者带有 APK 链接的网页。",
+            "<strong>谁签名：</strong>开发者。Obtainium 不构建也不签名任何东西。",
+            "<strong>你信任谁：</strong>开发者和你添加的发布页面。有些来源是通过抓取网页读取的，网站一改就可能失效。"
+          ],
+          "src": [
+            "obtainium"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "首次安装时，Android 没有可以比较密钥的对象。安装前请自己检查签名证书，例如用 AppVerifier。见<a href=\"/guide/verify-an-apk\">检查 APK</a>。",
+          "src": [
+            "android-app-signing",
+            "appverifier"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fdroid-izzyondroid",
+      "h2": "F-Droid 和 IzzyOnDroid",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "F-Droid"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>是什么：</strong>一个自由开源应用的仓库，通过 F-Droid 客户端或其他兼容客户端使用。",
+            "<strong>谁构建和签名：</strong>F-Droid 从源代码构建应用。默认情况下，它在一台离线机器上，用它为每个应用保管的密钥为该应用签名。如果某个应用的构建是可复现的，F-Droid 可以改为分发开发者自己签名的 APK。",
+            "<strong>你信任谁：</strong>F-Droid 的构建和签名流程，或者对带开发者签名的应用来说是开发者，再加上仓库的签名密钥。"
+          ],
+          "src": [
+            "fdroid-security",
+            "fdroid-rb"
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "IzzyOnDroid"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>是什么：</strong>一个与 F-Droid 客户端兼容的仓库，提供开发者自己的 APK，大多取自他们的发布页面。",
+            "<strong>谁签名：</strong>开发者。IzzyOnDroid 在收录应用时记录其签名密钥，用其他密钥签名的更新都会被丢弃。",
+            "<strong>你信任谁：</strong>开发者以及 IzzyOnDroid 的检查，其中包括对库和跟踪器的扫描。有些应用带有可复现构建徽章。"
+          ],
+          "src": [
+            "izzy-info"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "如果两个来源用不同的密钥签名，一个来源的应用不能直接更新另一个来源的应用。每个应用选定一个来源，并一直用它。",
+          "src": [
+            "android-app-signing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "direct-apks",
+      "h2": "直接下载的 APK（比如 GhostBee）",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>是什么：</strong>从开发者自己网站下载的 APK 文件。",
+            "<strong>谁签名：</strong>开发者。",
+            "<strong>你信任谁：</strong>开发者和这个网站。文件和证书由你自己检查，更新也由你自己留意，除非你把该页面添加到 Obtainium。"
+          ],
+          "src": [
+            "android-app-signing"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "GhostBee 就是这样发布的：由我们签名的 APK，它的 SHA-256 和证书指纹都在<a href=\"/guide/download\">下载</a>页面。"
+        }
+      ]
+    },
+    {
+      "id": "updates-and-keys",
+      "h2": "更新和签名密钥：Android 替你检查什么",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "首次安装之后，Android 在每次更新时都会保护你：用不同密钥签名的 APK 无法替换该应用。丢失密钥的开发者将再也无法为同一个应用发布更新。",
+          "src": [
+            "android-app-signing"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "首次安装才是关键时刻。那时就检查证书。",
+            "Android 无法告诉你开发者是否诚实。密钥一致只能证明更新来自与之前相同的密钥持有者，仅此而已。",
+            "如果想把已安装的应用换到一个用其他密钥签名的来源，必须先卸载它。"
+          ],
+          "src": [
+            "android-app-signing"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "android-app-signing",
+      "title": "Android Developers：Sign your app",
+      "url": "https://developer.android.com/studio/publish/app-signing"
+    },
+    {
+      "id": "gos-features-repo",
+      "title": "GrapheneOS 功能：GrapheneOS 应用仓库",
+      "url": "https://grapheneos.org/features#grapheneos-app-repository"
+    },
+    {
+      "id": "gos-features-play",
+      "title": "GrapheneOS 功能：Sandboxed Google Play",
+      "url": "https://grapheneos.org/features#sandboxed-google-play"
+    },
+    {
+      "id": "gos-usage-installation",
+      "title": "GrapheneOS 使用指南：Sandboxed Google Play，安装",
+      "url": "https://grapheneos.org/usage#sandboxed-google-play-installation"
+    },
+    {
+      "id": "accrescent-home",
+      "title": "Accrescent",
+      "url": "https://accrescent.app/"
+    },
+    {
+      "id": "accrescent-new-app",
+      "title": "Accrescent 文档：发布新应用",
+      "url": "https://accrescent.app/docs/guide/getting-started/new-app/"
+    },
+    {
+      "id": "obtainium",
+      "title": "GitHub 上的 Obtainium",
+      "url": "https://github.com/ImranR98/Obtainium"
+    },
+    {
+      "id": "appverifier",
+      "title": "GitHub 上的 AppVerifier",
+      "url": "https://github.com/soupslurpr/AppVerifier"
+    },
+    {
+      "id": "fdroid-security",
+      "title": "F-Droid 文档：Security Model",
+      "url": "https://f-droid.org/en/docs/Security_Model/"
+    },
+    {
+      "id": "fdroid-rb",
+      "title": "F-Droid 文档：Reproducible Builds",
+      "url": "https://f-droid.org/en/docs/Reproducible_Builds/"
+    },
+    {
+      "id": "izzy-info",
+      "title": "IzzyOnDroid：关于此仓库的信息",
+      "url": "https://apt.izzysoft.de/fdroid/index/info"
+    }
+  ]
+}

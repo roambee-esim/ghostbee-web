@@ -1,0 +1,192 @@
+---
+/**
+ * Every page: <html lang/dir> from the registry, strict-CSP-friendly head (no inline script or
+ * style; the JSON-LD block is data, not script), SEO metadata (canonical, hreflang + x-default,
+ * description, OG / Twitter, JSON-LD), header with language switcher, status line, HUD footer.
+ * No cookies, no third-party request. Effects: src/styles/effects.css + src/scripts/fx.ts.
+ */
+import '../styles/ghost.css';
+import '../styles/footer.css';
+import '../styles/effects.css';
+import Footer from '../components/Footer.astro';
+import {
+  alternates,
+  type GhostLocale,
+  LOCALES_BUILT,
+  localePath,
+  nativeName,
+  tr,
+} from '../lib/i18n';
+import { cardKicker, cardTitle, ogCard } from '../lib/og';
+import { mdPath } from '../lib/llms';
+import { RELEASE } from '../lib/release';
+import { jsonLd, ldJson, ogLocale, PLANS, type SeoOptions, seoTitle } from '../lib/seo';
+import { LAUNCHED, SITE_URL } from '../lib/site';
+
+interface Props {
+  locale: GhostLocale;
+  /** Page path without the locale prefix: `/`, `/guide/esim`. */
+  path: string;
+  title: string;
+  description: string;
+  nav?: 'guide' | 'esim' | 'privacy' | 'download';
+  /** Home: the header floats over the full-bleed hero. */
+  overlay?: boolean;
+  /** Structured data: page kind, breadcrumb, dates (src/lib/seo.ts). */
+  seo?: SeoOptions;
+  /**
+   * Keep this page out of search results even after launch (`noindex, follow`), e.g. a library
+   * guide shown in English inside another locale. scripts/sitemap.mjs leaves such pages out.
+   */
+  noindex?: boolean;
+  /** Locales to list as hreflang / og:locale alternates (default: every built locale). */
+  hreflangLocales?: readonly GhostLocale[];
+}
+const { locale, path, description, nav, overlay, noindex, hreflangLocales } = Astro.props;
+// Search-result title: an over-long one drops its trailing " | GhostBee" (src/lib/seo.ts).
+const title = seoTitle(Astro.props.title);
+const seo: SeoOptions = { kind: path === '/' ? 'home' : 'page', ...Astro.props.seo };
+const { t, href, dir } = tr(locale);
+const NAV = [
+  { id: 'guide', path: '/guide' },
+  { id: 'esim', path: '/guide/esim' },
+  { id: 'privacy', path: '/guide/privacy' },
+  { id: 'download', path: '/guide/download' },
+] as const;
+const canonical = `${SITE_URL}${localePath(locale, path) === '/' ? '' : localePath(locale, path)}`;
+const isNotFound = path === '/404';
+// The fonts of the first screen (headings, body, breadcrumbs and labels), so they are there before the first
+// paint and nothing shifts when they swap in (CLS); Cyrillic pages also get the Cyrillic subsets.
+const PRELOAD_FONTS = [
+  'tektur-latin-700-normal',
+  'inter-latin-400-normal',
+  'jetbrains-mono-latin-400-normal',
+  'jetbrains-mono-latin-700-normal',
+  ...(locale === 'ru' ? ['tektur-cyrillic-700-normal', 'inter-cyrillic-400-normal'] : []),
+];
+const abs = (p: string) => `${SITE_URL}${p === '/' ? '' : p}`;
+// The page's own social card (src/lib/og.ts, rendered at build time by scripts/og.mjs): the title
+// without the site name, the breadcrumb trail as kicker. Home: the tagline under "Ghost data". A
+// page showing the English fallback text (`noindex` in another locale) reuses the EN card.
+const isHome = path === '/';
+const shortTitle = isHome ? t('site.tagline') : cardTitle(title, t('site.name'));
+const ogKicker =
+  seo.kicker ??
+  (isHome
+    ? t('home.hero.title1').replace(/[.。।!]+$/u, '')
+    : cardKicker(tr(locale), seo.crumbs, shortTitle));
+// "Terms of Use · GhostBee Pixel installer" with that kicker: the card shows the kicker once.
+const ogTitle = cardTitle(shortTitle, ogKicker);
+const og = ogCard(tr(locale), {
+  path,
+  title: ogTitle,
+  kicker: ogKicker,
+  fallback: !!noindex && locale !== 'en',
+});
+const ld = isNotFound
+  ? undefined
+  : ldJson(
+      jsonLd(tr(locale), { path, title, description, image: og }, seo, {
+        release: RELEASE,
+        plans: PLANS,
+      }),
+    );
+---
+
+<!doctype html>
+<html lang={locale} dir={dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {!LAUNCHED ? <meta name="robots" content="noindex, nofollow" /> : noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#07080A" />
+    <meta name="color-scheme" content="dark" />
+    {!isNotFound && <link rel="canonical" href={canonical} />}
+    {!isNotFound && !noindex && alternates(path, hreflangLocales).map((a) => <link rel="alternate" hreflang={a.hreflang} href={abs(a.href)} />)}
+    {/* The page as Markdown for AI assistants (scripts/markdown.mjs writes it from this page). */}
+    {!isNotFound && !noindex && <link rel="alternate" type="text/markdown" href={mdPath(localePath(locale, path))} />}
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    {PRELOAD_FONTS.map((f) => <link rel="preload" href={`/fonts/${f}.woff2`} as="font" type="font/woff2" crossorigin />)}
+    <meta property="og:type" content={seo.kind === 'guide' ? 'article' : 'website'} />
+    <meta property="og:site_name" content={t('site.name')} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={ogLocale(locale)} />
+    {!isNotFound && !noindex && LOCALES_BUILT.filter((l) => l !== locale && (!hreflangLocales || hreflangLocales.includes(l))).map((l) => <meta property="og:locale:alternate" content={ogLocale(l)} />)}
+    <meta property="og:image" content={og.url} />
+    <meta property="og:image:type" content={og.type} />
+    <meta property="og:image:width" content={String(og.width)} />
+    <meta property="og:image:height" content={String(og.height)} />
+    <meta property="og:image:alt" content={og.alt} />
+    {seo.kind === 'guide' && seo.modified && <meta property="article:modified_time" content={seo.modified} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={og.url} />
+    <meta name="twitter:image:alt" content={og.alt} />
+    {ld && <script type="application/ld+json" is:inline set:html={ld} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">{t('site.skip')}</a>
+    <header class:list={['top', { 'top--over': overlay }]}>
+      <div class="wrap top__in">
+        <a class="mark" href={href('/')} aria-label={t('site.homeLabel')}>
+          <img src="/brand/ghost-mark-512.png" width="32" height="32" alt="" decoding="async" />
+          <span class="mark__word" dir="ltr">{t('site.wordmark')}<span class="mark__cur" aria-hidden="true">_</span></span>
+        </a>
+        <div class="top__right">
+          <nav class="nav" aria-label={t('nav.label')}>
+            <ul>
+              {NAV.map((n) => (
+                <li><a href={href(n.path)} aria-current={nav === n.id ? 'page' : undefined}>{t(`nav.${n.id}`)}</a></li>
+              ))}
+            </ul>
+          </nav>
+          <details class="lang">
+            <summary>
+              <span class="sr-only">{t('ui.language')}: </span>
+              <span aria-hidden="true" class="lang__code">{locale.toUpperCase()}</span>
+              <span class="lang__name">{nativeName(locale)}</span>
+            </summary>
+            <ul class="lang__list">
+              {LOCALES_BUILT.map((l) => (
+                <li>
+                  <a
+                    href={localePath(l, isNotFound ? '/' : path)}
+                    hreflang={l}
+                    lang={l}
+                    aria-current={l === locale ? 'true' : undefined}
+                  >
+                    <span class="lang__code" aria-hidden="true">{l.toUpperCase()}</span>
+                    {nativeName(l)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        </div>
+      </div>
+    </header>
+    {!overlay && !LAUNCHED && (
+      <div class="status" role="note">
+        <p class="wrap"><span class="status__dot eye-pulse" aria-hidden="true"></span>{t(RELEASE ? 'site.statusLive' : 'site.status')}</p>
+      </div>
+    )}
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <Footer tr={tr(locale)} path={path} />
+    <script src="../scripts/copy.ts"></script>
+    <script src="../scripts/fx.ts"></script>
+  </body>
+</html>

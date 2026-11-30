@@ -1,0 +1,24 @@
+---
+/**
+ * An illustration for one installer step, reusing the install visualizer's scene drawing
+ * (../visualizer/Stage.astro, owned by the visualizer; imported, not copied). Decorative
+ * (aria-hidden inside Stage); the step text describes what to do. `phoneOnly` draws the Pixel
+ * alone (Stage `laptop="none"`) for scenes where the visualizer's laptop shows the OFFICIAL
+ * installer's page or buttons: in our installer that would show the wrong tool. The visualizer's
+ * step tag is left out (`tag={false}`): its numbering is not ours.
+ */
+import type { Tr } from '../../lib/i18n';
+import Stage from '../visualizer/Stage.astro';
+import '../visualizer/visualizer.css';
+
+interface Props {
+  tr: Tr;
+  scene: number;
+  phoneOnly?: boolean;
+}
+const { tr, scene, phoneOnly } = Astro.props;
+---
+
+<div class="ins-scene">
+  <Stage tr={tr} s={scene} total={9} laptop={phoneOnly ? 'none' : 'scene'} tag={false} />
+</div>

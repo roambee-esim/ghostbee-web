@@ -1,0 +1,153 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Connexion, sessions et appareils",
+  "summary": "Connexion par clé d’accès ou par phrase, la courte vérification de sécurité, la durée d’une session, la fin des sessions, et que faire si vous perdez votre téléphone.",
+  "lede": "À la fin, vous savez comment fonctionne chaque connexion, comment mettre fin aux sessions et quoi faire en premier si votre téléphone est perdu.",
+  "keywords": "connexion, se connecter, login, session, déconnexion, se déconnecter, appareils, preuve de travail, vérification de sécurité, CAPTCHA, connexion récente, confirmer votre identité, téléphone perdu, téléphone volé",
+  "sections": [
+    {
+      "id": "two-ways-in",
+      "h2": "Deux façons d’entrer",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>Se connecter avec une clé d’accès.</strong> Vous ne tapez rien. Votre fournisseur de clés d’accès propose la clé GhostBee et vous confirmez. Voir <a href=\"/guide/passkey-providers\">Les clés d’accès sur GrapheneOS</a>.",
+            "<strong>Restaurer avec la phrase de récupération.</strong> Vous tapez votre pseudo et vos 12 mots. Cela marche toujours, sur n’importe quel téléphone."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Avec la phrase, les mots restent sur votre téléphone. L’app n’envoie qu’une preuve à sens unique calculée à partir de votre pseudo et de la phrase. Si le pseudo ou la phrase est faux, l’app donne une réponse courte et ne dit pas quelle partie est fausse."
+        }
+      ]
+    },
+    {
+      "id": "security-check",
+      "h2": "La courte vérification de sécurité",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Avant de créer un compte, de vous connecter avec la phrase, de payer ou de recharger du crédit, l’app affiche <strong>Vérification de sécurité</strong>. Votre téléphone résout un petit calcul et envoie la réponse avec la demande."
+        },
+        {
+          "type": "p",
+          "text": "C’est ce qu’on appelle une preuve de travail. Chaque réponse coûte quelques secondes à votre téléphone, ce qui devient vite lourd pour qui envoie des milliers de fausses demandes. Le serveur vérifie la réponse en un instant, sans interroger de service extérieur.",
+          "src": [
+            "altcha-how"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nous l’utilisons à la place d’un CAPTCHA. Vous ne choisissez pas d’images, rien sur vous ou votre appareil n’est envoyé, et cela fonctionne de la même façon sur tous les réseaux. La durée dépend de votre téléphone."
+        },
+        {
+          "type": "p",
+          "text": "Chaque réponse n’est valable qu’une fois, pour une seule action et seulement quelques minutes. Si vous quittez l’écran et revenez plus tard, l’app en résout simplement une nouvelle."
+        },
+        {
+          "type": "shot",
+          "shot": "app-pow-wait",
+          "caption": "L’app GhostBee pendant la vérification de sécurité, avec une ligne de progression"
+        }
+      ]
+    },
+    {
+      "id": "sessions",
+      "h2": "Durée d’une session",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Une connexion dure 30 jours. Ensuite, l’app vous demande de vous reconnecter avec une clé d’accès ou votre phrase."
+        },
+        {
+          "type": "p",
+          "text": "Chaque connexion sur un téléphone est une session. Dans <strong>Compte › Sessions</strong>, l’app indique quand ce téléphone s’est connecté, avec quelle méthode, et le jour où la session prend fin."
+        },
+        {
+          "type": "p",
+          "text": "Nous ne gardons les heures exactes d’une session que jusqu’à son expiration. Les dates du compte et des clés d’accès ne sont gardées qu’au jour près."
+        }
+      ]
+    },
+    {
+      "id": "end-sessions",
+      "h2": "Voir et fermer les sessions",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<strong>Compte › Sessions</strong> indique aussi combien d’autres sessions vous avez, par exemple sur un ancien téléphone."
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Se déconnecter sur ce téléphone</strong> ne ferme que cette session. Pour vous reconnecter, il vous faut votre pseudo et votre phrase, ou une clé d’accès.",
+            "<strong>Se déconnecter partout</strong>, sous <strong>Déconnexion et suppression</strong>, ferme toutes les sessions, y compris celle de ce téléphone."
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-sessions",
+          "caption": "L’app GhostBee : Compte, Sessions, avec la session de ce téléphone et le nombre d’autres sessions"
+        }
+      ]
+    },
+    {
+      "id": "recent-sign-in",
+      "h2": "Les actions qui vous demandent de confirmer votre identité",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Certaines actions demandent une connexion datant de moins de 10 minutes. Si la vôtre est plus ancienne, l’app affiche <strong>Confirmez votre identité</strong> et demande votre phrase de récupération."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Ajouter ou supprimer une clé d’accès.",
+            "Enregistrer une adresse de remboursement pour une commande.",
+            "Activer le renouvellement ou la prolongation automatique.",
+            "Demander le remboursement de crédit inutilisé.",
+            "Supprimer le compte."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ainsi, une personne qui détient une ancienne session ne peut pas ajouter sa propre clé d’accès, détourner vos remboursements ni supprimer votre compte. Désactiver le renouvellement ou la prolongation automatique ne le demande jamais."
+        }
+      ]
+    },
+    {
+      "id": "lost-phone",
+      "h2": "Si vous perdez votre téléphone",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Sur un autre téléphone, installez GhostBee et connectez-vous avec votre pseudo et votre phrase de récupération.",
+            "Ouvrez <strong>Compte</strong>, puis <strong>Déconnexion et suppression › Se déconnecter partout</strong>. Cela ferme aussi la session du téléphone perdu. Reconnectez-vous ensuite.",
+            "Sous <strong>Clés d’accès</strong>, supprimez toute clé qui n’existait que sur le téléphone perdu.",
+            "Si votre copie papier de la phrase était avec le téléphone, créez une nouvelle phrase sous <strong>Nouvelle phrase de récupération</strong>."
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Tant que vous ne vous êtes pas déconnecté partout, une personne capable d’ouvrir le téléphone perdu pourrait utiliser l’app. Elle pourrait voir vos commandes et codes d’activation, et acheter des forfaits avec votre crédit. Elle ne peut pas faire les actions de la liste ci-dessus sans votre phrase."
+        },
+        {
+          "type": "p",
+          "text": "Le verrouillage de l’écran est la première protection. Voir <a href=\"/guide/locked-phone-protections\">Protéger le téléphone quand il est verrouillé</a>."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "altcha-how",
+      "title": "Documentation ALTCHA : comment fonctionne ALTCHA",
+      "url": "https://altcha.org/docs/how-it-works/"
+    }
+  ]
+}

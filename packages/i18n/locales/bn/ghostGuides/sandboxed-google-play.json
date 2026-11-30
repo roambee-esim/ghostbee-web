@@ -1,0 +1,318 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "স্যান্ডবক্সড Google Play: কখন আর কীভাবে",
+  "summary": "কোনো অ্যাপের Google Play লাগলে, Play-কে সাধারণ অ্যাপ হিসেবে আপনার বেছে নেওয়া প্রোফাইলে ইনস্টল করুন, আর জানুন সেখানে এটি কী পারে আর কী পারে না।",
+  "lede": "শেষে আপনি জানবেন আদৌ Google Play লাগবে কি না, কোথায় ইনস্টল করবেন, কোন সেটিংস দেখবেন, আর GrapheneOS-এ এটি এখনও কী করে না।",
+  "keywords": "Google Play, Play সার্ভিসেস, Play Store, GMS, স্যান্ডবক্সড Play, ব্যাংকিং অ্যাপ, Play Integrity, অ্যাটেস্টেশন, পুশ নোটিফিকেশন, FCM, লোকেশন, প্রোফাইল",
+  "sections": [
+    {
+      "id": "you-may-not-need-it",
+      "h2": "হয়তো আপনার এটি লাগবেই না",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS-এ Google-এর অ্যাপ ও সার্ভিস থাকে না, আর এটি কখনও সেগুলো যুক্ত করবে না। অনেক অ্যাপ Google Play ছাড়াই ঠিকঠাক চলে, আর কিছু অ্যাপ শুধু কয়েকটি ফিচার হারায়।",
+          "src": [
+            "gos-faq-google"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "GrapheneOS-এর জন্য, eSIM-এর জন্য বা GhostBee-এর জন্য Google Play লাগে না। কেবল তখনই ইনস্টল করুন যখন আপনার দরকারি কোনো অ্যাপ এটি ছাড়া চলে না।",
+          "src": [
+            "gos-usage-esim"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "what-sandboxed-means",
+      "h2": "এখানে \"স্যান্ডবক্সড\" মানে কী",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "বেশিরভাগ Android ফোনে Google Play সার্ভিসেস সিস্টেমের অংশ এবং এর অনেক বিশেষ অধিকার থাকে। GrapheneOS-এ আপনি অফিশিয়াল Google Play অ্যাপগুলো সাধারণ অ্যাপ হিসেবে ইনস্টল করেন। একটি কম্প্যাটিবিলিটি লেয়ার এগুলোকে সাধারণ অ্যাপ স্যান্ডবক্সের ভেতরে, বিশেষ অ্যাক্সেস ছাড়া, কাজ করতে শেখায়।",
+          "src": [
+            "gos-features-play"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Play অন্য অ্যাপের ডেটা পড়তে পারে না। যেকোনো অ্যাপের মতো, প্রতিটি সাধারণ অনুমতির জন্য এর আপনার সম্মতি লাগে।",
+            "Play ইনস্টল থাকলেও GrapheneOS নিজের সার্ভিসের ভিত্তি হিসেবে এটি ব্যবহার করে না।",
+            "একই প্রোফাইলের অ্যাপ Play ব্যবহার করা বেছে নিতে পারে। অন্য প্রোফাইলের অ্যাপ পারে না।"
+          ],
+          "src": [
+            "gos-features-play",
+            "gos-usage-limitations"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "স্যান্ডবক্সড মানে নীরব নয়। Google Play সার্ভিসেস আর যেসব অ্যাপ এটি ব্যবহার করে, সেগুলো এখনও Google-এর সার্ভারের সঙ্গে কথা বলে, অন্য ফোনের মতোই। স্যান্ডবক্স সীমিত করে আপনার ফোনে Play কতদূর পৌঁছাতে পারে, আপনি এর মাধ্যমে Google-কে কী পাঠান তা নয়।"
+        }
+      ]
+    },
+    {
+      "id": "which-profile",
+      "h2": "কোথায় ইনস্টল করবেন: Owner প্রোফাইল না আলাদা প্রোফাইল",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Play কেবল সেই প্রোফাইলেই পাওয়া যায় যেখানে আপনি এটি ইনস্টল করেন। তাই দুটি সাধারণ উপায় আছে।",
+          "src": [
+            "gos-features-play"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>শুধু Owner প্রোফাইল।</strong> সবচেয়ে সহজ উপায়। সেখানে Play অন্য যেকোনো অ্যাপের মতো স্যান্ডবক্সে থাকে, কিন্তু সেই প্রোফাইলের প্রতিটি অ্যাপ এটি ব্যবহার করা বেছে নিতে পারে।",
+            "<strong>Play অ্যাপের জন্য আলাদা প্রোফাইল।</strong> বেশিরভাগ অ্যাপকে Play থেকে দূরে রাখেন, আর যেগুলোর দরকার সেগুলো তাদের নিজস্ব প্রোফাইলে রাখেন। বেশি বদলাতে হয়, কিন্তু নিয়ন্ত্রণও বেশি থাকে।"
+          ],
+          "src": [
+            "gos-usage-installation"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "GrapheneOS ব্যবহার নির্দেশিকা পরামর্শ দেয় যতটা সম্ভব Play ছাড়া চালাতে, আর যেসব অ্যাপের এটি দরকার সেগুলোকে ব্যতিক্রম ধরতে। প্রোফাইল কীভাবে কাজ করে, দেখুন <a href=\"/guide/profiles-and-private-space\">ইউজার প্রোফাইল আর Private Space</a>-এ।",
+          "src": [
+            "gos-usage-installation"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "eSIM কেবল Owner প্রোফাইলে যোগ করা যায়। এটি Google Play-এর উপর নির্ভর করে না: eSIM সেটিং এটি ছাড়াই কাজ করে।"
+        }
+      ]
+    },
+    {
+      "id": "install",
+      "h2": "GrapheneOS App Store থেকে ইনস্টল",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "যে প্রোফাইলে Play থাকবে সেখানে যান।",
+            "GrapheneOS-এর সঙ্গে আসা <strong>App Store</strong> অ্যাপটি খুলুন।",
+            "<strong>Google Play services</strong> বেছে নিয়ে ইনস্টল করুন। এতে Google Play Store-ও ইনস্টল হয়, কারণ দুটি একে অপরের উপর নির্ভরশীল।",
+            "Google অ্যাকাউন্টে সাইন ইন করা ঐচ্ছিক। Play Store থেকে অ্যাপ ইনস্টল করতে বা অ্যাপের ভেতরে কেনাকাটা করতে অ্যাকাউন্ট লাগে।"
+          ],
+          "src": [
+            "gos-usage-installation",
+            "gos-features-repo"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-store-play",
+          "caption": "GrapheneOS App Store-এ Google Play services ইনস্টলের জন্য প্রস্তুত"
+        },
+        {
+          "type": "p",
+          "text": "App Store, Google Play সার্ভিসেস আর Play Store-ও আপডেট রাখে। Play Store থেকে ইনস্টল করা অ্যাপগুলো Play Store-ই আপডেট করে, অ্যাপ উৎস হিসেবে আপনার সম্মতি নিয়ে।",
+          "src": [
+            "gos-usage-installation",
+            "gos-features-play"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "h2": "যে সেটিংসগুলো গুরুত্বপূর্ণ",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS কম্প্যাটিবিলিটি লেয়ারের জন্য <strong>Settings › Apps › Sandboxed Google Play</strong>-এ একটি মেনু যোগ করে।",
+          "src": [
+            "gos-usage-configuration"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>লোকেশন রিরাউটিং।</strong> ডিফল্টভাবে, যেসব অ্যাপ Play-এর কাছে আপনার লোকেশন চায়, তারা সেটি GrapheneOS-এর লোকেশন সার্ভিস থেকে পায়। এর জন্য Play-কে কোনো লোকেশন অনুমতি দিতে হয় না।",
+            "<strong>ব্যাটারি অপটিমাইজেশন ছাড়।</strong> অ্যাপের ব্যাকগ্রাউন্ডে পুশ নোটিফিকেশন লাগলে Google Play সার্ভিসেসকে এটি দিন। Play Store অ্যাপের এটি লাগে না।",
+            "<strong>অন্য অনুমতি।</strong> Play-কে কেবল ততটুকুই দিন যতটুকু আপনার ব্যবহার করা ফিচারের দরকার। যেমন, Google Maps-এ লোকেশন শেয়ারিং Play সার্ভিসেসের ভেতরে চলে, আর এর জন্য Location \"Allow all the time\" আর Physical activity লাগে।"
+          ],
+          "src": [
+            "gos-usage-configuration",
+            "gos-usage-installation",
+            "gos-usage-location-sharing"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "sandboxed-play-settings",
+          "caption": "Sandboxed Google Play মেনু, লোকেশন রিরাউটিং চালু"
+        },
+        {
+          "type": "tip",
+          "text": "আপনি রিরাউটিং বন্ধ করে Google-এর নিজস্ব নেটওয়ার্ক লোকেশন সার্ভিস ব্যবহার করতে পারেন। ব্যবহার নির্দেশিকা বলে এটি কমই দরকার হয়, কারণ GrapheneOS-এর নিজস্ব ঐচ্ছিক নেটওয়ার্ক লোকেশন ফিচার আছে।"
+        }
+      ]
+    },
+    {
+      "id": "banking-and-attestation",
+      "h2": "ব্যাংকিং ও পেমেন্ট অ্যাপ, আর অ্যাটেস্টেশন",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "অনেক ব্যাংকিং অ্যাপ Play সার্ভিসেসের উপর নির্ভর করে, তাই প্রায়ই একই প্রোফাইলে Play ইনস্টল করাই যথেষ্ট। কিছু অ্যাপ এমন পরীক্ষাও চালায় যা GrapheneOS নিজে পাস করতে পারে না।",
+          "src": [
+            "gos-usage-banking"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "সাধারণটি হলো Google-এর Play Integrity API। এটি Google-এর সার্টিফাই করা অপারেটিং সিস্টেম মেনে নেয়, আর GrapheneOS তাদের মধ্যে নেই। GrapheneOS এই পরীক্ষাগুলো নকল করার চেষ্টা করে না।",
+          "src": [
+            "gos-usage-banking",
+            "gos-attestation"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "অ্যাপ ডেভেলপারদের জন্য আরেকটি পথ আছে। Android-এর হার্ডওয়্যার অ্যাটেস্টেশন একটি অ্যাপকে GrapheneOS-এর অফিশিয়াল সাইনিং কী দিয়ে একে মেনে নিতে দেয়। যেসব ডেভেলপার এটি করতে চান, তাঁদের জন্য GrapheneOS একটি গাইড প্রকাশ করে।",
+          "src": [
+            "gos-attestation"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "কোনো ব্যাংকিং অ্যাপ চলতে না চাইলে ব্যাংককে হার্ডওয়্যার অ্যাটেস্টেশনের মাধ্যমে GrapheneOS সাপোর্ট করতে বলুন, আর GrapheneOS গাইডের লিংক দিন।",
+            "আপনি যদি <strong>Settings › Security & privacy › Exploit protection</strong>-এ <strong>Native code debugging</strong> বন্ধ করে থাকেন, তাহলে আবার চালু করে দেখুন। কিছু ব্যাংকিং অ্যাপ এটি ছাড়া চলে না।"
+          ],
+          "src": [
+            "gos-usage-banking",
+            "gos-attestation"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "কোন ব্যাংকিং অ্যাপ চলে তার তালিকা স্বেচ্ছাসেবকেরা রাখেন। GrapheneOS বলে এগুলোর নিশ্চয়তা দিতে পারে না, তাই এগুলোকে ইঙ্গিত হিসেবে নিন আর নিজে অ্যাপটি পরীক্ষা করুন।"
+        }
+      ]
+    },
+    {
+      "id": "notifications",
+      "h2": "Play থাকলে আর না থাকলে নোটিফিকেশন",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS-এ নোটিফিকেশন কাজ করে। যা বদলায় তা হলো, অ্যাপ খোলা না থাকলে সেটি কীভাবে নোটিফিকেশন পায়।",
+          "src": [
+            "gos-faq-notifications"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "কিছু অ্যাপ নিজের সার্ভারের সঙ্গে নিজস্ব সংযোগ রাখে, যা একটি নীরব, স্থায়ী নোটিফিকেশন হিসেবে দেখায়। এগুলো Play ছাড়াই চলে।",
+            "কিছু অ্যাপ একটি সাধারণ Android শিডিউলার দিয়ে মাঝে মাঝে নতুন খবর দেখে। এগুলোও Play ছাড়া চলে, একটু দেরিতে।",
+            "অনেক অ্যাপ ব্যাকগ্রাউন্ড বার্তা কেবল Google-এর পুশ সার্ভিস Firebase Cloud Messaging (FCM) দিয়ে পায়। এর জন্য একই প্রোফাইলে Play লাগে।"
+          ],
+          "src": [
+            "gos-faq-notifications"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "কোনো অ্যাপ যদি কেবল খোলা থাকলে নোটিফিকেশন দেখায়, তাহলে সম্ভবত এটি FCM-এর উপর নির্ভর করে। এর প্রোফাইলে ব্যাটারি ছাড়সহ Play ইনস্টল করলে সাধারণত সমস্যা মেটে।",
+          "src": [
+            "gos-faq-notifications",
+            "gos-usage-installation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "h2": "এটি এখনও যা পারে না",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "কিছু Play ফিচারের সিস্টেমে বিশেষ অ্যাক্সেস লাগে, তাই কম্প্যাটিবিলিটি লেয়ার সেগুলো দিতে পারে না। অন্যগুলো একে একে যোগ হয়। যেমন, Android Auto কেবল তার নিজস্ব অতিরিক্ত সুইচ দিয়েই চলে।",
+          "src": [
+            "gos-usage-limitations"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "যা কিছু Play-কে সিস্টেমের ভিত্তি ধরে চলে, তা কাজ করে না, কারণ GrapheneOS কখনও এটিকে সেভাবে ব্যবহার করে না। যেখানে Android আপনাকে প্রদানকারী বেছে নিতে দেয়, যেমন টেক্সট-টু-স্পিচ, সেখানে Play একটি বিকল্প হতে পারে।",
+          "src": [
+            "gos-usage-limitations"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "স্যান্ডবক্স আপনার অ্যাকাউন্টও বদলায় না। আপনি Google-এ সাইন ইন করলে Google সেই অ্যাকাউন্টের কার্যকলাপ দেখে, যেকোনো ফোনের মতোই।"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-features-play",
+      "title": "GrapheneOS ফিচার: Sandboxed Google Play",
+      "url": "https://grapheneos.org/features#sandboxed-google-play"
+    },
+    {
+      "id": "gos-usage-installation",
+      "title": "GrapheneOS ব্যবহার নির্দেশিকা: Sandboxed Google Play, ইনস্টলেশন",
+      "url": "https://grapheneos.org/usage#sandboxed-google-play-installation"
+    },
+    {
+      "id": "gos-usage-configuration",
+      "title": "GrapheneOS ব্যবহার নির্দেশিকা: Sandboxed Google Play, কনফিগারেশন",
+      "url": "https://grapheneos.org/usage#sandboxed-google-play-configuration"
+    },
+    {
+      "id": "gos-usage-location-sharing",
+      "title": "GrapheneOS ব্যবহার নির্দেশিকা: Sandboxed Google Play, লোকেশন শেয়ারিং",
+      "url": "https://grapheneos.org/usage#sandboxed-google-play-location-sharing"
+    },
+    {
+      "id": "gos-usage-limitations",
+      "title": "GrapheneOS ব্যবহার নির্দেশিকা: Sandboxed Google Play, সীমাবদ্ধতা",
+      "url": "https://grapheneos.org/usage#sandboxed-google-play-limitations"
+    },
+    {
+      "id": "gos-usage-banking",
+      "title": "GrapheneOS ব্যবহার নির্দেশিকা: ব্যাংকিং অ্যাপ",
+      "url": "https://grapheneos.org/usage#banking-apps"
+    },
+    {
+      "id": "gos-attestation",
+      "title": "GrapheneOS: Attestation compatibility guide",
+      "url": "https://grapheneos.org/articles/attestation-compatibility-guide"
+    },
+    {
+      "id": "gos-faq-notifications",
+      "title": "GrapheneOS FAQ: GrapheneOS-এ নোটিফিকেশন কি ঠিকমতো কাজ করে?",
+      "url": "https://grapheneos.org/faq#notifications"
+    },
+    {
+      "id": "gos-faq-google",
+      "title": "GrapheneOS FAQ: GrapheneOS কি Google সার্ভিস সাপোর্ট করবে?",
+      "url": "https://grapheneos.org/faq#google-services"
+    },
+    {
+      "id": "gos-features-repo",
+      "title": "GrapheneOS ফিচার: GrapheneOS অ্যাপ রিপোজিটরি",
+      "url": "https://grapheneos.org/features#grapheneos-app-repository"
+    },
+    {
+      "id": "gos-usage-esim",
+      "title": "GrapheneOS ব্যবহার নির্দেশিকা: eSIM সাপোর্ট",
+      "url": "https://grapheneos.org/usage#esim-support"
+    }
+  ]
+}

@@ -1,0 +1,321 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "VPN, always-on VPN আর Private DNS",
+  "summary": "মোবাইল ডেটায় VPN কখন কাজে আসে, কীভাবে সেট করলে তার বাইরে দিয়ে কিছু লিক হয় না, আর কেন এটি Private DNS-এর সাথে মেলাবেন না।",
+  "lede": "শেষে আপনি জানবেন VPN থাকলে ও না থাকলে আপনার ট্রাফিক কে দেখে, লিক আটকাতে একটি VPN সেট করে ফেলবেন, আর জানবেন Private DNS কী লুকায় আর কী লুকায় না।",
+  "keywords": "VPN, always-on VPN, block connections without VPN, kill switch, লিক, WireGuard, Mullvad, Tor, Private DNS, DNS over TLS, DoT, DNS, SNI, connectivity check, captive portal, লগইন পেজ, প্রোফাইল",
+  "sections": [
+    {
+      "id": "what-a-vpn-changes",
+      "h2": "GhostBee eSIM-এ VPN কী বদলায়",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "VPN ছাড়া, যে মোবাইল নেটওয়ার্কগুলো আপনার ডেটা বহন করে, তারা দেখতে পায় আপনি কোন সার্ভারে যুক্ত হচ্ছেন। HTTPS লুকায় আপনি কী পাঠান ও পান, কিন্তু তা কোথায় যায় তা লুকায় না। GrapheneOS FAQ মোবাইল নেটওয়ার্ককে ভরসাযোগ্য বলে ধরে না।",
+          "src": [
+            "gos-faq-cellular",
+            "gos-faq-private-dns-visited"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "VPN থাকলে নেটওয়ার্ক শুধু VPN সার্ভারের সাথে একটি এনক্রিপ্টেড কানেকশন দেখে, তার পেছনের সাইটগুলোর কিছুই দেখে না। আগে নেটওয়ার্ক যা দেখত, এখন তা দেখে VPN প্রোভাইডার। আপনি ভরসাটা এক জায়গা থেকে আরেক জায়গায় সরান, মুছে ফেলেন না।",
+          "src": [
+            "ghostbee-privacy"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "VPN আপনার ফোনকে মোবাইল নেটওয়ার্ক থেকে লুকায় না। যুক্ত হতে হলে ফোন নেটওয়ার্কের কাছে নিজের পরিচয় দেয়, আর নেটওয়ার্ক মোটামুটি জানে ফোনটি কোথায়। শুধু airplane mode এটা থামায়।",
+          "src": [
+            "gos-faq-cellular"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "built-in-or-app",
+      "h2": "বিল্ট-ইন VPN নাকি VPN অ্যাপ",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Android-এ <strong>Settings › Network & internet › VPN</strong>-এ IKEv2/IPSec VPN-এর বিল্ট-ইন সাপোর্ট আছে। বেশিরভাগ VPN সেবা এর বদলে নিজেদের অ্যাপ দেয়।",
+          "src": [
+            "gos-faq-vpn"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "GrapheneOS FAQ বলে: \"আমরা শুধু এই অ্যাপগুলোই সুপারিশ করতে পারি: অফিসিয়াল WireGuard অ্যাপ আর অফিসিয়াল Mullvad অ্যাপ।\" বিল্ট-ইন IPSec সাপোর্টের চেয়েও এটি এই অ্যাপগুলোকে ভালো মনে করে। এটা তাদের সুপারিশ। GhostBee-এর কোনো VPN পার্টনার নেই, আর নিজে থেকে কোনো বাছাই করে না।",
+          "src": [
+            "gos-faq-vpn"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Tor একটি আলাদা টুল, যা Tor Project বানায়। এটি Android-এর জন্য Tor Browser দেয়, আর Android-এর জন্য VPN-এর মতো একটি অ্যাপ, যা এখনও বিটাতে।",
+          "src": [
+            "tor-download"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "always-on",
+      "h2": "Always-on আর \"Block connections without VPN\"",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<strong>Always-on VPN</strong> ফোন চালু হলেই VPN শুরু করে আর চালু রাখে, দরকার হলে আবার যুক্ত হয়। <strong>Block connections without VPN</strong> VPN বন্ধ থাকা পর্যন্ত সব ট্রাফিক থামিয়ে রাখে, যাতে তার বাইরে দিয়ে কিছু না যায়।",
+          "src": [
+            "android-vpn",
+            "gos-faq-vpn"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "আগে VPN সেট করুন, তার অ্যাপে বা <strong>Settings › Network & internet › VPN</strong>-এ।",
+            "<strong>Settings › Network & internet › VPN</strong>-এ আপনার VPN-এর পাশের সেটিংস আইকনে ট্যাপ করুন।",
+            "<strong>Always-on VPN</strong> চালু করুন।",
+            "VPN অ্যাপের ক্ষেত্রে <strong>Block connections without VPN</strong>-ও চালু করুন।"
+          ],
+          "src": [
+            "gos-faq-vpn",
+            "android-vpn"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "VPN অ্যাপের জন্য GrapheneOS FAQ বলে, অ্যাপের VPN না চললে লিক আটকাতে এই ব্লক সুইচ দরকার। VPN যুক্ত হওয়ার সময় ফোনে ইন্টারনেট থাকে না, আর Android সে বিষয়ে সতর্ক করে।",
+          "src": [
+            "gos-faq-vpn",
+            "android-vpn"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "vpn-always-on",
+          "caption": "একটি VPN-এর সেটিংস, যেখানে Always-on VPN আর Block connections without VPN চালু"
+        }
+      ]
+    },
+    {
+      "id": "leak-fixes",
+      "h2": "GrapheneOS-এর লিক সমাধান",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "ব্লক সুইচ চালু থাকলেও সাধারণ Android-এ কিছু ফাঁক থেকে যায়। GrapheneOS তার কয়েকটি বন্ধ করে:",
+          "src": [
+            "gos-features-vpn-leaks"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "DNS lookup, যা VPN অ্যাপ রিস্টার্ট হওয়ার সময় নেটওয়ার্কের DNS সার্ভারে বেরিয়ে যেতে পারত।",
+            "Multicast প্যাকেট, যা অ্যাপগুলো নইলে VPN-এর বাইরে দিয়ে পাঠাতে পারত।",
+            "একটি system call, যা দিয়ে কোনো প্রসেস নেটওয়ার্ক ইন্টারফেস বেছে VPN এড়িয়ে যেতে পারত।"
+          ],
+          "src": [
+            "gos-features-vpn-leaks"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "GrapheneOS বলে, এই কাজ শেষ হয়নি আর এটি ছোটখাটো সমস্যা খুঁজে পেতে থাকে। VPN-কে শক্ত সুরক্ষা ভাবুন, নিখুঁত নয়।",
+          "src": [
+            "gos-features-vpn-leaks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-dns",
+      "h2": "Private DNS: এটি কী লুকায় আর কী লুকায় না",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "ডিফল্টভাবে ফোন সেই নেটওয়ার্কের DNS সার্ভার ব্যবহার করে, যেটিতে আপনি আছেন। GrapheneOS FAQ অনুযায়ী, বাকি সবার মতো দেখানোর সবচেয়ে ভালো উপায়ও এটাই।",
+          "src": [
+            "gos-faq-dns"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "<strong>Settings › Network & internet › Private DNS</strong>-এ <strong>Private DNS</strong> প্রতিটি DNS lookup আপনার দেওয়া একটি সার্ভারে পাঠায়, DNS-over-TLS দিয়ে এনক্রিপ্ট করে। আপনি IP ঠিকানা নয়, hostname লেখেন, কারণ ফোন সার্ভারের সার্টিফিকেট সেই নামের সাথে মিলিয়ে দেখে।",
+          "src": [
+            "gos-faq-custom-dns",
+            "gos-faq-private-dns-ip"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "এটি আপনার lookup নেটওয়ার্ক থেকে লুকায়, কিন্তু আপনি কোন সাইটে যান তা লুকায় না। নেটওয়ার্ক তবুও প্রতিটি সার্ভারের IP ঠিকানা দেখে। আজকের এনক্রিপ্টেড কানেকশন শুরুতে সাইটের নামও খোলাভাবে পাঠায় (SNI)। Private DNS আপনার অন্য কানেকশনগুলোও রক্ষা করে না।",
+          "src": [
+            "gos-faq-private-dns-visited",
+            "gos-faq-private-dns-other"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "VPN-এর সাথে Private DNS ব্যবহার করবেন না। GrapheneOS FAQ এর বিরুদ্ধে পরামর্শ দেয়। Private DNS পুরো ফোনের জন্য একটিই সেটিং, অথচ প্রতিটি প্রোফাইলের নিজের VPN থাকে। VPN থাকলে VPN-এর নিজের DNS ব্যবহার করুন।",
+          "src": [
+            "gos-faq-vpn",
+            "gos-faq-custom-dns"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "private-dns",
+          "caption": "Private DNS সেটিং, hostname-এর ঘর সহ"
+        }
+      ]
+    },
+    {
+      "id": "connectivity-checks",
+      "h2": "Connectivity check: GrapheneOS, Standard বা Off",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "ফোন প্রতিটি কানেকশন, আর তার ওপরের VPN, একটি সার্ভারের কাছে খালি উত্তর চেয়ে যাচাই করে। এভাবেই এটি হারানো কানেকশন বা Wi-Fi লগইন পেজ ধরে ফেলে। এই যাচাইয়ের সাথে আপনার সম্পর্কে কোনো ডেটা পাঠানো হয় না।",
+          "src": [
+            "gos-faq-connections"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "<strong>Settings › Network & internet › Internet connectivity check</strong>-এ আপনি বেছে নিতে পারেন:",
+          "src": [
+            "gos-faq-connections"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>GrapheneOS server</strong>: ডিফল্ট।",
+            "<strong>Standard (Google) server</strong>: অন্য শত শত কোটি Android ফোন যে যাচাই করে, সেটাই, তাই আপনি তাদের মধ্যে মিশে যান।",
+            "<strong>Off</strong>: কোনো যাচাই নেই। তখন ফোন নিজে Wi-Fi লগইন পেজ সামলাতে পারে না, আর ইন্টারনেটহীন নেটওয়ার্ক থেকে সরে যেতে পারে না।"
+          ],
+          "src": [
+            "gos-faq-connections"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Private DNS চালু থাকলে ফোন একটি টেস্ট DNS-over-TLS lookup-ও পাঠায়। যাচাই Off থাকলেও এটি হয়; শুধু Private DNS বন্ধ করলেই এটি থামে।",
+          "src": [
+            "gos-faq-connections"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "connectivity-check",
+          "caption": "Internet connectivity check সেটিং, তার তিনটি বিকল্প সহ"
+        }
+      ]
+    },
+    {
+      "id": "per-profile",
+      "h2": "প্রতিটি প্রোফাইলে আলাদা VPN",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "প্রতিটি ইউজার প্রোফাইল, Private Space আর work profile-এর নিজস্ব VPN সেটিংস আছে। আপনি মূল প্রোফাইলে একটি VPN, দ্বিতীয় প্রোফাইলে আরেকটি, আর তৃতীয়টিতে কোনোটিই না রাখতে পারেন। GrapheneOS এক প্রোফাইলের অ্যাপকে অন্য প্রোফাইলের VPN দিয়ে প্যাকেট পাঠাতেও দেয় না।",
+          "src": [
+            "gos-features-vpn-leaks"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "যে প্রোফাইলেই VPN চান, সেখানে always-on আর ব্লক সুইচসহ সেট করুন। দেখুন <a href=\"/guide/profiles-and-private-space\">ইউজার প্রোফাইল ও Private Space</a>।"
+        }
+      ]
+    },
+    {
+      "id": "choosing-a-provider",
+      "h2": "প্রোভাইডার বাছাই: কী যাচাই করবেন",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "এর অ্যাপ কি Android-এর always-on মোড আর ব্লক সুইচের সাথে কাজ করে?",
+            "এটি কী রেকর্ড করে বলে দাবি করে, আর কেউ কি সেই দাবি যাচাই করেছে?",
+            "আপনি কীভাবে পেমেন্ট করতে পারেন, আর সাইন-আপে এটি কোন তথ্য চায়?",
+            "যুক্ত থাকার সময় অ্যাপটি কোন DNS ব্যবহার করে?"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "এই প্রশ্নগুলো শুরু মাত্র, র‍্যাঙ্কিং নয়। কোনো VPN-ই বদলায় না মোবাইল নেটওয়ার্ক আপনার ফোন সম্পর্কে কী দেখে, আর কোনোটিই এমন অ্যাপকে রক্ষা করে না যাকে আপনি নিজের ডেটা শেয়ার করতে দিয়েছেন।"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-faq-vpn",
+      "title": "GrapheneOS FAQ: VPN আর Tor-এর কী সাপোর্ট আছে?",
+      "url": "https://grapheneos.org/faq#vpn-support"
+    },
+    {
+      "id": "gos-faq-dns",
+      "title": "GrapheneOS FAQ: ডিফল্টভাবে কোন DNS সার্ভার ব্যবহার হয়?",
+      "url": "https://grapheneos.org/faq#default-dns"
+    },
+    {
+      "id": "gos-faq-custom-dns",
+      "title": "GrapheneOS FAQ: কাস্টম DNS সার্ভার কীভাবে ব্যবহার করব?",
+      "url": "https://grapheneos.org/faq#custom-dns"
+    },
+    {
+      "id": "gos-faq-private-dns-ip",
+      "title": "GrapheneOS FAQ: Private DNS কেন IP ঠিকানা নেয় না?",
+      "url": "https://grapheneos.org/faq#private-dns-ip"
+    },
+    {
+      "id": "gos-faq-private-dns-other",
+      "title": "GrapheneOS FAQ: DNS-over-TLS (Private DNS) কি অন্য কানেকশন রক্ষা করে?",
+      "url": "https://grapheneos.org/faq#private-dns-other"
+    },
+    {
+      "id": "gos-faq-private-dns-visited",
+      "title": "GrapheneOS FAQ: DNS-over-TLS (Private DNS) কি লুকায় কোন সাইটে যাওয়া হয়েছে?",
+      "url": "https://grapheneos.org/faq#private-dns-visited"
+    },
+    {
+      "id": "gos-faq-connections",
+      "title": "GrapheneOS FAQ: OS আর সাথে আসা অ্যাপগুলো ডিফল্টভাবে কোন কানেকশন করে?",
+      "url": "https://grapheneos.org/faq#default-connections"
+    },
+    {
+      "id": "gos-faq-cellular",
+      "title": "GrapheneOS FAQ: সেলুলার ট্র্যাকিং, ইন্টারসেপশন আর সাইলেন্ট SMS নিয়ে GrapheneOS কী করে?",
+      "url": "https://grapheneos.org/faq#cellular-tracking"
+    },
+    {
+      "id": "gos-features-vpn-leaks",
+      "title": "GrapheneOS ফিচার: VPN লিকের উন্নত প্রতিরোধ",
+      "url": "https://grapheneos.org/features#improved-vpn-leak-blocking"
+    },
+    {
+      "id": "android-vpn",
+      "title": "Android Developers: VPN, Always-on VPN",
+      "url": "https://developer.android.com/develop/connectivity/vpn#always-on"
+    },
+    {
+      "id": "tor-download",
+      "title": "Tor Project: ডাউনলোড",
+      "url": "https://www.torproject.org/download/"
+    },
+    {
+      "id": "ghostbee-privacy",
+      "title": "GhostBee গাইড: প্রাইভেসি",
+      "url": "https://ghostbee.io/guide/privacy"
+    }
+  ]
+}

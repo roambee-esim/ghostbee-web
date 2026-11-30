@@ -1,0 +1,252 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Vérifier que votre téléphone exécute un GrapheneOS authentique",
+  "summary": "Le démarrage vérifié, l’empreinte de la clé de démarrage à l’allumage, et Auditor avec un second téléphone ou le service d’attestation.",
+  "lede": "À la fin, vous aurez comparé l’empreinte de votre clé de démarrage avec la liste officielle, fait une première vérification Auditor, et saurez ce que ces vérifications ne disent pas.",
+  "keywords": "démarrage vérifié, verified boot, empreinte de la clé, hash, avertissement jaune, système alternatif, Auditor, Auditee, attestation, attestation.app, vérification à distance, appairage, confiance à la première utilisation, TOFU, authentique, falsification, intégrité",
+  "sections": [
+    {
+      "id": "verified-boot",
+      "h2": "Ce que protège le démarrage vérifié, et ce qu’il ne protège pas",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "À chaque démarrage, le démarrage vérifié contrôle le firmware et tout le système d’exploitation avant de les lancer. La clé qui contrôle le firmware est gravée dans la puce en usine.",
+          "src": [
+            "gos-web-verify"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "L’installation de GrapheneOS enregistre la clé de GrapheneOS dans l’élément sécurisé du téléphone. À chaque démarrage, la dernière étape du firmware s’en sert pour contrôler le système. Un index anti-retour, basé sur le niveau de correctif de sécurité, empêche d’installer une version plus ancienne.",
+          "src": [
+            "gos-web-verify"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Le démarrage vérifié a besoin d’un bootloader verrouillé pour jouer pleinement son rôle. La clé de l’élément sécurisé ne peut être changée que lorsque le téléphone est déverrouillé. Le déverrouillage efface l’élément sécurisé, comme une réinitialisation d’usine.",
+          "src": [
+            "gos-web-lock",
+            "gos-web-hash"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Le démarrage vérifié et Auditor contrôlent le système et le firmware. Ils ne contrôlent pas les applications que vous installez et ne peuvent pas vous dire qu’une application est inoffensive."
+        }
+      ]
+    },
+    {
+      "id": "key-hash",
+      "h2": "L’avertissement jaune au démarrage et l’empreinte de la clé",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Comme GrapheneOS n’est pas le système d’origine, le téléphone affiche un bref avertissement jaune au démarrage. Il contient un identifiant : une empreinte (SHA-256) de la clé de démarrage vérifié utilisée par le téléphone.",
+          "src": [
+            "gos-web-hash"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Redémarrez le téléphone et regardez l’avertissement jaune. Prenez-le en photo s’il passe trop vite.",
+            "Ouvrez la <a href=\"https://grapheneos.org/install/web#verified-boot-key-hash\">liste officielle des empreintes de clé de démarrage vérifié</a> et trouvez votre modèle.",
+            "Comparez toute l’empreinte, caractère par caractère. Elle doit correspondre à l’empreinte officielle de votre modèle exact."
+          ],
+          "src": [
+            "gos-web-hash"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "boot-key-notice",
+          "caption": "L’avertissement jaune au démarrage, avec l’identifiant de la clé de démarrage vérifié"
+        },
+        {
+          "type": "warn",
+          "text": "Nous ne recopions pas les empreintes sur cette page. Comparez toujours avec la liste officielle, pour qu’une erreur sur un site tiers ne puisse jamais vous induire en erreur."
+        },
+        {
+          "type": "p",
+          "text": "Vous n’avez pas besoin de vérifier l’empreinte pour que le démarrage vérifié fonctionne. La vérification est pour vous : elle confirme après l’installation que le téléphone fait confiance à la clé de GrapheneOS.",
+          "src": [
+            "gos-web-hash"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "auditor",
+      "h2": "Auditor : pourquoi le résultat s’affiche sur l’autre téléphone",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Auditor est l’application de GrapheneOS qui vérifie le matériel, le firmware et le système grâce à l’attestation matérielle. Elle est incluse dans GrapheneOS.",
+          "src": [
+            "gos-web-attestation",
+            "attestation-tutorial"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Le principe d’Auditor est d’obtenir des informations sur un téléphone sans faire confiance à ce téléphone pour dire la vérité. Le résultat ne s’affiche donc jamais sur le téléphone vérifié. Un second téléphone Android l’affiche, ou le service d’attestation.",
+          "src": [
+            "gos-web-attestation"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Le téléphone que vous vérifiez est l’<strong>Auditee</strong>. Il doit s’agir d’un modèle pris en charge.",
+            "Le téléphone qui vérifie est l’<strong>Auditor</strong>. N’importe quel téléphone sous Android 13 ou plus récent avec un appareil photo convient. Auditor est aussi disponible sur le Play Store pour les téléphones sans GrapheneOS."
+          ],
+          "src": [
+            "attestation-tutorial"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Auditor vérifie que le téléphone exécute un système vérifié avec un bootloader verrouillé, et que rien n’a été modifié. Il repère aussi un retour à une version plus ancienne du système, des correctifs ou de l’application.",
+          "src": [
+            "attestation-about"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "auditor",
+          "caption": "L’écran d’accueil d’Auditor, avec le choix entre Auditor et Auditee"
+        }
+      ]
+    },
+    {
+      "id": "pairing",
+      "h2": "L’appairage, et ce que la première vérification considère comme fiable",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Sur le téléphone qui vérifie, ouvrez Auditor et choisissez <strong>Auditor</strong>. Il affiche un code QR.",
+            "Sur votre téléphone GrapheneOS, ouvrez Auditor et choisissez <strong>Auditee</strong>. Scannez le code QR du téléphone qui vérifie.",
+            "Touchez le code QR sur le téléphone qui vérifie pour continuer. Scannez ensuite le code QR affiché par l’Auditee.",
+            "Lisez le résultat sur le téléphone qui vérifie."
+          ],
+          "src": [
+            "attestation-tutorial"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "auditor-pairing",
+          "caption": "Deux téléphones pendant une vérification Auditor : l’Auditee scanne le défi de l’Auditor"
+        },
+        {
+          "type": "p",
+          "text": "La première vérification crée un appairage. Auditor génère des clés dans le matériel sécurisé du téléphone et les mémorise. Les vérifications suivantes sont comparées à cet appairage, selon un modèle de confiance à la première utilisation.",
+          "src": [
+            "gos-web-attestation",
+            "attestation-about"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "La première vérification s’appuie elle-même sur les certificats racine d’attestation d’Android. GrapheneOS indique ses limites connues. Une clé d’attestation divulguée pourrait tromper cette première vérification. Relayer la vérification vers un autre téléphone de même modèle, système et niveau de correctif le pourrait aussi. GrapheneOS prévoit de traiter le cas du relais avec une attestation facultative du numéro de série.",
+          "src": [
+            "gos-web-attestation"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Faites le premier appairage peu après l’installation, tant que vous savez que le téléphone n’a pas quitté vos mains. Un résultat appairé réussi affiche une empreinte et l’heure de la première ou de la dernière vérification.",
+          "src": [
+            "attestation-tutorial"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote",
+      "h2": "Vérifications planifiées avec le service d’attestation",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Au lieu d’un second téléphone, vous pouvez utiliser le service d’attestation facultatif sur attestation.app. Il vérifie le téléphone selon un planning et peut vous envoyer un e-mail si le téléphone cesse d’envoyer des résultats valides à temps.",
+          "src": [
+            "gos-web-attestation",
+            "attestation-tutorial"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Sur un autre appareil, créez un compte sur attestation.app.",
+            "Sur votre téléphone, ouvrez Auditor et choisissez <strong>Enable remote verification</strong>.",
+            "Scannez le code QR du compte affiché sur le site.",
+            "Indiquez l’adresse e-mail pour les alertes, puis rechargez le site pour voir le premier résultat."
+          ],
+          "src": [
+            "attestation-tutorial"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Le service demande un compte, et les alertes une adresse e-mail. La vérification locale avec un second téléphone ne demande ni l’un ni l’autre.",
+          "src": [
+            "attestation-tutorial"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "when-again",
+      "h2": "Quand vérifier à nouveau",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Après que le téléphone a échappé à votre contrôle, par exemple chez un réparateur ou lors d’un contrôle à la frontière.",
+            "Si le téléphone se comporte bizarrement après un démarrage, ou si l’avertissement jaune semble différent.",
+            "Si vous avez acheté le téléphone avec GrapheneOS déjà installé : voir <a href=\"/guide/preinstalled-and-back-to-stock\">téléphones vendus avec GrapheneOS</a>.",
+            "De temps en temps, par habitude. Une vérification locale avec le même téléphone Auditor est rapide."
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-web-verify",
+      "title": "Installateur web GrapheneOS : vérifier l’installation",
+      "url": "https://grapheneos.org/install/web#verifying-installation"
+    },
+    {
+      "id": "gos-web-hash",
+      "title": "Installateur web GrapheneOS : empreinte de la clé de démarrage vérifié",
+      "url": "https://grapheneos.org/install/web#verified-boot-key-hash"
+    },
+    {
+      "id": "gos-web-lock",
+      "title": "Installateur web GrapheneOS : verrouiller le bootloader",
+      "url": "https://grapheneos.org/install/web#locking-the-bootloader"
+    },
+    {
+      "id": "gos-web-attestation",
+      "title": "Installateur web GrapheneOS : attestation matérielle",
+      "url": "https://grapheneos.org/install/web#hardware-based-attestation"
+    },
+    {
+      "id": "attestation-tutorial",
+      "title": "attestation.app : tutoriel Auditor",
+      "url": "https://attestation.app/tutorial"
+    },
+    {
+      "id": "attestation-about",
+      "title": "attestation.app : à propos de l’application Auditor",
+      "url": "https://attestation.app/about"
+    }
+  ]
+}

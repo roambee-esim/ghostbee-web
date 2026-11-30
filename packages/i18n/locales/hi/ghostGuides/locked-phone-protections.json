@@ -1,0 +1,234 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "फ़ोन लॉक होने पर उसकी सुरक्षा",
+  "summary": "पासफ़्रेज़ या PIN, दूसरे PIN के साथ फ़िंगरप्रिंट, PIN scrambling, auto reboot और USB-C पोर्ट की सेटिंग।",
+  "lede": "आखिर तक आप चुन लेंगे कि फ़ोन कैसे अनलॉक हो, auto reboot और USB-C पोर्ट अपने हिसाब से सेट कर लेंगे, और जानेंगे कि हर सेटिंग किससे बचाती है।",
+  "keywords": "lock screen, लॉक स्क्रीन, PIN, passphrase, पासफ़्रेज़, पासवर्ड, fingerprint, फ़िंगरप्रिंट, two-factor fingerprint unlock, PIN scrambling, auto reboot, before first unlock, BFU, AFU, USB-C port, charging only, data at rest, पब्लिक चार्जिंग",
+  "sections": [
+    {
+      "id": "before-first-unlock",
+      "h2": "पहले अनलॉक से पहले और बाद",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "आपके डेटा की एन्क्रिप्शन कुंजियाँ एक ऐसी कुंजी से सुरक्षित हैं जिसे फ़ोन आपके PIN या पासफ़्रेज़ से बनाता है, और वह कुंजी कभी सेव नहीं होती। रीस्टार्ट के बाद, अनलॉक करने तक आपका डेटा डिक्रिप्ट नहीं हो सकता। इस स्थिति को Before First Unlock (BFU) कहते हैं, और आपका डेटा आराम की स्थिति (at rest) में होता है।",
+          "src": ["gos-faq-encryption"]
+        },
+        {
+          "type": "p",
+          "text": "एक बार अनलॉक करने के बाद कुंजियाँ मेमोरी में रहती हैं, स्क्रीन फिर लॉक होने पर भी। यह After First Unlock (AFU) है। AFU में लॉक फ़ोन अभी-अभी रीस्टार्ट हुए फ़ोन से ज़्यादा खुला होता है। नीचे की कई सेटिंग इस जोखिम को कम करती हैं, या फ़ोन को वापस BFU में लाती हैं।",
+          "src": ["gos-faq-encryption", "gos-features-auto-reboot"]
+        }
+      ]
+    },
+    {
+      "id": "unlock-method",
+      "h2": "PIN, पासफ़्रेज़, या फ़िंगरप्रिंट और PIN",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "फ़ोन का सिक्योरिटी चिप अंदाज़े से अनलॉक की कोशिशें सीमित करता है। हर गलत कोशिश के बाद वह बढ़ता हुआ इंतज़ार जोड़ता है और कुल 20 कोशिशें ही देता है। इसलिए GrapheneOS के अनुसार, एक रैंडम 6 अंकों का PIN भी अच्छी सुरक्षा देता है।",
+          "src": ["gos-faq-encryption", "gos-features-passwords"]
+        },
+        {
+          "type": "p",
+          "text": "लंबा पासफ़्रेज़ आपके डेटा को तब भी बचाता है जब सिक्योरिटी चिप कभी टूट जाए। GrapheneOS Android के सामान्य 16 की जगह 128 अक्षरों तक के पासवर्ड लेता है। कुछ रैंडम शब्दों से ऐसा पासफ़्रेज़ बनता है जो लंबा है पर टाइप करना आसान है।",
+          "src": ["gos-features-passwords", "gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "दिन में कई बार लंबा पासफ़्रेज़ टाइप करना थका देता है। <strong>Two-factor fingerprint unlock</strong> इसका हल है। पासफ़्रेज़ आपका मुख्य अनलॉक रहता है, और रोज़ के अनलॉक के लिए आप फ़िंगरप्रिंट और उसके बाद एक छोटा PIN इस्तेमाल करते हैं। गलत PIN सामान्य कोशिश-सीमा में गिना जाता है।",
+          "src": ["gos-features-2fa-fingerprint"]
+        },
+        {
+          "type": "p",
+          "text": "GrapheneOS पर फ़िंगरप्रिंट अनलॉक कुल 5 कोशिशें देता है। इसे जानबूझकर बंद करने के लिए, बिना रजिस्टर की उँगली से 5 बार फ़ेल करें। उसके बाद फ़ोन आपका मुख्य PIN या पासफ़्रेज़ माँगता है।",
+          "src": ["gos-features-fingerprint"]
+        },
+        {
+          "type": "tip",
+          "text": "ये विकल्प Settings की सर्च से ढूँढें: <strong>screen lock</strong> या <strong>fingerprint</strong> सर्च करें।"
+        }
+      ]
+    },
+    {
+      "id": "pin-scrambling",
+      "h2": "PIN scrambling",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "PIN scrambling चालू होने पर, PIN पैड खुलने पर हर बार अंक नई जगहों पर आते हैं। आपका हाथ देखने वाला आपके PIN के बारे में कम जान पाता है। यह लॉक स्क्रीन पर और तब काम करता है जब फ़ोन SIM PIN या PUK माँगता है।",
+          "src": ["gos-features-pin-scrambling", "gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "कीमत है रफ़्तार: हर अंक ढूँढना पड़ता है। स्विच ढूँढने के लिए Settings में <strong>scramble</strong> सर्च करें।"
+        },
+        {
+          "type": "shot",
+          "shot": "pin-scrambling",
+          "caption": "लॉक स्क्रीन सेटिंग में PIN scrambling स्विच"
+        }
+      ]
+    },
+    {
+      "id": "auto-reboot",
+      "h2": "Auto reboot: 18 घंटे, या आपकी पसंद",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Auto reboot लॉक फ़ोन को तय समय तक सफल अनलॉक न होने पर रीस्टार्ट करता है। रीस्टार्ट आपके डेटा को वापस आराम की स्थिति, BFU में ले आता है। हर बार फ़ोन लॉक करने पर टाइमर शुरू होता है, और किसी भी प्रोफ़ाइल का अनलॉक उसे रोक देता है।",
+          "src": ["gos-features-auto-reboot"]
+        },
+        {
+          "type": "p",
+          "text": "डिफ़ॉल्ट 18 घंटे है। आप 10 मिनट से 72 घंटे तक चुन सकते हैं, या इसे बंद कर सकते हैं। BFU में कुछ नहीं होता, इसलिए फ़ोन बार-बार रीस्टार्ट नहीं होता रहता।",
+          "src": ["gos-features-auto-reboot"]
+        },
+        {
+          "type": "p",
+          "text": "कम समय आपके डेटा को जल्दी आराम की स्थिति में लाता है। कीमत यह है कि आपको PIN या पासफ़्रेज़ ज़्यादा बार टाइप करना होगा। यह सेटिंग बदलने के लिए फ़ोन आपका लॉक तरीका माँगता है।",
+          "src": ["gos-features-auto-reboot", "gos-releases"]
+        },
+        {
+          "type": "shot",
+          "shot": "auto-reboot-setting",
+          "caption": "Auto reboot सेटिंग, समय की सूची के साथ"
+        }
+      ]
+    },
+    {
+      "id": "usb-c-port",
+      "h2": "USB-C पोर्ट की सेटिंग",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "यह सेटिंग सिस्टम चलते समय USB-C पोर्ट से होने वाले हमलों से फ़ोन को बचाती है। इसके 5 मोड हैं:",
+          "src": ["gos-usage-usb", "gos-features-usb"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Off</strong>: न डेटा, और फ़ोन चालू रहते चार्जिंग भी नहीं।",
+            "<strong>Charging-only</strong>: कभी डेटा नहीं, चार्जिंग हमेशा।",
+            "<strong>Charging-only when locked</strong>: डिफ़ॉल्ट। फ़ोन अनलॉक होने पर डेटा चलता है।",
+            "<strong>Charging-only when locked, except before first unlock</strong>: डिफ़ॉल्ट जैसा, पर BFU में भी डेटा चलता है।",
+            "<strong>On</strong>: डेटा हमेशा चालू।"
+          ],
+          "src": ["gos-usage-usb", "gos-features-usb"]
+        },
+        {
+          "type": "p",
+          "text": "डिफ़ॉल्ट में, फ़ोन लॉक होते ही हर नया USB कनेक्शन रुक जाता है। पहले से खुला कनेक्शन तब तक चलता है जब तक आप उसे निकाल न दें। फिर फ़ोन हार्डवेयर में USB डेटा लाइनें बंद कर देता है।",
+          "src": ["gos-usage-usb", "gos-features-usb"]
+        },
+        {
+          "type": "p",
+          "text": "<strong>Off</strong> चार्जिंग सिर्फ़ तब रोकता है जब फ़ोन सामान्य रूप से चल रहा हो। बंद होने पर फ़ोन फिर भी चार्ज होता है, इसलिए आप खुद को चार्जिंग से बाहर नहीं कर सकते।",
+          "src": ["gos-features-usb"]
+        },
+        {
+          "type": "p",
+          "text": "GrapheneOS डॉक्यूमेंटेशन यह सेटिंग <strong>Settings › Security › Exploit protection › USB-C port</strong> में बताता है। नए वर्ज़न में ऊपर वाले मेन्यू का नाम <strong>Security & privacy</strong> हो सकता है।",
+          "src": ["gos-usage-usb", "gos-faq-file-transfer"]
+        },
+        {
+          "type": "shot",
+          "shot": "usb-c-port-setting",
+          "caption": "USB-C port सेटिंग, अपने 5 मोड के साथ"
+        }
+      ]
+    },
+    {
+      "id": "public-charging",
+      "h2": "सार्वजनिक जगहों पर चार्जिंग",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "एयरपोर्ट या कैफ़े का USB चार्जर सिर्फ़ चार्जर से ज़्यादा भी हो सकता है। डिफ़ॉल्ट मोड में लॉक फ़ोन उससे कोई नया डेटा कनेक्शन नहीं लेता, सिर्फ़ चार्ज होता है। अनजान पोर्ट से चार्ज करते समय फ़ोन लॉक रखें।",
+          "src": ["gos-usage-usb", "gos-features-usb"]
+        },
+        {
+          "type": "p",
+          "text": "डिफ़ॉल्ट में कंप्यूटर पर फ़ाइलें कॉपी करना अब भी चलता है: फ़ोन अनलॉक करें, जोड़ें, और USB नोटिफ़िकेशन में फ़ाइल ट्रांसफ़र चुनें।",
+          "src": ["gos-faq-file-transfer"]
+        }
+      ]
+    },
+    {
+      "id": "everyday-setup",
+      "h2": "रोज़ के लिए एक समझदार सेटअप",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "मुख्य अनलॉक के लिए कुछ रैंडम शब्दों का पासफ़्रेज़, या कम से कम एक रैंडम 6 अंकों का PIN।",
+            "अगर आप पासफ़्रेज़ इस्तेमाल करते हैं, तो रोज़ के अनलॉक के लिए फ़िंगरप्रिंट और छोटा PIN।",
+            "Auto reboot डिफ़ॉल्ट 18 घंटे पर, या कम, अगर आप फ़ोन अक्सर अकेला छोड़ते हैं।",
+            "USB-C पोर्ट <strong>Charging-only when locked</strong> पर, जो डिफ़ॉल्ट है।",
+            "PIN scrambling चालू, अगर अनलॉक करते समय अक्सर लोग आपके पास खड़े होते हैं।"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "ये सेटिंग लॉक फ़ोन में घुसना मुश्किल बनाती हैं। एक बार किसी के हाथ में अनलॉक फ़ोन आ जाए तो ये मदद नहीं करतीं, और इस्तेमाल के दौरान ऐप या नेटवर्क क्या देखते हैं, इसे भी नहीं बदलतीं।"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-features-auto-reboot",
+      "title": "GrapheneOS फ़ीचर: Auto reboot",
+      "url": "https://grapheneos.org/features#auto-reboot"
+    },
+    {
+      "id": "gos-features-usb",
+      "title": "GrapheneOS फ़ीचर: अटैक सरफ़ेस घटाना (USB-C पोर्ट और pogo पिन कंट्रोल)",
+      "url": "https://grapheneos.org/features#attack-surface-reduction"
+    },
+    {
+      "id": "gos-usage-usb",
+      "title": "GrapheneOS इस्तेमाल गाइड: USB-C पोर्ट और pogo पिन कंट्रोल",
+      "url": "https://grapheneos.org/usage#usb-c-port-and-pogo-pins-control"
+    },
+    {
+      "id": "gos-features-pin-scrambling",
+      "title": "GrapheneOS फ़ीचर: PIN scrambling",
+      "url": "https://grapheneos.org/features#pin-scrambling"
+    },
+    {
+      "id": "gos-features-2fa-fingerprint",
+      "title": "GrapheneOS फ़ीचर: Two-factor fingerprint unlock",
+      "url": "https://grapheneos.org/features#two-factor-fingerprint-unlock"
+    },
+    {
+      "id": "gos-features-fingerprint",
+      "title": "GrapheneOS फ़ीचर: ज़्यादा सुरक्षित फ़िंगरप्रिंट अनलॉक",
+      "url": "https://grapheneos.org/features#more-secure-fingerprint-unlock"
+    },
+    {
+      "id": "gos-features-passwords",
+      "title": "GrapheneOS फ़ीचर: लंबे पासवर्ड का सपोर्ट",
+      "url": "https://grapheneos.org/features#supports-longer-passwords"
+    },
+    {
+      "id": "gos-faq-encryption",
+      "title": "GrapheneOS FAQ: डिस्क एन्क्रिप्शन कैसे लागू है?",
+      "url": "https://grapheneos.org/faq#encryption"
+    },
+    {
+      "id": "gos-faq-file-transfer",
+      "title": "GrapheneOS FAQ: फ़ाइलें दूसरे डिवाइस पर कैसे भेजूँ?",
+      "url": "https://grapheneos.org/faq#file-transfer"
+    },
+    {
+      "id": "gos-releases",
+      "title": "GrapheneOS रिलीज़ और changelog",
+      "url": "https://grapheneos.org/releases"
+    }
+  ]
+}

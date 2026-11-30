@@ -1,0 +1,16 @@
+---
+/** "[1] [3]" links from a block to its entries in the Sources box (`#src-<id>`). */
+import type { GhostLocale } from '../../lib/i18n';
+import { ui } from '../../lib/library';
+
+interface Props {
+  locale: GhostLocale;
+  refs: { id: string; n: number }[];
+}
+const { locale, refs } = Astro.props;
+const u = ui(locale);
+---
+
+{refs.map((x) => (
+  <sup class="srcref"><a href={`#src-${x.id}`} aria-label={u('page.sourceRef', { n: x.n })}>[{x.n}]</a></sup>
+))}

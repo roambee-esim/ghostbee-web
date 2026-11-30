@@ -1,0 +1,273 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "GhostBee 加密货币付款如何进行",
+  "summary": "从“创建付款”到“eSIM 就绪”：报价、准确金额、时限、确认数，以及付少了、付多了或付晚了会怎样。",
+  "lede": "读完后，你能看懂付款页面，知道为什么付款需要时间才会计入，以及出问题时该怎么做。",
+  "keywords": "加密货币付款, 结账, 用加密货币支付, 报价, 汇率, 充值地址, 付款地址, 二维码, 确认数, 少付, 多付, 逾期付款, 已过期, 被暂扣的付款, 预付余额, Bitcoin, USDT, USDC, TRON, TON",
+  "sections": [
+    {
+      "id": "price-and-quote",
+      "h2": "价格以 EUR 计，报价以你的币种计",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "每个 GhostBee 套餐都有 EUR 价格。结账时，你选择一种币种和一个网络，应用会把价格换算成该币种的准确金额。",
+          "src": [
+            "ghostbee-pay"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "这个金额就是<strong>报价</strong>。它按该币种当前的市场价格计算，并加上一笔加密货币手续费。<a href=\"https://roambee.io/legal/terms#paying-with-crypto\">使用条款</a>写明了当前的费率和报价的有效时间。",
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "报价在有限时间内固定，这段时间内的价格波动不会改变你要付的金额。付款页面会显示剩余时间。",
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-checkout",
+          "caption": "结账页面：套餐、EUR 价格，以及可用于付款的币种和网络列表"
+        }
+      ]
+    },
+    {
+      "id": "the-payment-screen",
+      "h2": "地址、金额和时限",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "选择<strong>创建付款</strong>后，付款页面会显示你的钱包需要的全部信息："
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>币种和网络</strong>：发送什么，在哪条区块链上发送。TRON 上的 USDT 和 TON 上的 USDT 是不同的付款。",
+            "<strong>金额</strong>：要发送的准确数量，以该币种计。",
+            "<strong>地址</strong>：发送到哪里。在大多数网络上，每个订单都有自己的地址。",
+            "<strong>备注（memo）</strong>，仅限 TON：所有 TON 订单共用一个地址，我们靠备注判断一笔转账属于哪个订单。",
+            "<strong>剩余时间</strong>：报价还会固定多久。"
+          ],
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "只发送页面显示的币种，走显示的网络，发到显示的地址。其他币种或网络永远到不了你的订单，资金可能丢失。<a href=\"/guide/send-without-mistakes\">发送加密货币时避免损失</a>介绍了要检查的内容。",
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "网络手续费由你的钱包在金额之外另付。到账的金额仍须覆盖报价。如果你从交易所付款，请确认它是否从你输入的金额中扣除提现手续费。",
+          "src": [
+            "terms-crypto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qr-or-copy",
+      "h2": "从另一台设备或这部手机付款",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "手机无法扫描自己屏幕上的二维码。所以付款方式取决于你的钱包在哪里。"
+        },
+        {
+          "type": "h3",
+          "text": "钱包在另一台设备上"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "在另一台设备上打开钱包，选择发送或扫描。",
+            "扫描 GhostBee 付款页面上的二维码。它包含地址、金额，在 TON 上还包含备注。",
+            "确认前，把钱包里的地址、金额和网络与 GhostBee 页面逐一对照。有些钱包只会从二维码读取地址。"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-pay-qr",
+          "caption": "付款页面：二维码、金额、网络和剩余时间"
+        },
+        {
+          "type": "h3",
+          "text": "钱包在这部手机上"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "选择<strong>在钱包应用中打开</strong>。如果手机上有钱包应用能处理这笔付款，它会打开并填好信息。",
+            "如果没有应用打开，就复制地址并粘贴到钱包中，再复制并粘贴金额。在 TON 上，还要复制备注。",
+            "把粘贴的地址与 GhostBee 页面对照，然后发送。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confirmations",
+      "h2": "确认数：为什么付款不是即时的",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "发送时，你的钱包把交易交给网络。交易被打包进区块后才计入，之后每多一个区块就多一个<strong>确认</strong>。确认越多，交易被撤销的可能性越小。",
+          "src": [
+            "btc-confirm"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "速度因网络而异。Bitcoin 平均约每 10 分钟产生一个区块，但单个区块可能早得多或晚得多。手续费过低也可能推迟第一次确认。在 TON 上，转账在主链的一个区块后即为最终，通常不到一秒。",
+          "src": [
+            "btc-confirm",
+            "ton-finality"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "付款页面会显示你的币种需要多少个确认以及已有多少个。页面打开时会自动检查。如果自动检查停止，请选择<strong>立即检查</strong>。"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>等待付款</strong>：还没有收到任何款项。",
+            "<strong>已检测到付款</strong>：你的转账已在网络上，正在累积确认。",
+            "<strong>已付款</strong>：付款已确认，eSIM 正在准备中。",
+            "<strong>已交付</strong>：激活码已在应用中。"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-pay-status",
+          "caption": "付款状态：已检测到付款，显示已有的确认数和所需的确认数"
+        }
+      ]
+    },
+    {
+      "id": "under-over-late",
+      "h2": "付少了、付多了或付晚了",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "金额不一定精确到最后一位。使用条款允许低于报价的小幅差额，避免因四舍五入而卡住订单。超出这个范围时：",
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>付少了</strong>（“金额不足”）：什么都不会丢。把差额用同一币种、同一网络发到同一地址，订单就会自动完成。也可以写信给我们，按已到账金额完成订单或申请退款。",
+            "<strong>付多了</strong>：订单照常完成。你可以请我们退还多付的部分。",
+            "<strong>付晚了</strong>（“已过期”）：如果在时限内没有到账，订单会被取消。之后到账的币仍会被检测到，但不会自动处理。请写信给我们：如果款项足够，我们交付订单；否则退款。"
+          ],
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "退回加密货币需要网络手续费和我们的处理成本。<a href=\"https://roambee.io/legal/refund#crypto-refunds\">退款政策</a>说明了从加密货币退款中扣除的处理费。",
+          "src": [
+            "refund-crypto"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "联系我们请写信到 <a href=\"mailto:{{supportEmail}}\">{{supportEmail}}</a>，并注明订单号。我们绝不会索要你的恢复短语或钱包密钥。"
+        }
+      ]
+    },
+    {
+      "id": "held-payments",
+      "h2": "被暂扣的付款",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "我们会把付款的发送地址与美国制裁名单（OFAC SDN 名单）中的加密货币地址的本地副本进行比对。这些地址绝不会发送给外部服务。",
+          "src": [
+            "ghostbee-pay",
+            "ofac-562"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "如果某个发送地址匹配，或者我们无法读取发送地址，订单会被暂扣。订单显示<strong>核查中</strong>，在我们的员工审核之前不会发放 eSIM。审核后，他们会交付订单或退款。"
+        },
+        {
+          "type": "p",
+          "text": "我们只提供能读取发送地址的币种。所以你在其他商店见过的一些币种不在列表中。"
+        }
+      ]
+    },
+    {
+      "id": "pay-from-credit",
+      "h2": "改用余额付款",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "你也可以充值预付余额，再用它购买套餐。用余额购买的套餐按 EUR 价格扣款，立即完成：没有报价、没有地址，也不用等确认。",
+          "src": [
+            "ghostbee-credit"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "充值本身就是上面所说的加密货币付款。付款确认后，余额才会到账。如果余额不足以购买某个套餐，应用会显示差额。一个订单不能分开用余额和加密货币支付。",
+          "src": [
+            "ghostbee-credit"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghostbee-pay",
+      "title": "GhostBee 账户：用加密货币付款",
+      "url": "https://ghostbee.io/guide/account#h-pay"
+    },
+    {
+      "id": "ghostbee-credit",
+      "title": "GhostBee 账户：预付余额",
+      "url": "https://ghostbee.io/guide/account#h-credit"
+    },
+    {
+      "id": "terms-crypto",
+      "title": "使用条款：用加密货币付款",
+      "url": "https://roambee.io/legal/terms#paying-with-crypto"
+    },
+    {
+      "id": "refund-crypto",
+      "title": "退款政策：加密货币付款",
+      "url": "https://roambee.io/legal/refund#crypto-refunds"
+    },
+    {
+      "id": "btc-confirm",
+      "title": "Bitcoin.org 常见问题：为什么我必须等待确认？",
+      "url": "https://bitcoin.org/en/faq#why-do-i-have-to-wait-10-minutes"
+    },
+    {
+      "id": "ton-finality",
+      "title": "TON 文档：付款处理，交易最终性",
+      "url": "https://docs.ton.org/applications/payments/overview#transaction-finality"
+    },
+    {
+      "id": "ofac-562",
+      "title": "OFAC 常见问题 562：SDN 名单上的数字货币地址",
+      "url": "https://ofac.treasury.gov/faqs/562"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "categories": {
+    "phone": {
+      "name": "Pixel & Installation",
+      "blurb": "Ein Pixel kaufen, GrapheneOS installieren, die Installation prüfen und zurückwechseln."
+    },
+    "daily": {
+      "name": "GrapheneOS im Alltag",
+      "blurb": "Die Einstellungen, die nach dem ersten Tag wichtig sind."
+    },
+    "apps": {
+      "name": "Apps & Prüfung",
+      "blurb": "Apps bekommen, Google Play und prüfen, was du installierst."
+    },
+    "esim": {
+      "name": "eSIM & Mobilfunknetze",
+      "blurb": "Wie eSIM funktioniert, was Netze sehen und wie du Probleme löst."
+    },
+    "nonumber": {
+      "name": "Leben ohne Nummer",
+      "blurb": "Messenger, Zwei-Faktor-Anmeldung und Anrufe, wenn deine eSIM keine Telefonnummer hat."
+    },
+    "crypto": {
+      "name": "Mit Krypto bezahlen",
+      "blurb": "Sicher bezahlen: Gebühren, Fehler, Privatsphäre, Prüfungen und Steuern."
+    },
+    "account": {
+      "name": "GhostBee-Konto & Tarife",
+      "blurb": "Handle, Wiederherstellungsphrase, Passkeys, Guthaben, Nonstop und dein Konto löschen."
+    },
+    "travel": {
+      "name": "Reisen & Bedrohungsmodelle",
+      "blurb": "Vor und nach dem Flug, WLAN unterwegs und vor wem du dich schützt."
+    }
+  },
+  "levels": {
+    "basic": "Einsteiger",
+    "intermediate": "Fortgeschritten",
+    "advanced": "Experte"
+  },
+  "hub": {
+    "title": "Anleitungsbibliothek",
+    "lede": "Längere Anleitungen zu einzelnen Themen, für die Zeit nach dem Weg oben. Jede nennt ihre Quellen und das Datum, an dem ihre Fakten geprüft wurden.",
+    "categoriesLabel": "Kategorien der Bibliothek",
+    "searchLabel": "Anleitungen durchsuchen",
+    "searchPlaceholder": "Zum Beispiel: eSIM, Netzwerk, QR-Code",
+    "searchNote": "Die Suche läuft auf diesem Gerät. Nichts, was du eingibst, wird irgendwohin gesendet.",
+    "filtersLabel": "Anleitungen filtern",
+    "category": "Kategorie",
+    "level": "Schwierigkeit",
+    "all": "Alle",
+    "results_one": "{{count}} Anleitung passt.",
+    "results_other": "{{count}} Anleitungen passen.",
+    "none": "Keine Anleitung passt. Versuche weniger oder kürzere Wörter oder setze die Filter zurück.",
+    "clear": "Filter zurücksetzen",
+    "english": "Englisch",
+    "updated": "Aktualisiert",
+    "feedback": "Einen Fehler gefunden? Schreib an <a href=\"mailto:{{email}}\">{{email}}</a> und nenne uns die Seite und den Satz.",
+    "empty": "Die Anleitungen zu diesem Thema entstehen gerade.",
+    "startHere": "Hier anfangen: vom Pixel zur eSIM",
+    "startShort": "Hier anfangen",
+    "draft": "Entwurf"
+  },
+  "page": {
+    "metaTitle": "{{title}} | GhostBee",
+    "guideLabel": "Anleitung {{id}}",
+    "toc": "In dieser Anleitung",
+    "minutes_one": "{{count}} Min. Lesezeit",
+    "minutes_other": "{{count}} Min. Lesezeit",
+    "factsChecked": "Fakten geprüft am {{date}}",
+    "inEnglish": "Diese Anleitung gibt es vorerst nur auf Englisch. Die Übersetzung kommt.",
+    "draft": "Entwurf: Diese Anleitung ist noch nicht veröffentlicht.",
+    "sources": "Quellen",
+    "sourcesNote": "Wenn eine offizielle Seite etwas anderes sagt, folge der offiziellen Seite.",
+    "sourceRef": "Quelle {{n}}",
+    "checkedLine": "Wir haben diese Seite am {{date}} mit den Quellen oben abgeglichen.",
+    "checkedBuild": "Wir haben die Menüpfade auf einem Pixel mit GrapheneOS {{build}} geprüft.",
+    "related": "Verwandte Anleitungen",
+    "prev": "Vorherige Anleitung",
+    "next": "Nächste Anleitung",
+    "hub": "Alle Anleitungen",
+    "shotPending": "Screenshot folgt",
+    "photoPending": "Foto folgt",
+    "diagramPending": "Diagramm folgt",
+    "diagramLabel": "Diagramm"
+  }
+}

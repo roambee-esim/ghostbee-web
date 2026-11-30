@@ -1,0 +1,294 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Установка из командной строки",
+  "summary": "Путь к GrapheneOS через терминал: актуальный fastboot, проверка подписи заводских образов, затем разблокировка, прошивка и блокировка.",
+  "lede": "В конце вы будете знать, что делает каждый этап установки из командной строки, чтобы выполнять официальные команды и замечать неудачный шаг.",
+  "keywords": "CLI, командная строка, терминал, консоль, fastboot, platform-tools, adb, PATH, ssh-keygen, подпись, allowed_signers, заводские образы, factory images, flash-all, tmpfs, TMPDIR, udev, fwupd, avb",
+  "sections": [
+    {
+      "id": "cli-or-web",
+      "h2": "Когда выбирать командную строку",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Большинству подойдёт <a href=\"/guide/web-installer-explained\">веб-установщик</a>. Он работает в браузере, даже на другом телефоне Android. Для установки из командной строки нужен компьютер с одной из официально поддерживаемых настольных систем.",
+          "src": [
+            "gos-cli-prereq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Выбирайте командную строку, если хотите видеть и выполнять каждый шаг сами или если ваш браузер не умеет работать с WebUSB. Требования те же, что у веб-установщика: 2 ГБ свободной памяти, 32 ГБ свободного места, хороший кабель, без хаба и без виртуальной машины.",
+          "src": [
+            "gos-cli-prereq"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Это руководство объясняет этапы. Команд в нём нет. Выполняйте их по <a href=\"https://grapheneos.org/install/cli\">официальному руководству для командной строки</a> в день установки: скопированная команда или ключ могут устареть. GhostBee не связан с проектом GrapheneOS."
+        }
+      ]
+    },
+    {
+      "id": "fastboot",
+      "h2": "Как получить актуальный fastboot",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "fastboot — это программа, которая общается с телефоном в режиме fastboot. Официальное руководство требует версию 35.0.1 или новее. Папка с ним должна быть в вашем <code>PATH</code>, чтобы скрипт прошивки его нашёл.",
+          "src": [
+            "gos-cli-fastboot"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Часто проблема в системных пакетах. По словам GrapheneOS, большинство дистрибутивов поставляют снимки разработки, меняют номера версий и отстают. В Debian и Ubuntu пригодного пакета нет совсем. В Arch Linux он есть.",
+          "src": [
+            "gos-cli-fastboot"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Для большинства официальная рекомендация — отдельные platform-tools от Google. Руководство показывает, как их скачать, проверить загрузку по контрольной сумме SHA-256, распаковать и добавить в <code>PATH</code> для текущего терминала.",
+          "src": [
+            "gos-cli-fastboot"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Затем проверьте версию, прежде чем идти дальше:",
+          "src": [
+            "gos-cli-version"
+          ]
+        },
+        {
+          "type": "code",
+          "code": "fastboot --version",
+          "label": "Проверить версию fastboot",
+          "command": true
+        },
+        {
+          "type": "p",
+          "text": "Первая строка вывода начинается с <code>fastboot version</code> и номера. Он должен быть 35.0.1 или выше. Вторая строка показывает, где установлен этот fastboot, чтобы вы убедились, что это та копия, которую вы только что добавили.",
+          "src": [
+            "gos-cli-version"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Используйте одно и то же окно терминала на всю установку. Изменение <code>PATH</code> действует только в этом окне; в новом его пришлось бы задать снова.",
+          "src": [
+            "gos-cli-terminal",
+            "gos-cli-fastboot"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "В Windows руководство использует обычное окно PowerShell, а не старую командную строку и не PowerShell от имени администратора.",
+          "src": [
+            "gos-cli-terminal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "signature",
+      "h2": "Проверка подписи заводских образов",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "HTTPS защищает загрузку в пути. Проверка подписи идёт дальше: она доказывает, что zip-файл подписан ключом выпусков GrapheneOS. Для неё нужен <code>ssh-keygen -Y verify</code> из OpenSSH, который уже есть в macOS и Windows; в Linux, возможно, придётся установить клиент OpenSSH.",
+          "src": [
+            "gos-cli-openssh",
+            "gos-cli-images"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Вы скачиваете файл открытого ключа, <code>allowed_signers</code>, с официального сервера выпусков. Руководство перечисляет другие официальные места, где опубликован тот же ключ, чтобы вы могли сравнить.",
+            "Вы скачиваете zip с заводскими образами и его файл <code>.sig</code> для своего устройства и версии.",
+            "<code>ssh-keygen</code> проверяет zip по подписи и ключу для подписанта <code>contact@grapheneos.org</code>."
+          ],
+          "src": [
+            "gos-cli-images"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Хороший результат — одна строка, которая начинается так. Сравните всю строку, включая отпечаток ключа, с официальным руководством:",
+          "src": [
+            "gos-cli-images"
+          ]
+        },
+        {
+          "type": "code",
+          "code": "Good \"factory images\" signature for contact@grapheneos.org with ED25519 key SHA256:…",
+          "label": "Вид хорошего результата (отпечаток намеренно сокращён)"
+        },
+        {
+          "type": "warn",
+          "text": "Если проверка выводит что-то другое, остановитесь. Не прошивайте файл, который не прошёл проверку. Скачайте его заново с официального сервера выпусков и повторите проверку."
+        },
+        {
+          "type": "p",
+          "text": "Когда GrapheneOS меняет ключ подписи, она подписывает новый ключ старым.",
+          "src": [
+            "gos-cli-images"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unlock-flash-lock",
+      "h2": "Разблокировка, прошивка, блокировка: что делают команды",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "<strong>Режим fastboot</strong>: удерживайте уменьшение громкости, пока телефон включается, до появления красного треугольника и надписи «Fastboot Mode». Подключите кабель. В Linux перед этим нужно установить правила udev.",
+            "<strong>Разблокировка</strong>: команда fastboot просит телефон разблокировать загрузчик. Вы подтверждаете это на телефоне кнопками громкости и питания. Все данные стираются.",
+            "<strong>Прошивка</strong>: вы распаковываете проверенный zip и запускаете его скрипт <code>flash-all</code>. Он записывает прошивку устройства, перезагружается в загрузчик и записывает операционную систему. Не трогайте телефон, пока он не закончит.",
+            "<strong>Блокировка</strong>: команда fastboot снова блокирует загрузчик, и вы подтверждаете это на телефоне. Данные стираются ещё раз, и включается полная проверенная загрузка."
+          ],
+          "src": [
+            "gos-cli-bootloader",
+            "gos-cli-nonroot",
+            "gos-cli-unlock",
+            "gos-cli-flash",
+            "gos-cli-lock"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Блокировка важна. При заблокированном загрузчике проверенная загрузка обнаруживает изменения в разделах операционной системы, а fastboot больше не может прошивать, форматировать или стирать их.",
+          "src": [
+            "gos-cli-lock"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "h2": "Решение проблем",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>Сохраните вывод.</strong> Текст неудачной прошивки показывает, где что-то пошло не так. Приложите его, когда просите помощи в официальном чате GrapheneOS.",
+            "<strong>Мало места в /tmp в Linux.</strong> Многие дистрибутивы держат <code>/tmp</code> в памяти, часто не больше половины её объёма, и этого может не хватить для прошивки. Руководство показывает, как указать скрипту временную папку на диске.",
+            "<strong>«Device in use» в Linux.</strong> Возможно, телефон занял fwupd. Остановите службу до следующей перезагрузки, как показано в руководстве.",
+            "<strong>fastboot не найден или версия старая.</strong> Проверьте <code>PATH</code> в том же терминале и снова проверьте версию.",
+            "<strong>Windows не видит телефон.</strong> В актуальных Windows 10 и 11 есть драйвер. Устаревшие версии могут получить его из необязательных обновлений в Центре обновления Windows."
+          ],
+          "src": [
+            "gos-cli-troubleshooting",
+            "gos-cli-fwupd",
+            "gos-cli-fastboot",
+            "gos-cli-connect"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "afterwards",
+      "h2": "После установки: проверенная загрузка и выключенная разблокировка OEM",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Запустите телефон, когда на экране загрузчика выбран пункт <strong>Start</strong>. На последнем экране первой настройки оставьте отмеченным пункт про разблокировку OEM: он выключает разблокировку OEM, как рекомендует GrapheneOS.",
+          "src": [
+            "gos-cli-post"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Затем проверьте, что на телефоне подлинная GrapheneOS. Даже если компьютер, с которого вы прошивали, был скомпрометирован, проверенная загрузка и аттестация могут обнаружить подменённую систему. Как это сделать, показывает <a href=\"/guide/verify-your-install\">руководство по проверке</a>.",
+          "src": [
+            "gos-cli-post"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-cli-prereq",
+      "title": "Установка GrapheneOS из командной строки: требования",
+      "url": "https://grapheneos.org/install/cli#prerequisites"
+    },
+    {
+      "id": "gos-cli-terminal",
+      "title": "Установка GrapheneOS из командной строки: открытие терминала",
+      "url": "https://grapheneos.org/install/cli#opening-terminal"
+    },
+    {
+      "id": "gos-cli-fastboot",
+      "title": "Установка GrapheneOS из командной строки: получение fastboot",
+      "url": "https://grapheneos.org/install/cli#obtaining-fastboot"
+    },
+    {
+      "id": "gos-cli-version",
+      "title": "Установка GrapheneOS из командной строки: проверка версии fastboot",
+      "url": "https://grapheneos.org/install/cli#checking-fastboot-version"
+    },
+    {
+      "id": "gos-cli-nonroot",
+      "title": "Установка GrapheneOS из командной строки: прошивка без root",
+      "url": "https://grapheneos.org/install/cli#flashing-as-non-root"
+    },
+    {
+      "id": "gos-cli-fwupd",
+      "title": "Установка GrapheneOS из командной строки: как избежать ошибок fwupd в дистрибутивах Linux",
+      "url": "https://grapheneos.org/install/cli#working-around-fwupd-bugs-on-linux-distributions"
+    },
+    {
+      "id": "gos-cli-bootloader",
+      "title": "Установка GrapheneOS из командной строки: загрузка в интерфейс загрузчика",
+      "url": "https://grapheneos.org/install/cli#booting-into-the-bootloader-interface"
+    },
+    {
+      "id": "gos-cli-connect",
+      "title": "Установка GrapheneOS из командной строки: подключение устройства",
+      "url": "https://grapheneos.org/install/cli#connecting-device"
+    },
+    {
+      "id": "gos-cli-unlock",
+      "title": "Установка GrapheneOS из командной строки: разблокировка загрузчика",
+      "url": "https://grapheneos.org/install/cli#unlocking-the-bootloader"
+    },
+    {
+      "id": "gos-cli-openssh",
+      "title": "Установка GrapheneOS из командной строки: получение OpenSSH",
+      "url": "https://grapheneos.org/install/cli#obtaining-openssh"
+    },
+    {
+      "id": "gos-cli-images",
+      "title": "Установка GrapheneOS из командной строки: получение заводских образов",
+      "url": "https://grapheneos.org/install/cli#obtaining-factory-images"
+    },
+    {
+      "id": "gos-cli-flash",
+      "title": "Установка GrapheneOS из командной строки: прошивка заводских образов",
+      "url": "https://grapheneos.org/install/cli#flashing-factory-images"
+    },
+    {
+      "id": "gos-cli-troubleshooting",
+      "title": "Установка GrapheneOS из командной строки: решение проблем",
+      "url": "https://grapheneos.org/install/cli#troubleshooting"
+    },
+    {
+      "id": "gos-cli-lock",
+      "title": "Установка GrapheneOS из командной строки: блокировка загрузчика",
+      "url": "https://grapheneos.org/install/cli#locking-the-bootloader"
+    },
+    {
+      "id": "gos-cli-post",
+      "title": "Установка GrapheneOS из командной строки: после установки",
+      "url": "https://grapheneos.org/install/cli#post-installation"
+    }
+  ]
+}

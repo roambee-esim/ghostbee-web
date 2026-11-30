@@ -1,0 +1,1764 @@
+{
+  "site": {
+    "name": "GhostBee",
+    "tagline": "eSIM for GrapheneOS",
+    "wordmark": "ghostbee",
+    "homeLabel": "GhostBee, home",
+    "skip": "Skip to content",
+    "status": "In development: the app and the plans are not live yet.",
+    "statusLive": "In development: the app is an early release, and the plans are not live yet.",
+    "earlyAccess": "v{{version}} · early access"
+  },
+  "nav": {
+    "label": "Main",
+    "guide": "Guide",
+    "esim": "eSIM",
+    "privacy": "Privacy",
+    "download": "Download"
+  },
+  "footer": {
+    "licenses": "Licences",
+    "about": "Ghost data: eSIM data plans with no account tied to your identity.",
+    "noTracking": "No cookies. No analytics. No third-party requests.",
+    "linksLabel": "Site",
+    "main": "roambee.io",
+    "contact": "Contact",
+    "trademark": "GrapheneOS is a trademark of the GrapheneOS project. GhostBee is not affiliated with or endorsed by the GrapheneOS project.",
+    "company": "GhostBee is a trading name of T&T 2026 Ltd (company no. 17490180, 71-75 Shelton Street, Covent Garden, London WC2H 9JQ, UK), which also trades as Roambee.",
+    "cols": {
+      "guides": "Guides",
+      "product": "Product",
+      "trust": "Trust",
+      "legal": "Legal",
+      "support": "Support"
+    },
+    "allGuides": "All guides",
+    "product": {
+      "plans": "Plans and prices",
+      "nonstop": "Nonstop plans",
+      "credit": "Prepaid credit",
+      "download": "Download the app",
+      "verify": "Verify the APK",
+      "wizard": "Setup wizard"
+    },
+    "trust": {
+      "keep": "What we keep",
+      "faq": "Privacy FAQ",
+      "security": "Security policy",
+      "report": "Report a vulnerability",
+      "fingerprint": "Signing certificate"
+    },
+    "legal": {
+      "terms": "Terms",
+      "refund": "Refund policy",
+      "privacy": "Privacy notice",
+      "note": "Our legal texts are on roambee.io. The English text is the binding one."
+    },
+    "support": {
+      "email": "Email support",
+      "phrase": "We never ask for your recovery phrase. Anyone who asks for it is not us."
+    },
+    "sys": {
+      "label": "System status",
+      "build": "Build",
+      "app": "App",
+      "appNone": "not released yet",
+      "cookies": "Cookies",
+      "trackers": "Trackers",
+      "csp": "CSP",
+      "strict": "strict"
+    },
+    "contactLine": "Contact: {{email}}"
+  },
+  "ui": {
+    "official": "Official instructions",
+    "officialWins": "If the official page says something different, follow the official page.",
+    "checked": "Facts checked on grapheneos.org on {{date}}.",
+    "stepOf": "Step {{n}} of {{total}}",
+    "prev": "Previous",
+    "next": "Next",
+    "hub": "All steps",
+    "breadcrumb": "Breadcrumb",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Select the text to copy it",
+    "shotLabel": "Screenshot",
+    "photoLabel": "Photo",
+    "shotPending": "Screenshot coming",
+    "photoPending": "Photo coming",
+    "example": "Example",
+    "language": "Language",
+    "stepShort": "Step",
+    "chip": {
+      "verified": "Verified",
+      "optional": "Optional",
+      "warning": "Warning",
+      "note": "Note",
+      "soon": "Coming soon",
+      "source": "Official source"
+    }
+  },
+  "home": {
+    "metaTitle": "GhostBee: eSIM for GrapheneOS",
+    "metaDescription": "Ghost data eSIM for GrapheneOS: a handle, a recovery phrase, crypto. No account tied to your identity, plus a plain-English guide from Pixel to eSIM.",
+    "hero": {
+      "eyebrow": "eSIM for GrapheneOS",
+      "title1": "Ghost data.",
+      "title2": "No identity attached.",
+      "sub": "Ghost data for Pixel phones on GrapheneOS: a handle, a recovery phrase, crypto. Nothing else.",
+      "ctaGuide": "Read the guide",
+      "ctaApp": "Get the app",
+      "ctaWizard": "Setup wizard: GrapheneOS and apps",
+      "bootLabel": "System readout",
+      "boot": ["handle only, no email", "payment: crypto", "trackers: 0", "cookies: 0"]
+    },
+    "what": {
+      "title": "What GhostBee is",
+      "lede": "GhostBee sells Ghost data: an eSIM for people who would rather not hand over an email address, a phone number or a name. Pick a handle, write down a recovery phrase, pay with crypto. Made for Pixel phones running GrapheneOS.",
+      "items": [
+        {
+          "t": "No email, no phone number",
+          "b": "Your account is a handle you make up and a 12-word recovery phrase. We never ask who you are."
+        },
+        {
+          "t": "Crypto only",
+          "b": "Bitcoin, USDT and USDC on several networks, TRX and TON. No card, so no card details on file. Monero is planned."
+        },
+        {
+          "t": "Data only",
+          "b": "Ghost data on an eSIM. It has no phone number of its own. If you have a main SIM, it keeps working for calls."
+        },
+        {
+          "t": "Made for GrapheneOS",
+          "b": "An Android app without Google Play services, and a step-by-step guide from choosing a Pixel to adding the eSIM."
+        }
+      ]
+    },
+    "table": {
+      "label": "Threat assessment",
+      "title": "What we keep, and what others still see",
+      "lede": "No eSIM makes you invisible. Here is exactly who sees what.",
+      "keep": {
+        "title": "We keep",
+        "rows": [
+          {
+            "d": "Your handle",
+            "n": "To sign you in. You choose it, and it doesn't have to mean anything."
+          },
+          {
+            "d": "Your orders",
+            "n": "Plan, date, price and status. Kept 6 years for UK accounting."
+          },
+          {
+            "d": "Crypto transaction IDs",
+            "n": "To confirm each payment and to handle refunds. They are public on the blockchain anyway."
+          },
+          {
+            "d": "The eSIM's ICCID",
+            "n": "The eSIM's serial number, to deliver it and help if something goes wrong."
+          }
+        ]
+      },
+      "never": {
+        "title": "We never ask for",
+        "rows": [
+          {
+            "d": "Email address",
+            "n": "Not at sign-up, not later."
+          },
+          {
+            "d": "Phone number",
+            "n": "Not for sign-in, not for codes."
+          },
+          {
+            "d": "Name",
+            "n": "Not on the account and not on the order."
+          }
+        ]
+      },
+      "notStored": {
+        "title": "We don't store",
+        "rows": [
+          {
+            "d": "IP address",
+            "n": "Our hosting provider sees it in transit to deliver pages. We don't log or keep it."
+          },
+          {
+            "d": "Device",
+            "n": "No device ID, model or user agent."
+          },
+          {
+            "d": "Country",
+            "n": "No location from your IP address or your phone."
+          }
+        ]
+      },
+      "others": {
+        "title": "Others still see",
+        "rows": [
+          {
+            "d": "The mobile network",
+            "n": "Your phone's IMEI and the cells it connects to, so roughly where you are. That is how mobile networks work, with any SIM."
+          },
+          {
+            "d": "The eSIM supplier",
+            "n": "How much data the eSIM uses and which networks it joins."
+          },
+          {
+            "d": "The blockchain",
+            "n": "Your payment, on public chains, for anyone to look up. Not who you are."
+          }
+        ]
+      }
+    },
+    "paths": {
+      "title": "Choose your path",
+      "new": {
+        "t": "New to GrapheneOS",
+        "b": "Choose a supported Pixel, install GrapheneOS with the official web installer, set it up, then add your eSIM.",
+        "cta": "Start at step 1"
+      },
+      "on": {
+        "t": "Already on GrapheneOS",
+        "b": "Turn on eSIM support, get the GhostBee app and add your plan with its activation code.",
+        "cta": "Go to the eSIM step"
+      },
+      "wizard": "Prefer one guided flow? The GhostBee setup wizard (Beta) installs GrapheneOS if needed, then your apps and wallpapers.",
+      "wizardCta": "Open the setup wizard"
+    },
+    "guide": {
+      "title": "The guide, step by step",
+      "lede": "Eight short pages in plain English. Each step links to the official GrapheneOS page."
+    },
+    "download": {
+      "title": "Get the app",
+      "status": "Coming soon",
+      "body": "The GhostBee app for Android will be offered here as a signed APK, with a feed for Obtainium. Its source code will be public.",
+      "verify": "Check these before you install",
+      "more": "How to check a download",
+      "bodyLive": "The GhostBee app for Android, as an APK signed by us. Obtainium can keep it up to date."
+    },
+    "plans": {
+      "perDay": "from {{price}} a day",
+      "from": "from {{price}}",
+      "global": "One eSIM with data in many countries.",
+      "regions": "Regional packages",
+      "nonstop": {
+        "t": "Nonstop",
+        "b": "Daily data, no running out."
+      },
+      "countries": {
+        "t": "Countries",
+        "b": "Plans for single countries: search for yours in the app."
+      },
+      "title": "Data plans",
+      "lede": "Priced in EUR, paid in crypto.",
+      "pending": "Prices appear here when GhostBee plans go live.",
+      "caption": "GhostBee data plans",
+      "colPlan": "Plan",
+      "colPrice": "Price",
+      "row_one": "{{gb}} GB, {{count}} day",
+      "row_other": "{{gb}} GB, {{count}} days",
+      "placeholder": "Plan to be announced",
+      "soon": "Soon",
+      "asOf": "Prices as of {{date}}."
+    },
+    "faq": {
+      "title": "Common questions",
+      "what": {
+        "q": "What is GhostBee?",
+        "a": "GhostBee sells Ghost data: an eSIM for people who would rather not hand over an email address, a phone number or a name. Pick a handle, write down a recovery phrase, pay with crypto. Made for Pixel phones running GrapheneOS."
+      },
+      "phones": {
+        "q": "Which phones does it work on?",
+        "a": "Android 7 or newer. Made for GrapheneOS on Pixel. GrapheneOS is a free, open-source operating system based on Android, built for privacy and security. It runs on Google Pixel phones, because they let you install another operating system and then lock the phone again with that system's own key."
+      },
+      "pay": {
+        "q": "How do I pay?",
+        "a": "GhostBee is paid in crypto only. We accept Bitcoin (BTC), USDT and USDC on several networks, TRX and TON. Monero (XMR) is planned. Prices are in EUR. The app shows the exact amount in the coin you choose, and your eSIM is ready once the payment is confirmed on the network."
+      },
+      "play": {
+        "q": "Does it need Google Play?",
+        "a": "eSIMs work on GrapheneOS without Google Play. You switch on one setting, then add the eSIM with its activation code."
+      },
+      "anon": {
+        "q": "Is GhostBee anonymous?",
+        "a": "We don't claim that. Your account isn't tied to your identity: no email, phone number or name. But the mobile network sees your phone and roughly where it is, the eSIM supplier sees your data usage, and many crypto payments are public. How private you are depends on all of these together."
+      },
+      "gos": {
+        "q": "Is GhostBee affiliated with GrapheneOS?",
+        "a": "No. GhostBee is an eSIM service that works on GrapheneOS. GrapheneOS is a trademark of the GrapheneOS project, which doesn't endorse us."
+      }
+    }
+  },
+  "download": {
+    "sha": "APK SHA-256",
+    "cert": "Signing certificate SHA-256 fingerprint",
+    "pending": "Shown here at release.",
+    "button": "Download GhostBee {{version}} (APK, {{size}})",
+    "version": "Version",
+    "releasedOn": "released {{date}}",
+    "requires": "Works on",
+    "requiresValue": "Android 7 or newer. Made for GrapheneOS on Pixel.",
+    "verifyLink": "Verify before installing"
+  },
+  "guide": {
+    "hub": {
+      "metaTitle": "GrapheneOS guide, from Pixel to eSIM | GhostBee",
+      "metaDescription": "Eight steps in plain English: choose a Pixel, install GrapheneOS, set it up, add an eSIM, and use GhostBee with no account tied to your identity.",
+      "title": "The guide: from Pixel to eSIM",
+      "lede": "Eight short steps, in our own words. Each one links to the official GrapheneOS page for that step, and the official page wins if it says something different.",
+      "paths": "New to GrapheneOS? Start at step 1. Already on it? Go to step 5.",
+      "listLabel": "Guide steps"
+    },
+    "categories": {
+      "phone": "Your Pixel",
+      "install": "Install GrapheneOS",
+      "esim": "eSIM",
+      "app": "GhostBee app"
+    },
+    "pixel": {
+      "nav": "Choose a Pixel",
+      "summary": "Why GrapheneOS, supported models, what to buy, end of support.",
+      "metaTitle": "Which Pixel for GrapheneOS | GhostBee",
+      "metaDescription": "Why GrapheneOS runs on Pixel phones, which models it supports, which to buy and why to avoid carrier-locked phones.",
+      "title": "Why GrapheneOS, and which Pixel to buy",
+      "lede": "GrapheneOS is a free, open-source operating system based on Android, built for privacy and security. It runs on Google Pixel phones, because they let you install another operating system and then lock the phone again with that system's own key.",
+      "why": {
+        "h": "Why GrapheneOS",
+        "p": [
+          "It works like Android: the same kind of apps, the same Settings. On top of that it adds hardening against attacks, a per-app switch for network access, and user profiles that keep apps apart.",
+          "You don't need a Google account. Google Play is optional, and if you install it, it runs as an ordinary app without special access to the system."
+        ]
+      },
+      "buy": {
+        "h": "What to buy",
+        "p": [
+          "Buy a <strong>Pixel 8 or newer</strong>: Pixel 8, 8 Pro or 8a, or any phone in the Pixel 9 or Pixel 10 series. These get a minimum of 7 years of support, which makes them the best choice for a new phone."
+        ]
+      },
+      "supported": {
+        "h": "Supported models",
+        "p": ["GrapheneOS supports these devices:"],
+        "list": [
+          "Pixel 10a",
+          "Pixel 10 Pro Fold",
+          "Pixel 10 Pro XL",
+          "Pixel 10 Pro",
+          "Pixel 10",
+          "Pixel 9a",
+          "Pixel 9 Pro Fold",
+          "Pixel 9 Pro XL",
+          "Pixel 9 Pro",
+          "Pixel 9",
+          "Pixel 8a",
+          "Pixel 8 Pro",
+          "Pixel 8",
+          "Pixel Fold",
+          "Pixel Tablet",
+          "Pixel 7a",
+          "Pixel 7 Pro",
+          "Pixel 7",
+          "Pixel 6a"
+        ]
+      },
+      "older": {
+        "h": "Older models",
+        "list": [
+          "<strong>Pixel 7 and 7 Pro</strong>: supported until October 2027.",
+          "<strong>Pixel 6a</strong>: supported until July 2027.",
+          "<strong>Pixel 6 and 6 Pro</strong>: extended support only. Google's own support ended in October 2026, so don't buy one now."
+        ],
+        "after": [
+          "For the other older models, check the end-of-support dates on the official page."
+        ]
+      },
+      "carrier": {
+        "h": "Avoid carrier-locked phones",
+        "p": [
+          "Some Pixels sold by mobile carriers have OEM unlocking disabled, and then GrapheneOS can't be installed. Buy an unlocked phone. With a used phone, check that <strong>Settings › System › Developer options › OEM unlocking</strong> can be switched on before you pay."
+        ]
+      }
+    },
+    "before": {
+      "nav": "Before you start",
+      "summary": "Computer, cable, browser, backup and OEM unlocking.",
+      "metaTitle": "Before you install GrapheneOS: checklist | GhostBee",
+      "metaDescription": "What you need to install GrapheneOS with the web installer: a computer, a good USB-C cable, a supported browser, a backup and OEM unlocking.",
+      "title": "Before you start",
+      "lede": "Installing takes one sitting at a computer. Get these ready first, and the rest is mostly waiting.",
+      "need": {
+        "h": "What you need",
+        "list": [
+          "A computer with at least <strong>2 GB of free memory</strong> (RAM) and <strong>32 GB of free storage</strong>.",
+          "A <strong>USB-C cable</strong>, ideally the one that came with the phone.",
+          "A direct connection: <strong>no USB hub</strong>, and <strong>no virtual machine</strong>. Run the browser on the computer itself.",
+          "A <strong>supported operating system and browser</strong>. The official page lists them. The installer uses WebUSB, which browsers based on Chromium support and Firefox and Safari don't.",
+          "A normal browser window, <strong>not Incognito</strong> or another private mode."
+        ]
+      },
+      "backup": {
+        "h": "Back up the phone",
+        "p": [
+          "Installing erases the phone twice: once when you unlock the bootloader, and again when you lock it. Copy off anything you want to keep first."
+        ]
+      },
+      "devopts": {
+        "h": "Turn on Developer options",
+        "steps": [
+          "Open <strong>Settings › About phone</strong>.",
+          "Tap <strong>Build number</strong> seven times, until the phone says you are now a developer. Enter your PIN if asked."
+        ]
+      },
+      "oem": {
+        "h": "Turn on OEM unlocking",
+        "steps": [
+          "Open <strong>Settings › System › Developer options</strong>.",
+          "Switch on <strong>OEM unlocking</strong> and confirm."
+        ],
+        "note": "If the switch is greyed out, connect to the internet and wait a minute. If it stays greyed out, the phone may be a carrier-locked model (see step 1)."
+      }
+    },
+    "install": {
+      "nav": "Install",
+      "summary": "Bootloader, flashing, locking and verified boot.",
+      "metaTitle": "Install GrapheneOS with the web installer | GhostBee",
+      "metaDescription": "Install GrapheneOS step by step with the official web installer: bootloader mode, unlocking, flashing, locking the bootloader and checking verified boot.",
+      "title": "Install GrapheneOS with the web installer",
+      "lede": "The official web installer runs in your browser and talks to the phone over USB. You select a button on the computer, confirm on the phone, and wait. Keep the official page open next to this one: it has the buttons.",
+      "diagram": "Diagram: the computer runs the installer page in its browser, and a USB-C cable goes straight to the phone.",
+      "diagramComputer": "Computer: web installer",
+      "diagramCable": "USB-C, no hub",
+      "diagramPhone": "Pixel: bootloader",
+      "stepsTitle": "Step by step",
+      "steps": [
+        {
+          "h": "Open the web installer",
+          "b": "On the computer, open <a href=\"https://grapheneos.org/install/web\">grapheneos.org/install/web</a> in a supported browser."
+        },
+        {
+          "h": "Start the phone in bootloader mode",
+          "b": "Turn the phone off. Then hold <strong>volume down</strong> while you turn it on, and keep holding until the bootloader screen appears. Connect it to the computer with the cable."
+        },
+        {
+          "h": "Unlock the bootloader",
+          "b": "In the installer, select <strong>Unlock bootloader</strong>. On the phone, use the volume keys to choose unlocking and press the power button to confirm. This erases everything on the phone."
+        },
+        {
+          "h": "Download the release",
+          "b": "Select <strong>Download release</strong>. The installer downloads the factory images for your model."
+        },
+        {
+          "h": "Flash the release",
+          "b": "Select <strong>Flash release</strong>. Don't touch the phone and don't unplug the cable while it works: it restarts on its own a few times. Wait until the installer says it is done."
+        },
+        {
+          "h": "Lock the bootloader",
+          "b": "Select <strong>Lock bootloader</strong> and confirm on the phone with the volume and power buttons. This erases the phone again and turns on full verified boot, which checks the operating system every time the phone starts."
+        },
+        {
+          "h": "Start GrapheneOS",
+          "b": "With <strong>Start</strong> selected on the bootloader screen, press the power button. The first start takes a little longer."
+        }
+      ],
+      "flashing": {
+        "warn": "While the release is flashing, don't touch the phone, don't unplug it and don't close the browser tab."
+      },
+      "after": {
+        "h": "After the first start",
+        "list": [
+          "Finish the setup wizard. Step 4 covers what to choose.",
+          "Turn <strong>OEM unlocking</strong> off again: turn Developer options on as before, then switch it off in <strong>Settings › System › Developer options</strong>.",
+          "Check the verified boot key, below."
+        ]
+      },
+      "verify": {
+        "h": "Check the verified boot key",
+        "p": [
+          "Each time the phone starts, it shows a notice that it is loading a different operating system, with an ID: the hash of the verified boot key.",
+          "Compare it with the hash listed for your model on the official page. If they match, the phone runs the operating system signed by the GrapheneOS project."
+        ],
+        "note": "For an independent check from a second phone, use the Auditor app (step 4)."
+      },
+      "cli": {
+        "p": [
+          "Prefer a terminal? There is an official command-line guide at <a href=\"https://grapheneos.org/install/cli\">grapheneos.org/install/cli</a>."
+        ]
+      }
+    },
+    "setup": {
+      "nav": "Set up",
+      "summary": "Setup wizard, Auditor, profiles, network access, Google Play, updates.",
+      "metaTitle": "GrapheneOS first setup and hardening | GhostBee",
+      "metaDescription": "The first hour on GrapheneOS: the setup wizard, OEM unlocking off, Auditor, the Network permission, user profiles, optional Google Play and updates.",
+      "title": "First setup and hardening",
+      "lede": "GrapheneOS is private out of the box. A few choices in the first hour make it fit the way you use the phone.",
+      "wizard": {
+        "h": "The setup wizard",
+        "list": [
+          "Wi-Fi is optional. You can skip it and connect later.",
+          "Leave location off unless you need it. Apps still have to ask for it.",
+          "Set a strong PIN or passphrase. It protects your data if the phone is lost."
+        ]
+      },
+      "oem": {
+        "h": "Turn OEM unlocking off",
+        "p": [
+          "If you haven't yet: turn Developer options on again (<strong>Settings › About phone</strong>, tap <strong>Build number</strong> seven times), then switch off <strong>OEM unlocking</strong> in <strong>Settings › System › Developer options</strong>."
+        ]
+      },
+      "auditor": {
+        "h": "Check the phone with Auditor",
+        "p": [
+          "Auditor comes with GrapheneOS. It uses the phone's hardware-based attestation to confirm that the operating system is genuine and unmodified, and that the bootloader is locked.",
+          "It works with a second Android phone that also runs Auditor: one phone shows a QR code and the other scans it. Run it again later to confirm that nothing has changed."
+        ]
+      },
+      "network": {
+        "h": "Choose which apps get the internet",
+        "p": [
+          "GrapheneOS adds a <strong>Network</strong> permission. When you install an app you can deny it network access, and you can change that later in the app's <strong>App info › Permissions</strong>. There is a <strong>Sensors</strong> permission too."
+        ]
+      },
+      "profiles": {
+        "h": "Keep apps apart with user profiles",
+        "p": [
+          "Each user profile has its own apps, files and accounts. Put apps you trust less in a second profile, in <strong>Settings › System › Users</strong>. When you end a profile's session, its apps stop running."
+        ]
+      },
+      "play": {
+        "h": "Google Play: optional",
+        "p": [
+          "You don't need Google Play for GrapheneOS, for the eSIM or for GhostBee.",
+          "Some apps need Google Play services. GrapheneOS can install them as ordinary sandboxed apps from its own app store, without special access to the system. The trade-off: those apps talk to Google, so keep them in a separate profile if you can."
+        ]
+      },
+      "updates": {
+        "h": "Updates",
+        "p": [
+          "Updates download and install in the background. Restart when the phone asks you to. The settings are in <strong>Settings › System › System update</strong>."
+        ]
+      }
+    },
+    "esim": {
+      "nav": "Add the eSIM",
+      "summary": "eSIM support, the activation code, dual SIM and troubleshooting.",
+      "metaTitle": "eSIM on GrapheneOS: turn it on and add a plan | GhostBee",
+      "metaDescription": "Use an eSIM on GrapheneOS without Google Play: turn on eSIM support, add the eSIM with its activation code, set up dual SIM and fix “Checking network info…”.",
+      "title": "eSIM on GrapheneOS",
+      "lede": "eSIMs work on GrapheneOS without Google Play. You switch on one setting, then add the eSIM with its activation code.",
+      "toggle": {
+        "h": "1. Turn on eSIM support",
+        "steps": [
+          "Open <strong>Settings › Network & internet</strong>.",
+          "Switch on <strong>eSIM support</strong>. It is off by default.",
+          "Restart the phone. The eSIM screens appear only after the restart."
+        ],
+        "p": [
+          "This turns on Google's proprietary eSIM component, which comes with the phone. It doesn't need sandboxed Google Play. It connects to a Google service only if your mobile carrier uses one."
+        ]
+      },
+      "code": {
+        "h": "2. Get the activation code",
+        "p": [
+          "In the GhostBee app, open your eSIM and copy its activation code. It looks like this:"
+        ],
+        "note": "A phone can't scan a QR code on its own screen, so on one phone you enter the code instead. If the code is on another screen, such as a computer, you can scan its QR code."
+      },
+      "add": {
+        "h": "3. Add the eSIM",
+        "steps": [
+          "Open <strong>Settings › Network & internet › SIMs</strong> and tap <strong>Add</strong> (+).",
+          "Choose to download an eSIM.",
+          "The eSIM screen may ask for the Camera: you can deny it. Choose to <strong>enter it manually</strong>.",
+          "Paste the activation code and continue. Wait until the download finishes."
+        ]
+      },
+      "data": {
+        "h": "4. Use it for data",
+        "steps": [
+          "In <strong>SIMs</strong>, open the eSIM you just added and check that it is on. It may show the network’s name, not GhostBee.",
+          "Turn on <strong>Roaming</strong> for the eSIM you just added. GhostBee eSIMs need data roaming on.",
+          "If you also have a main SIM, choose the eSIM you just added for <strong>Mobile data</strong> and keep the main SIM for calls and texts. Turn off data roaming on the main SIM to avoid charges."
+        ]
+      },
+      "pin": {
+        "h": "eSIM PIN",
+        "p": [
+          "If your eSIM has a PIN, keep eSIM support switched on, so that the eSIM can still be disabled from the lock screen."
+        ]
+      },
+      "trouble": {
+        "h": "Troubleshooting",
+        "items": [
+          {
+            "q": "Stuck at “Checking network info…”",
+            "a": "Open the Phone app and dial the code below to open the testing menu. Enable <strong>DSDS</strong> (dual SIM, dual standby), then try adding the eSIM again."
+          },
+          {
+            "q": "No option to add an eSIM",
+            "a": "Check that <strong>eSIM support</strong> is on, then restart the phone. eSIMs can only be added in the <strong>Owner</strong> user, not in a secondary user or a private space: switch to the Owner user, open GhostBee there or type the code there."
+          },
+          {
+            "q": "No mobile data after the install",
+            "a": "Check that the eSIM you added is on, that it is the SIM for mobile data and that Roaming is on for it. Then turn airplane mode on and off again."
+          },
+          {
+            "q": "The code is rejected",
+            "a": "Paste the whole code, starting with <code>LPA:1$</code>, without spaces. An activation code works only once: if it was already used, contact us from the app."
+          }
+        ]
+      }
+    },
+    "account": {
+      "credit": {
+        "h": "Prepaid credit",
+        "p": [
+          "You can top up credit in the app and pay for plans from it at once, without a new crypto payment each time. A top-up is any whole-euro amount from €25 to €2,000, paid in crypto like a plan. Your balance can be up to €2,500.",
+          "Credit is in EUR and never expires. Plans paid from credit are charged at their EUR price.",
+          "Unused credit can be refunded within 14 days of the top-up, only to the address it came from. Nonstop plans can extend themselves from credit if you turn that on: it is off by default and never charges crypto."
+        ]
+      },
+      "nav": "GhostBee account",
+      "summary": "Handle, recovery phrase, passkey and paying with crypto.",
+      "metaTitle": "GhostBee account: handle, phrase, passkey | GhostBee",
+      "metaDescription": "GhostBee is an eSIM for GrapheneOS. How a GhostBee account works: a handle, a 12-word recovery phrase, an optional passkey and crypto payment. No email, no phone number, no name.",
+      "title": "Your GhostBee account",
+      "lede": "A GhostBee account is a handle and a recovery phrase. No email, no phone number, no name.",
+      "status": "The app isn't out yet. This page describes how accounts will work at launch.",
+      "handle": {
+        "h": "Handle",
+        "p": [
+          "Your handle is your sign-in name. It has 3 to 24 characters: lowercase letters a–z, digits 0–9, underscore (_) and hyphen (-). Capital and small letters count as the same.",
+          "Pick something that doesn't point to you: not your name, and not a username you use anywhere else."
+        ]
+      },
+      "phrase": {
+        "h": "Recovery phrase",
+        "p": [
+          "When you create the account, the app makes a recovery phrase of 12 English words on your phone. It is shown once.",
+          "Write it down on paper and keep it somewhere safe. Together with your handle, it signs you in on any device.",
+          "We don't store the phrase, only a keyed hash of it. So we can't show it to you again and we can't recover it. If you lose it and have no passkey, the account can't be restored."
+        ],
+        "warn": "Anyone with your handle and phrase can sign in as you. Don't take a photo of it, don't keep it in a cloud note, and never send it to anyone, including us."
+      },
+      "passkey": {
+        "h": "Passkey (optional)",
+        "p": [
+          "A passkey lets you sign in without typing the phrase. GrapheneOS doesn't include a passkey provider, so you need an app that stores passkeys, such as a password manager with passkey support. Bitwarden, Proton Pass and KeePassDX are examples, not recommendations.",
+          "Install the app, set it as your passkey provider in the Android settings, then add a passkey in the GhostBee app. Your handle and phrase keep working as a fallback.",
+          "Some providers check that the app belongs to ghostbee.io with an outside service. Bitwarden, for example, asks Google's Digital Asset Links API about ghostbee.io. That is how the provider works; the GhostBee app doesn't contact Google."
+        ]
+      },
+      "pay": {
+        "coins": "Accepted coins",
+        "coinsNote": "The app shows every coin and network you can use when you check out.",
+        "h": "Paying with crypto",
+        "p": [
+          "GhostBee is paid in crypto only. We accept Bitcoin (BTC), USDT and USDC on several networks, TRX and TON. Monero (XMR) is planned.",
+          "Prices are in EUR. The app shows the exact amount in the coin you choose, and your eSIM is ready once the payment is confirmed on the network.",
+          "Refunds are paid in the same coin, to an address you give in the app, at the order's EUR value."
+        ],
+        "note": "Most blockchains are public: anyone can see a transaction, though not who is behind an address. We keep the transaction ID with the order. We check the sending addresses against a local copy of a sanctions list and never send them to an outside service."
+      },
+      "sessions": {
+        "h": "Sessions and deleting the account",
+        "list": [
+          "A sign-in lasts 30 days. You can end any session from the app.",
+          "Deleting the account removes your handle, the phrase hash, your passkeys and your sessions. Orders stay for 6 years for UK accounting, no longer linked to any account."
+        ]
+      }
+    },
+    "privacy": {
+      "nav": "Privacy FAQ",
+      "summary": "What the network, the supplier and we can see. Retention and deletion.",
+      "metaTitle": "Privacy FAQ: what GhostBee and the network can see",
+      "metaDescription": "GhostBee is an eSIM for GrapheneOS. Honest answers: what GhostBee keeps, what the mobile network and the eSIM supplier still see, how long orders are kept and how to delete your account.",
+      "title": "Privacy FAQ",
+      "lede": "What we can see, what we can't, and what nobody can hide from a mobile network.",
+      "faq": [
+        {
+          "q": "Is GhostBee anonymous?",
+          "a": "We don't claim that. Your account isn't tied to your identity: no email, phone number or name. But the mobile network sees your phone and roughly where it is, the eSIM supplier sees your data usage, and many crypto payments are public. How private you are depends on all of these together."
+        },
+        {
+          "q": "What do you keep?",
+          "a": "Your handle; your orders (plan, date, price and status); the crypto transaction ID of each payment; and the eSIM's ICCID, its serial number, so that we can deliver it and help when something goes wrong."
+        },
+        {
+          "q": "Do you log IP addresses?",
+          "a": "No. We don't store IP addresses, device details or your country. Our hosting provider, Cloudflare, sees your IP address in transit to deliver pages and to block abuse. We don't log or keep it."
+        },
+        {
+          "q": "Does a passkey contact Google?",
+          "a": "GhostBee doesn't. Some passkey providers check the link between the app and ghostbee.io themselves: Bitwarden asks Google's Digital Asset Links API about ghostbee.io. That request is about our site, not about you, and it is the provider's behaviour. Signing in with your handle and phrase uses no passkey provider."
+        },
+        {
+          "q": "What does the mobile network see?",
+          "a": "The same as with any SIM: your phone's IMEI (its hardware ID), the eSIM's identifiers, the cells you connect to, which give your approximate location, and how much data you use. A different eSIM doesn't change your IMEI."
+        },
+        {
+          "q": "What does the eSIM supplier see?",
+          "a": "The eSIM's identifiers, how much data it uses and which networks it joins. We don't give them your handle."
+        },
+        {
+          "q": "Can they see what I do online?",
+          "a": "Your traffic passes through the mobile networks, like any mobile data. Sites that use HTTPS are encrypted, but the networks can still see which servers you connect to. A VPN hides that from them; the VPN provider then sees it instead."
+        },
+        {
+          "q": "Does this site use cookies or analytics?",
+          "a": "No. No cookies, no analytics, no ads and no third-party requests: fonts and images come from this site. The pages work with JavaScript turned off."
+        },
+        {
+          "q": "How long do you keep orders?",
+          "a": "6 years, because UK accounting rules require it. If you delete your account, the orders stay but are no longer linked to any account."
+        },
+        {
+          "q": "How do I delete my account?",
+          "a": "In the app, under Account, choose Delete account. Your handle, the phrase hash, your passkeys and your sessions are removed."
+        },
+        {
+          "q": "What if I lose my recovery phrase?",
+          "a": "If you have a passkey, you can still sign in. Without the phrase or a passkey we can't restore the account, because we don't know who you are. eSIMs already on your phone keep working."
+        },
+        {
+          "q": "Why do you check payment addresses?",
+          "a": "We have to follow sanctions law. We compare the addresses a payment comes from with a local copy of the OFAC sanctions list. Nothing is sent to an outside service. A match is held for review by our staff."
+        },
+        {
+          "q": "Is GhostBee affiliated with GrapheneOS?",
+          "a": "No. GhostBee is an eSIM service that works on GrapheneOS. GrapheneOS is a trademark of the GrapheneOS project, which doesn't endorse us."
+        },
+        {
+          "q": "Is the app open source?",
+          "a": "The app's source code will be public when it is released. The server stays private."
+        }
+      ]
+    },
+    "download": {
+      "nav": "Download",
+      "summary": "APK, checksums, Obtainium and source code.",
+      "metaTitle": "Download the GhostBee app | GhostBee",
+      "metaDescription": "GhostBee is an eSIM for GrapheneOS. How you will get the GhostBee Android app: a signed APK with its SHA-256 and signing certificate fingerprint, Obtainium and public source code.",
+      "title": "Download the app",
+      "lede": "The GhostBee app for Android isn't released yet. Here is how you will get it, and how to check it.",
+      "status": "Coming soon",
+      "apk": {
+        "h": "Signed APK",
+        "p": [
+          "The app (package <code>io.ghostbee.app</code>) will be available here as an APK signed by us. Check both values below before you install it."
+        ]
+      },
+      "check": {
+        "h": "Check the file",
+        "p": [
+          "Compare the SHA-256 of the file you downloaded with the value above. On a computer:"
+        ],
+        "linux": "Linux",
+        "mac": "macOS",
+        "windows": "Windows",
+        "cert": "The signing certificate stays the same for every release, and Android refuses an update that is signed with a different key.",
+        "apksigner": "apksigner shows the same fingerprint in lower case, without colons:"
+      },
+      "obtainium": {
+        "h": "Obtainium",
+        "p": [
+          "Obtainium installs and updates apps straight from where they are released. Add GhostBee with the address we will publish here at release, and it will tell you about new versions.",
+          "Obtainium doesn't check who signed the app on the first install. After you add GhostBee, compare the signing certificate's SHA-256 fingerprint that Obtainium or AppVerifier shows with the one on this page. After that, Android installs only updates signed with the same key."
+        ]
+      },
+      "source": {
+        "h": "Source code",
+        "p": [
+          "The app's source code will be published in a public repository at release, so anyone can read what it does. The server is not open source."
+        ]
+      },
+      "perms": {
+        "h": "What the app asks for",
+        "list": [
+          "Two permissions: internet, and “install updates”. The app uses the second one only when you tap Update, and only after you allow it in Settings.",
+          "No Google Play services, no Firebase, no analytics, no crash reporting and no push notifications.",
+          "The app looks for a new version at most once a day, by reading ghostbee.io/download/latest.json (you can turn this off in Settings). Before it installs an update, it checks the file's size, SHA-256 and our signing key."
+        ]
+      },
+      "stores": {
+        "p": [
+          "We would also like to offer the app in app stores that suit GrapheneOS users. We will say so here if that happens."
+        ]
+      },
+      "ledeLive": "GhostBee {{version}} for Android is here, as an APK signed by us. Check it before you install it.",
+      "metaDescriptionLive": "GhostBee is an eSIM for GrapheneOS. Download the GhostBee Android app: a signed APK with its SHA-256 and signing certificate fingerprint, an Obtainium source and how to check the file.",
+      "apkLive": {
+        "p": [
+          "The app (package <code>io.ghostbee.app</code>) is an APK signed by us. Check both values below before you install it."
+        ]
+      },
+      "obtainiumLive": {
+        "h": "Obtainium",
+        "p": [
+          "Obtainium installs and updates apps straight from where they are released. This page is its source: it links only to the current APK, with the version in the file name."
+        ],
+        "urlLabel": "Source URL (this page)",
+        "jsonLabel": "Or the release file (JSON)",
+        "steps": [
+          "In Obtainium, tap <strong>Add app</strong>.",
+          "Paste the source URL above into <strong>App source URL</strong>. If Obtainium doesn't pick a source on its own, set <strong>Override source</strong> to <strong>HTML</strong>.",
+          "So that Obtainium shows the real version number, enter <code>ghostbee-(\\d+\\.\\d+\\.\\d+)\\.apk</code> as the <strong>Version string extraction regular expression</strong> and <code>1</code> as the <strong>Match group to use</strong>. Without it, Obtainium still finds updates, but shows a code in place of the version.",
+          "Tap <strong>Add</strong>, then install GhostBee from Obtainium."
+        ],
+        "after": [
+          "The release file works as a source too. It lists the version, size, SHA-256, signing certificate and APK link, so your own scripts can read it."
+        ],
+        "note": "Obtainium doesn't check who signed the app on the first install. Before you install, compare the signing certificate's SHA-256 fingerprint that Obtainium or AppVerifier shows with the one on this page. After that, Android installs only updates signed with the same key."
+      }
+    }
+  },
+  "shots": {
+    "about-build-number": "Settings › About phone, with Build number",
+    "dev-oem-unlocking": "Developer options, with OEM unlocking switched on",
+    "bootloader-screen": "The bootloader screen (hold volume down while turning on)",
+    "unlock-confirm": "The bootloader unlock confirmation on the phone",
+    "boot-key-notice": "The start-up notice with the verified boot key hash",
+    "auditor": "Auditor after a successful check",
+    "network-permission": "An app's permissions, with the Network permission",
+    "users": "Settings › System › Users",
+    "system-update": "Settings › System › System update",
+    "esim-support": "Settings › Network & internet, with eSIM support switched on",
+    "sims-add": "Settings › Network & internet › SIMs, with Add",
+    "esim-manual": "The scan screen, with the option to enter the code manually",
+    "esim-code-entry": "The activation code pasted into the code field",
+    "sims-data-roaming": "The eSIM you just added, with Roaming switched on",
+    "dsds-toggle": "The testing menu, with DSDS",
+    "app-handle": "GhostBee app: choosing a handle",
+    "app-phrase": "GhostBee app: the recovery phrase, shown once",
+    "app-passkey": "GhostBee app: adding a passkey",
+    "app-checkout": "GhostBee app: paying with crypto",
+    "app-esim-code": "GhostBee app: the activation code with Copy",
+    "obtainium-add": "Obtainium: adding GhostBee"
+  },
+  "notFound": {
+    "metaTitle": "Page not found | GhostBee",
+    "title": "Signal lost",
+    "body": "There is no page at this address.",
+    "home": "Back to the start"
+  },
+  "visualizer": {
+    "metaTitle": "GrapheneOS installation, step by step (visual guide) | GhostBee",
+    "metaDescription": "An animated walk-through of the official GrapheneOS web installer: what you need, bootloader mode, the cable, unlocking, flashing, locking and verified boot.",
+    "kicker": "Visual guide",
+    "title": "See the installation, step by step",
+    "lede": "A laptop, a USB-C cable and a Pixel: see what happens at each step before you do it, then follow along with the official installer.",
+    "disclaimer": "This page only shows the steps. It doesn't connect to your phone or install anything: the official installer does that. GhostBee is not affiliated with the GrapheneOS project.",
+    "official": {
+      "label": "Official installer",
+      "open": "Open the official installer",
+      "newTab": "(opens in a new tab)",
+      "verify": "Official page: verifying the installation"
+    },
+    "ours": {
+      "label": "Or our open-source installer",
+      "open": "Open the GhostBee setup wizard (Beta)"
+    },
+    "fullscreen": {
+      "start": "Start",
+      "startLead": "Plays the visual guide in fullscreen. Press Esc to leave.",
+      "exit": "Exit fullscreen"
+    },
+    "textGuide": "Prefer to read? The written guide has the same steps.",
+    "textGuideLink": "Read the install guide",
+    "controls": {
+      "label": "Scene controls",
+      "prev": "Previous",
+      "next": "Next",
+      "rail": "Jump to a scene",
+      "live": "Step {{n}} of {{total}}: {{title}}",
+      "liveZero": "Before you start: {{title}}",
+      "checklist": "Checklist mode",
+      "hint": "Arrow keys, buttons or swipe"
+    },
+    "checklist": {
+      "title": "Checklist",
+      "lede": "Tick each item as you go, with the official installer open in another tab.",
+      "saved": "Ticks are kept in this browser tab only and never sent anywhere.",
+      "reset": "Clear ticks"
+    },
+    "screen": {
+      "settings": "Settings",
+      "aboutPhone": "About phone",
+      "model": "Model",
+      "android": "Android version",
+      "buildNumber": "Build number",
+      "developer": "You are now a developer!",
+      "system": "System",
+      "devOptions": "Developer options",
+      "oem": "OEM unlocking",
+      "oemSub": "Allow the bootloader to be unlocked",
+      "usbDebug": "USB debugging",
+      "wipes": "Erases all data",
+      "handsOff": "Hands off"
+    },
+    "scenes": [
+      {
+        "nav": "What you need",
+        "h": "What you need",
+        "p": "Have everything ready before you start. Installing takes one sitting, and most of it is waiting.",
+        "items": [
+          "A supported Pixel that isn't a carrier model: carrier versions can block unlocking.",
+          "A computer with at least 2 GB of free memory and 32 GB of free storage.",
+          "The USB-C cable that came with the phone, or another good one.",
+          "A Chromium-based browser such as Chrome, Edge or Brave (Shields off), in a normal window, not Incognito.",
+          "A direct connection: no USB hub, no virtual machine."
+        ],
+        "alt": "Illustration: the laptop checks its free memory, storage and browser. The Pixel lies face down, showing its camera bar, and the USB-C cable lies next to it, not plugged in."
+      },
+      {
+        "nav": "Developer options",
+        "h": "Turn on Developer options and OEM unlocking",
+        "p": "On the phone, open <strong>Settings › About phone</strong> and tap <strong>Build number</strong> seven times. Then open <strong>Settings › System › Developer options</strong> and switch on <strong>OEM unlocking</strong>.",
+        "items": [
+          "Tap Build number until the phone says you are a developer.",
+          "Switch on OEM unlocking in Developer options."
+        ],
+        "note": "Switch greyed out? Connect to the internet and wait a minute. If it stays grey, the phone may be a carrier model.",
+        "alt": "Illustration: a finger taps Build number seven times and the phone says you are now a developer. Then, in Developer options, the OEM unlocking switch slides on."
+      },
+      {
+        "nav": "Bootloader mode",
+        "h": "Start the phone in bootloader mode",
+        "p": "Turn the phone off. Hold <strong>volume down</strong> while you turn it on, and keep holding until the bootloader screen appears: a red warning symbol and <strong>Fastboot Mode</strong>. Don't select Start yet.",
+        "items": [
+          "Turn the phone off, then hold volume down while you turn it on.",
+          "Check that the screen says Fastboot Mode."
+        ],
+        "alt": "Illustration: the phone screen goes dark, the volume down key and the power key light up, and a bootloader screen appears with a warning symbol and the words Fastboot Mode. Our drawing, not the real screen."
+      },
+      {
+        "nav": "Connect",
+        "h": "Connect the cable",
+        "p": "Plug the phone straight into the computer. Don't use a hub or the front ports of a desktop case. On Linux, if you have just set up udev rules, unplug the cable and plug it in again.",
+        "items": ["Connect the phone straight to the computer, without a hub."],
+        "alt": "Illustration: the USB-C cable plugs into the laptop and the phone. A pulse of light runs along the cable, both ends flash, and the laptop reports a device in fastboot mode."
+      },
+      {
+        "nav": "Official installer",
+        "h": "Open the official installer",
+        "p": "On the computer, open <strong>grapheneos.org/install/web</strong> in a supported browser. That page has the real buttons. Keep this one open in another tab to follow along.",
+        "items": ["Open grapheneos.org/install/web on the computer."],
+        "alt": "Illustration: the laptop shows a browser window at grapheneos.org/install/web with a simple page of buttons. A sketch of the idea, not the real page."
+      },
+      {
+        "nav": "Unlock",
+        "h": "Unlock the bootloader",
+        "p": "In the installer, select <strong>Unlock bootloader</strong>. If the browser asks which device to use, choose the phone. On the phone, use a volume key to move to the option that accepts unlocking, then press the power button to confirm.",
+        "warn": "Unlocking erases everything on the phone.",
+        "items": [
+          "Select Unlock bootloader in the installer.",
+          "On the phone, choose accept with a volume key and confirm with the power button."
+        ],
+        "alt": "Illustration: the Unlock bootloader button is selected on the laptop. The phone asks for confirmation, a volume key moves the selection to accept, and the power key confirms. A warning says all data will be erased."
+      },
+      {
+        "nav": "Download and flash",
+        "h": "Download and flash the release",
+        "p": "Select <strong>Download release</strong>, then <strong>Flash release</strong>. The installer writes the firmware and the system on its own and restarts the phone a few times. If it asks, select <strong>Reconnect device</strong>.",
+        "warn": "Don't touch the phone, don't unplug the cable and don't close the tab until the installer says it is done.",
+        "note": "How long? Often 10 to 30 minutes in all. The download is more than a gigabyte, so your connection sets the pace; flashing itself usually takes a few minutes. The official page gives no fixed time.",
+        "items": [
+          "Select Download release.",
+          "Select Flash release and wait. Don't touch anything until it is done."
+        ],
+        "alt": "Illustration: falling red code fills the laptop screen while a progress bar grows, and the phone restarts on its own a few times. When the bar is full, the code turns green."
+      },
+      {
+        "nav": "Lock",
+        "h": "Lock the bootloader",
+        "p": "Select <strong>Lock bootloader</strong> and confirm on the phone with a volume key and the power button. Locking turns on full verified boot and stops fastboot from flashing or erasing the phone.",
+        "warn": "Locking erases the phone again.",
+        "items": [
+          "Select Lock bootloader.",
+          "Confirm on the phone with a volume key and the power button."
+        ],
+        "alt": "Illustration: the Lock bootloader button is selected on the laptop. The phone asks for confirmation, the volume and power keys light up, and a padlock closes."
+      },
+      {
+        "nav": "First start",
+        "h": "Start, turn off OEM unlocking, verify",
+        "p": "With <strong>Start</strong> selected, press the power button. Every time the phone starts, a yellow notice says it is loading a different operating system and shows an ID: the hash of the verified boot key. Compare it with the value for your model on the official page. On the last setup screen, a switch that turns OEM unlocking off is on by default: leave it on.",
+        "note": "Want an independent check? The Auditor app verifies the phone from a second Android device (hardware-based attestation).",
+        "items": [
+          "Start the phone with the power button.",
+          "Compare the boot key hash with the official value for your model.",
+          "Leave OEM unlocking turned off at the end of setup.",
+          "Optional: check the phone with the Auditor app."
+        ],
+        "alt": "Illustration: the phone starts and shows a yellow notice with an ID made of placeholder blocks, not a real hash. The laptop shows green ticks for verified boot, the boot key hash and OEM unlocking off."
+      },
+      {
+        "nav": "After installation",
+        "h": "After installation",
+        "p": "GrapheneOS is installed. Add your eSIM, get the GhostBee app, then choose the rest of your apps.",
+        "items": ["Add the eSIM.", "Get the GhostBee app.", "Choose your apps."],
+        "alt": "Illustration: the cable is unplugged. The phone shows the GhostBee bee mark and an eSIM chip."
+      }
+    ],
+    "next": {
+      "esim": "Add the eSIM",
+      "download": "Get the GhostBee app",
+      "apps": "Choose your apps",
+      "appsTeaser": "Then set up the phone with apps you trust: pick them from our app kit."
+    },
+    "card": {
+      "kicker": "Visual guide",
+      "h": "See the installation, step by step",
+      "p": "An animated walk-through: the cable, the bootloader, flashing and locking. Watch it first, then follow along.",
+      "cta": "Open the visual guide"
+    }
+  },
+  "installer": {
+    "name": "GhostBee Pixel installer",
+    "meta": {
+      "title": "GhostBee Pixel installer: install GrapheneOS from your browser",
+      "description": "Unofficial, open-source browser installer for GrapheneOS on supported Pixels. It downloads official releases and checks their signature before writing anything."
+    },
+    "hero": {
+      "kicker": "Unofficial · open source · MIT",
+      "h": "Install GrapheneOS from your browser",
+      "lede": "Connect a supported Pixel with a USB cable. The installer unlocks the bootloader, downloads the official release, checks its signature and writes it to the phone. You confirm every step that erases data.",
+      "unofficial": "Unofficial. Not affiliated with or endorsed by GrapheneOS. Downloads official GrapheneOS releases directly from releases.grapheneos.org.",
+      "recommend": "We recommend the official GrapheneOS web installer. Use ours only if you prefer it.",
+      "official": "Open the official installer",
+      "start": "Open the GhostBee installer",
+      "guide": "Read the step-by-step guide",
+      "noscript": "The installer needs JavaScript. Without it, please use the official GrapheneOS installer.",
+      "wizard": "Start the GhostBee setup wizard",
+      "wizardNote": "The wizard asks first whether GrapheneOS is already on your Pixel. If it is, it goes straight to apps and wallpapers. If not, it installs it, then continues with apps."
+    },
+    "needs": {
+      "h": "What you need",
+      "list": [
+        "A supported Google Pixel bought unlocked (carrier models such as Verizon can't be unlocked).",
+        "A computer with Chrome, Edge, Brave (Shields off) or Chromium. Firefox and Safari can't talk to USB devices.",
+        "At least 2 GB of free memory and 32 GB of free disk space. No private or incognito window.",
+        "A good USB-C cable, plugged straight into the computer (no hub).",
+        "A charged phone (above 50 %) and about 20 to 40 minutes.",
+        "A backup: unlocking, installing and locking each erase everything on the phone."
+      ]
+    },
+    "checks": {
+      "h": "What the installer checks",
+      "list": [
+        "The phone model is on the official installer's list of supported devices.",
+        "The release is the current stable one for your phone, never older than the newest release we saw when this site was built.",
+        "The signature (SSHSIG, Ed25519) matches the GrapheneOS factory image key built into the installer.",
+        "The image is made for your exact phone (<code>require board</code> in <code>android-info.txt</code>).",
+        "Locking is offered only after a complete install without errors."
+      ],
+      "note": "These checks run in your browser. They don't replace the final check on the phone: compare the verified boot key hash with the one on grapheneos.org, and use Auditor."
+    },
+    "open": {
+      "h": "Open source",
+      "p": "The installer engine is MIT-licensed. It uses the official installer's logic and the same fastboot.js build, byte for byte. The code will be published under the GhostBee organisation on GitHub, with a list of every difference from the official installer.",
+      "licenses": "Licences and notices"
+    },
+    "gate": {
+      "title": "Before you start",
+      "intro": "This is an unofficial installer made by GhostBee (T&T 2026 Ltd). It writes a new operating system to your phone and erases all data on it.",
+      "recommendH": "We recommend the official GrapheneOS installer",
+      "recommendP": "It is made by the GrapheneOS project and does the same job. Only GrapheneOS has to be trusted there; here you also trust our code.",
+      "officialBtn": "Use the official installer (new tab)",
+      "readH": "Please read",
+      "terms": "Installer Terms of Use",
+      "privacy": "Installer Privacy Policy",
+      "newTab": "opens in a new tab",
+      "acceptTerms": "I have read and accept the Installer Terms of Use.",
+      "acceptPrivacy": "I have read the Installer Privacy Policy.",
+      "continue": "Continue to the GhostBee installer",
+      "cancel": "Back to the guide",
+      "hint": "Continue is available once both boxes are ticked. Your choice is kept only in this browser tab."
+    },
+    "app": {
+      "label": "GhostBee Pixel installer",
+      "unofficial": "Unofficial",
+      "official": "Official installer",
+      "exit": "Exit",
+      "exitBusy": "Please wait: the phone is busy. Leaving now can leave it without a working system.",
+      "log": "Log",
+      "logShow": "Show log",
+      "logHide": "Hide log",
+      "logEmpty": "Real steps appear here as they happen.",
+      "back": "Back",
+      "next": "Next",
+      "stepOf": "Step {{n}} of {{total}}",
+      "keys": "Use ← and → to move between steps.",
+      "dontUnplug": "Don't unplug the phone, close this tab or let the computer sleep.",
+      "busy": "Working…",
+      "progress": "Progress",
+      "error": "Stopped: {{message}}",
+      "retry": "Try again",
+      "useOfficial": "If this keeps happening, use the official installer."
+    },
+    "steps": {
+      "check": {
+        "nav": "Check",
+        "h": "Check this computer",
+        "p": "The installer checks your browser and asks our site whether it is currently allowed to run.",
+        "webusb": "Browser can talk to USB devices (WebUSB)",
+        "secure": "Secure connection (HTTPS)",
+        "ed25519": "Browser can check Ed25519 signatures",
+        "status": "Installer is up to date with the official installer",
+        "quota": "Browser storage looks low. The download needs about 2 GB; free up disk space and don't use a private window.",
+        "ok": "All checks passed.",
+        "noWebusb": "This browser can't talk to USB devices. Use Chrome, Edge, Brave or Chromium on a computer, or an Android phone with Chrome (not in desktop mode).",
+        "noEd25519": "This browser is too old to check the signature. Update Chrome, Edge or Brave to version 137 or newer.",
+        "off": "The GhostBee installer is temporarily unavailable, please use the official installer. It switches off automatically when the official installer changes, until we have reviewed the change.",
+        "checking": "Checking…"
+      },
+      "connect": {
+        "nav": "Connect",
+        "h": "Start the phone in Fastboot Mode",
+        "steps": [
+          "Turn on OEM unlocking first: Settings → About phone → tap Build number 7 times, then Settings → System → Developer options → OEM unlocking. The phone needs an internet connection for this.",
+          "Turn the phone off. Hold the volume down button and press power. Keep holding volume down until you see a red triangle and the words “Fastboot Mode”.",
+          "Don't press power again: the phone must stay in Fastboot Mode.",
+          "Connect the cable, then press “Connect phone” and choose the phone in the browser window."
+        ],
+        "tablet": "Pixel Tablet: take it off the stand first.",
+        "btn": "Connect phone",
+        "found": "Connected: {{name}} ({{product}})",
+        "lockedState": "Bootloader: locked",
+        "unlockedState": "Bootloader: unlocked"
+      },
+      "unlock": {
+        "nav": "Unlock",
+        "h": "Unlock the bootloader",
+        "p": "Unlocking lets the installer write a new system. It erases everything on the phone.",
+        "btn": "Unlock bootloader",
+        "onPhone": "Now look at the phone: press a volume button until it shows “Unlock the bootloader”, then press power. Then press “Check again”.",
+        "check": "Check again",
+        "already": "The bootloader is unlocked. You can continue.",
+        "confirmTitle": "Erase the phone and unlock?",
+        "confirmBody": "Unlocking the bootloader erases all data on the phone: photos, apps, accounts, everything. This can't be undone.",
+        "confirmTick": "I have a backup, or I don't need the data on this phone.",
+        "confirmYes": "Erase and unlock",
+        "cannot": "This phone can't be unlocked. Either OEM unlocking is off (turn it on in Developer options, with internet) or it is a carrier model that blocks unlocking. Nothing was changed."
+      },
+      "download": {
+        "nav": "Download",
+        "h": "Download and check the release",
+        "p": "The installer finds the current stable release for your phone and downloads it (about 2 GB) and its signature directly from releases.grapheneos.org. Then it checks the signature and that the image is for this phone.",
+        "btn": "Download and check",
+        "release": "Release {{version}} for {{name}}",
+        "downloading": "Downloading",
+        "hashing": "Checking signature",
+        "verified": "Signature and phone model verified. Nothing has been written to the phone yet."
+      },
+      "install": {
+        "nav": "Install",
+        "h": "Install GrapheneOS",
+        "p": "The installer checks the signature once more, then writes the release to the phone. The phone restarts into Fastboot Mode a few times. This takes about 10 minutes.",
+        "btn": "Install",
+        "confirmTitle": "Install and erase the phone?",
+        "confirmBody": "Installing replaces the operating system and erases all data on the phone. Keep the cable connected until the installer says it is done.",
+        "confirmTick": "I understand that all data on this phone will be erased.",
+        "confirmYes": "Erase and install",
+        "reconnect": "The phone restarted. Tap “Reconnect” and choose the phone again.",
+        "reconnectBtn": "Reconnect",
+        "done": "Installed without errors."
+      },
+      "lock": {
+        "nav": "Lock",
+        "h": "Lock the bootloader",
+        "p": "Locking turns on full verified boot and protects the phone against tampering. It erases the phone once more (it is new, so nothing is lost).",
+        "notReady": "Locking becomes available only after a complete install without errors in this session, on this phone.",
+        "btn": "Lock bootloader",
+        "confirmTitle": "Lock the bootloader?",
+        "confirmBody": "The phone will be erased again. Only lock after the install finished without errors: locking a phone without a working system can leave it unable to start.",
+        "confirmTick": "The installer said the install finished without errors.",
+        "confirmYes": "Lock bootloader",
+        "onPhone": "Now look at the phone: press a volume button until it shows “Lock the bootloader”, then press power.",
+        "done": "Locking started. Confirm it on the phone.",
+        "skip": "You can skip this for now, but we recommend locking."
+      },
+      "finish": {
+        "nav": "Finish",
+        "h": "Start GrapheneOS",
+        "steps": [
+          "On the phone, with “Start” selected, press power. On every start the phone shows a yellow notice that it runs a different operating system: this is normal.",
+          "During first setup, the last screen has an OEM unlocking toggle. Leave it set to turn OEM unlocking off. Later you can find it in Settings → System → Developer options.",
+          "Check the installation yourself: compare the verified boot key hash shown on the phone with the hash on the official page, and use the Auditor app."
+        ],
+        "verify": "Verify the installation on grapheneos.org",
+        "auditor": "Auditor app tutorial",
+        "notLocked": "The bootloader is still unlocked. You can lock it later with the installer or the official installer, after a fresh install.",
+        "appsH": "Next: install your apps",
+        "appsP": "In the GhostBee App Kit you pick apps and install them together. Obtainium is the recommended way: apps then update straight from their developers. You can also use the same USB cable for a direct install from this computer: turn on USB debugging on the phone first, and turn it off again when you're done.",
+        "appsBtn": "Next: install your apps",
+        "esim": "Set up GhostBee eSIM"
+      }
+    },
+    "log": {
+      "connect": {
+        "run": "connect to phone (fastboot over WebUSB)",
+        "ok": "connected: {{name}} ({{product}})"
+      },
+      "unlocked": {
+        "yes": "bootloader unlocked",
+        "no": "bootloader locked"
+      },
+      "ability": {
+        "ok": "unlocking allowed (get_unlock_ability: 1)",
+        "unknown": "unlock ability not reported, the phone will decide"
+      },
+      "unlock": {
+        "run": "flashing unlock: confirm on the phone",
+        "ok": "unlock request sent",
+        "already": "bootloader already unlocked, skipped"
+      },
+      "release": {
+        "run": "find current stable release for {{product}}",
+        "ok": "release {{version}} (stable, minimum {{min}})"
+      },
+      "download": {
+        "run": "download factory image {{file}}",
+        "ok": "downloaded {{file}} ({{size}})"
+      },
+      "sigdl": {
+        "run": "download signature {{file}}",
+        "ok": "downloaded {{file}}"
+      },
+      "hash": {
+        "run": "SHA-512 over {{file}}",
+        "ok": "SHA-512 {{short}}"
+      },
+      "sig": {
+        "run": "check signature",
+        "ok": "signature verified (SSHSIG ed25519, key {{key}}, namespace \"{{namespace}}\")"
+      },
+      "board": {
+        "run": "check android-info.txt",
+        "ok": "board matches ({{board}} = {{product}})"
+      },
+      "recheck": {
+        "run": "check the signature again before writing"
+      },
+      "snapshot": {
+        "run": "check for a pending OTA update",
+        "cancelled": "pending OTA update cancelled ({{status}})",
+        "none": "no pending OTA update"
+      },
+      "flash": {
+        "run": "flash {{file}} (erases data)",
+        "step": "{{action}} {{item}}",
+        "reconnect": "phone restarted, waiting for reconnect",
+        "ok": "install complete: {{file}}"
+      },
+      "lock": {
+        "run": "flashing lock: confirm on the phone",
+        "ok": "lock request sent"
+      },
+      "status": {
+        "ok": "installer status: enabled (checked {{date}})",
+        "off": "installer status: off ({{reason}})"
+      },
+      "env": {
+        "ok": "browser: WebUSB, HTTPS and Ed25519 available",
+        "bad": "browser check failed"
+      },
+      "action": {
+        "load": "loading",
+        "unpack": "unpacking",
+        "flash": "writing",
+        "wipe": "wiping",
+        "reboot": "restarting"
+      },
+      "error": "{{message}}",
+      "usb": {
+        "released": "fastboot USB connection released, ready for USB debugging"
+      }
+    },
+    "err": {
+      "env": {
+        "noWebUsb": "This browser can't talk to USB devices.",
+        "noEd25519": "This browser can't check Ed25519 signatures. Please update it.",
+        "insecureContext": "The page is not on a secure connection.",
+        "quota": "Not enough browser storage. Free up disk space and don't use a private window.",
+        "usbBlocked": "USB access is blocked in this browser (a setting, an extension or a policy). In Brave, turn Shields off for this site."
+      },
+      "status": {
+        "unavailable": "The installer is temporarily unavailable. Please use the official installer.",
+        "noMinimum": "We couldn't confirm the current release for this phone when the site was built. Please use the official installer."
+      },
+      "device": {
+        "notConnected": "No phone connected.",
+        "notSelected": "No phone was chosen. Is it in Fastboot Mode and connected?",
+        "unsupported": "This phone ({{product}}) is not supported.",
+        "changed": "A different phone is connected. Start again from “Connect”.",
+        "locked": "The bootloader is locked. Unlock it first.",
+        "cannotUnlock": "This phone can't be unlocked (OEM unlocking off or carrier model).",
+        "unlockRejected": "The bootloader was not unlocked. Please try again and confirm on the phone.",
+        "lockRejected": "The bootloader was not locked. Please try again and confirm on the phone.",
+        "busy": "Another program is using the phone (often adb or Android Studio). Close it, then try again. On a Mac or PC with Android tools, run “adb kill-server”."
+      },
+      "release": {
+        "metadata": "The release information looked wrong, so nothing was downloaded.",
+        "belowMinimum": "The server offered an older release ({{version}}) than allowed ({{min}}). Nothing was downloaded.",
+        "tooOld": "The offered release is too old. Nothing was downloaded.",
+        "future": "The offered release has a date in the future. Nothing was downloaded.",
+        "origin": "A file came from somewhere other than releases.grapheneos.org. Stopped.",
+        "download": "The download failed. Check your connection and try again."
+      },
+      "sig": {
+        "armor": "The signature file is not valid. Nothing was written to the phone.",
+        "format": "The signature file is not valid. Nothing was written to the phone.",
+        "version": "Unknown signature version. Nothing was written to the phone.",
+        "key": "The image is not signed with the GrapheneOS key. Nothing was written to the phone.",
+        "namespace": "The signature is not for a factory image. Nothing was written to the phone.",
+        "hash": "Unexpected signature hash. Nothing was written to the phone.",
+        "algorithm": "Unexpected signature type. Nothing was written to the phone.",
+        "invalid": "The signature does not match the image. Nothing was written to the phone."
+      },
+      "zip": {
+        "format": "The image file is damaged. Nothing was written to the phone.",
+        "layout": "The image file has an unexpected layout. Nothing was written to the phone.",
+        "boardMissing": "The image does not say which phone it is for. Nothing was written to the phone.",
+        "boardMismatch": "The image is for another phone ({{board}}). Nothing was written to the phone."
+      },
+      "state": {
+        "notConfirmed": "Please confirm this step first.",
+        "notVerified": "This step isn't available yet.",
+        "busy": "Please wait for the current step to finish.",
+        "lockNotAllowed": "Locking is available only after a complete install without errors on this phone."
+      },
+      "flash": {
+        "failed": "The install stopped with an error. Don't lock the bootloader. Reconnect and install again."
+      },
+      "io": {
+        "failed": "Something went wrong: {{message}}"
+      }
+    },
+    "off": {
+      "missing": "status file missing",
+      "schema": "status file not readable",
+      "stale": "status older than 7 days",
+      "engineMismatch": "status from another version",
+      "upstreamChanged": "official installer changed",
+      "upstreamUnreachable": "official installer not checked",
+      "keyChanged": "signing key changed",
+      "keyUnreachable": "signing key not checked",
+      "manual": "switched off by us"
+    },
+    "beta": {
+      "badge": "Beta",
+      "note": "Not yet tested on every Pixel model. The official installer is the safest choice."
+    }
+  },
+  "legal": {
+    "binding": "This English version is the binding version.",
+    "convenience": "This is a convenience translation. The English version is binding.",
+    "englishLink": "Read the binding English version",
+    "updated": "Last updated: {{date}}",
+    "draft": "Version 1.0",
+    "toc": "Contents",
+    "installerTerms": {
+      "title": "Installer Terms of Use",
+      "description": "Terms of use for the free, open-source GhostBee Pixel installer: what it does, your responsibilities, the risks of flashing a phone and our liability.",
+      "sections": [
+        {
+          "h": "1. About these terms",
+          "p": [
+            "These terms apply to the GhostBee Pixel installer at ghostbee.io/install (the “Installer”). The Installer is provided by T&T 2026 Ltd, trading as Roambee and GhostBee, a company registered in England and Wales (company number 17490180), 71-75 Shelton Street, Covent Garden, London WC2H 9JQ, United Kingdom (“we”, “us”).",
+            "By ticking the box and using the Installer you agree to these terms. If you don't agree, please don't use the Installer. You can use the official GrapheneOS web installer at grapheneos.org/install/web instead, which we recommend."
+          ]
+        },
+        {
+          "h": "2. What the Installer does",
+          "p": [
+            "The Installer is a free, open-source tool that runs in your web browser. Using WebUSB, it talks to a supported Google Pixel in Fastboot Mode. On your instructions it can unlock the bootloader, download the official GrapheneOS factory image and its signature directly from releases.grapheneos.org, check that signature with the GrapheneOS public key built into the Installer, check that the image is for your device, write the image to your device and lock the bootloader.",
+            "We don't host, change or redistribute GrapheneOS images. The software that ends up on your phone is the official GrapheneOS release, provided by the GrapheneOS project under its own terms."
+          ]
+        },
+        {
+          "h": "3. No affiliation with GrapheneOS",
+          "p": [
+            "GrapheneOS is an independent open-source project. “GrapheneOS” is a trademark of its owner. We are not affiliated with, endorsed by or sponsored by the GrapheneOS project, and it does not support this Installer. Please don't ask the GrapheneOS community for help with our Installer; contact us instead (section 12).",
+            "If our instructions differ from the official instructions on grapheneos.org, the official instructions prevail."
+          ]
+        },
+        {
+          "h": "4. Free of charge",
+          "p": [
+            "The Installer is free. You don't need an account, and you don't need to buy anything from us to use it. Using it is not part of any purchase from us."
+          ]
+        },
+        {
+          "h": "5. Your responsibilities",
+          "p": ["Before and while using the Installer, you agree to:"],
+          "list": [
+            "use it only on a device you own or are allowed to modify;",
+            "use a device on the supported list that is not locked by a carrier;",
+            "back up your data first: unlocking, installing and locking the bootloader each erase all data on the device;",
+            "charge the device (we suggest above 50 %) and use a good USB cable connected directly to the computer, not through a hub;",
+            "use a supported browser on a computer with enough free memory and storage;",
+            "not disconnect the device, close the page or let the computer sleep while the Installer is working;",
+            "read and follow the prompts in the Installer and on the device;",
+            "after installation, check the verified boot key hash on grapheneos.org and, if you wish, with the Auditor app;",
+            "follow the laws that apply to you."
+          ]
+        },
+        {
+          "h": "6. Risks you should know about",
+          "p": [
+            "Changing a phone's operating system has risks. All data on the device will be erased. An interrupted or failed installation can leave the device unable to start until it is installed again. Locking the bootloader on a device without a working system can make it unusable; this is why the Installer only offers locking after a complete installation without errors in the same session. Changing the operating system may affect the manufacturer's or seller's warranty, depending on its terms. Some apps and services may work differently on GrapheneOS."
+          ]
+        },
+        {
+          "h": "7. Availability and changes",
+          "p": [
+            "We may change, suspend or withdraw the Installer at any time, for example when the official installer changes. The Installer switches itself off automatically in that case until we have reviewed the change. We may update these terms; the date at the top shows the current version. The version you accepted applies to your use in that session."
+          ]
+        },
+        {
+          "h": "8. Our responsibility for loss or damage",
+          "p": [
+            "Nothing in these terms limits or excludes our liability for death or personal injury caused by our negligence, for fraud or fraudulent misrepresentation, or for any other liability that cannot be limited or excluded under the law of England and Wales.",
+            "If you use the Installer as a consumer, you have legal rights. The statutory rights for digital content in Chapter 3 of the Consumer Rights Act 2015 apply where digital content is supplied for a price, or free of charge together with paid goods, services or digital content (section 33). The Installer is generally available free of charge and is not supplied with any purchase, so we believe those rights do not apply to it. If they do apply, nothing in these terms excludes or restricts them, and if digital content we supplied damages your device or other digital content because we did not use reasonable care and skill, we will repair the damage or pay you compensation as section 46 of that Act requires.",
+            "We are responsible for loss or damage you suffer that is a foreseeable result of our breaking these terms or our failing to use reasonable care and skill. Loss or damage is foreseeable if it is obvious that it will happen or if, when you started using the Installer, both we and you knew it might happen. We are not responsible for loss or damage that is not foreseeable.",
+            "We are not responsible for loss or damage caused by: your not following the instructions in the Installer or on the device; using an unsupported or carrier-locked device; interruptions caused by your computer, cable, browser, power or network; the GrapheneOS software itself or the GrapheneOS servers, which we don't control; or the loss of data that a backup made before using the Installer would have prevented.",
+            "The Installer is for domestic and private use. If you use it for a business, we have no liability to you for loss of profit, loss of business, business interruption or loss of business opportunity, and our total liability to a business user is limited to £100, except where the law does not allow such a limit.",
+            "Apart from the above, and to the extent the law allows, the Installer is provided “as is”. We don't promise that it will be free of errors, always available or compatible with your device. This does not affect your statutory rights."
+          ]
+        },
+        {
+          "h": "9. Open-source licence",
+          "p": [
+            "The Installer's code is licensed under the MIT licence and will be published under the GhostBee organisation on GitHub. It includes software from others under their own licences: the GrapheneOS web installer logic (MIT), fastboot.js (MIT), zip.js (BSD-3-Clause), pako (MIT and Zlib) and @noble/hashes (MIT). The licences are listed in the source and at ghostbee.io/installer/LICENSE.txt. These terms apply to the Installer we host on ghostbee.io; the licences apply to the code itself."
+          ]
+        },
+        {
+          "h": "10. Your privacy",
+          "p": [
+            "The Installer works in your browser. We don't receive information about your device. Please read the Installer Privacy Policy."
+          ]
+        },
+        {
+          "h": "11. Law and courts",
+          "p": [
+            "These terms are governed by the law of England and Wales. You can bring legal proceedings in the courts of England and Wales. If you live in Scotland, you can also bring proceedings in Scotland; if you live in Northern Ireland, also in Northern Ireland. If you live in another country, you also keep the protection of the mandatory consumer laws of that country."
+          ]
+        },
+        {
+          "h": "12. Contact and complaints",
+          "p": [
+            "Questions or complaints: support@roambee.io. Security issues: security@roambee.io. Post: T&T 2026 Ltd, 71-75 Shelton Street, Covent Garden, London WC2H 9JQ, United Kingdom.",
+            "These terms are written in English. Translations are provided for convenience only; if they differ, the English version applies."
+          ]
+        }
+      ]
+    },
+    "installerPrivacy": {
+      "title": "Installer Privacy Policy",
+      "description": "How the GhostBee Pixel installer handles data: it works in your browser, downloads come straight from releases.grapheneos.org, no cookies, no analytics.",
+      "sections": [
+        {
+          "h": "1. Who we are",
+          "p": [
+            "The controller is T&T 2026 Ltd, trading as Roambee and GhostBee, 71-75 Shelton Street, Covent Garden, London WC2H 9JQ, United Kingdom, company number 17490180, registered with the UK Information Commissioner's Office under number ZC289986. Contact: support@roambee.io.",
+            "This policy covers the GhostBee Pixel installer at ghostbee.io/install and its legal pages."
+          ]
+        },
+        {
+          "h": "2. In short",
+          "list": [
+            "The Installer works in your browser. Information about your phone stays on your computer.",
+            "The GrapheneOS files are downloaded by your browser directly from releases.grapheneos.org, not through us.",
+            "No account, no cookies, no analytics, no advertising, no tracking.",
+            "Our server does not keep request logs."
+          ]
+        },
+        {
+          "h": "3. What happens in your browser",
+          "p": [
+            "To install GrapheneOS, the Installer reads technical values from your phone over USB, such as the model codename, whether the bootloader is locked, the active slot and whether unlocking is allowed. These values are used only in your browser's memory to run the installation. They are never sent to us.",
+            "The downloaded factory image (about 2 GB) is kept only in your browser's memory for the current session. We don't save it in permanent browser storage. It is gone when you close the tab. The log you see next to the installer also stays in your browser."
+          ]
+        },
+        {
+          "h": "4. Session storage",
+          "p": [
+            "The page saves in your browser's session storage that you accepted the Installer Terms of Use and read this policy (with the date of the version), so we don't ask again while the tab is open. Other GhostBee pages may save checklist ticks the same way. Session storage is cleared when you close the tab and is never sent to us. This storage is strictly necessary for the service you ask for, so it doesn't need consent under the Privacy and Electronic Communications Regulations."
+          ]
+        },
+        {
+          "h": "5. Data needed to show the page",
+          "p": [
+            "When your browser loads ghostbee.io, our hosting provider Cloudflare, Inc. processes your IP address and the technical details of the request to deliver the page and protect it against attacks. Cloudflare acts as our processor. We have turned off request logging for this site, and our code does not read or store your IP address. Cloudflare may process data outside the UK; this is covered by the UK International Data Transfer Addendum or the UK Extension to the EU-US Data Privacy Framework. Our lawful basis is our legitimate interest in running a secure website."
+          ]
+        },
+        {
+          "h": "6. GrapheneOS servers",
+          "p": [
+            "Your browser connects directly to releases.grapheneos.org to get the release information, the factory image and its signature. Like any web server, it receives your IP address and request details. The GrapheneOS project is an independent organisation, and its own privacy practices apply. Links to grapheneos.org and attestation.app open those sites in a new tab; their policies apply there."
+          ]
+        },
+        {
+          "h": "7. USB permission",
+          "p": [
+            "Your browser asks you to choose the phone before the Installer can use it. You can remove this permission at any time in your browser's site settings."
+          ]
+        },
+        {
+          "h": "8. If you write to us",
+          "p": [
+            "If you email us, we use your email address and message to answer you (lawful basis: our legitimate interest in providing support). We keep the conversation for up to 24 months, then delete it."
+          ]
+        },
+        {
+          "h": "9. Your rights",
+          "p": [
+            "Under UK data protection law you have the right to access, correct and delete your personal data, to restrict or object to its use and to data portability. Because the Installer collects almost nothing, these rights mostly concern emails you send us. To use them, write to support@roambee.io. You can also complain to the Information Commissioner's Office (ico.org.uk, 0303 123 1113)."
+          ]
+        },
+        {
+          "h": "10. Changes",
+          "p": [
+            "We will update this policy if the Installer changes how it handles data. The date at the top shows the current version.",
+            "This policy is written in English. Translations are provided for convenience only; if they differ, the English version applies."
+          ]
+        }
+      ]
+    }
+  },
+  "browserSupport": {
+    "label": "Browser check",
+    "h": {
+      "installer": "This browser isn't supported",
+      "appkit": "USB install isn't available in this browser"
+    },
+    "lead": {
+      "installer": "The GhostBee installer talks to your Pixel over USB and checks the GrapheneOS signature inside the browser. This browser can't do that, so the installer stays closed:",
+      "appkit": "Installing over USB needs a browser that can talk to USB devices. This browser can't, so the USB method is switched off:"
+    },
+    "reason": {
+      "insecure": "The page is not on a secure (HTTPS) connection.",
+      "noWebusb": "No WebUSB: this browser can't talk to USB devices. Firefox and Safari don't have it, and neither does any browser on iPhone or iPad.",
+      "usbBlocked": "USB access is blocked here by a browser setting, an extension or a policy. In Brave, turn Shields off for this site. On a work computer, your admin may have blocked USB.",
+      "noEd25519": "This browser can't check Ed25519 signatures, which the installer needs to verify the GrapheneOS download. Update Chrome or Edge to version 137 or newer."
+    },
+    "obtainium": "Obtainium doesn't need USB and works from any browser, right on your GrapheneOS phone. It is the recommended method anyway.",
+    "supportedH": "Supported browsers",
+    "supported": {
+      "installer": "Chrome or Microsoft Edge 137 or newer, or a current Brave (with Shields off for this site), on Windows, macOS, Linux or ChromeOS. Chrome or Vanadium on another Android phone works too, with a USB-C cable. Other Chromium-based browsers such as Opera or Vivaldi usually work, but we haven't tested them.",
+      "appkit": "Chrome, Microsoft Edge or Brave on Windows, macOS, Linux or ChromeOS, or Chrome or Vanadium on another Android phone, with a USB-C cable. Other Chromium-based browsers such as Opera or Vivaldi usually work, but we haven't tested them."
+    },
+    "notSupported": "Not supported: Firefox, Safari, and every browser on iPhone and iPad (no WebUSB).",
+    "copyLead": "Open this page in a supported browser",
+    "copy": "Copy link",
+    "official": "Official GrapheneOS installer",
+    "officialNote": "The official web installer needs one of these browsers too. Without one, the official guide also explains the command-line install.",
+    "soft": {
+      "fullscreen": {
+        "installer": "Fullscreen isn't available in this browser: the installer fills the window instead.",
+        "appkit": "Fullscreen isn't available in this browser: the App Kit fills the window instead."
+      },
+      "wakeLock": "This browser can't keep the screen on: set your computer not to sleep while it installs."
+    }
+  },
+  "donate": {
+    "metaTitle": "Support GhostBee with a crypto donation",
+    "metaDescription": "GhostBee's installer, guides and app are free. If they saved you time, you can send a small crypto donation. No account, no name, no tracking.",
+    "label": "Donate",
+    "title": "Support GhostBee",
+    "lede": "GhostBee's installer, guides and app are free, and they'll stay that way. You don't owe us anything — but if this saved you time, a small donation would mean a lot and helps us keep the tools open-source and up to date.",
+    "private": "No account, no name, no tracking — just an address.",
+    "card": {
+      "label": "Optional",
+      "h": "Everything's set up. Want to help us keep going?",
+      "donate": "Donate",
+      "later": "Maybe later",
+      "page": "Open the donation page"
+    },
+    "addressesH": "Donation addresses",
+    "addressesLede": "Pick a network your wallet supports. Small amounts are welcome.",
+    "assets": "Assets",
+    "networks": "Networks",
+    "address": "Address",
+    "check": "Check the first and last 6 characters after pasting.",
+    "onlyOn": "Send only on {{network}}.",
+    "evmNote": "One address for all five networks. Send only on one of the networks shown.",
+    "memo": "Comment (memo)",
+    "memoNote": "Always add the comment {{memo}}. Everyone shares this TON address, and the comment tells us it's a donation.",
+    "qr": "QR code of the {{network}} address",
+    "qrTon": "QR code of the TON address with the comment {{memo}}",
+    "copyAll": "Copy all addresses",
+    "copyAllHint": "Plain text, for a note or a password manager.",
+    "fine": {
+      "h": "Good to know",
+      "items": [
+        "Donations are voluntary and non-refundable.",
+        "T&T 2026 Ltd is a company, not a charity.",
+        "Donations go to the open-source installer, the guides and the app.",
+        "We don't ask for your name and don't link a donation to anyone.",
+        "Send only on the network shown. Coins sent on another network can be lost.",
+        "Your wallet charges a network fee.",
+        "Small amounts are welcome."
+      ]
+    },
+    "footer": "Donate"
+  },
+  "wallpapers": {
+    "meta": {
+      "title": "GhostBee wallpapers: 176 free dark wallpapers for GrapheneOS",
+      "description": "176 free dark wallpapers in the GhostBee look, made for OLED screens: true black, a calm top for the clock, phone and tablet sizes. No account, no tracking.",
+      "breadcrumb": "Wallpapers"
+    },
+    "kicker": "Wallpapers",
+    "h1": "Wallpapers for a quiet phone",
+    "lede": "176 dark wallpapers in the GhostBee look. True black for OLED screens, a calm top for the lock-screen clock and a calm bottom for the gesture bar. Free, no account, no tracking.",
+    "stats": {
+      "count": "{{n}} wallpapers",
+      "families": "{{n}} series",
+      "phone": "Phone: 1440 × 3120",
+      "tablet": "{{n}} also for Fold and tablet: 2560 × 1600"
+    },
+    "filter": {
+      "label": "Series",
+      "all": "All",
+      "shown": "{{n}} shown"
+    },
+    "families": {
+      "rain": {
+        "name": "Code rain",
+        "desc": "Falling hex code with red heads, and vertical terminal logs.",
+        "alt": "Code rain wallpaper: columns of faint characters falling on black, the leading ones glowing red."
+      },
+      "hud": {
+        "name": "HUD",
+        "desc": "A targeting reticle with thin rings, ticks and quiet readouts.",
+        "alt": "HUD wallpaper: a thin circular reticle with tick marks and red arcs on black, small readouts near the bottom."
+      },
+      "hex": {
+        "name": "Hex grid",
+        "desc": "Honeycomb fields and hex floors, with a few cells lit.",
+        "alt": "Hex grid wallpaper: a fading honeycomb pattern on black with a few cells glowing red."
+      },
+      "radar": {
+        "name": "Radar",
+        "desc": "Sweeps, range rings and a few contacts.",
+        "alt": "Radar wallpaper: range rings on black with a red sweep and a few small contacts."
+      },
+      "topo": {
+        "name": "Contours",
+        "desc": "Contour lines of a place that does not exist.",
+        "alt": "Contour wallpaper: thin topographic lines on black, one line in red and a marked peak."
+      },
+      "circuit": {
+        "name": "Circuit",
+        "desc": "Board traces, pads and a chip, with a few live signals.",
+        "alt": "Circuit wallpaper: dim grey board traces on black with a few red traces glowing."
+      },
+      "glitch": {
+        "name": "Glitch",
+        "desc": "The wordmark, the bee and the eye, cut into shifted slices.",
+        "alt": "Glitch wallpaper: a GhostBee wordmark or mark cut into shifted horizontal slices with a red offset."
+      },
+      "stars": {
+        "name": "Constellations",
+        "desc": "Star fields with made-up constellations and one red star.",
+        "alt": "Constellation wallpaper: a dark star field with thin lines joining a few stars and one glowing red star."
+      },
+      "bokeh": {
+        "name": "Bokeh",
+        "desc": "Out-of-focus red lights with one sharp detail.",
+        "alt": "Bokeh wallpaper: soft out-of-focus red light points on black."
+      },
+      "mono": {
+        "name": "Minimal",
+        "desc": "Pure geometry: a ring, a line, an eye, a horizon.",
+        "alt": "Minimal wallpaper: one geometric shape in thin lines on black with a red accent."
+      },
+      "glitch-rgb": {
+        "name": "RGB split",
+        "desc": "Colour channels pulled apart, datamosh blocks and pixel-sort smears.",
+        "alt": "RGB split glitch wallpaper: a GhostBee word or mark with red and dark colour fringes, displaced blocks and vertical smears on black."
+      },
+      "glitch-scan": {
+        "name": "VHS",
+        "desc": "CRT scanlines, tracking tears, tape noise and an on-screen display.",
+        "alt": "VHS glitch wallpaper: a GhostBee word, mark or test card with scanlines, wavy tracking tears and tape noise on black, with a small PLAY or REC label."
+      },
+      "terminal": {
+        "name": "Terminal",
+        "desc": "Dense columns of logs, hex and processes, with a red cursor.",
+        "alt": "Terminal wallpaper: dim columns of monospaced log lines on black, a few in red, and a red block cursor."
+      },
+      "wire": {
+        "name": "Wireframe",
+        "desc": "Wireframe terrain, ridges, tunnels and a globe.",
+        "alt": "Wireframe wallpaper: thin white mesh lines on black forming a landscape, tunnel or globe, with one red line or a red sun."
+      },
+      "eye": {
+        "name": "Eye",
+        "desc": "The red eye up close: irises, apertures and quiet rings.",
+        "alt": "Eye wallpaper: a red iris or aperture drawn in fine lines on black, with a soft red glow."
+      },
+      "honeycomb": {
+        "name": "Honeycomb",
+        "desc": "Fine bee-hex lines, a lit cell and a little honey.",
+        "alt": "Honeycomb wallpaper: a fine hexagon pattern in thin grey lines on black, with a few cells lit in red or amber."
+      },
+      "noise": {
+        "name": "Grain",
+        "desc": "Very dark glows under film grain: a beam, an eclipse, a horizon.",
+        "alt": "Grain wallpaper: a very dark red glow covered in fine film grain on black."
+      }
+    },
+    "online": "Online series: green instead of red.",
+    "variant": "number {{n}}",
+    "card": {
+      "open": "Open {{id}}",
+      "phone": "Phone",
+      "tablet": "Tablet",
+      "onlineChip": "Online"
+    },
+    "zip": "Download the series (ZIP, {{size}})",
+    "viewer": {
+      "label": "Wallpaper preview",
+      "close": "Close",
+      "prev": "Previous",
+      "next": "Next",
+      "clock": "Show the lock-screen clock",
+      "preview": "Preview in a phone frame. Your phone crops the centre to fit its screen.",
+      "phone": "Download for phone",
+      "phoneMeta": "1440 × 3120 · {{size}}",
+      "tablet": "Download for Fold / tablet",
+      "tabletMeta": "2560 × 1600 · {{size}}",
+      "noTablet": "This one is for phones only.",
+      "series": "Series: {{name}}",
+      "count": "{{n}} of {{total}}"
+    },
+    "how": {
+      "h": "How to set it on GrapheneOS",
+      "intro": "It takes a minute. Names in the menus can differ a little between Android versions.",
+      "steps": [
+        "Tap Download. The file goes to Downloads.",
+        "Long-press an empty spot on the home screen, then tap Wallpaper & style.",
+        "Tap More wallpapers, then My photos, and pick the file from Downloads.",
+        "Move or zoom if you like, tap Set wallpaper, then choose Home screen, Lock screen or both."
+      ],
+      "altH": "With a gallery app",
+      "alt": "If you use a gallery app (for example one from the App Kit), open the image there, tap ⋮, then Set as wallpaper.",
+      "note": "Everything happens on your phone. This page sets no cookies and loads nothing from other sites."
+    },
+    "live": {
+      "h": "Live wallpapers",
+      "p": "Live wallpapers come with the GhostBee app update: code rain, radar, the eye and an online pulse."
+    },
+    "license": "Free to use on your own devices. Please do not sell them or pass them off as your own.",
+    "footer": "Wallpapers",
+    "finish": {
+      "h": "Make it yours",
+      "p": "176 dark GhostBee wallpapers for OLED screens, free.",
+      "btn": "Get a wallpaper"
+    }
+  }
+}

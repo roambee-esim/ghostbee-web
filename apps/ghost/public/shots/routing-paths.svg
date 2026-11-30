@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" width="560" height="360" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" fill="#E8E6E1">
+  <title>Home routing and local breakout</title>
+  <defs>
+    <marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A9ADB3"/></marker>
+    <g id="phone"><rect x="-8" y="-14" width="16" height="28" rx="3" fill="#0D0F12" stroke="#A9ADB3" stroke-width="1.5"/><path d="M-3 9h6" stroke="#A9ADB3" stroke-width="1.5"/></g>
+    <g id="mast" fill="none" stroke="#A9ADB3" stroke-width="1.5"><path d="M0 -6L-10 16M0 -6L10 16M-6 6h12"/><circle cx="0" cy="-10" r="3" fill="#A9ADB3"/><path d="M-9 -18a12 12 0 0 0 0 16M9 -18a12 12 0 0 1 0 16"/></g>
+    <g id="pgw"><rect x="-22" y="-14" width="44" height="28" fill="#0D0F12" stroke="#FF4438" stroke-width="2"/><text x="0" y="5" font-size="12" font-weight="700" text-anchor="middle">PGW</text></g>
+    <g id="net" fill="none" stroke="#A9ADB3" stroke-width="1.5"><circle r="15"/><ellipse rx="6" ry="15"/><path d="M-15 0h30"/></g>
+  </defs>
+  <rect width="560" height="360" fill="#0D0F12"/>
+  <path d="M8 24V8h16M536 8h16v16M552 336v16h-16M24 352H8v-16" fill="none" stroke="#3A3F47" stroke-width="1.5"/>
+  <text x="24" y="34" font-size="12" letter-spacing="1.5" fill="#FF4438">WHERE DATA REACHES THE INTERNET</text>
+
+  <!-- home routing -->
+  <text x="24" y="66" font-size="14" font-weight="700">Home routing</text>
+  <rect x="24" y="78" width="250" height="104" fill="#14171B" stroke="#3A3F47" stroke-width="1.5"/>
+  <rect x="286" y="78" width="250" height="104" fill="#14171B" stroke="#3A3F47" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="36" y="96" font-size="12" fill="#8B9198">VISITED · where you are</text>
+  <text x="298" y="96" font-size="12" fill="#8B9198">HOME · issued the eSIM</text>
+  <use href="#phone" x="58" y="136"/>
+  <use href="#mast" x="118" y="136"/>
+  <use href="#pgw" x="396" y="136"/>
+  <use href="#net" x="490" y="136"/>
+  <g fill="none" stroke="#A9ADB3" stroke-width="1.5">
+    <path d="M70 136h30" marker-end="url(#h)"/>
+    <path d="M134 136h236" marker-end="url(#h)"/>
+    <path d="M418 136h50" marker-end="url(#h)"/>
+  </g>
+  <text x="396" y="170" font-size="12" text-anchor="middle" fill="#FF4438">exit</text>
+  <text x="490" y="170" font-size="12" text-anchor="middle" fill="#A9ADB3">internet</text>
+
+  <!-- local breakout -->
+  <text x="24" y="222" font-size="14" font-weight="700">Local breakout</text>
+  <rect x="24" y="234" width="250" height="104" fill="#14171B" stroke="#3A3F47" stroke-width="1.5"/>
+  <rect x="286" y="234" width="250" height="104" fill="#14171B" stroke="#3A3F47" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="36" y="252" font-size="12" fill="#8B9198">VISITED · where you are</text>
+  <text x="298" y="252" font-size="12" fill="#8B9198">HOME · issued the eSIM</text>
+  <use href="#phone" x="58" y="292"/>
+  <use href="#mast" x="118" y="292"/>
+  <use href="#pgw" x="178" y="292"/>
+  <use href="#net" x="244" y="292"/>
+  <g fill="none" stroke="#A9ADB3" stroke-width="1.5">
+    <path d="M70 292h30" marker-end="url(#h)"/>
+    <path d="M134 292h18" marker-end="url(#h)"/>
+    <path d="M200 292h20" marker-end="url(#h)"/>
+  </g>
+  <text x="178" y="326" font-size="12" text-anchor="middle" fill="#FF4438">exit</text>
+  <text x="244" y="326" font-size="12" text-anchor="middle" fill="#A9ADB3">internet</text>
+  <path d="M128 274C180 262 300 266 352 292" fill="none" stroke="#8B9198" stroke-width="1.2" stroke-dasharray="3 4"/>
+  <text x="362" y="296" font-size="12" fill="#8B9198">checks your</text>
+  <text x="362" y="312" font-size="12" fill="#8B9198">subscription</text>
+</svg>

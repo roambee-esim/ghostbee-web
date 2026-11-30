@@ -1,0 +1,110 @@
+---
+/**
+ * Plans teaser, in the app's order (owner 2026-11-29): Global, regional packages, Nonstop, then
+ * countries. TODO(ghost phase 2): real prices from the API at build time. The build reads
+ * src/data/plans.json when it exists (written by a future prebuild step from /v1/ghost/plans):
+ *   { "asOf": "2026-12-01", "globalFromEur": 9.9, "regions": [{ "id": "r:eu", "fromEur": 5.9 }],
+ *     "nonstopFromEurPerDay": 1.66, "plans": [{ "gb": 5, "days": 30, "eur": 9.9 }] }
+ * Without the file it shows the groups with "Soon" and says prices are not live. Never invent
+ * prices. Region names come from the app's catalog (`ghostApp.regions`).
+ */
+import type { Locale } from '@ghostbee/i18n';
+import { ghostApp } from '@ghostbee/i18n/static/ghostApp';
+import type { Tr } from '../lib/i18n';
+import { longDate } from '../lib/i18n';
+import Icon from './Icon.astro';
+
+interface Props {
+  tr: Tr;
+}
+const { tr } = Astro.props;
+const { t } = tr;
+type Plans = {
+  asOf: string;
+  globalFromEur?: number;
+  regions?: { id: string; fromEur: number }[];
+  /** Lowest Nonstop price a day (EUR) from /v1/ghost/plans; Nonstop shows "Soon" without it. */
+  nonstopFromEurPerDay?: number;
+  plans?: { gb: number; days: number; eur: number }[];
+  /** Lowest single-country data plan (EUR), from scripts/plans.mjs. */
+  countriesFromEur?: number;
+};
+const found = import.meta.glob<Plans>('../data/plans.json', { eager: true, import: 'default' });
+const data: Plans | undefined = Object.values(found)[0];
+const money = new Intl.NumberFormat(tr.intl, { style: 'currency', currency: 'EUR' });
+const nf = new Intl.NumberFormat(tr.intl);
+const names = (
+  (ghostApp[tr.locale as Locale] ?? ghostApp.en) as { regions: Record<string, string> }
+).regions;
+/** Featured regions (API `featured` order) until plans.json lists them. */
+const REGIONS = ['eu', 'bk', 'as', 'sea', 'am'];
+const regions = data?.regions?.length
+  ? data.regions.map((r) => ({ code: r.id.replace(/^r:/, ''), from: r.fromEur }))
+  : REGIONS.map((code) => ({ code, from: undefined as number | undefined }));
+const from = (eur: number | undefined) =>
+  eur === undefined ? t('home.plans.soon') : t('home.plans.from', { price: money.format(eur) });
+---
+
+<ol class="pt" id="plans" aria-label={t('home.plans.caption')}>
+  <li class="pt__item pt__item--global">
+    <Icon name="world" size={26} class="pt__icon" />
+    <span class="pt__body">
+      <span class="pt__t">{names.glb}</span>
+      <span class="pt__b">{t('home.plans.global')}</span>
+    </span>
+    <span class:list={['pt__price', { soon: data?.globalFromEur === undefined }]}>{from(data?.globalFromEur)}</span>
+  </li>
+  <li class="pt__item pt__item--regions">
+    <Icon name="map" size={22} class="pt__icon" />
+    <span class="pt__body">
+      <span class="pt__t">{t('home.plans.regions')}</span>
+      <ul class="pt__chips">
+        {regions.map((r) => (
+          <li>
+            {names[r.code] ?? r.code}
+            {r.from !== undefined && <span class="pt__chip-price">{from(r.from)}</span>}
+          </li>
+        ))}
+      </ul>
+    </span>
+  </li>
+  <li class="pt__item pt__item--nonstop" id="nonstop">
+    <Icon name="infinity" size={26} class="pt__icon" />
+    <span class="pt__body">
+      <span class="pt__t">{t('home.plans.nonstop.t')}</span>
+      <span class="pt__b">{t('home.plans.nonstop.b')}</span>
+    </span>
+    {data?.nonstopFromEurPerDay !== undefined ? (
+      <span class="pt__price">{t('home.plans.perDay', { price: money.format(data.nonstopFromEurPerDay) })}</span>
+    ) : (
+      <span class="pt__price soon">{t('home.plans.soon')}</span>
+    )}
+  </li>
+  <li class="pt__item">
+    <Icon name="mapPin" size={22} class="pt__icon" />
+    <span class="pt__body">
+      <span class="pt__t">{t('home.plans.countries.t')}</span>
+      <span class="pt__b">{t('home.plans.countries.b')}</span>
+    </span>
+    {data?.countriesFromEur !== undefined && <span class="pt__price">{from(data.countriesFromEur)}</span>}
+  </li>
+</ol>
+{data?.plans?.length ? (
+  <table class="plans">
+    <caption class="sr-only">{t('home.plans.caption')}</caption>
+    <thead>
+      <tr><th scope="col">{t('home.plans.colPlan')}</th><th scope="col">{t('home.plans.colPrice')}</th></tr>
+    </thead>
+    <tbody>
+      {data.plans.map((p) => (
+        <tr>
+          <th scope="row">{t('home.plans.row', { gb: nf.format(p.gb), count: p.days })}</th>
+          <td>{money.format(p.eur)}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+) : null}
+<p class="plans__note">
+  {data ? t('home.plans.asOf', { date: longDate(tr.locale, new Date(data.asOf)) }) : t('home.plans.pending')}
+</p>

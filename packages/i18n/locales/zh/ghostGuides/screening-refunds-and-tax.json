@@ -1,0 +1,271 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "制裁筛查、退款和税务",
+  "summary": "我们为什么检查发送地址、付款被暂扣意味着什么、加密货币退款和余额退款如何进行，以及一则关于税务的一般说明。",
+  "lede": "读完后，你会知道我们在交付订单前检查什么、加密货币退款如何进行，以及税务问题该去问谁。",
+  "keywords": "制裁, 制裁筛查, OFAC, SDN 名单, 受制裁地址, 被暂扣的付款, 核查中, 退款, 加密货币退款, 退款地址, 未用余额, 余额退款, 处理费, 税务, 资本利得税, CGT, HMRC, 处置, 税务记录",
+  "sections": [
+    {
+      "id": "what-we-check",
+      "h2": "我们检查什么，在哪里检查",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "对每一笔加密货币付款，我们都会读取它的来源地址，并将其与美国财政部特别指定国民名单（OFAC SDN 名单）上的加密货币地址进行比对。",
+          "src": [
+            "ghostbee-pay",
+            "ofac-562"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "比对在该名单的本地副本上进行，我们从 OFAC 下载并每天更新。你付款所用的地址绝不会发送给外部服务。",
+          "src": [
+            "ghostbee-pay"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "OFAC 自己也说，其加密货币地址名单可能并不完整。我们的检查只涵盖这一份名单上的地址，并不是对照世界上所有制裁名单的检查。",
+          "src": [
+            "ofac-562"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "你可以自己在 OFAC 的 <a href=\"https://sanctionssearch.ofac.treas.gov/\">Sanctions List Search</a> 中查询地址：在“ID #”字段中输入即可。只会找到完全匹配的结果。",
+          "src": [
+            "ofac-594",
+            "ofac-search"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "我们只提供能读取发送地址的币种。另外，我们从不销售受制裁目的地的 eSIM。"
+        }
+      ]
+    },
+    {
+      "id": "on-a-match",
+      "h2": "付款被暂扣时会怎样",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "如果某个发送地址在名单上，订单会被暂扣。如果我们无法读取一笔付款的发送地址，也会如此。被暂扣的订单显示<strong>核查中</strong>，不会发放 eSIM。"
+        },
+        {
+          "type": "p",
+          "text": "随后我们的员工会审核这笔付款。如果审核没有发现问题，他们会放行，eSIM 随即交付。否则，款项会被退回，或按法律要求处理。当某个地址在名单上时，我们会先征询专业意见，再决定是否退回任何款项。"
+        },
+        {
+          "type": "shot",
+          "shot": "app-held-payment",
+          "caption": "核查中的订单：款项已到账，eSIM 正在等待员工审核"
+        }
+      ]
+    },
+    {
+      "id": "refunds",
+      "h2": "加密货币退款",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "订单的退款以你付款时所用的同一币种、同一网络支付，退到你在应用中为该订单填写的退款地址。这个地址不必是你付款时所用的地址。",
+          "src": [
+            "ghostbee-pay",
+            "refund-crypto"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "在应用中打开订单，选择添加退款地址。",
+            "如果应用要求你确认身份，请输入你的恢复短语。当你上次登录不是最近时，应用会这样要求。",
+            "输入该币种在该网络上的地址，然后保存。应用会检查地址格式。"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "我们的团队会人工发送加密货币退款。退款一旦开始支付，地址就不能再更改。用余额支付的订单会退回到你的余额，不需要地址。",
+          "src": [
+            "refund-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "<a href=\"https://roambee.io/legal/terms#paying-with-crypto\">使用条款</a>说明了你在安装 eSIM 之前的取消权。有关加密货币退款的其他所有内容，见<a href=\"https://roambee.io/legal/refund#crypto-refunds\">退款政策</a>。",
+          "src": [
+            "terms-crypto",
+            "refund-crypto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "credit-refunds",
+      "h2": "退还未用余额",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "每次充值后，未用余额可以在有限时间内退还。应用会显示可退金额以及截止日期。",
+          "src": [
+            "ghostbee-credit"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "你在应用中的<strong>余额 › 退还未用余额</strong>里申请。我们的团队会人工处理。",
+            "只退还某次充值中尚未花掉的部分。购买套餐时会先使用你最早的一次充值。",
+            "退款只会退到该次充值的来源地址，绝不会退到制裁名单上的地址。"
+          ],
+          "src": [
+            "ghostbee-credit"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "如果你在账户仍有余额时删除账户，就等于放弃这部分余额，之后无法再退还。请先申请退款。"
+        }
+      ]
+    },
+    {
+      "id": "fees-and-rates",
+      "h2": "退款的费用和汇率变化",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "退回加密货币需要网络手续费和我们的处理成本。因此，大多数加密货币退款都会扣除一笔处理费，包括退还多付部分、逾期付款或少付的款项。退款政策写明了金额以及不收费的情况。",
+          "src": [
+            "refund-crypto",
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "从你付款到退款期间，币价会变动。退款政策说明了退款金额如何计算。发送前，我们会与你确认金额。",
+          "src": [
+            "refund-crypto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tax",
+      "h2": "税务：用加密货币付款可能算作处置",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "以下是一般信息，不构成税务建议。各国税务规则不同，无论你住在哪里，一笔加密货币付款都可能产生纳税义务。",
+          "src": [
+            "btc-tax"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "以英国为例。HMRC 把用加密货币购买商品或服务视为处置，与出售相同。如果这些币的价值高于你当初买入的价格，就可能产生需缴纳资本利得税（Capital Gains Tax）的收益。",
+          "src": [
+            "hmrc-cgt"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "你是否需要纳税，取决于你在该纳税年度的总收益和免税额度。HMRC 还要求你保存每次处置的记录，例如：",
+          "src": [
+            "hmrc-cgt"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "代币类型和处置日期；",
+            "处置了多少代币，还剩多少；",
+            "当时以英镑计的价值。"
+          ],
+          "src": [
+            "hmrc-cgt"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "应用中的每个订单都显示日期、金额和交易。如果记账需要，请记下来。"
+        }
+      ]
+    },
+    {
+      "id": "where-to-ask",
+      "h2": "去哪里咨询",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "我们无法就税务或法律问题向你提供建议。针对你的具体情况，请咨询合格的税务顾问或你所在地的税务机关。",
+          "src": [
+            "hmrc-cgt"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "在英国，HMRC 在 <a href=\"https://www.gov.uk/hmrc-internal-manuals/cryptoassets-manual\">Cryptoassets Manual</a> 中公布了其详细做法。关于订单或退款的问题，请写信到 <a href=\"mailto:{{supportEmail}}\">{{supportEmail}}</a>，并注明订单号。",
+          "src": [
+            "hmrc-manual"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ofac-562",
+      "title": "OFAC 常见问题 562：SDN 名单上的数字货币地址",
+      "url": "https://ofac.treasury.gov/faqs/562"
+    },
+    {
+      "id": "ofac-594",
+      "title": "OFAC 常见问题 594：查询数字货币地址",
+      "url": "https://ofac.treasury.gov/faqs/594"
+    },
+    {
+      "id": "ofac-search",
+      "title": "OFAC Sanctions List Search",
+      "url": "https://sanctionssearch.ofac.treas.gov/"
+    },
+    {
+      "id": "ghostbee-pay",
+      "title": "GhostBee 账户：用加密货币付款",
+      "url": "https://ghostbee.io/guide/account#h-pay"
+    },
+    {
+      "id": "ghostbee-credit",
+      "title": "GhostBee 账户：预付余额",
+      "url": "https://ghostbee.io/guide/account#h-credit"
+    },
+    {
+      "id": "terms-crypto",
+      "title": "使用条款：用加密货币付款",
+      "url": "https://roambee.io/legal/terms#paying-with-crypto"
+    },
+    {
+      "id": "refund-crypto",
+      "title": "退款政策：加密货币付款",
+      "url": "https://roambee.io/legal/refund#crypto-refunds"
+    },
+    {
+      "id": "btc-tax",
+      "title": "Bitcoin.org 常见问题：Bitcoin 和税务呢？",
+      "url": "https://bitcoin.org/en/faq#what-about-bitcoin-and-taxes"
+    },
+    {
+      "id": "hmrc-cgt",
+      "title": "GOV.UK（HMRC）：出售加密资产时是否需要纳税",
+      "url": "https://www.gov.uk/guidance/check-if-you-need-to-pay-tax-when-you-sell-cryptoassets"
+    },
+    {
+      "id": "hmrc-manual",
+      "title": "GOV.UK：HMRC Cryptoassets Manual",
+      "url": "https://www.gov.uk/hmrc-internal-manuals/cryptoassets-manual"
+    }
+  ]
+}

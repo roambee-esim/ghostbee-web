@@ -1,0 +1,169 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Nonstop-Tarife, Auto-Verlängerung und Auto-Erneuerung",
+  "summary": "Tägliche Nonstop-Daten und die zwei freiwilligen Optionen, die aus Guthaben zahlen, nie in Krypto: wie sie funktionieren, ihre Grenzen und wie du sie stoppst.",
+  "lede": "Am Ende weißt du, wie ein Nonstop-Tarif funktioniert, und kannst Auto-Verlängerung oder Auto-Erneuerung ohne Überraschungen ein- und ausschalten.",
+  "keywords": "Nonstop, Tagestarif, tägliche Daten, Fair Use, gedrosselte Geschwindigkeit, Drosselung, Auto-Verlängerung, Auto-Erneuerung, erneuern, verlängern, Tage hinzufügen, automatisch, Guthaben, pausiert",
+  "sections": [
+    {
+      "id": "nonstop",
+      "h2": "Nonstop in einem Absatz",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ein Nonstop-Tarif gibt dir für jeden Tariftag ein tägliches Kontingent an Daten mit voller Geschwindigkeit. Ist es verbraucht, funktionieren die Daten für den Rest des Tages mit gedrosselter Geschwindigkeit weiter. Der nächste Tariftag beginnt wieder mit dem vollen Kontingent.",
+          "src": [
+            "terms-nonstop"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Die App zeigt vor dem Bezahlen das tägliche Kontingent und die gedrosselte Geschwindigkeit für jedes Ziel. Diese Geschwindigkeit ist ein Höchstwert, kein Versprechen: Sie hängt vom Netz und deinem Standort ab.",
+          "src": [
+            "terms-nonstop"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nonstop ist für die persönliche Nutzung auf einem Telefon. Über Hotspot mit deinen eigenen Geräten teilen ist in Ordnung. Daten weiterverkaufen, Server betreiben oder es als dauerhaften Hotspot nutzen ist nicht erlaubt.",
+          "src": [
+            "terms-nonstop"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "days",
+      "h2": "Die Zahl der Tage wählen",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Wenn du einen Nonstop-Tarif kaufst, wählst du eine der Laufzeiten, die für dieses Ziel angeboten werden. Die App zeigt für jede Laufzeit den Gesamtpreis und den Preis pro Tag."
+        },
+        {
+          "type": "p",
+          "text": "Die App hat keine Taste, um von Hand Tage hinzuzufügen. Willst du später mehr Tage, schalte die Auto-Verlängerung vor dem Ende des Tarifs ein oder kaufe einen neuen Nonstop-Tarif."
+        },
+        {
+          "type": "shot",
+          "shot": "app-nonstop-days",
+          "caption": "Die GhostBee App: die Zahl der Tage für einen Nonstop-Tarif wählen, mit dem Preis pro Tag"
+        }
+      ]
+    },
+    {
+      "id": "auto-extend",
+      "h2": "Auto-Verlängerung für Nonstop",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Die Auto-Verlängerung fügt einer Nonstop-eSIM vor dem Tarifende Tage aus deinem Guthaben hinzu. Sie ist <strong>aus</strong>, bis du sie einschaltest, für jede eSIM einzeln."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Öffne <strong>Meine eSIMs</strong> und wähle die Nonstop-eSIM.",
+            "Wähle unter <strong>Automatisch aus Guthaben verlängern</strong> die <strong>Tage pro Verlängerung</strong>. Die App zeigt den Preis.",
+            "Schalte den Schalter ein. War deine letzte Anmeldung vor mehr als 10 Minuten, fragt die App zuerst nach deiner Phrase."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Etwa 6 Stunden vor dem Tarifende fügt GhostBee der gleichen eSIM die gewählten Tage hinzu. Bezahlt wird der heutige Nonstop-Preis aus deinem Guthaben. Das passiert nur, solange die eSIM in Gebrauch ist, und immer nur eine Verlängerung auf einmal."
+        },
+        {
+          "type": "note",
+          "text": "Manche eSIMs können vom Netz keine weiteren Tage bekommen. Die App sagt dir das dann, und du kaufst einen neuen Nonstop-Tarif, wenn der aktuelle endet."
+        },
+        {
+          "type": "shot",
+          "shot": "app-auto-extend-toggle",
+          "caption": "Die GhostBee App: der Schalter für die Auto-Verlängerung auf einer Nonstop-eSIM, ausgeschaltet, wie er standardmäßig ist"
+        }
+      ]
+    },
+    {
+      "id": "auto-renew",
+      "h2": "Auto-Erneuerung für Datentarife",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Die Auto-Erneuerung kauft denselben Datentarif noch einmal aus deinem Guthaben. Auch sie ist <strong>aus</strong>, bis du sie einschaltest, für jede eSIM einzeln. Du wählst, wann sie erneuert:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Wenn die Daten aufgebraucht sind</strong>: sobald die Daten des Tarifs verbraucht sind.",
+            "<strong>Bevor er abläuft</strong>: kurz bevor der letzte Tag des Tarifs endet.",
+            "<strong>Was zuerst eintritt</strong>: beim ersten der beiden Fälle."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Die Erneuerung ist derselbe Tarif zum heutigen Preis. Wo das Netz es erlaubt, kommen Daten und Tage auf die eSIM, die du schon hast. Sonst kommt die Erneuerung als neue eSIM, und die App zeigt „Neue eSIM zu installieren“."
+        },
+        {
+          "type": "p",
+          "text": "Auch zum Einschalten der Auto-Erneuerung brauchst du eine Anmeldung aus den letzten 10 Minuten."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "h2": "Grenzen, die dein Guthaben schützen",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Eine Erneuerung pro Mal, wenn ein Tarif aufgebraucht ist oder endet. Eine zweite Prüfung desselben Moments kauft nicht noch einmal.",
+            "Höchstens 3 Auto-Erneuerungen pro eSIM in 30 Tagen. Danach pausiert die Auto-Erneuerung, bis du sie wieder einschaltest.",
+            "Die Auto-Verlängerung fügt einer eSIM immer nur eine Verlängerung auf einmal hinzu.",
+            "Nie wird etwas in Krypto abgebucht. Beide Optionen nutzen nur dein Guthaben."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "short-credit",
+      "h2": "Wenn das Guthaben nicht reicht",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Deckt dein Guthaben die nächste Erneuerung oder Verlängerung nicht, wird nichts gekauft. Die Option wird als pausiert angezeigt, mit dem Grund."
+        },
+        {
+          "type": "p",
+          "text": "Lade auf, und sie läuft von selbst wieder an, sobald die Aufladung gutgeschrieben ist. Du musst sie nicht neu einschalten."
+        },
+        {
+          "type": "p",
+          "text": "Wird der Tarif oder die Laufzeit nicht mehr verkauft, pausiert die Option ebenfalls. Dann wählst du einen neuen Tarif oder eine neue Laufzeit und schaltest sie wieder ein."
+        }
+      ]
+    },
+    {
+      "id": "turn-off",
+      "h2": "Ausschalten",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Öffne die eSIM in <strong>Meine eSIMs</strong> und schalte den Schalter aus. Das geht jederzeit und fragt nie nach deiner Phrase. Bereits Gekauftes bleibt auf der eSIM."
+        },
+        {
+          "type": "p",
+          "text": "Wenn du dein Konto löschst, werden diese Einstellungen mitgelöscht, sodass danach nichts mehr erneuert wird."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "terms-nonstop",
+      "title": "Roambee Nutzungsbedingungen: Nonstop-Tagestarife",
+      "url": "https://roambee.io/legal/terms#nonstop-daily-plans"
+    }
+  ]
+}

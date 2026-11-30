@@ -1,0 +1,207 @@
+---
+import Chip from '../../components/Chip.astro';
+import PlansTeaser from '../../components/PlansTeaser.astro';
+import Readout from '../../components/Readout.astro';
+import StepList from '../../components/StepList.astro';
+import Base from '../../layouts/Base.astro';
+import { type GhostLocale, localeParams, tr as makeTr } from '../../lib/i18n';
+import { RELEASE, releaseVars } from '../../lib/release';
+import { LAUNCHED } from '../../lib/site';
+import { ANDROID_CERT_SHA256 } from '../../worker/assetlinks';
+
+export const getStaticPaths = () => localeParams();
+const { locale } = Astro.props as { locale: GhostLocale };
+const tr = makeTr(locale);
+const { t, list, href } = tr;
+const what = list<{ t: string; b: string }>('home.what.items');
+const boot = list('home.hero.boot');
+const nf = new Intl.NumberFormat(tr.intl, { minimumIntegerDigits: 2 });
+const HERO = [640, 1000, 1600, 2400];
+const r = RELEASE;
+const v = r ? releaseVars(tr, r) : null;
+/**
+ * Short answers to what people (and AI assistants) ask first, in plain text in the HTML. The
+ * answers reuse each locale's reviewed strings (home.faq in ghost.json). No FAQPage markup.
+ */
+const FAQ = [
+  { id: 'what', more: '/guide' },
+  { id: 'phones', more: '/guide/pixel', label: 'guide.pixel.nav' },
+  { id: 'pay', more: '/guide/account#h-pay', label: 'guide.account.nav' },
+  { id: 'play', more: '/guide/esim', label: 'guide.esim.nav' },
+  { id: 'anon', more: '/guide/privacy', label: 'guide.privacy.nav' },
+  { id: 'gos' },
+] as const;
+const set = (ext: string) => HERO.map((w) => `/img/hero/hero-${w}.${ext} ${w}w`).join(', ');
+---
+
+<Base locale={locale} path="/" title={t('home.metaTitle')} description={t('home.metaDescription')} overlay>
+  <section class="hero" aria-labelledby="hero-title">
+    <picture class="hero__media">
+      <source type="image/avif" srcset={set('avif')} sizes="100vw" />
+      <source type="image/webp" srcset={set('webp')} sizes="100vw" />
+      <img src="/img/hero/hero-1600.jpg" width="2688" height="1520" alt="" fetchpriority="high" decoding="async" />
+    </picture>
+    <div class="hero__fx" aria-hidden="true"><span class="hero__sweep"></span></div>
+    <div class="wrap hero__in">
+      <p class="label hero__eyebrow">{t('home.hero.eyebrow')}</p>
+      <h1 id="hero-title" class="hero__title">
+        <span>{t('home.hero.title1')}</span>
+        <span class="hero__title-b">{t('home.hero.title2')}</span>
+      </h1>
+      <p class="hero__sub">{t('home.hero.sub')}</p>
+      <div class="actions">
+        <a class="btn btn--eye" href={href('/guide')}>{t('home.hero.ctaGuide')} <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn" href={href('/guide/download')}>{t('home.hero.ctaApp')}</a>
+      </div>
+      <p class="hero__wizard">
+        <a href={href('/install')}>{t('home.hero.ctaWizard')} <span class="arrow" aria-hidden="true">→</span></a>
+        <span class="chip chip--warning hero__beta">{t('installer.beta.badge')}</span>
+      </p>
+      {!LAUNCHED ? (
+        <p class="hero__status" role="note"><span class="status__dot eye-pulse" aria-hidden="true"></span>{t(r ? 'site.statusLive' : 'site.status')}</p>
+      ) : r && v ? (
+        <p class="hero__status"><span class="chip chip--verified hero__chip">{t('site.earlyAccess', { version: v.version })}</span></p>
+      ) : null}
+      <ul class="boot" aria-label={t('home.hero.bootLabel')}>
+        {boot.map((line) => (
+          <li><span class="boot__p" aria-hidden="true">&gt;</span> <span class="boot__t">{line}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="what-h">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="label">01 · {t('site.name')}</p>
+        <h2 id="what-h">{t('home.what.title')}</h2>
+        <p>{t('home.what.lede')}</p>
+      </div>
+      <ul class="grid grid--4">
+        {what.map((w, i) => (
+          <li class="card hud lock">
+            <span class="card__n" aria-hidden="true">{nf.format(i + 1)}</span>
+            <h3>{w.t}</h3>
+            <p>{w.b}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <div class="laser" aria-hidden="true"></div>
+
+  <section class="section" aria-labelledby="table-h">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="label">02 · {t('home.table.label')}</p>
+        <h2 id="table-h">{t('home.table.title')}</h2>
+        <p>{t('home.table.lede')}</p>
+      </div>
+      <Readout tr={tr} />
+      <p class="more"><a href={href('/guide/privacy')}>{t('guide.privacy.nav')} <span class="arrow" aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="paths-h">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="label">03 · {t('nav.guide')}</p>
+        <h2 id="paths-h">{t('home.paths.title')}</h2>
+      </div>
+      <div class="paths">
+        <a class="pathcard pathcard--new lock" href={href('/guide/pixel')}>
+          <span class="pathcard__k" aria-hidden="true">01 → 08</span>
+          <span class="pathcard__t">{t('home.paths.new.t')}</span>
+          <span class="pathcard__b">{t('home.paths.new.b')}</span>
+          <span class="pathcard__cta">{t('home.paths.new.cta')} <span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+        <a class="pathcard pathcard--on lock" href={href('/guide/esim')}>
+          <span class="pathcard__k" aria-hidden="true">05 → 08</span>
+          <span class="pathcard__t">{t('home.paths.on.t')}</span>
+          <span class="pathcard__b">{t('home.paths.on.b')}</span>
+          <span class="pathcard__cta">{t('home.paths.on.cta')} <span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+      </div>
+      <p class="paths__wizard">{t('home.paths.wizard')} <a href={href('/install')}>{t('home.paths.wizardCta')} <span class="arrow" aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="guide-h">
+    <div class="wrap split">
+      <div class="section__head">
+        <p class="label">04 · {t('nav.guide')}</p>
+        <h2 id="guide-h">{t('home.guide.title')}</h2>
+        <p>{t('home.guide.lede')}</p>
+      </div>
+      <StepList tr={tr} />
+    </div>
+  </section>
+
+  <div class="laser" aria-hidden="true"></div>
+
+  <section class="section" aria-labelledby="dl-h">
+    <div class="wrap"><div class="grid grid--2 grid--gap">
+      <div class="hud hud--eye lock dl">
+        <p class="label">05 · {t('nav.download')}</p>
+        {r && v ? (
+          <>
+            <h2 id="dl-h">{t('home.download.title')}</h2>
+            <p class="dl__b">{t('home.download.bodyLive')}</p>
+            <p class="dl__cta">
+              <a class="btn btn--eye btn--dl" href={r.path} download={r.file} type="application/vnd.android.package-archive">
+                {t('download.button', { version: v.version, size: v.size })}
+              </a>
+            </p>
+            <dl class="fields">
+              <div><dt>{t('download.version')}</dt><dd><span class="fp" translate="no">{r.version}</span> · {t('download.releasedOn', { date: v.date })}</dd></div>
+              <div><dt>{t('download.requires')}</dt><dd>{t('download.requiresValue')}</dd></div>
+              <div><dt>{t('download.sha')}</dt><dd><code class="fp" translate="no">{r.sha256}</code></dd></div>
+              <div><dt>{t('download.cert')}</dt><dd><code class="fp" translate="no">{r.certSha256}</code></dd></div>
+            </dl>
+            <p class="more"><a href={`${href('/guide/download')}#h-check`}>{t('download.verifyLink')} <span class="arrow" aria-hidden="true">→</span></a></p>
+          </>
+        ) : (
+          <>
+            <h2 id="dl-h">{t('home.download.title')} <Chip tr={tr} kind="soon" /></h2>
+            <p class="dl__b">{t('home.download.body')}</p>
+            <p class="dl__v">{t('home.download.verify')}</p>
+            <dl class="fields">
+              <div><dt>{t('download.sha')}</dt><dd>{t('download.pending')}</dd></div>
+              <div><dt>{t('download.cert')}</dt><dd><code class="fp" translate="no">{ANDROID_CERT_SHA256[0]}</code></dd></div>
+            </dl>
+            <p class="more"><a href={href('/guide/download')}>{t('home.download.more')} <span class="arrow" aria-hidden="true">→</span></a></p>
+          </>
+        )}
+      </div>
+      <div class="hud lock">
+        <p class="label">06 · {t('home.plans.colPlan')}</p>
+        <h2>{t('home.plans.title')}</h2>
+        <p class="dl__b">{t('home.plans.lede')}</p>
+        <PlansTeaser tr={tr} />
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-h" id="faq">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="label">07 · {t('home.faq.title')}</p>
+        <h2 id="faq-h">{t('home.faq.title')}</h2>
+      </div>
+      <div class="faq">
+        {FAQ.map((f, i) => (
+          <details open={i === 0}>
+            <summary>{t(`home.faq.${f.id}.q`)}</summary>
+            <div class="faq__a">
+              <p>{t(`home.faq.${f.id}.a`)}</p>
+              {'more' in f && (
+                <p class="more"><a href={href(f.more)}>{'label' in f ? t(f.label) : t('home.hero.ctaGuide')} <span class="arrow" aria-hidden="true">→</span></a></p>
+              )}
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

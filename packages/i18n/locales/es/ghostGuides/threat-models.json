@@ -1,0 +1,228 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Modelos de amenaza: privacidad cotidiana, alto riesgo y dónde GhostBee no ayuda",
+  "summary": "Averigua de quién te proteges, qué cambia GhostBee y qué no puede cambiar.",
+  "lede": "Al final, habrás respondido unas preguntas sencillas y sabrás qué cubre GhostBee por ti y qué no.",
+  "keywords": "modelo de amenaza, modelado de amenazas, plan de seguridad, privacidad, riesgo, adversario, alto riesgo, periodista, activista, brókeres de datos, rastreo, IMEI, metadatos, Access Now, Digital Security Helpline",
+  "sections": [
+    {
+      "id": "questions",
+      "h2": "Primero, unas preguntas",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Un modelo de amenaza es una respuesta breve y sincera a unas pocas preguntas. Las guías de seguridad de la EFF y de Privacy Guides usan versiones de las mismas.",
+          "src": [
+            "eff-plan",
+            "pg-threat"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "¿Qué quiero proteger? Por ejemplo, tus mensajes, tus contactos, tu ubicación o tu identidad.",
+            "¿De quién quiero protegerlo? Un anunciante, una expareja, un empleador, un delincuente o un Estado son muy distintos.",
+            "¿Qué probabilidad hay de que lo intenten?",
+            "¿Qué tan grave sería si lo lograran?",
+            "¿Cuánto esfuerzo e incomodidad estoy dispuesto a aceptar?"
+          ],
+          "src": [
+            "eff-plan",
+            "pg-threat"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "No existe la protección perfecta, y cada medida tiene un coste. Las respuestas te dicen dónde vale la pena el esfuerzo y dónde no.",
+          "src": [
+            "pg-threat"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "threat-matrix",
+          "kind": "diagram",
+          "caption": "Probabilidad frente a impacto: los riesgos cotidianos en una esquina, los riesgos dirigidos en la otra"
+        }
+      ]
+    },
+    {
+      "id": "everyday",
+      "h2": "Privacidad cotidiana",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Para la mayoría de las personas, el problema principal es la recopilación, no la vigilancia dirigida. Las redes de anuncios, los brókeres de datos y la gran cantidad de cuentas crean perfiles, a menudo a partir de un correo o un número de teléfono."
+        },
+        {
+          "type": "p",
+          "text": "Aquí ayudan pasos pequeños: menos cuentas ligadas a tu número real, apps con menos permisos y un plan que no pregunta quién eres. GhostBee encaja en este nivel."
+        }
+      ]
+    },
+    {
+      "id": "higher-risk",
+      "h2": "Más riesgo: cuando alguien te tiene en el punto de mira",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Si una persona u organización concreta va a por ti, la situación cambia. Por ejemplo, periodistas, activistas, personas que dejan una relación de maltrato y personas en un litigio."
+        },
+        {
+          "type": "p",
+          "text": "Un teléfono y una eSIM son herramientas, no un plan. Busca ayuda de gente que trabaja con casos como el tuyo, e incluye a las personas de tu entorno: tu seguridad también depende de ellas.",
+          "src": [
+            "eff-plan"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "what-changes",
+      "h2": "Qué cambia GhostBee",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Sin correo electrónico, número de teléfono ni nombre en la cuenta o el pedido. Inicias sesión con un alias y una frase de recuperación.",
+            "Pago en cripto, así que no hay datos de tarjeta guardados.",
+            "No guardamos tu dirección IP, tu dispositivo ni tu país.",
+            "Este sitio no tiene cookies ni analítica. La app no tiene analítica ni informes de fallos."
+          ],
+          "src": [
+            "ghostbee-home",
+            "ghostbee-download"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Sí guardamos algunas cosas: tu alias, tus pedidos durante 6 años por la contabilidad del Reino Unido, los ID de transacción cripto y el ICCID de la eSIM.",
+          "src": [
+            "ghostbee-home"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "what-doesnt",
+      "h2": "Qué no cambia GhostBee",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>La red móvil</strong> ve el IMEI de tu teléfono y las celdas que usa, es decir, más o menos dónde estás. Así funcionan las redes móviles, con cualquier SIM.",
+            "<strong>Nuestro proveedor de eSIM</strong> ve cuántos datos usa la eSIM y a qué redes se conecta.",
+            "<strong>La red de salida</strong> ve a qué sitios te conectas, salvo que uses una VPN.",
+            "<strong>Las blockchains públicas</strong> muestran tu pago a cualquiera que lo busque.",
+            "<strong>Tus propios hábitos</strong>: dónde inicias sesión y qué publicas."
+          ],
+          "src": [
+            "ghostbee-home",
+            "gos-cellular"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Solo el modo avión impide que la red móvil rastree el teléfono por su radio. <a href=\"/guide/what-the-network-sees\">Qué puede ver una red móvil</a> explica por qué.",
+          "src": [
+            "gos-cellular"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "undo-it",
+      "h2": "Lo que lo deshace",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "La mayor parte de la privacidad se pierde por vínculos entre cosas que mantienes separadas. Algunos habituales:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Usar un alias que también usas en otro sitio, con tu nombre. <a href=\"/guide/choose-a-handle\">Elegir un alias</a> tiene consejos.",
+            "Pagar desde una cuenta de exchange a tu nombre. El exchange sabe quién envió las monedas, y la cadena muestra adónde fueron.",
+            "Iniciar sesión en tus cuentas habituales a través de la eSIM. Esos servicios saben quién eres, sea cual sea la conexión.",
+            "Usar la eSIM en el mismo teléfono que una SIM a tu nombre. Las dos comparten un IMEI, así que quien vea los registros de ambas redes podría vincularlas."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nada de esto está mal. Solo significa que, para esa actividad, GhostBee aporta poco. <a href=\"/guide/on-chain-privacy\">¿Qué tan privado es un pago con cripto?</a> profundiza en los pagos."
+        }
+      ]
+    },
+    {
+      "id": "life-or-liberty",
+      "h2": "Si tu vida o tu libertad están en juego",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "No confíes en GhostBee, ni en ningún producto por sí solo, para mantenerte a salvo. Habla primero con una organización especializada."
+        },
+        {
+          "type": "p",
+          "text": "Un ejemplo es la Digital Security Helpline de Access Now. Ayuda gratis a grupos de la sociedad civil, activistas, medios, periodistas y defensores de derechos humanos, a cualquier hora y en varios idiomas. Primero comprueba que tu caso entra en su mandato.",
+          "src": [
+            "accessnow"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "further-reading",
+      "h2": "Para leer más",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<a href=\"https://ssd.eff.org/module/your-security-plan\">EFF Surveillance Self-Defense: Your Security Plan</a>",
+            "<a href=\"https://www.privacyguides.org/en/basics/threat-modeling/\">Privacy Guides: Threat Modeling</a>",
+            "<a href=\"https://grapheneos.org/faq#cellular-tracking\">Preguntas frecuentes de GrapheneOS: rastreo por la red móvil</a>"
+          ],
+          "src": [
+            "eff-plan",
+            "pg-threat",
+            "gos-cellular"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "eff-plan",
+      "title": "EFF Surveillance Self-Defense: Your Security Plan",
+      "url": "https://ssd.eff.org/module/your-security-plan"
+    },
+    {
+      "id": "pg-threat",
+      "title": "Privacy Guides: Threat Modeling",
+      "url": "https://www.privacyguides.org/en/basics/threat-modeling/"
+    },
+    {
+      "id": "gos-cellular",
+      "title": "Preguntas frecuentes de GrapheneOS: ¿qué hace GrapheneOS contra el rastreo, la interceptación y los SMS silenciosos en la red móvil?",
+      "url": "https://grapheneos.org/faq#cellular-tracking"
+    },
+    {
+      "id": "accessnow",
+      "title": "Access Now: Digital Security Helpline",
+      "url": "https://www.accessnow.org/help/"
+    },
+    {
+      "id": "ghostbee-home",
+      "title": "GhostBee: qué guardamos y qué siguen viendo otros",
+      "url": "https://ghostbee.io/"
+    },
+    {
+      "id": "ghostbee-download",
+      "title": "Guía de GhostBee: Descarga la app (qué incluye la app)",
+      "url": "https://ghostbee.io/guide/download"
+    }
+  ]
+}

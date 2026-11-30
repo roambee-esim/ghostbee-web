@@ -1,0 +1,250 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "保留你的号码，以及紧急呼叫",
+  "summary": "如何为银行和家人保留一个手机号，又不必随身带着它，以及仅限流量的 eSIM 对紧急呼叫意味着什么。",
+  "lede": "读完后，你会知道哪些账户需要你的号码、把号码放在哪里、如何保护它，以及你将如何拨打紧急电话。",
+  "keywords": "手机号, 保留号码, 本地 SIM 卡, 备用手机, 双卡, 号码回收, SIM PIN 码, SIM 卡锁, PUK, 携号转网, SIM 卡劫持, 账户锁定, 紧急呼叫, 112, 999, 911, 无 SIM 卡, 仅限流量, Backup Calling, 跨卡通话",
+  "sections": [
+    {
+      "id": "inventory",
+      "h2": "你还需要这个号码吗？先列个清单",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GhostBee eSIM 仅限流量，没有电话号码。在决定旧号码放在哪里之前，先列出还有哪些东西依赖它。",
+          "src": [
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "通过短信发验证码或打电话确认付款的银行和支付应用。",
+            "用这个号码做两步验证登录或找回账户的账户。",
+            "用这个号码注册的聊天应用，例如 Signal。",
+            "会给你打电话或发短信的人和服务：家人、医生、工作、快递公司。"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "先把能迁走的迁走。<a href=\"/guide/two-factor-without-sms\">不用短信的两步验证</a> 讲的是登录这部分。剩下的部分决定了下面哪个方案适合你。"
+        }
+      ]
+    },
+    {
+      "id": "home-sim-same-phone",
+      "h2": "方案 A：本地 SIM 卡放在同一部手机里",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "你的 Pixel 可以同时使用本地 SIM 卡和 GhostBee eSIM。你的号码照常用于通话和短信，流量由 GhostBee 提供。<a href=\"/guide/dual-sim\">双卡</a> 介绍了如何设置。",
+          "src": [
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "在国外，GrapheneOS 还可以让本地 SIM 卡借用另一张 SIM 卡的流量打电话，和 Wi-Fi 通话类似。这叫 Backup Calling（跨卡通话）。它需要在 <strong>设置 › 网络和互联网 › SIM 卡</strong> 中开启 <strong>自动切换数据</strong>，并且需要你的运营商支持。",
+          "src": [
+            "gos-cross-sim",
+            "gos-carrier"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "本地 SIM 卡在手机里时，你的本地运营商仍会像以前一样在它的网络上看到这部手机。如果你想让号码远离这部手机，请看方案 B。"
+        }
+      ]
+    },
+    {
+      "id": "second-device",
+      "h2": "方案 B：把号码放到便宜套餐，装进第二部设备",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "把号码转到一个低价套餐，再把这张 SIM 卡装进一部留在家里的简单备用手机。银行发验证码时你去查看，随身只带装有 GrapheneOS 和 GhostBee 流量的手机。"
+        },
+        {
+          "type": "list",
+          "items": [
+            "让套餐保持有效。问问你的运营商，号码多久不用会被停掉。",
+            "也给那部手机设置 SIM PIN 码（见下文）。",
+            "告诉重要的人你不在时怎么联系你，例如用<a href=\"/guide/messengers-without-numbers\">这篇指南</a>里的某个聊天应用。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "number-recycling",
+      "h2": "号码回收：为什么让号码失效有风险",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "你放弃一个号码后，运营商以后可能把它分配给新客户。新机主就会收到本该发给你的短信和电话，包括登录验证码。",
+          "src": [
+            "princeton-recycling"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "普林斯顿大学的研究人员在 2021 年于美国研究了这个问题。在 2 家大型运营商提供给新客户的 259 个号码中，有 171 个仍关联着热门网站上的账户。新机主本可以接管这些账户。",
+          "src": [
+            "princeton-recycling"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "所以在放弃号码之前，先把这些账户改用其他登录方式，再从每个使用它的账户中移除这个号码。Signal 也建议你保留注册时所用号码的所有权。",
+          "src": [
+            "princeton-recycling",
+            "signal-protect"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sim-pin-and-port-out",
+      "h2": "SIM PIN 码和防止转出号码",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "SIM PIN 码能防止拿走你 SIM 卡的人在另一部手机上使用你的号码。手机每次开机时都会要求输入，SIM 卡放进另一部手机时也会要求。",
+          "src": [
+            "google-theft"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "打开 <strong>设置 › 安全和隐私 › 更多安全和隐私设置</strong>。",
+            "打开 <strong>SIM lock</strong>，开启 <strong>Lock SIM</strong>。",
+            "输入运营商给你的当前 PIN 码，然后改成只有你知道的 PIN 码。"
+          ],
+          "src": [
+            "google-theft"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "sim-pin-setting",
+          "caption": "SIM lock 设置，Lock SIM 已开启"
+        },
+        {
+          "type": "warn",
+          "text": "如果忘了 SIM PIN 码，你需要向运营商要这张 SIM 卡的 PUK 码才能解锁。改 PIN 码之前，先找到 PUK 码。如果你给 eSIM 设了 PIN 码，GrapheneOS 建议保持 eSIM 支持开启。这样你仍然可以在锁屏界面上关闭这张 eSIM。",
+          "src": [
+            "gos-esim"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "SIM PIN 码无法阻止别人说服你的运营商，把你的号码转到他的 SIM 卡上或转到别的运营商。请向运营商申请账户 PIN 码，并锁定换卡和号码转出（携号转网）。",
+          "src": [
+            "fcc-sim-swap"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "在美国，FCC 于 2023 年 11 月就此通过了规定。运营商必须免费提供防止换卡和号码转出的锁定，并且必须把这类请求告知客户。在其他地方，请问问你的运营商提供什么。",
+          "src": [
+            "fcc-sim-swap"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emergency-calls",
+      "h2": "紧急呼叫",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GhostBee 仅限流量。它不是通话套餐，我们也不说它能拨打紧急电话。",
+          "src": [
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "在欧盟，112 免费，在每个成员国都可以用固定电话和手机拨打。",
+            "在英国，Ofcom 表示拨打 999 和 112 免费、无需话费余额，并且在你的网络故障时会通过另一张网络接通。",
+            "在许多国家，即使没有可用的 SIM 卡，手机也能拨通紧急号码。这因国家和网络而异，并不保证可行。"
+          ],
+          "src": [
+            "eu-112",
+            "ofcom-emergency"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "在重要的场合，请随身准备一种拨打普通电话的方式：手机里的本地 SIM 卡（方案 A）、当地 SIM 卡，或第二部手机。紧急情况下不要依赖仅限流量的 eSIM 或应用内通话。"
+        }
+      ]
+    },
+    {
+      "id": "calls-over-internet",
+      "h2": "通过互联网打电话和发消息",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "日常通话和消息可以用应用通过你的 GhostBee 流量完成。<a href=\"/guide/messengers-without-numbers\">不留号码也能聊天和通话</a> 比较了每个应用注册时需要什么，以及它会向别人显示什么。"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghostbee-home",
+      "title": "GhostBee：GhostBee 是什么（仅限流量，没有电话号码）",
+      "url": "https://ghostbee.io/"
+    },
+    {
+      "id": "gos-cross-sim",
+      "title": "GrapheneOS 使用指南：跨卡通话",
+      "url": "https://grapheneos.org/usage#cross-sim-calling"
+    },
+    {
+      "id": "gos-carrier",
+      "title": "GrapheneOS 使用指南：运营商功能",
+      "url": "https://grapheneos.org/usage#carrier-functionality"
+    },
+    {
+      "id": "princeton-recycling",
+      "title": "Lee 和 Narayanan，\"Security and Privacy Risks of Number Recycling at Mobile Carriers in the United States\"，eCrime 2021",
+      "url": "https://recyclednumbers.cs.princeton.edu/"
+    },
+    {
+      "id": "signal-protect",
+      "title": "Signal 支持：如何在 Signal 上保护自己",
+      "url": "https://support.signal.org/hc/en-us/articles/9932632052378-How-to-protect-yourself-on-Signal"
+    },
+    {
+      "id": "google-theft",
+      "title": "Pixel 手机帮助：保护个人数据，防止被盗（SIM PIN 码）",
+      "url": "https://support.google.com/pixelphone/answer/15146908"
+    },
+    {
+      "id": "gos-esim",
+      "title": "GrapheneOS 使用指南：eSIM 支持",
+      "url": "https://grapheneos.org/usage#esim-support"
+    },
+    {
+      "id": "fcc-sim-swap",
+      "title": "FCC：保护消费者免受 SIM 卡劫持和号码转出诈骗，Report and Order FCC-23-95（2023 年 11 月）",
+      "url": "https://www.fcc.gov/document/fcc-adopts-rules-protect-consumers-cell-phone-accounts-0"
+    },
+    {
+      "id": "eu-112",
+      "title": "欧盟委员会：112，欧洲紧急号码",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/112"
+    },
+    {
+      "id": "ofcom-emergency",
+      "title": "Ofcom：恶劣天气下保持联络（拨打 999 和 112）",
+      "url": "https://www.ofcom.org.uk/phones-and-broadband/vulnerable-customers/stay-connected-in-severe-weather"
+    }
+  ]
+}

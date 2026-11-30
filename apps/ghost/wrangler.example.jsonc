@@ -1,0 +1,41 @@
+// Sample Worker config for a self-hosted copy of the GhostBee site (static assets + the strict
+// headers + the Ghost API proxy, src/worker). Copy it to wrangler.jsonc (gitignored), set your
+// own name, account and routes, then:
+//   pnpm --filter @ghostbee/ghost build && npx wrangler deploy -c apps/ghost/wrangler.jsonc
+// Local preview (no account needed): pnpm --filter @ghostbee/ghost preview
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "ghostbee-site",
+  // "account_id": "<your Cloudflare account id>",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  // Your hostnames (custom domains get DNS automatically):
+  // "routes": [{ "pattern": "example.org", "custom_domain": true }],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // The Worker runs first for every request, so every response gets the security headers.
+    "run_worker_first": true,
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "vars": {
+    // "true" = open to search engines (no X-Robots-Tag noindex, open robots.txt + sitemap).
+    "PUBLIC_LAUNCH": "false",
+    // Your canonical host: requests to any other host 301 to it (local hosts are exempt).
+    "SITE_HOST": "example.org",
+    // The Ghost API behind /api/v1/ghost/*: the public ghostbee.io proxy by default ("off" = none).
+    "GHOST_API_ORIGIN": "https://ghostbee.io/api"
+  },
+  // ghostbee.io itself reaches its API over a service binding instead (an `API` binding plus a
+  // shared GHOST_PROXY_SECRET Worker secret); with a binding set, GHOST_API_ORIGIN is not used:
+  // "services": [{ "binding": "API", "service": "<your-api-worker>" }],
+  // Per-IP brake of the proxy, in the limiter's memory only (the IP is never stored or forwarded).
+  "ratelimits": [
+    { "name": "RL_GHOST", "namespace_id": "1001", "simple": { "limit": 120, "period": 60 } }
+  ],
+  // Off on purpose: no request logs (they would hold IP addresses and user agents).
+  "observability": { "enabled": false }
+}

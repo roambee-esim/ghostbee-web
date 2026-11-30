@@ -1,0 +1,210 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Updates, ohne darüber nachzudenken",
+  "summary": "Wie sich GrapheneOS selbst aktualisiert, welche Einstellungen sich lohnen und warum der Neustart zählt.",
+  "metaDescription": "Wie sich GrapheneOS selbst aktualisiert, was der Update-Server erfährt, welche Einstellungen sich lohnen, Updates im Ausland und warum der Neustart zählt.",
+  "lede": "Am Ende weißt du, was das Update-Programm von selbst erledigt, du hast es auf deine Verbindung und deinen Akku eingestellt, und du weißt, wann du neu starten solltest.",
+  "keywords": "Systemupdate, OTA, Sicherheitsupdate, Updater, Aktualisierung, Release channel, Stable, Beta, Permitted networks, Roaming, Unmetered, automatischer Neustart, Neustart, App Store, Vanadium, Changelog, Versionshinweise",
+  "sections": [
+    {
+      "id": "how-it-works",
+      "h2": "So funktionieren Updates",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS sucht etwa alle 6 Stunden nach einer neuen Version, solange das Handy eine Verbindung hat. Gibt es eine, lädt und installiert es sie im Hintergrund. Ein unterbrochener Download macht später dort weiter, wo er aufgehört hat.",
+          "src": ["gos-usage-updates"]
+        },
+        {
+          "type": "p",
+          "text": "Die neue Version kommt auf eine zweite Kopie des Systems, nicht auf die, die du gerade nutzt. Erst ein Neustart wechselt zu ihr. Startet die neue Version nicht, kehrt das Handy zur vorherigen zurück, und das Update-Programm versucht es erneut.",
+          "src": ["gos-usage-updates"]
+        },
+        {
+          "type": "p",
+          "text": "Ist ein Update fertig, bittet dich eine Benachrichtigung um einen Neustart. Nutze ihre Schaltfläche, oder starte das Handy wie gewohnt neu. Das Update-Programm läuft auch, wenn das Handy gesperrt ist, sogar bevor du es nach einem Neustart zum ersten Mal entsperrst.",
+          "src": ["gos-usage-updates"]
+        },
+        {
+          "type": "p",
+          "text": "Meistens lädt das Handy nur die Änderungen zwischen deiner Version und der neuen (ein Delta-Update). Das klappt am besten, wenn du nach jedem Update bald neu startest.",
+          "src": ["gos-usage-updates"]
+        }
+      ]
+    },
+    {
+      "id": "what-the-server-learns",
+      "h2": "Was der Update-Server erfährt",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Um dein Update zu finden, fragt das Handy nach einer Datei, die nach deinem Gerätemodell, deinem Release-Kanal und deiner aktuellen Version benannt ist. Sonst wird nichts mitgeschickt. Der Server sieht außerdem die IP-Adresse, von der die Anfrage kommt, wie jeder Server.",
+          "src": ["gos-faq-connections", "gos-usage-updates"]
+        },
+        {
+          "type": "p",
+          "text": "Updates sind signiert, und das Handy prüft die Signatur, bevor es etwas installiert. Ältere Versionen lehnt es ab. Deshalb muss man dem Server den Inhalt des Updates nicht anvertrauen.",
+          "src": ["gos-usage-updates", "gos-faq-connections"]
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "h2": "Die Einstellungen, die sich lohnen",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Öffne <strong>Einstellungen › System › Systemupdate</strong>. Die Standardwerte passen für die meisten. Das sind die Optionen:",
+          "src": ["gos-usage-updates-settings"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Check for updates</strong>: fordert jetzt eine Prüfung an. Sie wartet trotzdem, bis die anderen Bedingungen unten erfüllt sind.",
+            "<strong>Release channel</strong>: Stable ist der Standard. Beta ist für Leute, die beim Testen helfen wollen, und folgt Stable meist dicht.",
+            "<strong>Permitted networks</strong>: welche Verbindungen das Update-Programm nutzen darf. Mehr dazu unten.",
+            "<strong>Require battery above warning level</strong>: Updates warten, solange der Akku schwach ist.",
+            "<strong>Require device to be charging</strong>: Updates laufen nur, während das Handy lädt.",
+            "<strong>Automatic reboot</strong>: lässt das Handy nach einem Update von selbst neu starten. Die Option ist aus, bis du sie einschaltest."
+          ],
+          "src": ["gos-usage-updates-settings"]
+        },
+        {
+          "type": "shot",
+          "shot": "system-update",
+          "caption": "Einstellungen › System › Systemupdate, mit dem Release-Kanal und dem Update-Status"
+        }
+      ]
+    },
+    {
+      "id": "automatic-reboot",
+      "h2": "Automatischer Neustart",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ein installiertes Update bewirkt nichts, bis das Handy neu startet. Mit <strong>Automatic reboot</strong> startet das Handy nach einem Update von selbst neu, sobald es lange unbenutzt war. Ein Handy, das du selten anfasst, bleibt so ohne dein Zutun aktuell.",
+          "src": ["gos-usage-updates-settings"]
+        },
+        {
+          "type": "p",
+          "text": "Wenn ein ungeplanter Neustart in einem ungünstigen Moment käme, lass die Einstellung aus und starte neu, wenn die Benachrichtigung darum bittet."
+        },
+        {
+          "type": "note",
+          "text": "Das ist eine andere Funktion als der Timer für den automatischen Neustart eines gesperrten Handys. Siehe <a href=\"/guide/locked-phone-protections\">Das Handy schützen, während es gesperrt ist</a>."
+        }
+      ]
+    },
+    {
+      "id": "abroad",
+      "h2": "Updates im Ausland",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<strong>Permitted networks</strong> hat drei Möglichkeiten. <strong>Any</strong> ist der Standard und nutzt jede Verbindung. <strong>Non-roaming</strong> pausiert Updates, solange die Mobilfunkverbindung als Roaming markiert ist. <strong>Unmetered</strong> pausiert sie bei mobilen Daten und in WLANs, die als getaktet markiert sind.",
+          "src": ["gos-usage-updates-settings"]
+        },
+        {
+          "type": "p",
+          "text": "Eine GhostBee-eSIM braucht eingeschaltetes Datenroaming. Mit <strong>Non-roaming</strong> oder <strong>Unmetered</strong> wartet das Update-Programm also auf WLAN. Das spart die Daten deines Tarifs. Es heißt aber auch, dass du tagelang kein Update bekommst, wenn du nie WLAN nutzt.",
+          "src": ["gos-usage-updates-settings"]
+        },
+        {
+          "type": "p",
+          "text": "Update-Größen schwanken, es gibt also keine feste Zahl zum Einplanen. Ist dein Tarif klein, stell <strong>Unmetered</strong> ein und verbinde dich ab und zu mit einem WLAN, dem du vertraust."
+        },
+        {
+          "type": "shot",
+          "shot": "update-permitted-networks",
+          "caption": "Die Auswahl Permitted networks: Any, Non-roaming oder Unmetered"
+        }
+      ]
+    },
+    {
+      "id": "keep-it-on",
+      "h2": "Lass das Update-Programm an",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Die App System Updater lässt sich abschalten, aber die GrapheneOS-Dokumentation rät dringend davon ab. Sicherheitskorrekturen erscheinen manchmal außerhalb des üblichen Monatsrhythmus, und ein Handy ohne Update-Programm verpasst sie. Geht es dir um den Datenverbrauch, ändere stattdessen <strong>Permitted networks</strong>.",
+          "src": ["gos-usage-updates-disabling", "gos-faq-connections"]
+        }
+      ]
+    },
+    {
+      "id": "app-updates",
+      "h2": "App-Updates: App Store und Vanadium",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS hat einen eigenen Client für sein App-Repository, den <strong>App Store</strong>. Er liefert Updates für einige Apps, die mit dem System kommen, und für die anderen Apps im GrapheneOS-Repository. Diese Updates können zwischen den Systemupdates kommen.",
+          "src": ["gos-features-app-store", "gos-faq-connections"]
+        },
+        {
+          "type": "p",
+          "text": "Vanadium, der eingebaute Browser, gehört dazu. Er liefert auch das WebView, mit dem andere Apps Webseiten anzeigen. Ein Vanadium-Update zählt also auch dann, wenn du einen anderen Browser nutzt. Neue Vanadium-Versionen sind schon zwischen zwei Systemversionen über den App Store erschienen.",
+          "src": ["gos-features-vanadium", "gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "Apps, die du anderswo installiert hast, werden dort aktualisiert, wo du sie her hast, zum Beispiel in einem anderen App-Store."
+        }
+      ]
+    },
+    {
+      "id": "release-notes",
+      "h2": "Was sich geändert hat: Versionshinweise",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Zu jeder Version gibt es einen Changelog auf der offiziellen Release-Seite. Die eingebaute App Info zeigt dieselben Hinweise auf dem Handy: Sie lädt sie beim Öffnen von der GrapheneOS-Website.",
+          "src": ["gos-releases", "gos-faq-connections"]
+        },
+        {
+          "type": "tip",
+          "text": "Versionshinweise nennen neue Einstellungen und geänderte Menüs. Ein kurzer Blick nach einem Update zeigt dir, ob sich auf deinem Handy etwas verschoben hat."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-usage-updates",
+      "title": "GrapheneOS-Bedienungsanleitung: Updates",
+      "url": "https://grapheneos.org/usage#updates"
+    },
+    {
+      "id": "gos-usage-updates-settings",
+      "title": "GrapheneOS-Bedienungsanleitung: Updates, Einstellungen",
+      "url": "https://grapheneos.org/usage#updates-settings"
+    },
+    {
+      "id": "gos-usage-updates-disabling",
+      "title": "GrapheneOS-Bedienungsanleitung: Updates, Abschalten",
+      "url": "https://grapheneos.org/usage#updates-disabling"
+    },
+    {
+      "id": "gos-faq-connections",
+      "title": "GrapheneOS FAQ: Welche Verbindungen bauen das System und die mitgelieferten Apps standardmäßig auf?",
+      "url": "https://grapheneos.org/faq#default-connections"
+    },
+    {
+      "id": "gos-features-app-store",
+      "title": "GrapheneOS-Funktionen: das App-Repository von GrapheneOS",
+      "url": "https://grapheneos.org/features#grapheneos-app-repository"
+    },
+    {
+      "id": "gos-features-vanadium",
+      "title": "GrapheneOS-Funktionen: Vanadium",
+      "url": "https://grapheneos.org/features#vanadium"
+    },
+    {
+      "id": "gos-releases",
+      "title": "GrapheneOS-Versionen und Changelogs",
+      "url": "https://grapheneos.org/releases"
+    }
+  ]
+}

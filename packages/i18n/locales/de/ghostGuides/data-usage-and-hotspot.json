@@ -1,0 +1,240 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Datennutzung, Datensparmodus und Daten teilen",
+  "summary": "Sieh nach, welche Apps deinen Tarif nutzen, stoppe Verschwendung im Hintergrund und teile Daten per Hotspot mit einem Laptop.",
+  "lede": "Am Ende siehst du, wohin deine Daten gehen, begrenzt, was Apps im Hintergrund nutzen, und teilst die Daten deiner eSIM mit einem anderen Gerät.",
+  "keywords": "Datennutzung, mobile Daten, Datennutzung durch Apps, Warnlimit, Datenlimit, Datensparmodus, Hintergrunddaten, uneingeschränkte Datennutzung, Hotspot, Tethering, Daten teilen, Laptop, Updates über mobile Daten, Nonstop",
+  "sections": [
+    {
+      "id": "see-usage",
+      "h2": "Wo du deine Nutzung siehst",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Öffne <strong>Einstellungen › Netzwerk & Internet › SIMs</strong>. Oben steht die Summe für den Zeitraum.",
+            "Tippe auf <strong>Datennutzung durch Apps</strong> für eine Grafik und eine Liste der Apps.",
+            "Wähle mit dem Pfeil neben den Daten einen anderen Zeitraum."
+          ],
+          "src": [
+            "pixel-usage"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "data-usage-sim",
+          "caption": "Datennutzung durch Apps für die eSIM, mit Zeitraum und App-Liste"
+        },
+        {
+          "type": "note",
+          "text": "Das Telefon zählt die Daten selbst, und Netze können anders zählen. Maßgeblich für das Ende deines Tarifs ist die Zahl des Anbieters. Die GhostBee-App sagt dir, wenn die Daten eines Tarifs aufgebraucht sind.",
+          "src": [
+            "pixel-usage"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "warning-limit",
+      "h2": "Warnungen und Limits",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Android kann dich bei einer Menge deiner Wahl warnen und mobile Daten bei einem Limit ausschalten.",
+          "src": [
+            "pixel-usage"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Öffne <strong>Einstellungen › Netzwerk & Internet › SIMs › Warnlimit und Datenlimit</strong>.",
+            "Schalte <strong>Warnlimit festlegen</strong> ein und gib eine Menge ein. Du bekommst eine Benachrichtigung, wenn du sie erreichst.",
+            "Willst du einen harten Stopp, schalte <strong>Datenlimit festlegen</strong> ein und gib eine Menge ein. Mobile Daten gehen aus, wenn du sie erreichst."
+          ],
+          "src": [
+            "pixel-usage"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Setze das Limit etwas unter die Größe deines Tarifs, denn die Zählung des Telefons und die des Anbieters können abweichen."
+        }
+      ]
+    },
+    {
+      "id": "data-saver",
+      "h2": "Datensparmodus und Hintergrunddaten",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Der Datensparmodus hindert die meisten Apps daran, im Hintergrund mobile Daten zu nutzen. Sie bekommen Hintergrunddaten nur im WLAN. Die App, die du gerade nutzt, kann weiter mobile Daten verwenden.",
+          "src": [
+            "pixel-datasaver"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Öffne <strong>Einstellungen › Netzwerk & Internet › Datensparmodus</strong> und schalte ihn ein.",
+            "Erlaube unter <strong>Uneingeschränkte Datennutzung</strong> die wenigen Apps, die im Hintergrund laufen müssen, etwa einen Messenger."
+          ],
+          "src": [
+            "pixel-datasaver"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "network-permission",
+      "h2": "Die Network-Berechtigung als Datenwerkzeug",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Die Network-Berechtigung von GrapheneOS sperrt eine App für jedes Netz, auch für mobile Daten. Für Apps, die nie online sein müssen, ist das der einfachste Weg, sie von deinem Tarif fernzuhalten.",
+          "src": [
+            "gos-network"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "<a href=\"/guide/network-and-sensors-permissions\">Network- und Sensors-Berechtigung</a> zeigt, wie du sie bei der Installation oder später ausschaltest."
+        }
+      ]
+    },
+    {
+      "id": "updates-on-data",
+      "h2": "Updates über mobile Daten",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS-Updates können groß sein. Die Einstellung <strong>Permitted networks</strong> des Updaters, in <strong>Einstellungen › System › Systemupdate</strong>, legt fest, wo sie heruntergeladen werden.",
+          "src": [
+            "gos-updates"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Any</strong> (Standard): jede Verbindung, auch deine eSIM.",
+            "<strong>Non-roaming</strong>: nicht, wenn die mobile Verbindung als Roaming gilt. Eine GhostBee eSIM roamt, also warten Updates dann auf WLAN.",
+            "<strong>Unmetered</strong>: keine mobilen Daten und keine WLANs, die als getaktet markiert sind."
+          ],
+          "src": [
+            "gos-updates"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Lass Updates nicht lange aus. Pausierst du sie über mobile Daten, verbinde dich regelmäßig mit einem WLAN, damit Sicherheitsupdates weiter ankommen."
+        }
+      ]
+    },
+    {
+      "id": "hotspot",
+      "h2": "Daten per Hotspot teilen",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Mit einem Hotspot nutzt ein Laptop oder Tablet die Daten deiner eSIM über WLAN. Bis zu 10 Geräte können sich verbinden.",
+          "src": [
+            "pixel-hotspot"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Schalte zuerst den Datensparmodus aus. Ein WLAN-Hotspot funktioniert nicht, solange er an ist.",
+            "Öffne <strong>Einstellungen › Netzwerk & Internet › Hotspot & Tethering › WLAN-Hotspot</strong>.",
+            "Lege einen Namen und ein langes Passwort fest. Lass <strong>Sicherheit</strong> an: Wähle nie <strong>Keine</strong>.",
+            "Lass <strong>Hotspot automatisch deaktivieren</strong> an. Der Hotspot stoppt dann, wenn nichts verbunden ist.",
+            "Schalte den Hotspot ein und verbinde das andere Gerät damit."
+          ],
+          "src": [
+            "pixel-hotspot"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "hotspot-settings",
+          "caption": "Einstellungen für den WLAN-Hotspot, mit Sicherheit an und automatischem Ausschalten"
+        },
+        {
+          "type": "note",
+          "text": "Ein Laptop verbraucht oft viel mehr Daten als ein Telefon, zum Beispiel für seine eigenen Updates. Behalte deine Nutzung im Blick, solange er verbunden ist."
+        }
+      ]
+    },
+    {
+      "id": "tethering-allowed",
+      "h2": "Erlaubt dein Tarif Tethering?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Manche Netze begrenzen Tethering oder verlangen extra dafür. GrapheneOS entfernt Anbieter-Einstellungen, die Tethering von der Freigabe durch den Anbieter abhängig machen würden, aber die Bedingungen des Tarifs gelten weiter.",
+          "src": [
+            "pixel-hotspot",
+            "gos-carrier-support"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Prüfe die Tarifdetails in der GhostBee-App, bevor du dich auf einen Hotspot verlässt. Nonstop-Tarife sind für die private Nutzung: kein Weiterverkauf, keine Server und keine dauerhafte Hotspot-Nutzung."
+        }
+      ]
+    },
+    {
+      "id": "nonstop",
+      "h2": "Nonstop-Tarife und das Tageskontingent",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ein Nonstop-Tarif gibt dir ein Tageskontingent mit voller Geschwindigkeit. Danach laufen die Daten für den Rest des Tages langsamer weiter, und am nächsten Tag beginnt das Kontingent neu."
+        },
+        {
+          "type": "p",
+          "text": "Die App zeigt das genaue Kontingent und die Geschwindigkeit für jeden Tarif. Das Warnlimit von Android zählt pro Zeitraum, nicht pro Tag, und verfolgt das Tageskontingent also nicht für dich."
+        },
+        {
+          "type": "p",
+          "text": "<a href=\"/guide/nonstop-and-auto-renew\">Nonstop-Tarife, automatische Verlängerung und Erneuerung</a> erklärt, wie sich ein Nonstop-Tarif aus Guthaben verlängern kann."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "pixel-usage",
+      "title": "Pixel-Hilfe: Mobile Datennutzung reduzieren und verwalten",
+      "url": "https://support.google.com/pixelphone/answer/2819524?hl=en"
+    },
+    {
+      "id": "pixel-datasaver",
+      "title": "Pixel-Hilfe: Mit dem Datensparmodus weniger mobile Daten nutzen",
+      "url": "https://support.google.com/pixelphone/answer/7055392?hl=en"
+    },
+    {
+      "id": "pixel-hotspot",
+      "title": "Pixel-Hilfe: Mobile Verbindung per Tethering oder Hotspot teilen",
+      "url": "https://support.google.com/pixelphone/answer/2812516?hl=en"
+    },
+    {
+      "id": "gos-network",
+      "title": "GrapheneOS-Funktionen: Network-Berechtigung",
+      "url": "https://grapheneos.org/features#network-permission-toggle"
+    },
+    {
+      "id": "gos-updates",
+      "title": "GrapheneOS-Anleitung: Updates, Einstellungen",
+      "url": "https://grapheneos.org/usage#updates-settings"
+    },
+    {
+      "id": "gos-carrier-support",
+      "title": "GrapheneOS-Funktionen: breite Netzunterstützung ohne invasive Anbieterzugriffe",
+      "url": "https://grapheneos.org/features#broad-carrier-support"
+    }
+  ]
+}

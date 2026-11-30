@@ -1,0 +1,36 @@
+---
+/** "See the installation, step by step": the link from the written install guide to /install/visual. */
+import type { Tr } from '../../lib/i18n';
+import './card.css';
+
+interface Props {
+  tr: Tr;
+}
+const { tr } = Astro.props;
+const { t, href } = tr;
+const K = 'visualizer.card';
+---
+
+<a class="vzcard hud hud--eye lock" href={href('/install/visual')}>
+  <span class="vzcard__art" aria-hidden="true">
+    <svg viewBox="0 0 120 64" width="120" height="64">
+      <rect x="4" y="8" width="62" height="40" rx="3" fill="#050608" stroke="#3a3f47" />
+      <path d="M0 52h70l-4 4H4Z" fill="#2a2f36" />
+      <g fill="#ff4438" font-family="JetBrains Mono, monospace" font-size="6">
+        <text x="10" y="20">7F A3 0E</text>
+        <text x="10" y="29" opacity=".7">FF 1D 42</text>
+        <text x="10" y="38" opacity=".45">C0 9B 77</text>
+      </g>
+      <path d="M70 50c10 0 10 10 22 10s14-6 14-12" fill="none" stroke="#ff4438" stroke-width="1.6" stroke-dasharray="4 3" />
+      <rect x="94" y="6" width="22" height="42" rx="4" fill="#0e1013" stroke="#3a3f47" />
+      <rect x="97" y="10" width="16" height="34" rx="2" fill="#050608" />
+      <path d="M101 22l4 4 6-8" fill="none" stroke="#3be38a" stroke-width="1.8" />
+    </svg>
+  </span>
+  <span class="vzcard__txt">
+    <span class="label">{t(`${K}.kicker`)}</span>
+    <strong class="vzcard__h">{t(`${K}.h`)}</strong>
+    <span class="vzcard__p">{t(`${K}.p`)}</span>
+    <span class="vzcard__cta">{t(`${K}.cta`)} <span class="arrow" aria-hidden="true">→</span></span>
+  </span>
+</a>

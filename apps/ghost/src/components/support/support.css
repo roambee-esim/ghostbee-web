@@ -1,0 +1,118 @@
+/* "This browser isn't supported" panel (BrowserSupport.astro). Tokens from src/styles/ghost.css. */
+.bsup {
+  margin-top: 24px;
+  max-width: 760px;
+  border-color: var(--gh-red);
+  box-shadow: inset 0 2px 0 var(--gh-red);
+}
+.bsup__k {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--gh-mono);
+  font-size: var(--gh-fs-xs);
+  letter-spacing: var(--gh-track);
+  text-transform: uppercase;
+  color: var(--gh-red);
+}
+.bsup__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  font-weight: 700;
+  color: var(--gh-on-red);
+  background: var(--gh-red);
+}
+.bsup h2,
+.bsup h3:first-of-type:not(.bsup__h) {
+  margin-top: 12px;
+}
+.bsup :is(h2, h3):focus {
+  outline: none;
+}
+.bsup__lead {
+  margin-top: 10px;
+  max-width: 62ch;
+  color: var(--gh-fg);
+}
+.bsup__why {
+  margin-top: 14px;
+  display: grid;
+  gap: 8px;
+  padding-inline-start: 1.2em;
+  max-width: 62ch;
+}
+.bsup__why li::marker {
+  color: var(--gh-red);
+}
+.bsup__ok {
+  margin-top: 16px;
+  max-width: 62ch;
+  padding-inline-start: 12px;
+  border-inline-start: 2px solid var(--gh-fg);
+  color: var(--gh-fg);
+}
+.bsup__grid {
+  display: grid;
+  gap: 20px;
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--gh-line);
+}
+@media (min-width: 720px) {
+  .bsup__grid {
+    grid-template-columns: 1.3fr 1fr;
+    gap: 28px;
+  }
+}
+.bsup__grid p {
+  margin-top: 8px;
+  font-size: var(--gh-fs-sm);
+  color: var(--gh-muted);
+}
+.bsup__h {
+  font-family: var(--gh-mono);
+  font-size: var(--gh-fs-xs);
+  font-weight: 700;
+  letter-spacing: var(--gh-track);
+  text-transform: uppercase;
+  color: var(--gh-dim);
+}
+.bsup .bsup__not {
+  color: var(--gh-fg);
+}
+.bsup__url code {
+  display: block;
+  padding: 8px 10px;
+  overflow-wrap: anywhere;
+  font-family: var(--gh-mono);
+  font-size: var(--gh-fs-xs);
+  color: var(--gh-fg);
+  background: var(--gh-bg);
+  border: 1px solid var(--gh-line-2);
+}
+.bsup__act {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+.bsup .bsup__small {
+  margin-top: 12px;
+  font-size: var(--gh-fs-xs);
+}
+.bsup-soft {
+  margin-top: 12px;
+  display: grid;
+  gap: 6px;
+  max-width: 62ch;
+  padding-inline-start: 1.2em;
+  font-size: var(--gh-fs-sm);
+  color: var(--gh-muted);
+}
+.bsup-soft[hidden],
+.bsup-soft li[hidden],
+.bsup li[hidden] {
+  display: none;
+}

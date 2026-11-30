@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" fill="#E8E6E1">
+  <title>Two paths to the same GhostBee address</title>
+  <defs>
+    <marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A9ADB3"/></marker>
+  </defs>
+  <rect width="560" height="300" fill="#0D0F12"/>
+  <path d="M8 24V8h16M536 8h16v16M552 276v16h-16M24 292H8v-16" fill="none" stroke="#3A3F47" stroke-width="1.5"/>
+  <text x="24" y="34" font-size="12" letter-spacing="1.5" fill="#FF4438">WHO HOLDS THE KEYS</text>
+
+  <!-- exchange (custody) -->
+  <rect x="24" y="62" width="196" height="84" fill="#14171B" stroke="#A9ADB3" stroke-width="1.5"/>
+  <text x="40" y="88" font-size="12" letter-spacing="1.5" fill="#8B9198">CUSTODY</text>
+  <text x="40" y="110" font-size="15" font-weight="700">Exchange</text>
+  <text x="40" y="130" font-size="12" fill="#A9ADB3">holds the keys for you</text>
+  <g fill="none" stroke="#A9ADB3" stroke-width="1.5">
+    <circle cx="190" cy="86" r="7"/><path d="M197 86h14M206 86v6M211 86v5"/>
+  </g>
+
+  <!-- own wallet (self-custody) -->
+  <rect x="24" y="174" width="196" height="84" fill="#14171B" stroke="#A9ADB3" stroke-width="1.5"/>
+  <text x="40" y="200" font-size="12" letter-spacing="1.5" fill="#8B9198">SELF-CUSTODY</text>
+  <text x="40" y="222" font-size="15" font-weight="700">Own wallet</text>
+  <text x="40" y="242" font-size="12" fill="#A9ADB3">you hold the keys</text>
+  <g fill="none" stroke="#FF4438" stroke-width="1.5">
+    <circle cx="190" cy="198" r="7"/><path d="M197 198h14M206 198v6M211 198v5"/>
+  </g>
+
+  <!-- paths -->
+  <g fill="none" stroke="#A9ADB3" stroke-width="1.5" marker-end="url(#h)">
+    <path d="M220 104C290 104 300 146 366 146"/>
+    <path d="M220 216C290 216 300 174 366 174"/>
+  </g>
+  <text x="236" y="92" font-size="12" fill="#A9ADB3">withdrawal</text>
+  <text x="236" y="236" font-size="12" fill="#A9ADB3">send</text>
+
+  <!-- GhostBee address -->
+  <rect x="370" y="118" width="166" height="84" fill="#14171B" stroke="#FF4438" stroke-width="2"/>
+  <text x="386" y="144" font-size="12" letter-spacing="1.5" fill="#8B9198">SAME ADDRESS</text>
+  <text x="386" y="166" font-size="15" font-weight="700">GhostBee</text>
+  <text x="386" y="186" font-size="12" fill="#A9ADB3">payment address</text>
+
+  <text x="24" y="284" font-size="12" fill="#A9ADB3">keys = control of the coins</text>
+</svg>

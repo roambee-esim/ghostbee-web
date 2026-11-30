@@ -1,0 +1,300 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "مفاتيح المرور على GrapheneOS: Bitwarden وProton Pass وKeePassDX",
+  "summary": "لا يحتوي GrapheneOS على مخزن مدمج لمفاتيح المرور. كيف تعمل ثلاثة تطبيقات مزوّدة شائعة، وأين تحفظ مفتاحك، وما الذي تتصل به.",
+  "lede": "في النهاية ستكون قد اخترت مزوّد مفاتيح مرور وضبطته في Android وأضفت مفتاح مرور لـ GhostBee، أو عرفت لماذا لا يظهر.",
+  "keywords": "مفتاح مرور، مفاتيح المرور، passkey، WebAuthn، FIDO، مزوّد بيانات الاعتماد، Credential Manager، مدير كلمات المرور، Bitwarden، Proton Pass، KeePassDX، Digital Asset Links، assetlinks، الدخول دون عبارة",
+  "sections": [
+    {
+      "id": "what-a-passkey-is",
+      "h2": "ما هو مفتاح المرور، ولماذا تبقى العبارة",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "مفتاح المرور زوج من المفاتيح المشفرة. يحتفظ GhostBee بالمفتاح العام. ويبقى المفتاح الخاص في تطبيق عندك يسمى مزوّد مفاتيح المرور، ولا يصل إلينا أبدًا.",
+          "src": [
+            "fido-passkeys",
+            "android-cm"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "كل مفتاح مرور يخص موقعًا واحدًا. مفتاح GhostBee يعمل فقط مع <code>ghostbee.io</code> وتطبيق GhostBee، فلا يستطيع موقع مقلَّد استعماله. بعض المزوّدين يزامنون المفاتيح بين أجهزتك، وبعضهم يبقيها على جهاز واحد.",
+          "src": [
+            "fido-passkeys",
+            "bitwarden-passkeys"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "مفتاح المرور اختياري. يبقى اسمك المستعار وعبارة الاسترداد صالحين، فاحتفظ بنسختك الورقية حتى بعد إضافة مفتاح."
+        }
+      ]
+    },
+    {
+      "id": "set-a-provider",
+      "h2": "اختيار مزوّد في Android",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "يتيح Android للتطبيقات استعمال مفاتيح المرور عبر خدمة نظام اسمها Credential Manager. أما المفاتيح نفسها فتوجد في تطبيق مزوّد. لا يتضمن GrapheneOS تطبيقات Google، لذا لا يوجد مزوّد حتى تثبّت واحدًا. وخدمة بيانات الاعتماد الخاصة بـ Google لا تتوفر إلا إذا ثبّتّ Google Play المعزول.",
+          "src": [
+            "android-cm",
+            "gos-releases-credential"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "المزوّدون الثلاثة أدناه يدعمون مفاتيح المرور بدءًا من Android 14. هذه أمثلة وليست توصيات.",
+          "src": [
+            "bitwarden-passkeys",
+            "proton-passkeys",
+            "keepassdx-wiki"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "ثبّت تطبيق المزوّد واضبطه.",
+            "افتح <strong>الإعدادات › كلمات المرور ومفاتيح المرور والحسابات</strong>.",
+            "اختر المزوّد خدمةً مفضلة لكلمات المرور ومفاتيح المرور."
+          ],
+          "src": [
+            "gos-releases-credential",
+            "keepassdx-wiki"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "passkey-provider-settings",
+          "caption": "الإعدادات › كلمات المرور ومفاتيح المرور والحسابات على GrapheneOS، مع اختيار تطبيق مزوّد"
+        }
+      ]
+    },
+    {
+      "id": "bitwarden",
+      "h2": "Bitwarden",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "يحفظ Bitwarden مفاتيح المرور في خزنتك على Bitwarden. والخزنة مشفرة من طرف إلى طرف وتُزامَن عبر حسابك في Bitwarden مع كل جهاز تستعمله عليه.",
+          "src": [
+            "bitwarden-passkeys"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "للضبط، افتح تطبيق Bitwarden وانتقل إلى <strong>Settings › Autofill › Passkey management</strong>، ثم اتبع الرابط إلى إعدادات Android. على Android تعمل مفاتيح Bitwarden وسيلةَ دخول رئيسية، وهكذا يستعملها GhostBee.",
+          "src": [
+            "bitwarden-passkeys"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "عندما يطلب تطبيقٌ لا متصفحٌ مفتاح مرور، يتحقق Bitwarden من أن التطبيق يخص الموقع. فيسأل خدمة Digital Asset Links من Google إن كان <code>ghostbee.io</code> يذكر تطبيق GhostBee. هذا الاستعلام جزء من طريقة عمل Bitwarden، أما تطبيق GhostBee نفسه فلا يتصل بـ Google.",
+          "src": [
+            "bitwarden-origin",
+            "dal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "proton-pass",
+      "h2": "Proton Pass",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "يحفظ Proton Pass مفاتيح المرور في خزنتك على Proton Pass، وهي تُزامَن عبر حسابك في Proton. وتحتاج مفاتيحه إلى Android 14 أو أحدث.",
+          "src": [
+            "proton-passkeys"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "اجعل Proton Pass تطبيقك الافتراضي لكلمات المرور ومفاتيح المرور في إعدادات Android. بعدها لا حاجة إلى أي ضبط إضافي. وإذا لم يظهر Proton Pass بين المزوّدين، تطلب منك Proton التواصل مع دعمها.",
+          "src": [
+            "proton-passkeys"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "keepassdx",
+      "h2": "KeePassDX",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "يحفظ KeePassDX مفاتيح المرور في ملف قاعدة بيانات KeePass على الهاتف. يدعمها منذ الإصدار 4.2.0 الصادر في أكتوبر 2025، ويعمل دون اتصال بالكامل. ومزامنة الملف مع أجهزة أخرى قرارك أنت.",
+          "src": [
+            "keepassdx-420",
+            "keepassdx-wiki"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "شغّله في KeePassDX من <strong>Settings › Form filling › Credential provider service</strong>، ثم اختره في إعدادات Android. وتستعمل إدخالات مفاتيح المرور أسماء الحقول نفسها التي يستعملها KeePassXC.",
+          "src": [
+            "keepassdx-wiki"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "ليس لدى KeePassDX اتصال بالإنترنت، فلا يستطيع معرفة أي تطبيق يخص أي موقع. بدلًا من ذلك يحفظ اسم حزمة التطبيق وتوقيعه في إدخال المفتاح. وفي المرة الأولى قد يعرض نافذة <strong>Signature missing</strong> بالقيمتين.",
+          "src": [
+            "keepassdx-wiki"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "قبل أن تضغط OK، تأكد أن الحزمة هي <code>io.ghostbee.app</code>. ويجب أن يطابق التوقيع الشهادة على <a href=\"/guide/download\">صفحة التنزيل</a> لدينا أو في التطبيق تحت <strong>الإعدادات › حول التطبيق</strong>."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "h2": "مقارنة",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "",
+            "Bitwarden",
+            "Proton Pass",
+            "KeePassDX"
+          ],
+          "rows": [
+            [
+              "أين يُحفظ المفتاح",
+              "خزنة Bitwarden، مشفرة من طرف إلى طرف",
+              "خزنة Proton Pass",
+              "ملف قاعدة بيانات KeePass الخاص بك"
+            ],
+            [
+              "المزامنة بين الأجهزة",
+              "نعم، عبر حسابك في Bitwarden",
+              "نعم، عبر حسابك في Proton",
+              "فقط إذا نسخت الملف أو زامنته"
+            ],
+            [
+              "كيف يتحقق من التطبيق",
+              "يسأل خدمة Digital Asset Links من Google",
+              "غير مذكور في دليل مفاتيح المرور الخاص به",
+              "اسم حزمة وتوقيع محفوظان، دون استعلام"
+            ],
+            [
+              "إصدار Android",
+              "14 أو أحدث",
+              "14 أو أحدث",
+              "14 أو أحدث"
+            ]
+          ],
+          "src": [
+            "bitwarden-passkeys",
+            "bitwarden-origin",
+            "proton-passkeys",
+            "keepassdx-wiki"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "add-and-remove",
+      "h2": "إضافة مفتاح مرور GhostBee وإزالته",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "افتح <strong>الحساب</strong> في تطبيق GhostBee وانقر <strong>إضافة مفتاح مرور</strong> تحت <strong>مفاتيح المرور</strong>.",
+            "إذا كان آخر تسجيل دخول لك قبل أكثر من 10 دقائق، يطلب التطبيق عبارة الاسترداد أولًا.",
+            "يفتح المزوّد. أكّد أنه يجب حفظ المفتاح.",
+            "يعرض التطبيق «تمت إضافة مفتاح المرور.» ويدرجه تحت <strong>مفاتيح المرور</strong>."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "يمكن أن يكون لديك حتى 10 مفاتيح مرور. لإزالة مفتاح، انقر <strong>إزالة</strong> بجانبه. وهذا أيضًا يحتاج إلى تسجيل دخول حديث. إزالته في GhostBee لا تحذفه من المزوّد، فاحذفه هناك أيضًا."
+        },
+        {
+          "type": "note",
+          "text": "عبارة الاسترداد الجديدة تزيل كل مفاتيح المرور. أضف مفتاحك من جديد بعدها."
+        },
+        {
+          "type": "shot",
+          "shot": "app-passkey",
+          "caption": "تطبيق GhostBee يضيف مفتاح مرور، مع نافذة تأكيد المزوّد"
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "h2": "عندما لا يظهر مفتاح المرور",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>«تحتاج مفاتيح المرور إلى Android 14 أو أحدث.»</strong> إصدار Android لديك أقدم من أن يدعم مزوّدين من جهات أخرى. استعمل اسمك المستعار وعبارتك.",
+            "<strong>لا يفتح أي مزوّد.</strong> تأكد أن المزوّد مختار في <strong>الإعدادات › كلمات المرور ومفاتيح المرور والحسابات</strong> وأنك مسجّل الدخول فيه.",
+            "<strong>يعرض Bitwarden خطأً للتطبيق.</strong> يحتاج تحققه إلى اتصال بخدمة Digital Asset Links من Google. حاول مجددًا باتصال يعمل.",
+            "<strong>يعرض KeePassDX «Wrong signature».</strong> التوقيع المحفوظ لا يطابق التطبيق. تأكد أن تطبيق GhostBee لديك من صفحة التنزيل لدينا.",
+            "<strong>«لم يُعثر على مفتاح مرور لـ GhostBee.»</strong> قد يكون المفتاح لدى مزوّد آخر، أو أُزيل. سجّل الدخول باسمك المستعار وعبارتك، ثم أضف مفتاحًا جديدًا."
+          ],
+          "src": [
+            "bitwarden-origin",
+            "keepassdx-wiki"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "fido-passkeys",
+      "title": "FIDO Alliance: مفاتيح المرور",
+      "url": "https://fidoalliance.org/passkeys/"
+    },
+    {
+      "id": "android-cm",
+      "title": "Android Developers: تسجيل دخول المستخدم عبر Credential Manager",
+      "url": "https://developer.android.com/identity/sign-in/credential-manager"
+    },
+    {
+      "id": "gos-releases-credential",
+      "title": "إصدارات GrapheneOS: 2025020300 (إعداد خدمة بيانات الاعتماد، Google Play المعزول)",
+      "url": "https://grapheneos.org/releases#2025020300"
+    },
+    {
+      "id": "bitwarden-passkeys",
+      "title": "مركز مساعدة Bitwarden: الملء التلقائي لمفاتيح المرور",
+      "url": "https://bitwarden.com/help/storing-passkeys/"
+    },
+    {
+      "id": "bitwarden-origin",
+      "title": "الشيفرة المصدرية لـ Bitwarden على Android: OriginManagerImpl.kt، التحقق عبر Digital Asset Links",
+      "url": "https://github.com/bitwarden/android/blob/2461e3bc9b0f77778ff963bb011d83e59aff8f31/app/src/main/kotlin/com/x8bit/bitwarden/data/credentials/manager/OriginManagerImpl.kt#L37-L63"
+    },
+    {
+      "id": "dal",
+      "title": "Google Developers: Digital Asset Links، البدء",
+      "url": "https://developers.google.com/digital-asset-links/v1/getting-started"
+    },
+    {
+      "id": "proton-passkeys",
+      "title": "دعم Proton Pass: كيفية استعمال مفاتيح المرور",
+      "url": "https://proton.me/support/pass-use-passkeys"
+    },
+    {
+      "id": "keepassdx-420",
+      "title": "ملاحظات إصدار KeePassDX 4.2.0",
+      "url": "https://github.com/Kunzisoft/KeePassDX/releases/tag/4.2.0"
+    },
+    {
+      "id": "keepassdx-wiki",
+      "title": "ويكي KeePassDX: مفاتيح المرور",
+      "url": "https://github.com/Kunzisoft/KeePassDX/wiki/Passkeys"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+---
+/**
+ * A coin or network mark (monochrome, currentColor): Simple Icons (CC0) or web3icons (MIT) via
+ * @ghostbee/icons. Shown unaltered, only to identify the coin / network; the name is always next
+ * to it, so the mark is hidden from screen readers.
+ */
+import { cryptoIcon, type IconDef, networkIcon } from '@ghostbee/icons';
+
+interface Props {
+  symbol?: string;
+  network?: string;
+  size?: number;
+  class?: string;
+}
+const { symbol, network, size = 24, class: cls } = Astro.props;
+const icon: IconDef | null = symbol ? cryptoIcon(symbol) : networkIcon(network);
+const line = icon?.style === 'line';
+---
+
+{icon && (
+  <svg class:list={['cmark', cls]} viewBox={icon.viewBox} width={size} height={size} aria-hidden="true" focusable="false">
+    {icon.layers.map((l) =>
+      line ? (
+        <path d={l.d} fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      ) : (
+        <path d={l.d} fill="currentColor" fill-rule={l.fillRule} clip-rule={l.fillRule} />
+      ),
+    )}
+  </svg>
+)}

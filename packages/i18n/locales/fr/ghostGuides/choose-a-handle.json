@@ -1,0 +1,161 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Choisir un pseudo",
+  "summary": "Les règles d’un pseudo GhostBee, et quelques habitudes simples pour qu’il ne remonte pas jusqu’à vous.",
+  "metaTitle": "Choisir un pseudo GhostBee qui ne remonte pas à vous",
+  "metaDescription": "Les règles d’un pseudo GhostBee, les motifs à éviter et comment en créer un au hasard, pour qu’il ne mène ni à votre nom ni à vos autres comptes.",
+  "lede": "À la fin, vous avez un pseudo qui respecte les règles et ne mène ni à votre nom ni à vos autres comptes.",
+  "keywords": "pseudo, identifiant, nom d’utilisateur, nom de connexion, nom de compte, surnom, réservé, déjà pris, changer de pseudo, nom aléatoire",
+  "sections": [
+    {
+      "id": "the-rules",
+      "h2": "Les règles",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Votre pseudo est votre nom de connexion. GhostBee ne demande ni e-mail, ni numéro de téléphone, ni nom : le pseudo et votre phrase de récupération forment tout le compte."
+        },
+        {
+          "type": "list",
+          "items": [
+            "De 3 à 24 caractères.",
+            "Seulement des lettres minuscules a–z, des chiffres 0–9, le tiret bas (_) et le trait d’union (-).",
+            "Pas d’espaces, pas d’accents et pas d’autres alphabets.",
+            "Les majuscules comptent comme des minuscules : <code>Night_Owl</code> et <code>night_owl</code> sont le même pseudo."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "L’app vérifie les règles pendant que vous tapez et vous dit quoi corriger."
+        },
+        {
+          "type": "shot",
+          "shot": "app-handle",
+          "caption": "L’app GhostBee : choix du pseudo, avec les règles affichées sous le champ"
+        }
+      ]
+    },
+    {
+      "id": "what-unlinkable-means",
+      "h2": "Ce que veut dire « ne remonte pas jusqu’à vous »",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Les autres utilisateurs ne voient jamais votre pseudo. Notre vue des paiements pour l’équipe n’affiche pas non plus de pseudos. Le pseudo reste toutefois enregistré sur notre serveur avec vos commandes. Traitez-le comme un nom que vous pourriez un jour voir au mauvais endroit."
+        },
+        {
+          "type": "p",
+          "text": "Un bon pseudo ne dit rien à celui qui le lit. Vu dans une fuite de données, sur une capture d’écran ou par-dessus votre épaule, il ne permet pas de vous retrouver par une recherche."
+        },
+        {
+          "type": "p",
+          "text": "C’est le conseil que donnent les guides de confidentialité pour tout compte : séparez les identités que vous voulez séparer. Un nom d’utilisateur utilisé ailleurs est l’un des moyens les plus simples de relier deux comptes.",
+          "src": [
+            "eff-separate"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "GrapheneOS suit la même logique sur le téléphone : il conseille des profils utilisateur séparés quand vous voulez des identités sans lien entre elles.",
+          "src": [
+            "gos-identifiers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "patterns-to-avoid",
+      "h2": "Ce qu’il vaut mieux éviter",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Votre nom, vos initiales ou un surnom que vos amis utilisent.",
+            "Des nombres de votre vie : année de naissance, anniversaire, numéro de rue ou chiffres d’un numéro de téléphone.",
+            "Un nom d’utilisateur que vous utilisez ailleurs : forums, jeux, réseaux sociaux, ou la partie de votre adresse e-mail avant le @.",
+            "Une petite variante de ceux-ci, par exemple avec <code>_gb</code> ou un chiffre ajouté à la fin.",
+            "Votre métier, votre ville, votre équipe ou votre voiture.",
+            "Un mot de votre phrase de récupération. La phrase est secrète, le pseudo ne l’est pas."
+          ],
+          "src": [
+            "eff-separate"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Vous ne savez plus si vous avez déjà utilisé un nom ? Cherchez-le entre guillemets. S’il apparaît à côté de quelque chose qui vous concerne, choisissez-en un autre."
+        }
+      ]
+    },
+    {
+      "id": "generate-one",
+      "h2": "En créer un au hasard",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Les noms que l’on invente soi-même portent souvent un peu de soi. Le hasard fait mieux."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Ouvrez un générateur de mots, par exemple le générateur de phrases de passe d’un gestionnaire de mots de passe. Des exemples, pas des recommandations.",
+            "Prenez deux ou trois mots au hasard et reliez-les par <code>_</code> ou <code>-</code>, par exemple <code>copper_lantern_okra</code>.",
+            "Si le pseudo est déjà pris, ajoutez quelques chiffres au hasard plutôt qu’un nombre que vous connaissez.",
+            "Notez le pseudo sur la même feuille que votre phrase de récupération. Il vous faut les deux pour vous connecter."
+          ]
+        },
+        {
+          "type": "note",
+          "text": "L’exemple ci-dessus n’est qu’un exemple. N’utilisez pas un pseudo vu sur cette page."
+        }
+      ]
+    },
+    {
+      "id": "reserved-and-taken",
+      "h2": "Pseudos réservés et déjà pris",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Certains pseudos ne peuvent être pris par personne, pour qu’aucun compte ne se fasse passer pour l’équipe ou le système. Par exemple <code>admin</code>, <code>support</code>, <code>ghostbee</code> et <code>grapheneos</code>. L’app affiche alors « Ce pseudo est réservé »."
+        },
+        {
+          "type": "p",
+          "text": "Si quelqu’un a déjà ce pseudo, l’app affiche « Ce pseudo n’est pas disponible. Essayez-en un autre. » Votre phrase de récupération reste la même pendant que vous en essayez un autre."
+        }
+      ]
+    },
+    {
+      "id": "change-later",
+      "h2": "Puis-je le changer plus tard ?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Non. Un pseudo ne peut pas être changé pour l’instant. Prenez une minute pour le choisir à l’inscription."
+        },
+        {
+          "type": "p",
+          "text": "Pour utiliser un autre pseudo, vous créez un nouveau compte. Le crédit, les commandes et les clés d’accès ne passent pas sur le nouveau compte. Quand un compte est supprimé, son pseudo redevient libre, et quelqu’un d’autre pourrait le choisir."
+        },
+        {
+          "type": "p",
+          "text": "La suppression d’un compte est expliquée dans <a href=\"/guide/delete-your-account\">Supprimer votre compte GhostBee</a>."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "eff-separate",
+      "title": "EFF Surveillance Self-Defense : se protéger sur les réseaux sociaux, garder des profils séparés",
+      "url": "https://ssd.eff.org/module/protecting-yourself-social-networks#keep-separate-profiles-separate"
+    },
+    {
+      "id": "gos-identifiers",
+      "title": "FAQ GrapheneOS : qu’en est-il des identifiants non matériels ?",
+      "url": "https://grapheneos.org/faq#non-hardware-identifiers"
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "ডেটা ব্যবহার, Data Saver আর ডেটা শেয়ার করা",
+  "summary": "কোন অ্যাপ আপনার প্ল্যান ব্যবহার করছে দেখুন, ব্যাকগ্রাউন্ডের অপচয় থামান, আর hotspot দিয়ে ল্যাপটপের সাথে ডেটা শেয়ার করুন।",
+  "lede": "শেষে আপনি দেখতে পাবেন ডেটা কোথায় যায়, ব্যাকগ্রাউন্ডে অ্যাপের ব্যবহার সীমিত করতে পারবেন, আর আপনার eSIM-এর ডেটা অন্য ডিভাইসের সাথে শেয়ার করতে পারবেন।",
+  "keywords": "ডেটা ব্যবহার, মোবাইল ডেটা, App data usage, data warning, data limit, Data Saver, ব্যাকগ্রাউন্ড ডেটা, unrestricted data, hotspot, tethering, ডেটা শেয়ার, ল্যাপটপ, মোবাইল ডেটায় আপডেট, Nonstop",
+  "sections": [
+    {
+      "id": "see-usage",
+      "h2": "কোথায় ব্যবহার দেখবেন",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "<strong>Settings › Network & internet › SIMs</strong> খুলুন। সময়ের মোট ব্যবহার সবার ওপরে থাকে।",
+            "গ্রাফ আর অ্যাপের তালিকার জন্য <strong>App data usage</strong>-এ ট্যাপ করুন।",
+            "অন্য সময় বেছে নিতে তারিখের পাশের তীর ব্যবহার করুন।"
+          ],
+          "src": [
+            "pixel-usage"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "data-usage-sim",
+          "caption": "eSIM-এর App data usage, সময় আর অ্যাপের তালিকাসহ"
+        },
+        {
+          "type": "note",
+          "text": "ফোন নিজে ডেটা গোনে, আর নেটওয়ার্ক অন্যভাবে গুনতে পারে। আপনার প্ল্যান শেষ হয় সাপ্লায়ারের হিসেবে। কোনো প্ল্যানের ডেটা শেষ হলে GhostBee অ্যাপ জানিয়ে দেয়।",
+          "src": [
+            "pixel-usage"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "warning-limit",
+      "h2": "সতর্কতা আর সীমা",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Android আপনার বেছে নেওয়া মাত্রায় সতর্ক করতে পারে, আর সীমায় পৌঁছালে মোবাইল ডেটা বন্ধ করতে পারে।",
+          "src": [
+            "pixel-usage"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "<strong>Settings › Network & internet › SIMs › Data warning & limit</strong> খুলুন।",
+            "<strong>Set data warning</strong> চালু করে একটি পরিমাণ লিখুন। সেখানে পৌঁছালে নোটিফিকেশন পাবেন।",
+            "পাকা থামা চাইলে <strong>Set data limit</strong> চালু করে একটি পরিমাণ লিখুন। সেখানে পৌঁছালে মোবাইল ডেটা বন্ধ হয়ে যায়।"
+          ],
+          "src": [
+            "pixel-usage"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "সীমা আপনার প্ল্যানের সাইজের একটু নিচে রাখুন, কারণ ফোন আর সাপ্লায়ারের হিসাব আলাদা হতে পারে।"
+        }
+      ]
+    },
+    {
+      "id": "data-saver",
+      "h2": "Data Saver আর ব্যাকগ্রাউন্ড ডেটা",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Data Saver বেশিরভাগ অ্যাপকে ব্যাকগ্রাউন্ডে মোবাইল ডেটা ব্যবহার করতে দেয় না। ব্যাকগ্রাউন্ড ডেটা তারা শুধু Wi-Fi-তে পায়। যে অ্যাপ আপনি এখন ব্যবহার করছেন, সেটি তবুও মোবাইল ডেটা নিতে পারে।",
+          "src": [
+            "pixel-datasaver"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "<strong>Settings › Network & internet › Data Saver</strong> খুলে চালু করুন।",
+            "<strong>Unrestricted data</strong>-তে সেই অল্প কয়েকটি অ্যাপকে অনুমতি দিন যাদের ব্যাকগ্রাউন্ডে চলতেই হয়, যেমন কোনো মেসেঞ্জার।"
+          ],
+          "src": [
+            "pixel-datasaver"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "network-permission",
+      "h2": "ডেটা বাঁচাতে Network permission",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS-এর Network permission একটি অ্যাপকে সব নেটওয়ার্ক থেকে আটকায়, মোবাইল ডেটাসহ। যে অ্যাপের কখনো অনলাইনে যাওয়ার দরকার নেই, সেগুলোকে আপনার প্ল্যান খরচ করা থেকে আটকানোর এটিই সবচেয়ে সহজ উপায়।",
+          "src": [
+            "gos-network"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "<a href=\"/guide/network-and-sensors-permissions\">Network আর Sensors permission</a> দেখায় কীভাবে ইনস্টলের সময় বা পরে এটি বন্ধ করবেন।"
+        }
+      ]
+    },
+    {
+      "id": "updates-on-data",
+      "h2": "মোবাইল ডেটায় আপডেট",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS আপডেট বড় হতে পারে। আপডেটারের <strong>Permitted networks</strong> সেটিং, <strong>Settings › System › System update</strong>-এ, ঠিক করে কোথায় সেগুলো ডাউনলোড হবে।",
+          "src": [
+            "gos-updates"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Any</strong> (ডিফল্ট): যেকোনো সংযোগ, আপনার eSIM-সহ।",
+            "<strong>Non-roaming</strong>: মোবাইল সংযোগ রোমিং হিসেবে চিহ্নিত থাকলে নয়। GhostBee eSIM রোমিংয়ে চলে, তাই আপডেট তখন Wi-Fi-র অপেক্ষা করবে।",
+            "<strong>Unmetered</strong>: মোবাইল ডেটা নয়, আর metered চিহ্নিত Wi-Fi নেটওয়ার্কও নয়।"
+          ],
+          "src": [
+            "gos-updates"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "আপডেট বেশিদিন বন্ধ রাখবেন না। মোবাইল ডেটায় বিরতি দিলে নিয়মিত Wi-Fi-তে যুক্ত হন, যাতে নিরাপত্তা আপডেট আসতে থাকে।"
+        }
+      ]
+    },
+    {
+      "id": "hotspot",
+      "h2": "hotspot দিয়ে ডেটা শেয়ার করা",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "hotspot দিয়ে ল্যাপটপ বা ট্যাবলেট Wi-Fi-তে আপনার eSIM-এর ডেটা ব্যবহার করতে পারে। সর্বোচ্চ 10টি ডিভাইস যুক্ত হতে পারে।",
+          "src": [
+            "pixel-hotspot"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "আগে Data Saver বন্ধ করুন। এটি চালু থাকলে Wi-Fi hotspot কাজ করে না।",
+            "<strong>Settings › Network & internet › Hotspot & tethering › Wi-Fi hotspot</strong> খুলুন।",
+            "একটি নাম আর লম্বা পাসওয়ার্ড দিন। <strong>Security</strong> চালু রাখুন: কখনো <strong>None</strong> বেছে নেবেন না।",
+            "<strong>Turn off hotspot automatically</strong> চালু রাখুন। তখন কিছু যুক্ত না থাকলে hotspot থেমে যায়।",
+            "hotspot চালু করুন, তারপর অন্য ডিভাইস থেকে যুক্ত হন।"
+          ],
+          "src": [
+            "pixel-hotspot"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "hotspot-settings",
+          "caption": "Wi-Fi hotspot সেটিং, security চালু আর নিজে থেকে বন্ধ হওয়াসহ"
+        },
+        {
+          "type": "note",
+          "text": "ল্যাপটপ প্রায়ই ফোনের চেয়ে অনেক বেশি ডেটা খরচ করে, যেমন নিজের আপডেটের জন্য। যুক্ত থাকার সময় ব্যবহার খেয়াল রাখুন।"
+        }
+      ]
+    },
+    {
+      "id": "tethering-allowed",
+      "h2": "আপনার প্ল্যান কি tethering-এর অনুমতি দেয়?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "কিছু নেটওয়ার্ক tethering সীমিত করে বা এর জন্য বাড়তি টাকা নেয়। GrapheneOS এমন অপারেটর সেটিং সরিয়ে দেয় যা tethering-কে অপারেটরের অনুমোদনের ওপর নির্ভর করাত, তবে প্ল্যানের শর্ত তবুও প্রযোজ্য।",
+          "src": [
+            "pixel-hotspot",
+            "gos-carrier-support"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "hotspot-এর ওপর ভরসা করার আগে GhostBee অ্যাপে প্ল্যানের বিস্তারিত দেখুন। Nonstop প্ল্যান ব্যক্তিগত ব্যবহারের জন্য: পুনরায় বিক্রি নয়, সার্ভার নয়, আর স্থায়ী hotspot ব্যবহার নয়।"
+        }
+      ]
+    },
+    {
+      "id": "nonstop",
+      "h2": "Nonstop প্ল্যান আর দৈনিক কোটা",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nonstop প্ল্যান আপনাকে পুরো গতিতে একটি দৈনিক কোটা দেয়। তারপর দিনের বাকি সময় ডেটা কম গতিতে চলতে থাকে, আর পরদিন কোটা আবার শুরু হয়।"
+        },
+        {
+          "type": "p",
+          "text": "অ্যাপ প্রতিটি প্ল্যানের সঠিক কোটা আর গতি দেখায়। Android-এর data warning সময়কাল ধরে গোনে, দিন ধরে নয়, তাই এটি আপনার হয়ে দৈনিক কোটা ট্র্যাক করে না।"
+        },
+        {
+          "type": "p",
+          "text": "<a href=\"/guide/nonstop-and-auto-renew\">Nonstop প্ল্যান, auto-extend আর auto-renew</a> বোঝায় কীভাবে একটি Nonstop প্ল্যান ক্রেডিট থেকে নিজেকে বাড়াতে পারে।"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "pixel-usage",
+      "title": "Pixel Phone Help: মোবাইল ডেটার ব্যবহার কমান ও সামলান",
+      "url": "https://support.google.com/pixelphone/answer/2819524?hl=en"
+    },
+    {
+      "id": "pixel-datasaver",
+      "title": "Pixel Phone Help: Data Saver দিয়ে কম মোবাইল ডেটা খরচ করুন",
+      "url": "https://support.google.com/pixelphone/answer/7055392?hl=en"
+    },
+    {
+      "id": "pixel-hotspot",
+      "title": "Pixel Phone Help: tethering বা hotspot দিয়ে মোবাইল সংযোগ শেয়ার করুন",
+      "url": "https://support.google.com/pixelphone/answer/2812516?hl=en"
+    },
+    {
+      "id": "gos-network",
+      "title": "GrapheneOS ফিচার: Network permission",
+      "url": "https://grapheneos.org/features#network-permission-toggle"
+    },
+    {
+      "id": "gos-updates",
+      "title": "GrapheneOS ব্যবহারের গাইড: আপডেটের সেটিং",
+      "url": "https://grapheneos.org/usage#updates-settings"
+    },
+    {
+      "id": "gos-carrier-support",
+      "title": "GrapheneOS ফিচার: অপারেটরকে বাড়তি অ্যাক্সেস না দিয়ে বিস্তৃত ক্যারিয়ার সাপোর্ট",
+      "url": "https://grapheneos.org/features#broad-carrier-support"
+    }
+  ]
+}

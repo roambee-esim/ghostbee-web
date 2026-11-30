@@ -1,0 +1,271 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Contrôle des sanctions, remboursements et impôts",
+  "summary": "Pourquoi nous vérifions les adresses d’envoi, ce que signifie un paiement retenu, comment fonctionnent les remboursements en crypto et en crédit, et une note générale sur les impôts.",
+  "lede": "À la fin, vous savez ce que nous vérifions avant de livrer une commande, comment se passe un remboursement en crypto, et à qui poser vos questions fiscales.",
+  "keywords": "sanctions, contrôle des sanctions, OFAC, liste SDN, adresse sanctionnée, paiement retenu, en vérification, remboursement, remboursement crypto, adresse de remboursement, crédit inutilisé, remboursement du crédit, frais de traitement, impôts, impôt sur les plus-values, CGT, HMRC, cession, justificatifs fiscaux",
+  "sections": [
+    {
+      "id": "what-we-check",
+      "h2": "Ce que nous vérifions, et où",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Pour chaque paiement en crypto, nous lisons les adresses d’où il vient. Nous les comparons aux adresses crypto de la liste des Specially Designated Nationals du Trésor américain (la liste SDN de l’OFAC).",
+          "src": [
+            "ghostbee-pay",
+            "ofac-562"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Le contrôle se fait sur une copie locale de cette liste, que nous téléchargeons auprès de l’OFAC et mettons à jour chaque jour. Les adresses depuis lesquelles vous payez ne sont jamais envoyées à un service extérieur.",
+          "src": [
+            "ghostbee-pay"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "L’OFAC indique lui-même que sa liste d’adresses crypto n’est probablement pas complète. Notre contrôle couvre les adresses de cette seule liste. Ce n’est pas un contrôle par rapport à toutes les listes de sanctions du monde.",
+          "src": [
+            "ofac-562"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Vous pouvez vérifier une adresse vous-même dans le <a href=\"https://sanctionssearch.ofac.treas.gov/\">Sanctions List Search</a> de l’OFAC : saisissez-la dans le champ « ID # ». Seules les correspondances exactes sont trouvées.",
+          "src": [
+            "ofac-594",
+            "ofac-search"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nous ne proposons que les cryptomonnaies dont nous pouvons lire les adresses d’envoi. Par ailleurs, nous ne vendons jamais d’eSIM pour des destinations sous sanctions."
+        }
+      ]
+    },
+    {
+      "id": "on-a-match",
+      "h2": "Ce qui se passe quand un paiement est retenu",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Si une adresse d’envoi figure sur la liste, la commande est retenue. Il en va de même si nous ne pouvons pas lire les adresses d’envoi d’un paiement. Une commande retenue affiche <strong>En vérification</strong>, et aucune eSIM n’est émise."
+        },
+        {
+          "type": "p",
+          "text": "Notre équipe examine alors le paiement. Si l’examen ne révèle rien, elle le libère et l’eSIM est livrée. Sinon, le paiement est remboursé ou traité comme la loi l’exige. Quand une adresse figure sur la liste, nous prenons conseil avant tout remboursement."
+        },
+        {
+          "type": "shot",
+          "shot": "app-held-payment",
+          "caption": "Une commande en vérification : le paiement est arrivé, et l’eSIM attend l’examen de notre équipe"
+        }
+      ]
+    },
+    {
+      "id": "refunds",
+      "h2": "Remboursements en crypto",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Le remboursement d’une commande est payé dans la même cryptomonnaie, sur le même réseau que votre paiement. Il va à une adresse de remboursement que vous saisissez sur la commande dans l’app. Ce n’est pas forcément l’adresse d’où vous avez payé.",
+          "src": [
+            "ghostbee-pay",
+            "refund-crypto"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Ouvrez la commande dans l’app et choisissez d’ajouter une adresse de remboursement.",
+            "Si l’app vous demande de confirmer que c’est bien vous, saisissez votre phrase de récupération. Elle le demande si votre dernière connexion n’est pas récente.",
+            "Saisissez une adresse pour cette cryptomonnaie sur ce réseau, puis enregistrez-la. L’app vérifie le format de l’adresse."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Notre équipe envoie les remboursements en crypto à la main. Une fois un remboursement en cours de paiement, l’adresse ne peut plus être modifiée. Une commande payée avec le crédit est remboursée sur votre crédit, sans adresse.",
+          "src": [
+            "refund-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Les <a href=\"https://roambee.io/legal/terms#paying-with-crypto\">Conditions d’utilisation</a> décrivent votre droit de rétractation avant l’installation de l’eSIM. La <a href=\"https://roambee.io/legal/refund#crypto-refunds\">Politique de remboursement</a> couvre tout le reste des remboursements en crypto.",
+          "src": [
+            "terms-crypto",
+            "refund-crypto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "credit-refunds",
+      "h2": "Remboursement du crédit inutilisé",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Le crédit inutilisé peut être remboursé pendant un temps limité après chaque recharge. L’app indique combien peut être remboursé, et jusqu’à quand.",
+          "src": [
+            "ghostbee-credit"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Vous le demandez dans l’app, sous <strong>Crédit › Rembourser le crédit inutilisé</strong>. Notre équipe le traite à la main.",
+            "Seule la part d’une recharge encore non dépensée est remboursée. Les forfaits sont payés d’abord avec votre recharge la plus ancienne.",
+            "Le remboursement ne va qu’à une adresse d’où vient la recharge, et jamais à une adresse de la liste de sanctions."
+          ],
+          "src": [
+            "ghostbee-credit"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Si vous supprimez votre compte alors qu’il a encore du crédit, vous renoncez à ce crédit, et il ne peut plus être remboursé ensuite. Demandez d’abord un remboursement."
+        }
+      ]
+    },
+    {
+      "id": "fees-and-rates",
+      "h2": "Frais et variations de cours sur les remboursements",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Renvoyer des cryptos coûte des frais de réseau et notre traitement. C’est pourquoi des frais de traitement sont retenus sur la plupart des remboursements en crypto, y compris le retour d’un surplus ou d’un paiement en retard ou insuffisant. La Politique de remboursement indique le montant, et les cas sans frais.",
+          "src": [
+            "refund-crypto",
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Les cours changent entre votre paiement et le remboursement. La Politique de remboursement explique comment le montant remboursé est calculé. Nous vous confirmons le montant avant de l’envoyer.",
+          "src": [
+            "refund-crypto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tax",
+      "h2": "Impôts : payer en crypto peut être une cession",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ceci est une information générale, pas un conseil fiscal. Les règles fiscales varient d’un pays à l’autre, et un paiement en crypto peut créer une obligation fiscale où que vous viviez.",
+          "src": [
+            "btc-tax"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Prenons le Royaume-Uni comme exemple. Le HMRC considère l’utilisation de cryptos pour payer des biens ou des services comme une cession, comme une vente. Si les cryptos valent plus que ce que vous les avez payées, cela peut être une plus-value soumise à la Capital Gains Tax.",
+          "src": [
+            "hmrc-cgt"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Le fait de devoir de l’impôt dépend de vos plus-values totales sur l’année fiscale et de l’abattement. Le HMRC demande aussi de garder des justificatifs de chaque cession, par exemple :",
+          "src": [
+            "hmrc-cgt"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "le type de jeton et la date de la cession ;",
+            "combien de jetons vous avez cédés, et combien il vous en reste ;",
+            "leur valeur en livres sterling à ce moment-là."
+          ],
+          "src": [
+            "hmrc-cgt"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Chaque commande de l’app indique sa date, le montant et la transaction. Notez-les si vous en avez besoin pour vos justificatifs."
+        }
+      ]
+    },
+    {
+      "id": "where-to-ask",
+      "h2": "À qui poser vos questions",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nous ne pouvons pas vous conseiller en matière fiscale ou juridique. Pour votre situation, adressez-vous à un conseiller fiscal qualifié ou à votre administration fiscale.",
+          "src": [
+            "hmrc-cgt"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Pour le Royaume-Uni, le HMRC publie son approche détaillée dans le <a href=\"https://www.gov.uk/hmrc-internal-manuals/cryptoassets-manual\">Cryptoassets Manual</a>. Pour une question sur une commande ou un remboursement, écrivez-nous à <a href=\"mailto:{{supportEmail}}\">{{supportEmail}}</a> avec le numéro de commande.",
+          "src": [
+            "hmrc-manual"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ofac-562",
+      "title": "FAQ 562 de l’OFAC : adresses de monnaie numérique sur la liste SDN",
+      "url": "https://ofac.treasury.gov/faqs/562"
+    },
+    {
+      "id": "ofac-594",
+      "title": "FAQ 594 de l’OFAC : rechercher une adresse de monnaie numérique",
+      "url": "https://ofac.treasury.gov/faqs/594"
+    },
+    {
+      "id": "ofac-search",
+      "title": "OFAC Sanctions List Search",
+      "url": "https://sanctionssearch.ofac.treas.gov/"
+    },
+    {
+      "id": "ghostbee-pay",
+      "title": "Compte GhostBee : payer en crypto",
+      "url": "https://ghostbee.io/guide/account#h-pay"
+    },
+    {
+      "id": "ghostbee-credit",
+      "title": "Compte GhostBee : crédit prépayé",
+      "url": "https://ghostbee.io/guide/account#h-credit"
+    },
+    {
+      "id": "terms-crypto",
+      "title": "Conditions d’utilisation : payer en crypto",
+      "url": "https://roambee.io/legal/terms#paying-with-crypto"
+    },
+    {
+      "id": "refund-crypto",
+      "title": "Politique de remboursement : paiements en crypto",
+      "url": "https://roambee.io/legal/refund#crypto-refunds"
+    },
+    {
+      "id": "btc-tax",
+      "title": "FAQ Bitcoin.org : Et Bitcoin et les impôts ?",
+      "url": "https://bitcoin.org/en/faq#what-about-bitcoin-and-taxes"
+    },
+    {
+      "id": "hmrc-cgt",
+      "title": "GOV.UK (HMRC) : vérifier si vous devez payer des impôts en vendant des cryptoactifs",
+      "url": "https://www.gov.uk/guidance/check-if-you-need-to-pay-tax-when-you-sell-cryptoassets"
+    },
+    {
+      "id": "hmrc-manual",
+      "title": "GOV.UK : HMRC Cryptoassets Manual",
+      "url": "https://www.gov.uk/hmrc-internal-manuals/cryptoassets-manual"
+    }
+  ]
+}

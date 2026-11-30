@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" fill="#E8E6E1">
+  <title>Same source, tools and steps, two builders, same hash</title>
+  <defs>
+    <marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A9ADB3"/></marker>
+  </defs>
+  <rect width="560" height="300" fill="#0D0F12"/>
+  <path d="M8 24V8h16M536 8h16v16M552 276v16h-16M24 292H8v-16" fill="none" stroke="#3A3F47" stroke-width="1.5"/>
+  <text x="24" y="34" font-size="12" letter-spacing="1.5" fill="#FF4438">REPRODUCIBLE BUILD</text>
+
+  <!-- inputs -->
+  <g fill="#14171B" stroke="#A9ADB3" stroke-width="1.5">
+    <rect x="24" y="82" width="104" height="38"/>
+    <rect x="24" y="131" width="104" height="38"/>
+    <rect x="24" y="180" width="104" height="38"/>
+  </g>
+  <g font-size="14" font-weight="700">
+    <text x="38" y="106">source</text>
+    <text x="38" y="155">tools</text>
+    <text x="38" y="204">steps</text>
+  </g>
+  <g fill="none" stroke="#A9ADB3" stroke-width="1.5">
+    <path d="M128 101h18M128 150h18M128 199h18M146 101v98"/>
+    <path d="M146 150h6C162 150 160 98 176 98" marker-end="url(#h)"/>
+    <path d="M146 150h6C162 150 160 202 176 202" marker-end="url(#h)"/>
+  </g>
+
+  <!-- two builders -->
+  <g fill="#14171B" stroke="#A9ADB3" stroke-width="1.5">
+    <rect x="180" y="72" width="118" height="52"/>
+    <rect x="180" y="176" width="118" height="52"/>
+  </g>
+  <g fill="none" stroke="#A9ADB3" stroke-width="1.5">
+    <circle cx="200" cy="92" r="6"/><path d="M190 112c2-8 18-8 20 0"/>
+    <circle cx="200" cy="196" r="6"/><path d="M190 216c2-8 18-8 20 0"/>
+  </g>
+  <text x="218" y="97" font-size="14" font-weight="700">person A</text>
+  <text x="218" y="115" font-size="12" fill="#A9ADB3">builds</text>
+  <text x="218" y="201" font-size="14" font-weight="700">person B</text>
+  <text x="218" y="219" font-size="12" fill="#A9ADB3">builds</text>
+
+  <!-- files -->
+  <g fill="none" stroke="#A9ADB3" stroke-width="1.5">
+    <path d="M298 98h22" marker-end="url(#h)"/><path d="M298 202h22" marker-end="url(#h)"/>
+    <path d="M326 74h34l12 12v38h-46z M360 74v12h12"/>
+    <path d="M326 178h34l12 12v38h-46z M360 178v12h12"/>
+    <path d="M372 98h16" marker-end="url(#h)"/><path d="M372 202h16" marker-end="url(#h)"/>
+  </g>
+  <text x="349" y="140" font-size="12" text-anchor="middle" fill="#A9ADB3">app.apk</text>
+  <text x="349" y="244" font-size="12" text-anchor="middle" fill="#A9ADB3">app.apk</text>
+
+  <!-- hashes -->
+  <g fill="#14171B" stroke="#FF4438" stroke-width="1.5">
+    <rect x="392" y="72" width="144" height="52"/>
+    <rect x="392" y="176" width="144" height="52"/>
+  </g>
+  <g font-size="12" fill="#8B9198"><text x="406" y="92">SHA-256</text><text x="406" y="196">SHA-256</text></g>
+  <g font-size="14" font-weight="700"><text x="406" y="113">9f2c…e71a</text><text x="406" y="217">9f2c…e71a</text></g>
+  <text x="464" y="158" font-size="22" font-weight="700" text-anchor="middle" fill="#FF4438">=</text>
+
+  <text x="24" y="270" font-size="12" fill="#A9ADB3">same hash = identical, bit for bit</text>
+</svg>

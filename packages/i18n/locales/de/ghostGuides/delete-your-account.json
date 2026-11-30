@@ -1,0 +1,141 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Dein GhostBee Konto löschen",
+  "summary": "Was sofort entfernt wird, was für die Buchhaltung bleibt und warum, und was mit deinen eSIMs und deinem Guthaben passiert.",
+  "lede": "Am Ende weißt du genau, was das Löschen deines Kontos entfernt und was bleibt, und du hast die Schritte davor in der richtigen Reihenfolge erledigt.",
+  "keywords": "Konto löschen, Konto entfernen, Konto schließen, löschen, vergessen werden, Aufbewahrung, Aufzeichnungen, Buchhaltung, Guthaben aufgeben, GhostBee verlassen",
+  "sections": [
+    {
+      "id": "before-you-delete",
+      "h2": "Bevor du löschst",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>Deine eSIMs funktionieren weiter</strong>, bis ihre Daten oder Tage aufgebraucht sind. Das Löschen des Kontos entfernt sie nicht von deinem Telefon.",
+            "<strong>Guthaben wird aufgegeben.</strong> Restguthaben im Konto lässt sich nicht mehr erstatten, wenn das Konto weg ist.",
+            "<strong>Sichere, was du noch brauchst.</strong> Nach dem Löschen kann die App deine Bestellungen, Aktivierungscodes und deinen Verbrauch nicht mehr zeigen.",
+            "<strong>Du brauchst deine Phrase.</strong> Löschen braucht eine Anmeldung aus den letzten 10 Minuten, deshalb fragt die App vielleicht danach."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refund-first",
+      "h2": "Zuerst ungenutztes Guthaben zurückholen",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ungenutztes Guthaben kann innerhalb von 14 Tagen nach der Aufladung erstattet werden, an die Adresse, von der die Aufladung kam. Trifft das auf dich zu, fordere die Erstattung zuerst an."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Öffne <strong>Konto › Guthaben</strong> und tippe unter <strong>Ungenutztes Guthaben erstatten</strong> auf <strong>Erstattung anfordern</strong>.",
+            "Warte, bis die App zeigt, dass deine Erstattung ausgezahlt wurde.",
+            "Lösche dann das Konto."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Die vollständigen Regeln stehen in <a href=\"/guide/credit-and-top-ups\">Prepaid-Guthaben und Aufladungen</a>."
+        }
+      ]
+    },
+    {
+      "id": "how-to-delete",
+      "h2": "So löschst du",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Öffne <strong>Konto</strong> und scrolle zu <strong>Abmelden und löschen</strong>.",
+            "Tippe auf <strong>Konto löschen</strong>. War deine letzte Anmeldung vor mehr als 10 Minuten, bestätige mit deiner Wiederherstellungsphrase.",
+            "Gib unter <strong>Gib zur Bestätigung deinen Handle ein</strong> deinen Handle ein.",
+            "Hat das Konto noch Guthaben, zeigt die App den Betrag. Hake <strong>Ich gebe mein Guthaben von … auf</strong> an, um weiterzumachen.",
+            "Tippe auf <strong>Konto löschen</strong> oder, wenn du Guthaben hast, auf <strong>Löschen, … aufgeben</strong>. Die App bestätigt: „Dein Konto wurde gelöscht.“"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-delete-confirm",
+          "caption": "Die GhostBee App: der Bildschirm „Konto löschen“, mit dem Handle-Feld und dem Hinweis zum Guthaben"
+        }
+      ]
+    },
+    {
+      "id": "what-is-removed",
+      "h2": "Was sofort entfernt wird",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Dein Handle.",
+            "Der Hash deiner Wiederherstellungsphrase mit geheimem Schlüssel.",
+            "Deine Passkeys (die öffentlichen Schlüssel, die wir haben) und deine Sitzungen.",
+            "Deine Einstellungen für Auto-Erneuerung und Auto-Verlängerung."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Der Passkey in deiner Anbieter-App bleibt dort, bis du ihn selbst löschst. Sobald das Konto weg ist, kann er nirgends mehr anmelden."
+        }
+      ]
+    },
+    {
+      "id": "what-stays",
+      "h2": "Was bleibt, und warum",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Deine Bestellungen und die Guthabenbuchungen bleiben, weil britische Vorschriften verlangen, dass ein Unternehmen seine Buchhaltungsunterlagen aufbewahrt. Die Regel lautet 6 Jahre ab dem Ende des Geschäftsjahres, zu dem sie gehören, in manchen Fällen länger.",
+          "src": [
+            "govuk-records"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Diese Unterlagen sind mit keinem Konto mehr verbunden. Sie enthalten Angaben wie Tarif, Betrag, Coin und Transaktions-ID, aber keinen Handle. Deine E-Mail, Telefonnummer, deinen Namen oder deine IP-Adresse haben wir nie gespeichert."
+        },
+        {
+          "type": "note",
+          "text": "Das Löschen deines Kontos entfernt also nicht jede Spur. Eine Zahlung auf einer öffentlichen Blockchain bleibt dort ebenfalls für immer, egal was wir löschen."
+        }
+      ]
+    },
+    {
+      "id": "esims-after",
+      "h2": "Deine eSIMs nach dem Löschen",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Eine installierte eSIM ist auf deinem Telefon, nicht in deinem Konto. Sie funktioniert weiter, bis sie aufgebraucht ist. Wie du sie vom Telefon entfernst, steht in <a href=\"/guide/manage-esims\">eSIMs ausschalten, löschen und übertragen</a>."
+        }
+      ]
+    },
+    {
+      "id": "coming-back",
+      "h2": "Später zurückkommen",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Du kannst jederzeit ein neues Konto erstellen, mit einem neuen Handle und einer neuen Phrase. Aus dem alten Konto wird nichts übernommen: keine Bestellungen, kein Guthaben, keine Passkeys."
+        },
+        {
+          "type": "p",
+          "text": "Dein alter Handle wird frei, wenn das Konto gelöscht wird. Vielleicht bekommst du ihn wieder, aber jemand anderes könnte ihn zuerst nehmen."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "govuk-records",
+      "title": "GOV.UK: Eine Limited führen, Unternehmens- und Buchhaltungsunterlagen",
+      "url": "https://www.gov.uk/running-a-limited-company/company-and-accounting-records"
+    }
+  ]
+}

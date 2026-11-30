@@ -1,0 +1,210 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "无需操心的系统更新",
+  "summary": "GrapheneOS 如何自动更新、哪几项设置值得调整，以及为什么要重启。",
+  "metaDescription": "GrapheneOS 如何自动更新、更新服务器会知道什么、哪几项设置值得调整、在国外怎么更新，以及为什么重启很重要。",
+  "lede": "读完后，你会知道更新程序会自动完成哪些事，已经按自己的网络和电量设置好它，也知道什么时候该重启。",
+  "keywords": "系统更新, OTA, 安全更新, 更新程序, Release channel, Stable, Beta, Permitted networks, 漫游, Unmetered, 自动重启, 重启, App Store, Vanadium, 更新日志, 版本说明",
+  "sections": [
+    {
+      "id": "how-it-works",
+      "h2": "更新是怎么进行的",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "只要手机联网，GrapheneOS 大约每 6 小时检查一次新版本。有新版本时，它会在后台下载并安装。下载中断后，下次会从中断处继续。",
+          "src": ["gos-usage-updates"]
+        },
+        {
+          "type": "p",
+          "text": "新版本装到系统的第二份副本上，而不是你正在用的那份。只有重启才会切换过去。如果新版本无法启动，手机会退回到上一个版本，更新程序会再试一次。",
+          "src": ["gos-usage-updates"]
+        },
+        {
+          "type": "p",
+          "text": "更新准备好后，会有通知请你重启。点通知里的按钮，或者照常重启手机都可以。手机锁屏时更新程序也在运行，甚至在重启后第一次解锁之前也会运行。",
+          "src": ["gos-usage-updates"]
+        },
+        {
+          "type": "p",
+          "text": "大多数时候，手机只下载你的版本和新版本之间的变化部分（增量更新）。每次更新后尽快重启，效果最好。",
+          "src": ["gos-usage-updates"]
+        }
+      ]
+    },
+    {
+      "id": "what-the-server-learns",
+      "h2": "更新服务器能知道什么",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "为了找到你的更新，手机会请求一个文件，文件名包含设备型号、你的发布渠道和当前版本。请求里不会附带其他内容。和任何服务器一样，它也能看到请求来自哪个 IP 地址。",
+          "src": ["gos-faq-connections", "gos-usage-updates"]
+        },
+        {
+          "type": "p",
+          "text": "更新带有签名，手机在安装前会先检查签名。它也会拒绝更旧的版本。所以更新的内容不需要依赖对服务器的信任。",
+          "src": ["gos-usage-updates", "gos-faq-connections"]
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "h2": "值得看一看的设置",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "打开 <strong>设置 › 系统 › 系统更新</strong>。默认值适合大多数人。有这些选项：",
+          "src": ["gos-usage-updates-settings"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Check for updates</strong>：立即请求检查。不过它仍会等到下面的其他条件都满足。",
+            "<strong>Release channel</strong>：默认是 Stable。Beta 适合想帮忙测试的人，通常紧跟 Stable。",
+            "<strong>Permitted networks</strong>：更新程序可以使用哪些网络连接。下文详细说明。",
+            "<strong>Require battery above warning level</strong>：电量低时，更新会等待。",
+            "<strong>Require device to be charging</strong>：只在手机充电时进行更新。",
+            "<strong>Automatic reboot</strong>：允许手机在更新后自行重启。在你打开之前，它一直是关闭的。"
+          ],
+          "src": ["gos-usage-updates-settings"]
+        },
+        {
+          "type": "shot",
+          "shot": "system-update",
+          "caption": "设置 › 系统 › 系统更新，显示发布渠道和更新状态"
+        }
+      ]
+    },
+    {
+      "id": "automatic-reboot",
+      "h2": "自动重启",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "已安装的更新在手机重启之前不会生效。打开 <strong>Automatic reboot</strong> 后，手机会在更新后、长时间闲置时自行重启。这样，一部你很少碰的手机也能自己保持最新。",
+          "src": ["gos-usage-updates-settings"]
+        },
+        {
+          "type": "p",
+          "text": "如果一次没计划的重启可能来得不是时候，就让这个选项保持关闭，等通知提示时再重启。"
+        },
+        {
+          "type": "note",
+          "text": "它和锁屏手机的自动重启计时器是两个不同的功能。请看 <a href=\"/guide/locked-phone-protections\">锁屏状态下保护手机</a>。"
+        }
+      ]
+    },
+    {
+      "id": "abroad",
+      "h2": "在国外时更新",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<strong>Permitted networks</strong> 有三个选项。<strong>Any</strong> 是默认值，任何连接都可以用。<strong>Non-roaming</strong> 会在移动网络被标记为漫游时暂停更新。<strong>Unmetered</strong> 会在使用移动数据和按流量计费的 Wi-Fi 时暂停更新。",
+          "src": ["gos-usage-updates-settings"]
+        },
+        {
+          "type": "p",
+          "text": "GhostBee eSIM 需要打开数据漫游，所以选 <strong>Non-roaming</strong> 或 <strong>Unmetered</strong> 时，更新程序会等 Wi-Fi。这样能节省套餐流量。但如果你从不用 Wi-Fi，可能好几天都收不到更新。",
+          "src": ["gos-usage-updates-settings"]
+        },
+        {
+          "type": "p",
+          "text": "更新的大小不固定，没有一个确定的数字可以预留。如果套餐流量不多，就选 <strong>Unmetered</strong>，并不时连一下你信任的 Wi-Fi。"
+        },
+        {
+          "type": "shot",
+          "shot": "update-permitted-networks",
+          "caption": "Permitted networks 的选项：Any、Non-roaming 或 Unmetered"
+        }
+      ]
+    },
+    {
+      "id": "keep-it-on",
+      "h2": "不要关闭更新程序",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "System Updater 应用可以停用，但 GrapheneOS 文档强烈不建议这样做。安全修复有时会在通常的每月节奏之外发布，没有更新程序的手机就会错过。如果担心流量，请改 <strong>Permitted networks</strong>。",
+          "src": ["gos-usage-updates-disabling", "gos-faq-connections"]
+        }
+      ]
+    },
+    {
+      "id": "app-updates",
+      "h2": "应用更新：App Store 和 Vanadium",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS 有自己的应用仓库客户端，叫 <strong>App Store</strong>。它为部分随系统提供的应用，以及 GrapheneOS 仓库里的其他应用提供更新。这些更新可能在两次系统更新之间到来。",
+          "src": ["gos-features-app-store", "gos-faq-connections"]
+        },
+        {
+          "type": "p",
+          "text": "内置浏览器 Vanadium 就是其中之一。它还提供其他应用用来显示网页的 WebView，所以即使你用别的浏览器，Vanadium 的更新也很重要。新的 Vanadium 版本曾在两次系统发布之间通过 App Store 推出。",
+          "src": ["gos-features-vanadium", "gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "从其他地方安装的应用，会通过你获取它们的地方更新，比如另一个应用商店。"
+        }
+      ]
+    },
+    {
+      "id": "release-notes",
+      "h2": "改了什么：版本说明",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "每个版本在官方发布页面上都有更新日志。内置的 Info 应用会在手机上显示同样的说明：打开时，它会从 GrapheneOS 网站获取这些内容。",
+          "src": ["gos-releases", "gos-faq-connections"]
+        },
+        {
+          "type": "tip",
+          "text": "版本说明会提到新设置和变动过的菜单。更新后快速看一眼，就知道手机上有没有东西换了位置。"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-usage-updates",
+      "title": "GrapheneOS 使用指南：更新",
+      "url": "https://grapheneos.org/usage#updates"
+    },
+    {
+      "id": "gos-usage-updates-settings",
+      "title": "GrapheneOS 使用指南：更新设置",
+      "url": "https://grapheneos.org/usage#updates-settings"
+    },
+    {
+      "id": "gos-usage-updates-disabling",
+      "title": "GrapheneOS 使用指南：停用更新",
+      "url": "https://grapheneos.org/usage#updates-disabling"
+    },
+    {
+      "id": "gos-faq-connections",
+      "title": "GrapheneOS FAQ：系统和自带应用默认会建立哪些连接？",
+      "url": "https://grapheneos.org/faq#default-connections"
+    },
+    {
+      "id": "gos-features-app-store",
+      "title": "GrapheneOS 功能介绍：GrapheneOS 应用仓库",
+      "url": "https://grapheneos.org/features#grapheneos-app-repository"
+    },
+    {
+      "id": "gos-features-vanadium",
+      "title": "GrapheneOS 功能介绍：Vanadium",
+      "url": "https://grapheneos.org/features#vanadium"
+    },
+    {
+      "id": "gos-releases",
+      "title": "GrapheneOS 版本发布和更新日志",
+      "url": "https://grapheneos.org/releases"
+    }
+  ]
+}

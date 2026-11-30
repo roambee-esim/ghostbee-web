@@ -1,0 +1,161 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Einen Handle wählen",
+  "summary": "Die Regeln für einen GhostBee-Handle und einfache Gewohnheiten, damit er nicht auf dich zurückführt.",
+  "metaTitle": "Einen GhostBee-Handle wählen, der nicht auf dich zeigt",
+  "metaDescription": "Die Regeln für einen GhostBee-Handle, Muster, die du meiden solltest, und wie du einen zufälligen erzeugst, damit er nicht zu deinem Namen führt.",
+  "lede": "Am Ende hast du einen Handle, der die Regeln erfüllt und nicht zu deinem Namen oder deinen anderen Konten führt.",
+  "keywords": "Handle, Benutzername, Nutzername, Anmeldename, Kontoname, Spitzname, reserviert, vergeben, Handle ändern, zufälliger Name",
+  "sections": [
+    {
+      "id": "the-rules",
+      "h2": "Die Regeln",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Dein Handle ist dein Anmeldename. GhostBee fragt nicht nach E-Mail, Telefonnummer oder Namen. Handle und Wiederherstellungsphrase sind also das ganze Konto."
+        },
+        {
+          "type": "list",
+          "items": [
+            "3 bis 24 Zeichen lang.",
+            "Nur kleine Buchstaben a–z, Ziffern 0–9, der Unterstrich (_) und der Bindestrich (-).",
+            "Keine Leerzeichen, keine Akzente und keine anderen Schriften.",
+            "Großbuchstaben zählen als kleine: <code>Night_Owl</code> und <code>night_owl</code> sind derselbe Handle."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Die App prüft die Regeln, während du tippst, und sagt dir, was du ändern musst."
+        },
+        {
+          "type": "shot",
+          "shot": "app-handle",
+          "caption": "Die GhostBee App: Handle wählen, mit den Regeln unter dem Feld"
+        }
+      ]
+    },
+    {
+      "id": "what-unlinkable-means",
+      "h2": "Was „führt nicht auf dich zurück“ bedeutet",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Andere Nutzer sehen deinen Handle nie. Auch unsere Zahlungsansicht für das Team zeigt keine Handles. Der Handle ist aber mit deinen Bestellungen auf unserem Server gespeichert. Behandle ihn wie einen Namen, den du eines Tages an der falschen Stelle sehen könntest."
+        },
+        {
+          "type": "p",
+          "text": "Ein guter Handle verrät nichts. Wer ihn in einem Datenleck, auf einem Screenshot oder über deine Schulter sieht, kann ihn nicht suchen und dich finden."
+        },
+        {
+          "type": "p",
+          "text": "Die Idee ist dieselbe, die Datenschutz-Ratgeber für jedes Konto geben: Halte getrennte Identitäten getrennt. Ein Benutzername, den du anderswo nutzt, verbindet zwei Konten am leichtesten.",
+          "src": [
+            "eff-separate"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "GrapheneOS denkt auf dem Telefon genauso: Es empfiehlt getrennte Nutzerprofile, wenn Identitäten nicht miteinander verbunden sein sollen.",
+          "src": [
+            "gos-identifiers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "patterns-to-avoid",
+      "h2": "Muster, die du meiden solltest",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Dein Name, deine Initialen oder ein Spitzname, den Freunde benutzen.",
+            "Zahlen aus deinem Leben: Geburtsjahr, Geburtstag, Hausnummer oder Ziffern einer Telefonnummer.",
+            "Ein Benutzername, den du irgendwo anders nutzt: Foren, Spiele, soziale Medien oder der Teil deiner E-Mail-Adresse vor dem @.",
+            "Eine kleine Abwandlung davon, etwa ein angehängtes <code>_gb</code> oder eine Ziffer am Ende.",
+            "Dein Beruf, deine Stadt, dein Verein oder dein Auto.",
+            "Ein Wort aus deiner Wiederherstellungsphrase. Die Phrase ist geheim, der Handle nicht."
+          ],
+          "src": [
+            "eff-separate"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Nicht sicher, ob du einen Namen schon benutzt hast? Suche ihn in Anführungszeichen. Taucht er neben etwas von dir auf, nimm einen anderen."
+        }
+      ]
+    },
+    {
+      "id": "generate-one",
+      "h2": "Einen zufälligen Handle erzeugen",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Namen, die du dir selbst ausdenkst, tragen oft ein Stück von dir. Der Zufall macht es besser."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Öffne einen Wortgenerator, zum Beispiel den Passphrasen-Generator eines Passwort-Managers. Beispiele, keine Empfehlungen.",
+            "Nimm zwei oder drei zufällige Wörter und verbinde sie mit <code>_</code> oder <code>-</code>, zum Beispiel <code>copper_lantern_okra</code>.",
+            "Ist der Handle vergeben, häng ein paar zufällige Ziffern an statt einer Zahl, die du kennst.",
+            "Schreib den Handle auf dasselbe Papier wie deine Wiederherstellungsphrase. Zum Anmelden brauchst du beides."
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Das Beispiel oben ist nur ein Beispiel. Nimm keinen Handle, den du auf dieser Seite gesehen hast."
+        }
+      ]
+    },
+    {
+      "id": "reserved-and-taken",
+      "h2": "Reservierte und vergebene Handles",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Manche Handles kann niemand nehmen, damit sich kein Konto als Team oder System ausgeben kann. Beispiele sind <code>admin</code>, <code>support</code>, <code>ghostbee</code> und <code>grapheneos</code>. Die App zeigt dann „Dieser Handle ist reserviert“."
+        },
+        {
+          "type": "p",
+          "text": "Hat jemand den Handle schon, sagt die App „Dieser Handle ist nicht verfügbar. Versuche einen anderen.“ Deine Wiederherstellungsphrase bleibt gleich, während du einen anderen Handle probierst."
+        }
+      ]
+    },
+    {
+      "id": "change-later",
+      "h2": "Kann ich ihn später ändern?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nein. Ein Handle lässt sich derzeit nicht ändern. Nimm dir bei der Anmeldung eine Minute Zeit dafür."
+        },
+        {
+          "type": "p",
+          "text": "Für einen anderen Handle erstellst du ein neues Konto. Guthaben, Bestellungen und Passkeys gehen nicht auf das neue Konto über. Wird ein Konto gelöscht, ist sein Handle wieder frei, und jemand anderes könnte ihn wählen."
+        },
+        {
+          "type": "p",
+          "text": "Wie du ein Konto löschst, steht in <a href=\"/guide/delete-your-account\">Dein GhostBee Konto löschen</a>."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "eff-separate",
+      "title": "EFF Surveillance Self-Defense: Sich in sozialen Netzwerken schützen, getrennte Profile getrennt halten",
+      "url": "https://ssd.eff.org/module/protecting-yourself-social-networks#keep-separate-profiles-separate"
+    },
+    {
+      "id": "gos-identifiers",
+      "title": "GrapheneOS FAQ: Was ist mit Kennungen, die nicht von der Hardware stammen?",
+      "url": "https://grapheneos.org/faq#non-hardware-identifiers"
+    }
+  ]
+}

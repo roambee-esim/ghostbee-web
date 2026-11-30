@@ -1,0 +1,268 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Dónde conseguir apps en GrapheneOS",
+  "summary": "La App Store de GrapheneOS, Play Store, Accrescent, Obtainium, F-Droid, IzzyOnDroid y los APK directos: quién firma cada app y en quién confías.",
+  "lede": "Al final, sabes decir para cualquier fuente de apps quién las compila y las firma, en quién tienes que confiar y qué comprueba Android por ti en cada actualización.",
+  "keywords": "tienda de apps, Play Store, Accrescent, Obtainium, F-Droid, IzzyOnDroid, APK, instalación manual, clave de firma, actualizaciones, repositorio, código abierto",
+  "sections": [
+    {
+      "id": "who-signs",
+      "h2": "La pregunta que importa: quién firma la app",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Toda app de Android se firma con una clave antes de poder instalarse. Cuando llega una actualización, Android compara su certificado de firma con el de la app instalada y solo permite la actualización si coinciden.",
+          "src": [
+            "android-app-signing"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Así que, para cada fuente, pregúntate quién compila el archivo, quién tiene la clave de firma y quién podría cambiar la app por otra. Cada fuente de abajo recibe los mismos tres puntos: qué es, quién firma y en quién confías. Describen; no clasifican."
+        },
+        {
+          "type": "note",
+          "text": "Las apps y tiendas que se nombran aquí son ejemplos, no recomendaciones."
+        }
+      ]
+    },
+    {
+      "id": "grapheneos-app-store",
+      "h2": "App Store de GrapheneOS",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>Qué es:</strong> el cliente de tienda de apps que viene con GrapheneOS, para el repositorio propio del proyecto.",
+            "<strong>Qué ofrece:</strong> las apps propias de GrapheneOS y un espejo de Google Play para la función Sandboxed Google Play.",
+            "<strong>En quién confías:</strong> en el proyecto GrapheneOS, en el que ya confías para el sistema operativo."
+          ],
+          "src": [
+            "gos-features-repo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "play-store",
+      "h2": "Google Play Store (a través de Play aislado)",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>Qué es:</strong> la tienda de Google, instalada como una app normal aislada. Necesitas una cuenta de Google para instalar apps desde ella.",
+            "<strong>Quién firma:</strong> en las apps creadas desde agosto de 2021, Google guarda la clave de firma de la app y firma los APK que entrega (Play App Signing). El desarrollador solo firma lo que sube.",
+            "<strong>En quién confías:</strong> en el desarrollador y en Google. Play Store pide tu permiso como fuente de apps y para cada instalación."
+          ],
+          "src": [
+            "android-app-signing",
+            "gos-usage-installation",
+            "gos-features-play"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Mira <a href=\"/guide/sandboxed-google-play\">Google Play aislado</a> para saber dónde instalarla y a qué puede acceder."
+        }
+      ]
+    },
+    {
+      "id": "accrescent",
+      "h2": "Accrescent",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>Qué es:</strong> una tienda de apps independiente centrada en la seguridad y la privacidad, para Android 10 o posterior, sin cuenta. Se describe a sí misma como software en fase alfa.",
+            "<strong>Quién firma:</strong> los desarrolladores conservan sus propias claves de firma. Accrescent firma los metadatos de la tienda y dice comprobar la clave incluso en la primera instalación.",
+            "<strong>En quién confías:</strong> en el desarrollador y en la firma de metadatos de Accrescent."
+          ],
+          "src": [
+            "accrescent-home"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Accrescent no acepta ahora nuevas solicitudes de acceso de desarrolladores. GhostBee no está en ella.",
+          "src": [
+            "accrescent-new-app"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "obtainium",
+      "h2": "Obtainium (directo desde las versiones del desarrollador)",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>Qué es:</strong> una app que instala y actualiza APK desde donde los publica un desarrollador. Puede ser una página de versiones en GitHub, GitLab, Forgejo o SourceHut, un repositorio o una web que enlace un APK.",
+            "<strong>Quién firma:</strong> el desarrollador. Obtainium no compila ni firma nada.",
+            "<strong>En quién confías:</strong> en el desarrollador y en la página de versiones que añadiste. Algunas fuentes se leen extrayendo datos de páginas web, lo que puede fallar cuando un sitio cambia."
+          ],
+          "src": [
+            "obtainium"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "En la primera instalación, Android no tiene con qué comparar la clave. Comprueba tú el certificado de firma antes de instalar, por ejemplo con AppVerifier. Mira <a href=\"/guide/verify-an-apk\">Comprobar un APK</a>.",
+          "src": [
+            "android-app-signing",
+            "appverifier"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fdroid-izzyondroid",
+      "h2": "F-Droid e IzzyOnDroid",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "F-Droid"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Qué es:</strong> un repositorio de apps libres y de código abierto, que se usa con el cliente F-Droid u otro cliente compatible.",
+            "<strong>Quién compila y firma:</strong> F-Droid compila las apps desde el código fuente. De forma predeterminada, firma cada app con una clave que guarda para esa app, en un equipo sin conexión. Cuando la compilación de una app es reproducible, F-Droid puede distribuir en su lugar el APK firmado por el desarrollador.",
+            "<strong>En quién confías:</strong> en el proceso de compilación y firma de F-Droid, o en el desarrollador para las apps que llevan su firma, además de en la clave de firma del repositorio."
+          ],
+          "src": [
+            "fdroid-security",
+            "fdroid-rb"
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "IzzyOnDroid"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Qué es:</strong> un repositorio que funciona con clientes de F-Droid y ofrece los APK de los propios desarrolladores, sobre todo tomados de sus páginas de versiones.",
+            "<strong>Quién firma:</strong> el desarrollador. IzzyOnDroid guarda la clave de firma cuando se añade una app y descarta cualquier actualización firmada con otra clave.",
+            "<strong>En quién confías:</strong> en el desarrollador y en las comprobaciones de IzzyOnDroid, que incluyen análisis de bibliotecas y rastreadores. Algunas apps llevan una insignia de compilación reproducible."
+          ],
+          "src": [
+            "izzy-info"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Una app de una fuente no puede actualizar sin más una app de otra fuente si están firmadas con claves distintas. Elige una fuente para cada app y quédate con ella.",
+          "src": [
+            "android-app-signing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "direct-apks",
+      "h2": "APK directos (como GhostBee)",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>Qué es:</strong> un archivo APK que descargas de la web del propio desarrollador.",
+            "<strong>Quién firma:</strong> el desarrollador.",
+            "<strong>En quién confías:</strong> en el desarrollador y en la web. Compruebas tú el archivo y el certificado, y buscas tú las actualizaciones, salvo que añadas la página a Obtainium."
+          ],
+          "src": [
+            "android-app-signing"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "GhostBee se publica así: un APK firmado por nosotros, con su SHA-256 y la huella del certificado en la página <a href=\"/guide/download\">Descarga</a>."
+        }
+      ]
+    },
+    {
+      "id": "updates-and-keys",
+      "h2": "Actualizaciones y claves de firma: qué comprueba Android por ti",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Tras la primera instalación, Android te protege en cada actualización: un APK firmado con otra clave no puede sustituir la app. Un desarrollador que pierde su clave ya no puede publicar actualizaciones de esa misma app.",
+          "src": [
+            "android-app-signing"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "La primera instalación es el momento que cuenta. Comprueba el certificado entonces.",
+            "Android no puede decirte si el desarrollador es honrado. Una clave que coincide prueba que la actualización viene del mismo titular de la clave que antes, nada más.",
+            "Si quieres pasar una app instalada a una fuente que la firma con otra clave, primero tienes que desinstalarla."
+          ],
+          "src": [
+            "android-app-signing"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "android-app-signing",
+      "title": "Android Developers: Sign your app",
+      "url": "https://developer.android.com/studio/publish/app-signing"
+    },
+    {
+      "id": "gos-features-repo",
+      "title": "Funciones de GrapheneOS: el repositorio de apps de GrapheneOS",
+      "url": "https://grapheneos.org/features#grapheneos-app-repository"
+    },
+    {
+      "id": "gos-features-play",
+      "title": "Funciones de GrapheneOS: Sandboxed Google Play",
+      "url": "https://grapheneos.org/features#sandboxed-google-play"
+    },
+    {
+      "id": "gos-usage-installation",
+      "title": "Guía de uso de GrapheneOS: Sandboxed Google Play, instalación",
+      "url": "https://grapheneos.org/usage#sandboxed-google-play-installation"
+    },
+    {
+      "id": "accrescent-home",
+      "title": "Accrescent",
+      "url": "https://accrescent.app/"
+    },
+    {
+      "id": "accrescent-new-app",
+      "title": "Documentación de Accrescent: publicar una app nueva",
+      "url": "https://accrescent.app/docs/guide/getting-started/new-app/"
+    },
+    {
+      "id": "obtainium",
+      "title": "Obtainium en GitHub",
+      "url": "https://github.com/ImranR98/Obtainium"
+    },
+    {
+      "id": "appverifier",
+      "title": "AppVerifier en GitHub",
+      "url": "https://github.com/soupslurpr/AppVerifier"
+    },
+    {
+      "id": "fdroid-security",
+      "title": "Documentación de F-Droid: Security Model",
+      "url": "https://f-droid.org/en/docs/Security_Model/"
+    },
+    {
+      "id": "fdroid-rb",
+      "title": "Documentación de F-Droid: Reproducible Builds",
+      "url": "https://f-droid.org/en/docs/Reproducible_Builds/"
+    },
+    {
+      "id": "izzy-info",
+      "title": "IzzyOnDroid: información sobre este repositorio",
+      "url": "https://apt.izzysoft.de/fdroid/index/info"
+    }
+  ]
+}

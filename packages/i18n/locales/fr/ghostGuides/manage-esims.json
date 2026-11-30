@@ -1,0 +1,202 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Désactiver, supprimer et changer d’appareil avec ses eSIM",
+  "summary": "Désactiver ou supprimer, pourquoi la suppression est définitive, ce qui se passe sur un nouveau téléphone et ce qu’un effacement fait à vos eSIM.",
+  "lede": "À la fin, vous savez quand désactiver une eSIM ou la supprimer, et ce qu’une réinitialisation, un effacement ou une vente lui font.",
+  "keywords": "désactiver eSIM, supprimer eSIM, effacer eSIM, retirer eSIM, nouveau téléphone, transférer eSIM, réinitialisation d’usine, effacement duress, vendre son téléphone, renommer eSIM, nom",
+  "sections": [
+    {
+      "id": "off-or-delete",
+      "h2": "Désactiver ou supprimer",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "La puce eSIM connaît deux actions distinctes. Désactiver garde le profil sur la puce, prêt à être réactivé. Supprimer retire le profil de la puce.",
+          "src": [
+            "gsma-sgp22"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Ouvrez <strong>Paramètres › Réseau et Internet › SIM</strong> et touchez l’eSIM.",
+            "Pour la mettre en pause, désactivez <strong>Utiliser la SIM</strong>. Réactivez-la quand vous voulez.",
+            "Pour la retirer définitivement, choisissez <strong>Effacer l’eSIM</strong> et confirmez."
+          ],
+          "src": [
+            "pixel-dual"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "esim-turn-off",
+          "caption": "Les réglages d’une eSIM, avec Utiliser la SIM désactivé"
+        },
+        {
+          "type": "note",
+          "text": "Gardez <strong>eSIM support</strong> activé tant que vous avez des eSIM. Depuis mars 2026, GrapheneOS ne permet plus de désactiver une eSIM quand eSIM support est désactivé. Désactivée ainsi, l’eSIM pouvait rester bloquée jusqu’à ce qu’on annule l’opération avec des outils de développement.",
+          "src": [
+            "gos-releases"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "delete-when-done",
+      "h2": "Ne supprimez qu’une fois terminé",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "La suppression est définitive. Le code d’activation a servi une fois et ne fait pas revenir le profil. C’est l’entreprise qui a émis le profil qui décide s’il peut être réémis.",
+          "src": [
+            "gsma-sgp22"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Entre deux voyages, désactivez l’eSIM au lieu de la supprimer.",
+            "Gardez une eSIM que vous pourriez recharger. Quand le forfait le permet, une recharge ajoute des données et des jours à l’eSIM que vous avez déjà.",
+            "Supprimez-la quand ses données sont épuisées ou sa durée écoulée, et que vous ne la rechargerez pas."
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Pour une eSIM GhostBee, contactez-nous depuis l’app avant de la supprimer si quelque chose n’est pas clair. Ce qui peut être restauré après une suppression dépend du fournisseur : demandez avant, pas après."
+        },
+        {
+          "type": "shot",
+          "shot": "esim-erase-confirm",
+          "caption": "La confirmation avant l’effacement d’une eSIM"
+        }
+      ]
+    },
+    {
+      "id": "offline-delete",
+      "h2": "Supprimer hors connexion",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Après certaines actions, comme une suppression, la puce crée un court rapport pour le serveur qui a fourni le profil. Le téléphone l’envoie dès qu’il a une connexion.",
+          "src": [
+            "gsma-sgp22"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "La spécification traite ce rapport « au mieux » : une connexion absente ou une puce pleine peut l’empêcher d’arriver. Le serveur peut alors ignorer que le profil a disparu.",
+          "src": [
+            "gsma-sgp22"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Supprimez une eSIM pendant que le téléphone est en ligne, en Wi-Fi ou en données mobiles."
+        }
+      ]
+    },
+    {
+      "id": "new-phone",
+      "h2": "Nouveau téléphone : en général, une nouvelle eSIM",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Pendant le téléchargement, le profil est chiffré pour une seule puce. Vous ne pouvez pas le copier sur un autre téléphone comme un fichier.",
+          "src": [
+            "gsma-sgp22"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Certains opérateurs proposent un transfert entre téléphones, mais c’est leur propre service. Pour une eSIM GhostBee, prévoyez une nouvelle eSIM pour le nouveau téléphone, et écrivez-nous d’abord si votre forfait actuel a encore des données."
+        }
+      ]
+    },
+    {
+      "id": "reset-and-wipe",
+      "h2": "Réinitialisation d’usine et effacement duress",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Un code PIN ou un mot de passe duress sur GrapheneOS efface le téléphone et toutes les eSIM installées. L’effacement ne peut être ni interrompu ni annulé.",
+          "src": [
+            "gos-duress"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Une réinitialisation complète de la puce eSIM supprime tous ses profils, quel que soit leur état.",
+          "src": [
+            "gsma-sgp22"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Quand vous effacez toutes les données dans les Paramètres, lisez chaque écran avant de confirmer, et vérifiez si les eSIM seront effacées aussi. <a href=\"/guide/duress-pin\">Code PIN et mot de passe duress</a> explique ce que vous perdez avec un effacement."
+        }
+      ]
+    },
+    {
+      "id": "selling",
+      "h2": "Vendre ou donner le téléphone",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Effacez chaque eSIM avant de remettre le téléphone, et faites-le pendant qu’il est en ligne. Les eSIM sont liées à la puce, pas à vous : sinon, un acheteur pourrait utiliser ce qu’il en reste."
+        },
+        {
+          "type": "p",
+          "text": "Effacez ensuite le téléphone. <a href=\"/guide/preinstalled-and-back-to-stock\">Revenir au système d’origine</a> traite le cas où vous remettez d’abord le système de Google."
+        }
+      ]
+    },
+    {
+      "id": "labels",
+      "h2": "Nommer ses eSIM",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Avec plusieurs eSIM, la liste se remplit de noms de réseaux. Donnez à chacune un nom que vous reconnaissez."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Ouvrez <strong>Paramètres › Réseau et Internet › SIM</strong> et touchez l’eSIM.",
+            "Touchez le nom en haut, ou l’icône de modification, et tapez-en un nouveau, par exemple « GhostBee Japon ».",
+            "Enregistrez le nouveau nom."
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "esim-rename",
+          "caption": "Renommer une eSIM dans ses réglages"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gsma-sgp22",
+      "title": "GSMA SGP.22, RSP Technical Specification, version 2.6 (PDF)",
+      "url": "https://www.gsma.com/solutions-and-impact/technologies/esim/wp-content/uploads/2024/09/SGP.22-v2.6.pdf"
+    },
+    {
+      "id": "pixel-dual",
+      "title": "Aide Pixel : utiliser deux cartes SIM sur votre téléphone Google Pixel",
+      "url": "https://support.google.com/pixelphone/answer/9449293?hl=en"
+    },
+    {
+      "id": "gos-releases",
+      "title": "Notes de version de GrapheneOS : 2026030100",
+      "url": "https://grapheneos.org/releases#2026030100"
+    },
+    {
+      "id": "gos-duress",
+      "title": "Fonctions de GrapheneOS : code PIN/mot de passe duress",
+      "url": "https://grapheneos.org/features#duress"
+    }
+  ]
+}

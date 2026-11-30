@@ -1,0 +1,85 @@
+{
+  "categories": {
+    "phone": {
+      "name": "Pixel 与安装",
+      "blurb": "购买 Pixel、安装 GrapheneOS、检查安装结果，以及如何换回原系统。"
+    },
+    "daily": {
+      "name": "日常使用 GrapheneOS",
+      "blurb": "用过第一天之后，值得关注的设置。"
+    },
+    "apps": {
+      "name": "应用与验证",
+      "blurb": "获取应用、使用 Google Play，以及检查你安装的内容。"
+    },
+    "esim": {
+      "name": "eSIM 与移动网络",
+      "blurb": "eSIM 如何运作、网络能看到什么，以及如何解决问题。"
+    },
+    "nonumber": {
+      "name": "没有电话号码的生活",
+      "blurb": "当你的 eSIM 没有电话号码时，如何收发消息、两步验证登录和打电话。"
+    },
+    "crypto": {
+      "name": "用加密货币付款",
+      "blurb": "安全付款：手续费、常见错误、隐私、筛查和税务。"
+    },
+    "account": {
+      "name": "GhostBee 账号与套餐",
+      "blurb": "用户名、恢复短语、通行密钥、余额、Nonstop，以及删除账号。"
+    },
+    "travel": {
+      "name": "旅行与威胁模型",
+      "blurb": "出发前和落地后、旅途中的 Wi-Fi，以及你要防范的是谁。"
+    }
+  },
+  "levels": {
+    "basic": "入门",
+    "intermediate": "进阶",
+    "advanced": "高级"
+  },
+  "hub": {
+    "title": "指南库",
+    "lede": "针对单个主题的详细指南，适合在完成上面的步骤之后阅读。每篇都列出了来源，以及其中事实的核对日期。",
+    "categoriesLabel": "指南库分类",
+    "searchLabel": "搜索指南",
+    "searchPlaceholder": "例如：eSIM、网络、二维码",
+    "searchNote": "搜索在本设备上进行。你输入的内容不会发送到任何地方。",
+    "filtersLabel": "筛选指南",
+    "category": "分类",
+    "level": "难度",
+    "all": "全部",
+    "results_other": "找到 {{count}} 篇指南。",
+    "none": "没有匹配的指南。请试试更少或更短的词，或清除筛选条件。",
+    "clear": "清除筛选",
+    "english": "英文",
+    "updated": "更新于",
+    "feedback": "发现错误？请写信到 <a href=\"mailto:{{email}}\">{{email}}</a>，告诉我们是哪个页面、哪句话。",
+    "empty": "本主题的指南正在撰写中。",
+    "startHere": "从这里开始：从 Pixel 到 eSIM",
+    "startShort": "从这里开始",
+    "draft": "草稿"
+  },
+  "page": {
+    "metaTitle": "{{title}} | GhostBee",
+    "guideLabel": "指南 {{id}}",
+    "toc": "本指南内容",
+    "minutes_other": "阅读约 {{count}} 分钟",
+    "factsChecked": "事实核对于 {{date}}",
+    "inEnglish": "本指南目前只有英文版。翻译即将推出。",
+    "draft": "草稿：本指南尚未发布。",
+    "sources": "来源",
+    "sourcesNote": "如果官方页面的说法与此不同，请以官方页面为准。",
+    "sourceRef": "来源 {{n}}",
+    "checkedLine": "我们于 {{date}} 将本页与上面的来源进行了核对。",
+    "checkedBuild": "我们在运行 GrapheneOS {{build}} 的 Pixel 上核对了菜单路径。",
+    "related": "相关指南",
+    "prev": "上一篇指南",
+    "next": "下一篇指南",
+    "hub": "全部指南",
+    "shotPending": "截图即将添加",
+    "photoPending": "照片即将添加",
+    "diagramPending": "示意图即将添加",
+    "diagramLabel": "示意图"
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "PIN y contraseña de coacción: qué hacen y qué pierdes",
+  "summary": "Un segundo código que borra a la vez el teléfono y sus eSIM. Lee esto antes de activarlo.",
+  "lede": "Al final, sabes exactamente qué borra un código de coacción, qué necesitarías para empezar de nuevo y cómo evitar activarlo sin querer.",
+  "keywords": "Duress PIN, Duress Password, PIN de coacción, borrado, código de pánico, restablecimiento, borrar el teléfono, eSIM eliminada, borrado de emergencia, pantalla de bloqueo, recuperación",
+  "sections": [
+    {
+      "id": "what-happens",
+      "h2": "Qué pasa cuando se introduce",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Un PIN o una contraseña de coacción (duress) es un segundo código que eliges tú. Cuando alguien lo escribe donde el teléfono pide tu PIN o tu contraseña, el teléfono se borra. Eso incluye la pantalla de bloqueo y cualquier otra petición de tu método de bloqueo.",
+          "src": ["gos-features-duress"]
+        },
+        {
+          "type": "p",
+          "text": "El borrado no se puede deshacer ni interrumpir. El teléfono no se reinicia antes. Destruye las claves que protegen tus datos, así que los datos no se pueden recuperar. También elimina todas las eSIM instaladas y después se apaga.",
+          "src": ["gos-features-duress", "gos-releases"]
+        }
+      ]
+    },
+    {
+      "id": "set-up",
+      "h2": "Configurarlo: un PIN y una contraseña",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "En el perfil Propietario, abre <strong>Ajustes › Seguridad y privacidad › Desbloqueo del dispositivo › Duress Password</strong>.",
+            "Elige un PIN de coacción. Solo se usa donde el teléfono pide un PIN.",
+            "Elige una contraseña de coacción. Solo se usa donde el teléfono pide una contraseña."
+          ],
+          "src": ["gos-features-duress"]
+        },
+        {
+          "type": "p",
+          "text": "Necesitas los dos, aunque solo uses un PIN. Cada perfil puede tener un método de bloqueo distinto, y la función tiene que cubrirlos todos.",
+          "src": ["gos-features-duress"]
+        },
+        {
+          "type": "shot",
+          "shot": "duress-setting",
+          "caption": "La pantalla Duress Password en el perfil Propietario"
+        }
+      ]
+    },
+    {
+      "id": "where-it-works",
+      "h2": "Dónde funciona y dónde no",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Funciona en la pantalla de bloqueo y en otras peticiones de tu método de bloqueo.",
+            "El PIN de coacción también funciona como segundo PIN del desbloqueo con huella de dos factores.",
+            "No funciona si se escribe como PIN de la SIM.",
+            "Si un código de coacción es igual a tu PIN o contraseña reales, gana el real y no se borra nada."
+          ],
+          "src": ["gos-features-duress"]
+        }
+      ]
+    },
+    {
+      "id": "what-you-lose",
+      "h2": "Lo que pierdes",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Todo lo que hay en el teléfono: apps, fotos, mensajes y ajustes, en todos los perfiles.",
+            "<strong>Tus eSIM de GhostBee.</strong> Se eliminan del teléfono con todo lo demás. Un código de activación solo funciona una vez, así que el código antiguo no recupera la eSIM.",
+            "Tu sesión en la app de GhostBee en ese teléfono."
+          ],
+          "src": ["gos-features-duress", "ghostbee-esim-once"]
+        },
+        {
+          "type": "warn",
+          "text": "Un borrado que activas tú no es un fallo nuestro. Un plan que se ha conectado y ha usado datos no se reembolsa por ello. La <a href=\"https://roambee.io/legal/refund\">Política de reembolsos</a> tiene los detalles. Antes de contar con reinstalarla, contáctanos desde la app: si una eSIM usada puede volver a emitirse depende de la red que la emitió.",
+          "src": ["ghostbee-refund", "ghostbee-esim-once"]
+        }
+      ]
+    },
+    {
+      "id": "recovery",
+      "h2": "Volver a ponerte en marcha",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Tu cuenta de GhostBee no está en el teléfono, así que un borrado no la elimina. En el teléfono restablecido, instala la app e inicia sesión con tu alias y tu frase de recuperación. Por eso la frase va en papel o metal, lejos del teléfono, nunca en una nube ni en un gestor de contraseñas."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Configura GrapheneOS de nuevo y restaura tus apps y datos desde una copia de seguridad, si hiciste una.",
+            "Inicia sesión en GhostBee con tu alias y tu frase de recuperación.",
+            "Compra una eSIM nueva y añádela en el perfil Propietario."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Haz copias de seguridad periódicas antes de activar esto. Una copia guardada lejos del teléfono es la única forma de recuperar tus datos."
+        }
+      ]
+    },
+    {
+      "id": "avoiding-accidents",
+      "h2": "Evitar accidentes",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Elige códigos de coacción claramente distintos de los reales, no a un número de diferencia.",
+            "No uses un código que un niño o un amigo pueda adivinar y probar por diversión.",
+            "Practica tu desbloqueo real hasta hacerlo sin pensar antes de añadir un código de coacción.",
+            "No lo pruebes nunca en un teléfono que necesites. Nada te pregunta «¿Seguro?»"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Si no se te ocurre ninguna situación en la que lo usarías, probablemente no lo necesitas. Encaja en un modelo de amenazas de alto riesgo, no en la privacidad del día a día."
+        }
+      ]
+    },
+    {
+      "id": "the-law",
+      "h2": "La ley",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "En algunas situaciones, borrar un dispositivo puede ser un delito en sí mismo. Un ejemplo: en el Reino Unido es delito obstaculizar a sabiendas, o intentar frustrar, un examen según el Schedule 7 de la Terrorism Act 2000. Otros países tienen sus propias normas.",
+          "src": ["uk-tact-sch7-18"]
+        },
+        {
+          "type": "note",
+          "text": "Esta guía explica una función. No es asesoramiento legal, y no sugerimos usarla en una frontera, ante la policía ni en ninguna inspección."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-features-duress",
+      "title": "Funciones de GrapheneOS: PIN y contraseña de coacción",
+      "url": "https://grapheneos.org/features#duress"
+    },
+    {
+      "id": "gos-releases",
+      "title": "Versiones y changelogs de GrapheneOS",
+      "url": "https://grapheneos.org/releases"
+    },
+    {
+      "id": "uk-tact-sch7-18",
+      "title": "legislation.gov.uk: Terrorism Act 2000, Schedule 7, párrafo 18",
+      "url": "https://www.legislation.gov.uk/ukpga/2000/11/schedule/7/paragraph/18"
+    },
+    {
+      "id": "ghostbee-esim-once",
+      "title": "Guía de GhostBee: Cómo llega una eSIM a tu teléfono (por qué un código solo funciona una vez)",
+      "url": "https://ghostbee.io/guide/how-esim-works#sec-works-once"
+    },
+    {
+      "id": "ghostbee-refund",
+      "title": "Política de reembolsos de Roambee (aplica a GhostBee)",
+      "url": "https://roambee.io/legal/refund"
+    }
+  ]
+}

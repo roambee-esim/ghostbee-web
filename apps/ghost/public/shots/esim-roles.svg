@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 340" width="560" height="340" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" fill="#E8E6E1">
+  <title>SM-DP+, LPA and eUICC, and what passes between them</title>
+  <defs>
+    <marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A9ADB3"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FF4438"/></marker>
+  </defs>
+  <rect width="560" height="340" fill="#0D0F12"/>
+  <path d="M8 24V8h16M536 8h16v16M552 316v16h-16M24 332H8v-16" fill="none" stroke="#3A3F47" stroke-width="1.5"/>
+  <text x="24" y="34" font-size="12" letter-spacing="1.5" fill="#FF4438">eSIM · WHO DOES WHAT</text>
+  <text x="536" y="34" font-size="12" text-anchor="end" fill="#8B9198">GSMA SGP.22</text>
+
+  <!-- SM-DP+ server -->
+  <rect x="24" y="66" width="146" height="226" fill="#14171B" stroke="#A9ADB3" stroke-width="1.5"/>
+  <g fill="none" stroke="#3A3F47" stroke-width="1.5">
+    <rect x="44" y="84" width="106" height="16"/><rect x="44" y="106" width="106" height="16"/><rect x="44" y="128" width="106" height="16"/>
+  </g>
+  <g fill="#A9ADB3"><circle cx="54" cy="92" r="2"/><circle cx="54" cy="114" r="2"/><circle cx="54" cy="136" r="2"/></g>
+  <text x="40" y="178" font-size="15" font-weight="700">SM-DP+</text>
+  <text x="40" y="198" font-size="12" fill="#A9ADB3">server of the</text>
+  <text x="40" y="214" font-size="12" fill="#A9ADB3">profile's issuer</text>
+  <text x="40" y="240" font-size="12" fill="#A9ADB3">prepares profiles</text>
+  <text x="40" y="270" font-size="12" fill="#FF4438">learns the EID</text>
+
+  <!-- phone -->
+  <rect x="380" y="56" width="156" height="246" rx="20" fill="#14171B" stroke="#A9ADB3" stroke-width="1.5"/>
+  <path d="M446 68h24" stroke="#3A3F47" stroke-width="3" stroke-linecap="round"/>
+  <rect x="396" y="86" width="124" height="70" fill="#0D0F12" stroke="#A9ADB3" stroke-width="1.5"/>
+  <text x="410" y="114" font-size="15" font-weight="700">LPA</text>
+  <text x="410" y="134" font-size="12" fill="#A9ADB3">phone software</text>
+
+  <path d="M458 156v48" fill="none" stroke="#A9ADB3" stroke-width="1.5" marker-end="url(#h)"/>
+  <text x="466" y="184" font-size="12" fill="#A9ADB3">install</text>
+
+  <rect x="410" y="208" width="96" height="70" rx="6" fill="#0D0F12" stroke="#FF4438" stroke-width="1.5"/>
+  <g stroke="#3A3F47" stroke-width="1.5"><path d="M402 222h8M402 236h8M402 250h8M402 264h8M506 222h8M506 236h8M506 250h8M506 264h8"/></g>
+  <text x="424" y="236" font-size="15" font-weight="700">eUICC</text>
+  <text x="424" y="256" font-size="12" fill="#A9ADB3">chip · EID</text>
+
+  <!-- exchanges over the internet -->
+  <g fill="none" stroke="#A9ADB3" stroke-width="1.5">
+    <path d="M178 104h194" marker-start="url(#h)" marker-end="url(#h)"/>
+    <path d="M372 154H178" marker-end="url(#h)"/>
+    <path d="M372 254H178" marker-end="url(#h)"/>
+  </g>
+  <path d="M178 204h194" fill="none" stroke="#FF4438" stroke-width="2" marker-end="url(#r)"/>
+  <g font-size="12" text-anchor="middle">
+    <text x="275" y="96" fill="#A9ADB3">1  certificates</text>
+    <text x="275" y="146" fill="#A9ADB3">2  matching ID</text>
+    <text x="275" y="196" fill="#FF4438">3  encrypted profile</text>
+    <text x="275" y="222" fill="#8B9198">for this chip only</text>
+    <text x="275" y="246" fill="#A9ADB3">4  report · ICCID</text>
+  </g>
+  <text x="275" y="318" font-size="12" text-anchor="middle" fill="#8B9198">over the internet</text>
+</svg>

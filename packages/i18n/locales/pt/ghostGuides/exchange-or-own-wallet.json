@@ -1,0 +1,257 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Corretora ou sua própria carteira?",
+  "summary": "O que muda quando você paga de uma conta de corretora ou de uma carteira que você controla: quem guarda as chaves, quem mantém registros e para onde um reembolso pode ir.",
+  "lede": "No fim, você sabe quem guarda suas moedas em cada caso, o que cada lado fica sabendo e qual endereço de reembolso nos dar.",
+  "keywords": "corretora, custodial, não custodial, autocustódia, carteira própria, app de carteira, carteira quente, carteira fria, chaves privadas, frase semente, frase de recuperação, KYC, identidade, declaração fiscal, CARF, endereço de reembolso, saque",
+  "sections": [
+    {
+      "id": "custody",
+      "h2": "Custódia em uma frase",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Quem guarda as chaves privadas controla as moedas. Numa corretora, ela guarda as chaves para você (custódia). Na sua própria carteira, você mesmo guarda (autocustódia).",
+          "src": [
+            "btc-self-custody",
+            "btc-keys"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "custody-diagram",
+          "kind": "diagram",
+          "caption": "Dois caminhos para o mesmo endereço da GhostBee: de uma corretora que guarda as chaves para você e de uma carteira em que você guarda as chaves"
+        }
+      ]
+    },
+    {
+      "id": "from-an-exchange",
+      "h2": "Pagar de uma corretora",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Pagar de uma corretora costuma ser o jeito mais fácil: você já tem as moedas lá, e o app dela faz o envio. Mesmo assim, você escolhe a rede e confere o endereço."
+        },
+        {
+          "type": "p",
+          "text": "A corretora sabe quem você é e registra o saque: o endereço, o valor e o horário. No Reino Unido, por exemplo, você precisa informar a todo serviço de cripto que usa seu nome completo, data de nascimento, endereço e número fiscal. Esses serviços informam o HMRC, por regras que incluem um acordo internacional de troca de dados entre países.",
+          "src": [
+            "hmrc-carf"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Enquanto as moedas estão numa corretora, você depende dessa empresa. Corretoras podem ser hackeadas, quebrar ou congelar saques. O regulador britânico, a FCA, alerta que não há proteção com cripto se algo der errado.",
+          "src": [
+            "btc-online",
+            "fca-crypto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "own-wallet",
+      "h2": "Pagar da sua própria carteira",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Na sua própria carteira, nenhuma empresa fica entre você e suas moedas: nenhuma corretora pode perdê-las ou segurar um saque. Em troca, os erros são seus. Uma transação confirmada não pode ser desfeita, e ninguém pode recuperar uma chave perdida para você.",
+          "src": [
+            "btc-self-custody",
+            "btc-wrong-address"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "A autocustódia não muda as regras de uma stablecoin. A Tether e a Circle podem bloquear um endereço, para que os tokens delas ali (USDT ou USDC) não possam ser movidos, seja quem for o dono das chaves.",
+          "src": [
+            "tether-terms",
+            "circle-terms"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Um app de carteira no celular é uma carteira “quente”: as chaves ficam num aparelho conectado. Guarde ali só valores pequenos para gastar, como dinheiro no bolso.",
+          "src": [
+            "btc-hot-cold",
+            "btc-everyday"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wallet-apps",
+      "h2": "Escolher um app de carteira no GrapheneOS",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Não recomendamos apps de carteira. Estas são as perguntas a fazer sobre qualquer um:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Ele aceita a moeda <em>e</em> a rede em que você vai pagar?",
+            "Para pagamentos na TON: ele consegue adicionar um comentário (memo) a uma transferência?",
+            "Ele mostra a taxa de rede antes de você confirmar?",
+            "Você o obtém pelo canal de lançamento do próprio desenvolvedor, e consegue verificar se é autêntico?",
+            "Ele permite fazer backup da carteira com uma frase de recuperação que você anota?"
+          ],
+          "src": [
+            "ton-deposits",
+            "btc-fee",
+            "btc-backup"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seed-phrases",
+      "h2": "A frase da sua carteira não é a sua frase da GhostBee",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A maioria das carteiras dá uma frase de recuperação (frase semente) quando você a cria. Quem tiver essa frase pode pegar as moedas dessa carteira.",
+          "src": [
+            "btc-recovery-phrase"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Sua frase de recuperação da GhostBee é outra coisa. Ela entra na sua conta GhostBee e não guarda moedas. Nunca use uma no lugar da outra."
+        },
+        {
+          "type": "warn",
+          "text": "Escreva cada frase em papel ou grave em metal, e guarde offline. Não guarde como foto, num serviço de nuvem ou num gerenciador de senhas. Ninguém legítimo, nem o suporte da GhostBee, vai pedir essa frase.",
+          "src": [
+            "btc-backup",
+            "btc-recovery-phrase"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refund-addresses",
+      "h2": "Endereços de reembolso e corretoras",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "O reembolso de um pedido vai para um endereço que você informa no app. Ele é pago na mesma moeda e na mesma rede em que você pagou. Não precisa ser o endereço de onde você pagou.",
+          "src": [
+            "ghostbee-pay",
+            "refund-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Se você informar um endereço de depósito de corretora, confira se ela aceita essa moeda nessa rede. Endereços de depósito de corretoras podem expirar, e um depósito para um endereço antigo pode se perder.",
+          "src": [
+            "kraken-recovery"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "O crédito não usado só é reembolsado para o endereço de onde veio a recarga. Se você recarregar de uma corretora, normalmente é um endereço dela, que pode não creditar as moedas de volta para você. Para manter essa opção, recarregue de uma carteira que você controla.",
+          "src": [
+            "ghostbee-credit"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "btc-self-custody",
+      "title": "FAQ do Bitcoin.org: O que é autocustódia?",
+      "url": "https://bitcoin.org/en/faq#what-is-self-custody"
+    },
+    {
+      "id": "btc-keys",
+      "title": "FAQ do Bitcoin.org: Por que dizem “not your keys, not your coins”?",
+      "url": "https://bitcoin.org/en/faq#not-your-keys-not-your-coins"
+    },
+    {
+      "id": "btc-hot-cold",
+      "title": "FAQ do Bitcoin.org: carteira quente e carteira fria",
+      "url": "https://bitcoin.org/en/faq#hot-wallet-vs-cold-wallet"
+    },
+    {
+      "id": "btc-wrong-address",
+      "title": "FAQ do Bitcoin.org: O que acontece se eu enviar bitcoins para o endereço errado?",
+      "url": "https://bitcoin.org/en/faq#what-happens-if-i-send-bitcoins-to-the-wrong-address"
+    },
+    {
+      "id": "btc-recovery-phrase",
+      "title": "FAQ do Bitcoin.org: O que é uma frase de recuperação (frase semente)?",
+      "url": "https://bitcoin.org/en/faq#what-is-a-recovery-phrase"
+    },
+    {
+      "id": "btc-backup",
+      "title": "FAQ do Bitcoin.org: Como faço backup da minha carteira?",
+      "url": "https://bitcoin.org/en/faq#how-do-i-back-up-my-wallet"
+    },
+    {
+      "id": "btc-fee",
+      "title": "FAQ do Bitcoin.org: Quanto será a taxa da transação?",
+      "url": "https://bitcoin.org/en/faq#how-much-will-the-transaction-fee-be"
+    },
+    {
+      "id": "btc-online",
+      "title": "Bitcoin.org: proteja sua carteira, cuidado com serviços online",
+      "url": "https://bitcoin.org/en/secure-your-wallet#online"
+    },
+    {
+      "id": "btc-everyday",
+      "title": "Bitcoin.org: proteja sua carteira, valores pequenos para o dia a dia",
+      "url": "https://bitcoin.org/en/secure-your-wallet#everyday"
+    },
+    {
+      "id": "hmrc-carf",
+      "title": "GOV.UK (HMRC): informações que você precisa dar a provedores de criptoativos do Reino Unido",
+      "url": "https://www.gov.uk/guidance/information-youll-need-to-give-to-uk-cryptoasset-service-providers"
+    },
+    {
+      "id": "fca-crypto",
+      "title": "FCA InvestSmart: noções básicas de cripto",
+      "url": "https://www.fca.org.uk/investsmart/crypto-basics"
+    },
+    {
+      "id": "ton-deposits",
+      "title": "Documentação da TON: processamento de pagamentos em Gram",
+      "url": "https://docs.ton.org/applications/payments/gram"
+    },
+    {
+      "id": "kraken-recovery",
+      "title": "Suporte da Kraken: recuperação de depósitos de criptoativos",
+      "url": "https://support.kraken.com/articles/crypto-assets-deposit-recovery"
+    },
+    {
+      "id": "ghostbee-pay",
+      "title": "Conta GhostBee: pagar com cripto",
+      "url": "https://ghostbee.io/guide/account#h-pay"
+    },
+    {
+      "id": "ghostbee-credit",
+      "title": "Conta GhostBee: crédito pré-pago",
+      "url": "https://ghostbee.io/guide/account#h-credit"
+    },
+    {
+      "id": "refund-crypto",
+      "title": "Política de reembolso: pagamentos em cripto",
+      "url": "https://roambee.io/legal/refund#crypto-refunds"
+    },
+    {
+      "id": "tether-terms",
+      "title": "Tether: termos de serviço",
+      "url": "https://tether.to/en/legal/"
+    },
+    {
+      "id": "circle-terms",
+      "title": "Circle: termos do USDC",
+      "url": "https://www.circle.com/legal/usdc-terms"
+    }
+  ]
+}

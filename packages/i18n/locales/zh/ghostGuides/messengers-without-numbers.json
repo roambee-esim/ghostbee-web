@@ -1,0 +1,410 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "不留手机号也能聊天和通话",
+  "summary": "Signal 用户名、Molly、SimpleX、Session 和 Matrix：注册时各需要什么，别人怎样联系你，以及用移动数据通话。",
+  "lede": "读完后，你会知道五款通讯应用注册时需要什么、向别人显示什么，从而为仅限流量的 eSIM 选一款。",
+  "keywords": "通讯应用, 聊天, Signal, 用户名, 手机号隐私, Molly, Molly-FOSS, UnifiedPush, SimpleX, Session, Account ID, Matrix, Element, homeserver, 语音通话, 视频通话, 无手机号, 仅限流量",
+  "sections": [
+    {
+      "id": "data-only",
+      "h2": "为什么仅限流量的 eSIM 会改变注册方式",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GhostBee eSIM 只提供数据流量。它没有自己的手机号，所以收不到许多应用在注册时发送的短信验证码。",
+          "src": [
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "有些通讯应用只在注册时需要一次手机号。另一些完全不需要手机号。如果某个服务坚持要手机号，那是它的规则；合理的做法是选一个不需要手机号的服务。"
+        },
+        {
+          "type": "note",
+          "text": "下面的应用只是示例，不是推荐。我们描述每款应用自己的说明，不做排名。这些事实核对于本页顶部的日期。"
+        }
+      ]
+    },
+    {
+      "id": "signal",
+      "h2": "Signal：注册时需要一次手机号，之后用户名可以隐藏它",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "即使之后使用用户名，Signal 注册时仍然需要手机号。你可以用自己在别处保留的号码注册，例如你家里的 SIM 卡。",
+          "src": [
+            "signal-usernames-deeper",
+            "privacyguides-rtc"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Signal 用户名让你不分享手机号也能开始聊天。它不是你的资料名称，和你聊天的人也看不到它。用户名末尾至少要有 2 位数字，而且可以更改。",
+          "src": [
+            "signal-usernames",
+            "signal-usernames-deeper"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "打开 <strong>Signal › Settings › Privacy › Phone Number</strong>。",
+            "把 <strong>Who can see my number</strong> 设为 <strong>Nobody</strong>。这是默认设置：只有当你的号码已经在对方的通讯录里时，对方才能看到它。",
+            "如果也想对这些人隐藏号码，把 <strong>Who can find me by my number</strong> 设为 <strong>Nobody</strong>。这样别人只能通过你的完整用户名、它的二维码或链接联系你。"
+          ],
+          "src": [
+            "signal-usernames",
+            "signal-usernames-deeper"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "signal-username-settings",
+          "caption": "Signal 的手机号隐私设置，两个选项都设为 Nobody"
+        },
+        {
+          "type": "warn",
+          "text": "保留你注册时用的号码，并在 Signal 的账户设置中打开 <strong>Registration Lock</strong>。Signal 建议你一直保有这个号码。开启后，任何人用这个号码重新注册时都需要输入你的 Signal PIN。",
+          "src": [
+            "signal-protect",
+            "signal-pin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "molly",
+      "h2": "Molly：加固版 Signal 应用，同一个网络",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Molly 是 Android 上的加固版 Signal 应用，由另一个独立项目开发。它使用 Signal 的服务器，所以你联系的还是同样的 Signal 联系人。它注册时同样需要手机号，你也可以把它关联为现有 Signal 账户的第二台设备。",
+          "src": [
+            "molly-github"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "它可以用密码短语加密自己的数据库，在你设定的条件下自动锁定，并清除内存中的敏感数据。",
+            "它有 2 个版本。<strong>Molly</strong> 包含 FCM 推送等 Google 组件。<strong>Molly-FOSS</strong> 不含这些组件，通过直接连接或 UnifiedPush 接收消息。",
+            "Molly 使用 UnifiedPush 需要一台 MollySocket 服务器：你自己的，或公共的。"
+          ],
+          "src": [
+            "molly-github"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "如果你在 Signal 和 Molly 中分别注册同一个号码，只有最近一次注册的那个保持有效。如果两个都想用，请把 Molly 关联为设备。",
+          "src": [
+            "molly-github"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "simplex",
+      "h2": "SimpleX：完全没有账户标识",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "SimpleX 不分配任何形式的用户 ID：没有手机号，没有用户名，连随机数字都没有。你的资料保存在你的设备上，只与你的联系人共享。",
+          "src": [
+            "simplex-readme",
+            "simplex-guide"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "因为没有可以查找的信息，在你分享链接之前，没有人能联系你。一次性链接（或它的二维码）只能给一个人使用。你还可以创建一个可选的长期地址，广泛分享，之后删除它也不会失去通过它建立的联系人。",
+          "src": [
+            "simplex-connections"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "SimpleX 表示，这些链接只包含公钥，所以可以通过任何渠道分享。不过，如果有人在传递途中替换了链接，仍然可能窃听。如果你在意这个风险，请和联系人核对安全码。",
+          "src": [
+            "simplex-connections",
+            "simplex-faq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "在 Android 上，SimpleX 可以通过自己的后台服务接收消息，不需要 Google 推送。为此，当应用提示时，请关闭它的电池优化。",
+          "src": [
+            "simplex-notifications",
+            "simplex-settings"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "session",
+      "h2": "Session：Account ID 和洋葱路由",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Session 创建账户不需要手机号或电子邮箱。你的账户就是一个 Account ID，一串很长的随机字符。在新设备上，你可以用一组单词组成的恢复密码恢复它。",
+          "src": [
+            "session-faq",
+            "session-docs"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Session 通过节点网络和洋葱路由发送消息。没有任何一个节点同时知道消息是谁发的、要发到哪里。Account ID 没有公开目录；你的 Account ID 由你自己分享。",
+          "src": [
+            "session-faq",
+            "session-response-2025"
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "关于协议的争论"
+        },
+        {
+          "type": "p",
+          "text": "Session 曾经使用 Signal Protocol，后来放弃了它。从那以后，它的消息没有前向保密（forward secrecy）：只有一个长期密钥保护消息，所以密钥一旦被盗，较早的消息也可能泄露。",
+          "src": [
+            "session-v2"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "2025 年 1 月，Session 回应了公开发表的对其设计的批评。2025 年 12 月，它宣布了 Protocol V2，以恢复前向保密并加入后量子加密。2026 年 10 月，它表示一对一聊天部分已在核心库中实现，但尚未在应用中上线。",
+          "src": [
+            "session-response-2025",
+            "session-v2",
+            "session-v2-update"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "matrix",
+      "h2": "Matrix 和 Element：取决于服务器",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Matrix 是由许多服务商运营的开放服务器网络，Element 是它的应用之一。你的 Matrix ID 形如 <code>@name:provider</code>。你可以选择服务商，也可以自己运营服务器。",
+          "src": [
+            "matrix-im"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "注册需要什么取决于服务商。例如 matrix.org 服务器要求你提供并确认电子邮箱。注册前请先阅读你所选服务商的规则。",
+          "src": [
+            "matrix-im"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "房间里的消息会被复制到所有成员的服务器上。在加密房间里，服务器存储的是它们无法读取的消息，因为密钥留在你的设备上。房间还会记录哪些人是成员。matrix.org 表示，即使删除了你的账户数据，你的用户名仍会与你参与过的房间关联。",
+          "src": [
+            "matrix-privacy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calls",
+      "h2": "用移动数据进行语音和视频通话",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "这些应用里的通话走互联网，而不是电话网络。所以它们可以在仅限流量的 eSIM 上使用，消耗的是你的流量，而不是通话分钟数。",
+          "src": [
+            "signal-calls",
+            "simplex-faq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Signal 和 SimpleX 都提供语音和视频通话。SimpleX 说明，在 Android 上它的通话运行在系统 WebView 中。",
+          "src": [
+            "signal-calls",
+            "simplex-faq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "这些通话不能代替紧急呼叫。请参阅<a href=\"/guide/keep-your-number\">保留你的号码和紧急呼叫</a>。"
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "h2": "并排对比",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "应用",
+            "注册时需要",
+            "别人怎样联系你",
+            "备注"
+          ],
+          "rows": [
+            [
+              "Signal",
+              "手机号",
+              "手机号，或你分享的用户名",
+              "两个隐私选项都设为 Nobody 时可以隐藏手机号"
+            ],
+            [
+              "Molly",
+              "手机号，或关联到 Signal 账户",
+              "与 Signal 相同",
+              "Molly-FOSS 不使用 Google 组件"
+            ],
+            [
+              "SimpleX",
+              "无",
+              "你分享的一次性链接或地址",
+              "没有任何形式的用户标识"
+            ],
+            [
+              "Session",
+              "无",
+              "你的 Account ID",
+              "洋葱路由；计划在 Protocol V2 中加入前向保密"
+            ],
+            [
+              "Matrix",
+              "取决于服务商",
+              "<code>@name:provider</code>",
+              "服务器会保存房间成员信息"
+            ]
+          ],
+          "src": [
+            "signal-usernames-deeper",
+            "molly-github",
+            "simplex-readme",
+            "session-faq",
+            "session-v2-update",
+            "matrix-im",
+            "matrix-privacy"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "没有哪款通讯应用能隐藏一切：每一款仍会通过你的数据连接连到它的服务器。请根据你需要保护什么、要防备谁来选择。"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghostbee-home",
+      "title": "GhostBee：GhostBee 是什么（仅限流量，没有手机号）",
+      "url": "https://ghostbee.io/"
+    },
+    {
+      "id": "signal-usernames",
+      "title": "Signal 支持：手机号隐私和用户名",
+      "url": "https://support.signal.org/hc/en-us/articles/6712070553754-Phone-Number-Privacy-and-Usernames"
+    },
+    {
+      "id": "signal-usernames-deeper",
+      "title": "Signal 支持：手机号隐私和用户名（深入说明）",
+      "url": "https://support.signal.org/hc/en-us/articles/6829998083994-Phone-Number-Privacy-and-Usernames-Deeper-Dive"
+    },
+    {
+      "id": "signal-protect",
+      "title": "Signal 支持：如何在 Signal 上保护自己",
+      "url": "https://support.signal.org/hc/en-us/articles/9932632052378-How-to-protect-yourself-on-Signal"
+    },
+    {
+      "id": "signal-pin",
+      "title": "Signal 支持：Signal PIN（注册锁）",
+      "url": "https://support.signal.org/hc/en-us/articles/360007059792-Signal-PIN"
+    },
+    {
+      "id": "signal-calls",
+      "title": "Signal 支持：语音或视频通话",
+      "url": "https://support.signal.org/hc/en-us/articles/360007060492-Voice-or-Video-Calling"
+    },
+    {
+      "id": "molly-github",
+      "title": "Android 版 Molly（源代码和 README）",
+      "url": "https://github.com/mollyim/mollyim-android"
+    },
+    {
+      "id": "simplex-readme",
+      "title": "SimpleX Chat：README，隐私和安全细节",
+      "url": "https://git.simplex.chat/simplex-chat/simplex-chat"
+    },
+    {
+      "id": "simplex-guide",
+      "title": "SimpleX Chat 用户指南：快速入门",
+      "url": "https://simplex.chat/docs/guide/readme.html"
+    },
+    {
+      "id": "simplex-connections",
+      "title": "SimpleX Chat 用户指南：建立联系",
+      "url": "https://simplex.chat/docs/guide/making-connections.html"
+    },
+    {
+      "id": "simplex-settings",
+      "title": "SimpleX Chat 用户指南：应用设置（通知）",
+      "url": "https://simplex.chat/docs/guide/app-settings.html"
+    },
+    {
+      "id": "simplex-notifications",
+      "title": "SimpleX 博客：SimpleX Chat 移动应用的即时通知",
+      "url": "https://simplex.chat/blog/20220404-simplex-chat-instant-notifications.html"
+    },
+    {
+      "id": "simplex-faq",
+      "title": "SimpleX Chat：常见问题",
+      "url": "https://simplex.chat/faq/"
+    },
+    {
+      "id": "session-faq",
+      "title": "Session：常见问题",
+      "url": "https://getsession.org/faq"
+    },
+    {
+      "id": "session-docs",
+      "title": "Session Docs：Session Messenger",
+      "url": "https://docs.getsession.org/"
+    },
+    {
+      "id": "session-response-2025",
+      "title": "Session：对近期有关 Session 安全架构说法的回应（2025 年 1 月）",
+      "url": "https://getsession.org/a-response-to-recent-claims-about-sessions-security-architecture"
+    },
+    {
+      "id": "session-v2",
+      "title": "Session：Session Protocol V2、PFS、后量子与私密通讯的未来（2025 年 12 月）",
+      "url": "https://getsession.org/blog/session-protocol-v2"
+    },
+    {
+      "id": "session-v2-update",
+      "title": "Session：Session Protocol v2，关于 PFS、后量子和关联设备的最新进展（2026 年 10 月）",
+      "url": "https://getsession.org/session-protocol-v2-update"
+    },
+    {
+      "id": "matrix-im",
+      "title": "Matrix.org：用于即时通讯的 Matrix",
+      "url": "https://matrix.org/docs/chat_basics/matrix-for-im/"
+    },
+    {
+      "id": "matrix-privacy",
+      "title": "The Matrix.org Foundation：隐私声明（联邦、加密房间、房间成员）",
+      "url": "https://matrix.org/legal/privacy-notice/"
+    },
+    {
+      "id": "privacyguides-rtc",
+      "title": "Privacy Guides：实时通讯",
+      "url": "https://www.privacyguides.org/en/real-time-communication/"
+    }
+  ]
+}

@@ -1,0 +1,410 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "नंबर दिए बिना मैसेज और कॉल",
+  "summary": "Signal यूज़रनेम, Molly, SimpleX, Session और Matrix: साइन-अप पर हर ऐप को क्या चाहिए, दूसरे आप तक कैसे पहुँचते हैं, और मोबाइल डेटा पर कॉल।",
+  "lede": "आख़िर तक आप जान जाएँगे कि पाँच मैसेंजर साइन-अप पर क्या माँगते हैं और दूसरों को क्या दिखाते हैं, ताकि आप सिर्फ़ डेटा वाले eSIM के लिए एक चुन सकें।",
+  "keywords": "मैसेंजर, चैट, Signal, यूज़रनेम, फ़ोन नंबर प्राइवेसी, Molly, Molly-FOSS, UnifiedPush, SimpleX, Session, Account ID, Matrix, Element, homeserver, वॉइस कॉल, वीडियो कॉल, बिना फ़ोन नंबर, सिर्फ़ डेटा",
+  "sections": [
+    {
+      "id": "data-only",
+      "h2": "सिर्फ़ डेटा वाला eSIM साइन-अप का तरीक़ा क्यों बदलता है",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GhostBee eSIM सिर्फ़ डेटा के लिए है। इसका अपना कोई फ़ोन नंबर नहीं है, इसलिए इस पर वे SMS कोड नहीं आ सकते जो कई ऐप साइन-अप पर भेजते हैं।",
+          "src": [
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "कुछ मैसेंजर को नंबर एक बार चाहिए, रजिस्ट्रेशन के समय। कुछ को नंबर बिल्कुल नहीं चाहिए। अगर कोई सेवा नंबर पर अड़ी है, तो यह उसका नियम है; सही जवाब है ऐसी सेवा चुनना जो नंबर न माँगे।"
+        },
+        {
+          "type": "note",
+          "text": "नीचे के ऐप उदाहरण हैं, सिफ़ारिशें नहीं। हम वही बताते हैं जो हर ऐप ख़ुद दस्तावेज़ में लिखता है; हम उन्हें रैंक नहीं करते। तथ्य इस पेज के ऊपर दी गई तारीख़ को जाँचे गए थे।"
+        }
+      ]
+    },
+    {
+      "id": "signal",
+      "h2": "Signal: नंबर एक बार, फिर यूज़रनेम उसे छिपाते हैं",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Signal को रजिस्टर करने के लिए अब भी फ़ोन नंबर चाहिए, भले ही बाद में आप यूज़रनेम इस्तेमाल करें। आप किसी ऐसे नंबर से रजिस्टर कर सकते हैं जो आपके पास कहीं और है, जैसे आपके घर का SIM।",
+          "src": [
+            "signal-usernames-deeper",
+            "privacyguides-rtc"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Signal यूज़रनेम से आप अपना नंबर साझा किए बिना चैट शुरू कर सकते हैं। यह आपका प्रोफ़ाइल नाम नहीं है, और जिनसे आप चैट करते हैं वे इसे नहीं देखते। इसके आख़िर में कम से कम 2 अंक होने चाहिए, और आप इसे बदल सकते हैं।",
+          "src": [
+            "signal-usernames",
+            "signal-usernames-deeper"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "<strong>Signal › Settings › Privacy › Phone Number</strong> खोलें।",
+            "<strong>Who can see my number</strong> को <strong>Nobody</strong> पर सेट करें। यह डिफ़ॉल्ट है: लोग आपका नंबर तभी देखते हैं जब वह पहले से उनके कॉन्टैक्ट में हो।",
+            "इसे उन लोगों से भी छिपाने के लिए, <strong>Who can find me by my number</strong> को <strong>Nobody</strong> पर सेट करें। तब दूसरे आप तक सिर्फ़ आपके सटीक यूज़रनेम, उसके QR कोड या उसके लिंक से पहुँच सकते हैं।"
+          ],
+          "src": [
+            "signal-usernames",
+            "signal-usernames-deeper"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "signal-username-settings",
+          "caption": "Signal की Phone Number प्राइवेसी सेटिंग, दोनों विकल्प Nobody पर सेट"
+        },
+        {
+          "type": "warn",
+          "text": "जिस नंबर से आपने रजिस्टर किया है उसे रखें, और Signal की अकाउंट सेटिंग में <strong>Registration Lock</strong> चालू करें। Signal नंबर का मालिकाना हक़ बनाए रखने की सलाह देता है। यह लॉक उस नंबर के किसी भी नए रजिस्ट्रेशन पर आपका Signal PIN माँगता है।",
+          "src": [
+            "signal-protect",
+            "signal-pin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "molly",
+      "h2": "Molly: मज़बूत किया गया Signal ऐप, वही नेटवर्क",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Molly, Android के लिए Signal ऐप का मज़बूत किया गया (hardened) वर्शन है, जिसे एक अलग प्रोजेक्ट बनाता है। यह Signal के सर्वर इस्तेमाल करता है, इसलिए आप उन्हीं Signal कॉन्टैक्ट से बात करते हैं। इसे भी रजिस्टर करने के लिए फ़ोन नंबर चाहिए, या आप इसे किसी मौजूदा Signal अकाउंट के दूसरे डिवाइस के रूप में लिंक कर सकते हैं।",
+          "src": [
+            "molly-github"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "यह अपने डेटाबेस को पासफ़्रेज़ से एन्क्रिप्ट कर सकता है, आपकी तय की गई शर्तों पर ख़ुद लॉक हो सकता है, और मेमोरी से संवेदनशील डेटा मिटा सकता है।",
+            "इसके 2 वर्शन हैं। <strong>Molly</strong> में FCM पुश जैसे Google कंपोनेंट शामिल हैं। <strong>Molly-FOSS</strong> उन्हें हटा देता है और मैसेज सीधे कनेक्शन या UnifiedPush से पाता है।",
+            "Molly में UnifiedPush के लिए MollySocket सर्वर चाहिए: आपका अपना, या कोई सार्वजनिक सर्वर।"
+          ],
+          "src": [
+            "molly-github"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "अगर आप एक ही नंबर Signal और Molly में अलग-अलग रजिस्टर करते हैं, तो सिर्फ़ सबसे नया रजिस्ट्रेशन चालू रहता है। अगर दोनों चाहिए, तो Molly को डिवाइस के रूप में लिंक करें।",
+          "src": [
+            "molly-github"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "simplex",
+      "h2": "SimpleX: कोई अकाउंट पहचानकर्ता नहीं",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "SimpleX किसी भी तरह की यूज़र ID नहीं देता: न फ़ोन नंबर, न यूज़रनेम, न कोई रैंडम नंबर। आपकी प्रोफ़ाइल आपके डिवाइस पर रहती है और सिर्फ़ आपके कॉन्टैक्ट से साझा होती है।",
+          "src": [
+            "simplex-readme",
+            "simplex-guide"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "क्योंकि खोजने के लिए कुछ है ही नहीं, आपके लिंक साझा करने तक कोई आपसे संपर्क नहीं कर सकता। एक बार वाला लिंक (या उसका QR कोड) सिर्फ़ एक व्यक्ति के लिए काम करता है। एक वैकल्पिक स्थायी पता आप कई लोगों से साझा कर सकते हैं, और बाद में उसे मिटा सकते हैं, उससे बने कॉन्टैक्ट खोए बिना।",
+          "src": [
+            "simplex-connections"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "SimpleX कहता है कि लिंक में सिर्फ़ पब्लिक की होती हैं, इसलिए आप उन्हें किसी भी चैनल से साझा कर सकते हैं। फिर भी, अगर कोई रास्ते में लिंक बदल दे, तो वह बातचीत सुन सकता है। अगर यह जोखिम आपके लिए मायने रखता है, तो अपने कॉन्टैक्ट के साथ सिक्योरिटी कोड मिलाएँ।",
+          "src": [
+            "simplex-connections",
+            "simplex-faq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Android पर SimpleX अपनी बैकग्राउंड सेवा से मैसेज पा सकता है, Google पुश के बिना। इसके काम करने के लिए, जब ऐप पूछे तब उसके लिए बैटरी ऑप्टिमाइज़ेशन बंद करें।",
+          "src": [
+            "simplex-notifications",
+            "simplex-settings"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "session",
+      "h2": "Session: Account ID और ओनियन राउटिंग",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Session में अकाउंट बनाने के लिए न फ़ोन नंबर चाहिए, न ईमेल। आपका अकाउंट एक Account ID है, यानी एक लंबी रैंडम स्ट्रिंग। नए डिवाइस पर आप इसे शब्दों से बने रिकवरी पासवर्ड से वापस लाते हैं।",
+          "src": [
+            "session-faq",
+            "session-docs"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Session मैसेज को नोड्स के नेटवर्क से ओनियन राउटिंग के ज़रिए भेजता है। कोई भी अकेला नोड एक साथ यह नहीं जानता कि मैसेज किसने भेजा और वह कहाँ जा रहा है। Account ID की कोई सार्वजनिक डायरेक्टरी नहीं है; अपनी ID आप ख़ुद साझा करते हैं।",
+          "src": [
+            "session-faq",
+            "session-response-2025"
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "प्रोटोकॉल पर बहस"
+        },
+        {
+          "type": "p",
+          "text": "Session पहले Signal Protocol इस्तेमाल करता था और बाद में उसे छोड़ दिया। तब से इसके मैसेज में फ़ॉरवर्ड सीक्रेसी (forward secrecy) नहीं है: एक लंबे समय की की उन्हें सुरक्षित रखती है, इसलिए चोरी हुई की से पुराने मैसेज भी खुल सकते हैं।",
+          "src": [
+            "session-v2"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "जनवरी 2025 में Session ने अपने डिज़ाइन की प्रकाशित आलोचना का जवाब दिया। दिसंबर 2025 में उसने Protocol V2 की घोषणा की, ताकि फ़ॉरवर्ड सीक्रेसी वापस आए और पोस्ट-क्वांटम एन्क्रिप्शन जुड़े। अक्टूबर 2026 में उसने कहा कि एक-से-एक चैट वाला हिस्सा उसकी कोर लाइब्रेरी में बन चुका है, पर ऐप में अभी चालू नहीं है।",
+          "src": [
+            "session-response-2025",
+            "session-v2",
+            "session-v2-update"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "matrix",
+      "h2": "Matrix और Element: यह सर्वर पर निर्भर है",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Matrix कई प्रोवाइडरों के चलाए सर्वरों का एक खुला नेटवर्क है, और Element इसके ऐप में से एक है। आपकी Matrix ID ऐसी दिखती है: <code>@name:provider</code>। प्रोवाइडर आप चुनते हैं, या अपना ख़ुद का चलाते हैं।",
+          "src": [
+            "matrix-im"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "साइन-अप में क्या चाहिए, यह प्रोवाइडर पर निर्भर है। जैसे matrix.org सर्वर एक ईमेल पता माँगता है, जिसकी आप पुष्टि करते हैं। साइन-अप से पहले अपने प्रोवाइडर के नियम पढ़ें।",
+          "src": [
+            "matrix-im"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "किसी रूम के मैसेज उसके सभी सदस्यों के सर्वरों पर कॉपी होते हैं। एन्क्रिप्टेड रूम में सर्वर ऐसे मैसेज रखते हैं जिन्हें वे पढ़ नहीं सकते, क्योंकि की आपके डिवाइस पर रहती हैं। रूम यह भी दर्ज करते हैं कि कौन सदस्य है। matrix.org कहता है कि आपके अकाउंट का डेटा मिटाने के बाद भी आपका यूज़रनेम उन रूम से जुड़ा रहता है जिनमें आपने हिस्सा लिया।",
+          "src": [
+            "matrix-privacy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calls",
+      "h2": "मोबाइल डेटा पर वॉइस और वीडियो कॉल",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "इन ऐप में कॉल इंटरनेट से होते हैं, फ़ोन नेटवर्क से नहीं। इसलिए ये सिर्फ़ डेटा वाले eSIM पर काम करते हैं, और मिनट की जगह आपका डेटा इस्तेमाल करते हैं।",
+          "src": [
+            "signal-calls",
+            "simplex-faq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Signal और SimpleX दोनों वॉइस और वीडियो कॉल देते हैं। SimpleX बताता है कि Android पर उसके कॉल सिस्टम WebView में चलते हैं।",
+          "src": [
+            "signal-calls",
+            "simplex-faq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "ये कॉल इमरजेंसी कॉल की जगह नहीं लेते। देखें <a href=\"/guide/keep-your-number\">अपना नंबर रखना, और इमरजेंसी कॉल</a>।"
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "h2": "आमने-सामने तुलना",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "ऐप",
+            "साइन-अप पर क्या चाहिए",
+            "दूसरे आप तक कैसे पहुँचते हैं",
+            "नोट"
+          ],
+          "rows": [
+            [
+              "Signal",
+              "एक फ़ोन नंबर",
+              "नंबर, या आपका साझा किया यूज़रनेम",
+              "दोनों प्राइवेसी सेटिंग Nobody पर हों तो नंबर छिप सकता है"
+            ],
+            [
+              "Molly",
+              "एक फ़ोन नंबर, या किसी Signal अकाउंट से लिंक करना",
+              "Signal जैसा ही",
+              "Molly-FOSS, Google कंपोनेंट के बिना काम करता है"
+            ],
+            [
+              "SimpleX",
+              "कुछ नहीं",
+              "एक बार वाला लिंक या आपका साझा किया पता",
+              "किसी भी तरह का यूज़र पहचानकर्ता नहीं"
+            ],
+            [
+              "Session",
+              "कुछ नहीं",
+              "आपकी Account ID",
+              "ओनियन राउटिंग; Protocol V2 में फ़ॉरवर्ड सीक्रेसी की योजना"
+            ],
+            [
+              "Matrix",
+              "प्रोवाइडर पर निर्भर",
+              "<code>@name:provider</code>",
+              "सर्वर रूम की सदस्यता रखते हैं"
+            ]
+          ],
+          "src": [
+            "signal-usernames-deeper",
+            "molly-github",
+            "simplex-readme",
+            "session-faq",
+            "session-v2-update",
+            "matrix-im",
+            "matrix-privacy"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "कोई भी मैसेंजर सब कुछ नहीं छिपाता: हर एक आपके डेटा कनेक्शन से अपने सर्वरों से जुड़ता ही है। यह देखकर चुनें कि आपको क्या निजी रखना है, और किससे।"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghostbee-home",
+      "title": "GhostBee: GhostBee क्या है (सिर्फ़ डेटा, कोई फ़ोन नंबर नहीं)",
+      "url": "https://ghostbee.io/"
+    },
+    {
+      "id": "signal-usernames",
+      "title": "Signal Support: फ़ोन नंबर प्राइवेसी और यूज़रनेम",
+      "url": "https://support.signal.org/hc/en-us/articles/6712070553754-Phone-Number-Privacy-and-Usernames"
+    },
+    {
+      "id": "signal-usernames-deeper",
+      "title": "Signal Support: फ़ोन नंबर प्राइवेसी और यूज़रनेम, विस्तार से",
+      "url": "https://support.signal.org/hc/en-us/articles/6829998083994-Phone-Number-Privacy-and-Usernames-Deeper-Dive"
+    },
+    {
+      "id": "signal-protect",
+      "title": "Signal Support: Signal पर ख़ुद को कैसे सुरक्षित रखें",
+      "url": "https://support.signal.org/hc/en-us/articles/9932632052378-How-to-protect-yourself-on-Signal"
+    },
+    {
+      "id": "signal-pin",
+      "title": "Signal Support: Signal PIN (रजिस्ट्रेशन लॉक)",
+      "url": "https://support.signal.org/hc/en-us/articles/360007059792-Signal-PIN"
+    },
+    {
+      "id": "signal-calls",
+      "title": "Signal Support: वॉइस या वीडियो कॉल",
+      "url": "https://support.signal.org/hc/en-us/articles/360007060492-Voice-or-Video-Calling"
+    },
+    {
+      "id": "molly-github",
+      "title": "Android के लिए Molly (सोर्स कोड और README)",
+      "url": "https://github.com/mollyim/mollyim-android"
+    },
+    {
+      "id": "simplex-readme",
+      "title": "SimpleX Chat: README, प्राइवेसी और सुरक्षा की जानकारी",
+      "url": "https://git.simplex.chat/simplex-chat/simplex-chat"
+    },
+    {
+      "id": "simplex-guide",
+      "title": "SimpleX Chat यूज़र गाइड: क्विक स्टार्ट",
+      "url": "https://simplex.chat/docs/guide/readme.html"
+    },
+    {
+      "id": "simplex-connections",
+      "title": "SimpleX Chat यूज़र गाइड: कनेक्शन बनाना",
+      "url": "https://simplex.chat/docs/guide/making-connections.html"
+    },
+    {
+      "id": "simplex-settings",
+      "title": "SimpleX Chat यूज़र गाइड: ऐप सेटिंग (नोटिफ़िकेशन)",
+      "url": "https://simplex.chat/docs/guide/app-settings.html"
+    },
+    {
+      "id": "simplex-notifications",
+      "title": "SimpleX ब्लॉग: SimpleX Chat मोबाइल ऐप के लिए तुरंत नोटिफ़िकेशन",
+      "url": "https://simplex.chat/blog/20220404-simplex-chat-instant-notifications.html"
+    },
+    {
+      "id": "simplex-faq",
+      "title": "SimpleX Chat: अक्सर पूछे जाने वाले सवाल",
+      "url": "https://simplex.chat/faq/"
+    },
+    {
+      "id": "session-faq",
+      "title": "Session: अक्सर पूछे जाने वाले सवाल",
+      "url": "https://getsession.org/faq"
+    },
+    {
+      "id": "session-docs",
+      "title": "Session Docs: Session Messenger",
+      "url": "https://docs.getsession.org/"
+    },
+    {
+      "id": "session-response-2025",
+      "title": "Session: Session के सिक्योरिटी आर्किटेक्चर पर हाल के दावों का जवाब (जनवरी 2025)",
+      "url": "https://getsession.org/a-response-to-recent-claims-about-sessions-security-architecture"
+    },
+    {
+      "id": "session-v2",
+      "title": "Session: Session Protocol V2, PFS, पोस्ट-क्वांटम और निजी मैसेजिंग का भविष्य (दिसंबर 2025)",
+      "url": "https://getsession.org/blog/session-protocol-v2"
+    },
+    {
+      "id": "session-v2-update",
+      "title": "Session: Session Protocol v2, PFS, पोस्ट-क्वांटम और लिंक किए गए डिवाइस पर अपडेट (अक्टूबर 2026)",
+      "url": "https://getsession.org/session-protocol-v2-update"
+    },
+    {
+      "id": "matrix-im",
+      "title": "Matrix.org: इंस्टेंट मैसेजिंग के लिए Matrix",
+      "url": "https://matrix.org/docs/chat_basics/matrix-for-im/"
+    },
+    {
+      "id": "matrix-privacy",
+      "title": "The Matrix.org Foundation: प्राइवेसी नोटिस (फ़ेडरेशन, एन्क्रिप्टेड रूम, रूम की सदस्यता)",
+      "url": "https://matrix.org/legal/privacy-notice/"
+    },
+    {
+      "id": "privacyguides-rtc",
+      "title": "Privacy Guides: रियल-टाइम कम्युनिकेशन",
+      "url": "https://www.privacyguides.org/en/real-time-communication/"
+    }
+  ]
+}

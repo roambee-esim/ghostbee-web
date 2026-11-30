@@ -1,0 +1,229 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "用户资料和私密空间",
+  "summary": "在一部手机上分隔生活的不同部分：什么时候用第二个用户资料，什么时候用私密空间，什么时候都不用。",
+  "lede": "读完后，你会知道一个用户资料能隔开什么，什么时候值得用第二个用户资料或私密空间，以及怎样让它重新回到静止状态。",
+  "keywords": "用户资料, 其他用户, 多用户, 机主, Owner, 私密空间, Private Space, 结束会话, 退出, 通知转发, 独立身份, Google Play 用户资料, 工作资料, 加密密钥",
+  "sections": [
+    {
+      "id": "what-a-profile-separates",
+      "h2": "用户资料能隔开什么",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "用户资料是手机上一个独立的空间。它有自己的应用、自己的应用数据，以及自己的联系人、照片和文件。应用看不到另一个用户资料里的应用，只能在双方同意时，和同一用户资料里的应用通信。",
+          "src": ["gos-features-profiles"]
+        },
+        {
+          "type": "p",
+          "text": "每个用户资料还有自己的加密密钥，与它自己的锁屏方式绑定。你没有解锁过的用户资料会一直保持加密，即使另一个正在使用。",
+          "src": ["gos-features-profiles", "gos-faq-encryption"]
+        },
+        {
+          "type": "p",
+          "text": "GrapheneOS 允许最多 31 个其他用户资料加一个访客，而不是通常的 3 个加一个访客。你可以在 <strong>设置 › 系统 › 多用户</strong> 里管理它们。",
+          "src": ["gos-features-more-profiles"]
+        },
+        {
+          "type": "shot",
+          "shot": "users",
+          "caption": "设置 › 系统 › 多用户，显示用户资料列表和添加用户"
+        }
+      ]
+    },
+    {
+      "id": "owner-profile",
+      "h2": "机主用户资料很特别",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "手机上的第一个用户资料是机主（Owner）。它还保存着整个系统需要的数据。所以每次重启后，你要先解锁机主，然后才能使用其他用户资料。",
+          "src": ["gos-faq-encryption"]
+        },
+        {
+          "type": "p",
+          "text": "机主读不到其他用户资料里的数据。它可以在不解锁的情况下删除一个用户资料。",
+          "src": ["gos-faq-encryption"]
+        }
+      ]
+    },
+    {
+      "id": "second-profile",
+      "h2": "给 Google Play 或“吵闹”应用准备的第二个用户资料",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS FAQ 建议把用户资料当作彼此独立的身份来用。一个用户资料里的应用，没有直接的办法和另一个用户资料里的应用关联起来。为某个用途建的用户资料，用完就可以删除。",
+          "src": ["gos-faq-identifiers"]
+        },
+        {
+          "type": "p",
+          "text": "一种常见做法：把机主留给你最信任的应用，把需要 Google Play 或你不太信任的应用放到第二个用户资料里。Sandboxed Google Play 是按用户资料安装的，只存在于你添加它的地方。",
+          "src": ["gos-faq-google", "gos-faq-identifiers"]
+        },
+        {
+          "type": "tip",
+          "text": "在机主中，你可以把机主里已有的应用安装到另一个用户资料，不用重新下载。你也可以禁止某个其他用户资料自己安装应用。",
+          "src": ["gos-features-install-available", "gos-features-disable-install"]
+        }
+      ]
+    },
+    {
+      "id": "private-space",
+      "h2": "私密空间，以及隐藏它做不到什么",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "私密空间（Private Space）是 Android 15 的功能，GrapheneOS 支持它。它是位于你的主用户资料内部的一个独立用户资料。它的应用显示在应用列表里单独的一栏，它可以有自己的锁，也可以用你的主锁。",
+          "src": ["android-private-space", "gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "锁上私密空间时，Android 会停止这个用户资料：里面的应用不能运行，也不能显示通知。它的文件和账号与主空间分开。",
+          "src": ["android-private-space"]
+        },
+        {
+          "type": "warn",
+          "text": "Android 还能隐藏私密空间。GrapheneOS 在设置里加了一条警告：这种隐藏只是表面上的，已有一些已知方法能发现它。不要指望它能把东西藏起来，不被翻看你手机的人发现。",
+          "src": ["gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "把私密空间当作方便的工具，比如放那些你希望看不见、在打开前保持安静的应用。想要更强的隔离，就用一个完整的其他用户资料。"
+        },
+        {
+          "type": "shot",
+          "shot": "private-space-setup",
+          "caption": "设置私密空间时选择锁的方式"
+        }
+      ]
+    },
+    {
+      "id": "end-session",
+      "h2": "结束会话，以及它为什么重要",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "切换到别的用户资料后，原来的用户资料仍在运行。<strong>End session</strong> 会让它退出：里面的应用停止，加密密钥从内存中清除。这个用户资料的数据重新回到静止状态，就像手机刚刚重启过。",
+          "src": ["gos-features-end-session", "gos-faq-encryption"]
+        },
+        {
+          "type": "p",
+          "text": "长按电源键出现的菜单里，以及用户切换界面里，都有 <strong>End session</strong>。它适用于其他用户资料。机主只能通过重启手机回到静止状态。",
+          "src": ["gos-faq-encryption", "gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "所以一个思路是：在一个其他用户资料里处理日常事务，放下手机时结束它的会话。机主仍然处于解锁状态，但你的日常数据不会。",
+          "src": ["gos-faq-encryption"]
+        },
+        {
+          "type": "shot",
+          "shot": "end-session-menu",
+          "caption": "长按电源键的菜单，带有 End session"
+        }
+      ]
+    },
+    {
+      "id": "notification-forwarding",
+      "h2": "来自其他用户资料的通知",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "在后台运行的用户资料，可以把它的通知转发到你正在使用的用户资料。默认是关闭的。你要在每个想看到通知的用户资料里分别打开。",
+          "src": ["gos-features-notification-forwarding"]
+        },
+        {
+          "type": "p",
+          "text": "已结束会话的用户资料不会发出任何通知，因为它的应用没有在运行。",
+          "src": ["gos-features-end-session"]
+        }
+      ]
+    },
+    {
+      "id": "esim-and-ghostbee",
+      "h2": "在多个用户资料中使用 eSIM 和 GhostBee",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS 会在其他用户资料中关闭 eSIM 管理应用。请在机主中添加和管理 eSIM。",
+          "src": ["gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "如果你在另一个用户资料里使用 GhostBee 应用，添加 eSIM 时请切换到机主。在机主里也打开 GhostBee，或者在那里的 <strong>设置 › 网络和互联网 › SIM 卡</strong> 中输入激活码。步骤见 <a href=\"/guide/esim\">eSIM 那一步</a>。"
+        },
+        {
+          "type": "p",
+          "text": "每个用户资料都有自己的 VPN 设置。在一个用户资料里设置的 VPN，不会覆盖其他用户资料。",
+          "src": ["gos-features-vpn-leaks"]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-features-profiles",
+      "title": "GrapheneOS 功能介绍：改进的用户资料",
+      "url": "https://grapheneos.org/features#improved-user-profiles"
+    },
+    {
+      "id": "gos-features-more-profiles",
+      "title": "GrapheneOS 功能介绍：更多用户资料",
+      "url": "https://grapheneos.org/features#more-user-profiles"
+    },
+    {
+      "id": "gos-features-end-session",
+      "title": "GrapheneOS 功能介绍：结束会话",
+      "url": "https://grapheneos.org/features#end-session"
+    },
+    {
+      "id": "gos-features-notification-forwarding",
+      "title": "GrapheneOS 功能介绍：通知转发",
+      "url": "https://grapheneos.org/features#notification-forwarding"
+    },
+    {
+      "id": "gos-features-install-available",
+      "title": "GrapheneOS 功能介绍：改进的安装可用应用",
+      "url": "https://grapheneos.org/features#install-available-apps"
+    },
+    {
+      "id": "gos-features-disable-install",
+      "title": "GrapheneOS 功能介绍：禁止安装应用",
+      "url": "https://grapheneos.org/features#disabling-app-installation"
+    },
+    {
+      "id": "gos-features-vpn-leaks",
+      "title": "GrapheneOS 功能介绍：改进的 VPN 泄漏拦截",
+      "url": "https://grapheneos.org/features#improved-vpn-leak-blocking"
+    },
+    {
+      "id": "gos-faq-encryption",
+      "title": "GrapheneOS FAQ：磁盘加密是怎样实现的？",
+      "url": "https://grapheneos.org/faq#encryption"
+    },
+    {
+      "id": "gos-faq-identifiers",
+      "title": "GrapheneOS FAQ：非硬件标识符怎么办？",
+      "url": "https://grapheneos.org/faq#non-hardware-identifiers"
+    },
+    {
+      "id": "gos-faq-google",
+      "title": "GrapheneOS FAQ：GrapheneOS 会支持 Google 服务吗？",
+      "url": "https://grapheneos.org/faq#google-services"
+    },
+    {
+      "id": "android-private-space",
+      "title": "Android Developers：Android 15 功能，私密空间",
+      "url": "https://developer.android.com/about/versions/15/features#private-space"
+    },
+    {
+      "id": "gos-releases",
+      "title": "GrapheneOS 版本发布和更新日志",
+      "url": "https://grapheneos.org/releases"
+    }
+  ]
+}

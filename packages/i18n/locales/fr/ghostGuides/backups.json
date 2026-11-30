@@ -1,0 +1,214 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Sauvegarder un téléphone GrapheneOS",
+  "summary": "Ce que Seedvault sauvegarde, où garder la sauvegarde, et ce qu’aucune sauvegarde ne contient : les eSIM, l’appli GhostBee, votre phrase.",
+  "lede": "À la fin, vous avez une sauvegarde chiffrée dans un endroit que vous contrôlez, son code rangé en lieu sûr, et une liste claire de ce qu’il vous faudrait encore configurer à la main.",
+  "keywords": "sauvegarde, restauration, Seedvault, sauvegarde chiffrée, clé USB, WebDAV, DAVx5, sauvegarde cloud, code de récupération, nouveau téléphone, transfert, fichiers, allowBackup",
+  "sections": [
+    {
+      "id": "seedvault",
+      "h2": "Seedvault, et son avenir",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS inclut Seedvault, une appli de sauvegardes chiffrées. Elle sauvegarde les données des applis et peut aussi sauvegarder vos fichiers. Elle peut tourner seule une fois par jour en arrière-plan.",
+          "src": ["gos-features-backups", "seedvault-readme"]
+        },
+        {
+          "type": "p",
+          "text": "Seedvault est intégré au système et ne peut pas être installé comme une appli normale. GrapheneOS dit prévoir de le remplacer par son propre nouveau système de sauvegarde. Pour l’instant, c’est l’option de sauvegarde proposée par le système.",
+          "src": ["seedvault-readme", "gos-features-backups", "gos-faq-google"]
+        },
+        {
+          "type": "p",
+          "text": "Pour le trouver, cherchez <strong>Sauvegarde</strong> dans les Paramètres. Activer les sauvegardes demande votre méthode de verrouillage.",
+          "src": ["gos-releases"]
+        },
+        {
+          "type": "shot",
+          "shot": "seedvault-setup",
+          "caption": "Les réglages de sauvegarde de Seedvault, avec le choix de l’emplacement"
+        }
+      ]
+    },
+    {
+      "id": "usb-drive",
+      "h2": "Sauvegarder sur une clé USB",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Une clé USB est l’endroit le plus simple pour une sauvegarde. Rien ne quitte vos mains.",
+          "src": ["seedvault-readme"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Déverrouillez le téléphone et branchez la clé. Déverrouiller d’abord compte : avec le réglage par défaut du port USB-C, un téléphone verrouillé n’accepte aucun nouvel appareil USB.",
+            "Dans les réglages de Seedvault, choisissez la clé comme emplacement de sauvegarde.",
+            "Notez le code de récupération que Seedvault vous affiche (voir plus bas).",
+            "Lancez une première sauvegarde, et rangez la clé ailleurs que là où vous gardez le téléphone."
+          ],
+          "src": ["seedvault-readme", "gos-faq-file-transfer"]
+        },
+        {
+          "type": "p",
+          "text": "La sauvegarde est enregistrée dans un dossier nommé <code>.SeedVaultAndroidBackup</code>. Certains ordinateurs le masquent à cause du point au début.",
+          "src": ["seedvault-faq"]
+        },
+        {
+          "type": "shot",
+          "shot": "seedvault-usb",
+          "caption": "Une clé USB choisie comme emplacement de sauvegarde Seedvault"
+        }
+      ]
+    },
+    {
+      "id": "cloud-storage",
+      "h2": "Sauvegarder dans un stockage cloud",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Seedvault peut aussi sauvegarder dans n’importe quel stockage cloud qui a une appli fournisseur de stockage sur le téléphone. Un exemple est DAVx⁵, dont GrapheneOS autorise le fournisseur WebDAV pour les sauvegardes Seedvault. Les versions récentes de Seedvault ont aussi leur propre option WebDAV.",
+          "src": ["gos-features-backups", "gos-releases", "seedvault-readme"]
+        },
+        {
+          "type": "p",
+          "text": "La sauvegarde est chiffrée avant de quitter le téléphone.",
+          "src": ["seedvault-readme"]
+        },
+        {
+          "type": "p",
+          "text": "Le service de stockage voit quand même quand les sauvegardes arrivent et quelle taille elles font."
+        }
+      ]
+    },
+    {
+      "id": "recovery-code",
+      "h2": "Le code de récupération : gardez-le comme votre phrase",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Seedvault chiffre votre sauvegarde avec une clé tirée d’une liste de mots, son code de récupération. Il utilise la liste de mots BIP39, comme beaucoup de portefeuilles crypto. Sans ce code, personne ne peut restaurer la sauvegarde, vous non plus.",
+          "src": ["seedvault-readme"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Écrivez-le sur papier, ou gravez-le dans du métal, et gardez-le loin du téléphone.",
+            "Ne le gardez pas dans la sauvegarde elle-même, ni en photo, ni dans une note en ligne.",
+            "C’est une autre liste que votre phrase de récupération GhostBee. Étiquetez chacune pour ne jamais les confondre."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "not-in-a-backup",
+      "h2": "Ce qui n’est pas dans une sauvegarde",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>Les eSIM.</strong> Un profil eSIM se trouve dans la puce eSIM du téléphone, pas dans les données d’applis, donc aucune sauvegarde d’applis ne le contient. Sur un nouveau téléphone, il vous faut une nouvelle eSIM.",
+            "<strong>Les applis qui refusent la sauvegarde.</strong> Android permet à une appli de refuser d’être sauvegardée, et le système l’impose, à Seedvault aussi. Beaucoup d’applis qui gèrent des données sensibles le font.",
+            "<strong>L’appli GhostBee.</strong> Elle refuse complètement : ses données ne sont jamais dans une sauvegarde ni dans un transfert d’appareil à appareil.",
+            "<strong>Les applis que vous n’avez pas ouvertes depuis leur installation ou un arrêt forcé.</strong> Android les ignore jusqu’à ce que vous les utilisiez de nouveau.",
+            "<strong>La plupart des données du navigateur Vanadium.</strong> GrapheneOS les exclut des sauvegardes pour l’instant."
+          ],
+          "src": ["android-esim", "android-autobackup", "seedvault-faq", "gos-features-vanadium"]
+        },
+        {
+          "type": "warn",
+          "text": "Restaurer une sauvegarde ne restaure pas votre connexion GhostBee. Reconnectez-vous avec votre pseudo et votre phrase de récupération, ou avec une clé d’accès que vous avez ajoutée. Votre phrase de récupération va sur papier ou sur métal, jamais dans une sauvegarde, un cloud ou un gestionnaire de mots de passe."
+        }
+      ]
+    },
+    {
+      "id": "restore",
+      "h2": "Restaurer sur un nouveau téléphone",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Installez GrapheneOS sur le nouveau téléphone.",
+            "Pendant la configuration, choisissez de restaurer, et branchez la clé ou connectez le fournisseur de stockage qui contient votre sauvegarde.",
+            "Saisissez le code de récupération.",
+            "Patientez pendant que vos applis se réinstallent et que leurs données sont remises en place.",
+            "Connectez-vous à GhostBee avec votre pseudo et votre phrase de récupération, et ajoutez une nouvelle eSIM dans le profil Propriétaire."
+          ],
+          "src": ["seedvault-faq", "gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "Si vous avez déjà terminé la configuration, les versions récentes de Seedvault peuvent restaurer depuis le menu de leur écran principal.",
+          "src": ["seedvault-faq"]
+        }
+      ]
+    },
+    {
+      "id": "files",
+      "h2": "Fichiers : gardez aussi votre propre copie",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Pour les photos et les documents, gardez aussi une copie simple, que vous pouvez ouvrir partout sans Seedvault. Branchez une clé USB sur le téléphone déverrouillé et copiez les dossiers avec l’appli Fichiers.",
+          "src": ["gos-faq-file-transfer"]
+        },
+        {
+          "type": "p",
+          "text": "Vous pouvez aussi copier des fichiers sur un ordinateur en USB avec le transfert de fichiers (MTP). L’ordinateur a alors accès à tous vos fichiers de ce profil, c’est pourquoi la FAQ de GrapheneOS préfère une clé USB.",
+          "src": ["gos-faq-file-transfer"]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-features-backups",
+      "title": "Fonctionnalités de GrapheneOS : sauvegardes chiffrées",
+      "url": "https://grapheneos.org/features#encrypted-backups"
+    },
+    {
+      "id": "gos-faq-google",
+      "title": "GrapheneOS FAQ : GrapheneOS prendra-t-il en charge les services Google ?",
+      "url": "https://grapheneos.org/faq#google-services"
+    },
+    {
+      "id": "gos-faq-file-transfer",
+      "title": "GrapheneOS FAQ : comment transférer des fichiers vers un autre appareil ?",
+      "url": "https://grapheneos.org/faq#file-transfer"
+    },
+    {
+      "id": "gos-features-vanadium",
+      "title": "Fonctionnalités de GrapheneOS : Vanadium",
+      "url": "https://grapheneos.org/features#vanadium"
+    },
+    {
+      "id": "gos-releases",
+      "title": "Versions de GrapheneOS et changelogs",
+      "url": "https://grapheneos.org/releases"
+    },
+    {
+      "id": "seedvault-readme",
+      "title": "Seedvault sur GitHub : README",
+      "url": "https://github.com/seedvault-app/seedvault"
+    },
+    {
+      "id": "seedvault-faq",
+      "title": "Wiki de Seedvault : FAQ",
+      "url": "https://github.com/seedvault-app/seedvault/wiki/FAQ"
+    },
+    {
+      "id": "android-autobackup",
+      "title": "Android Developers : sauvegarder les données utilisateur avec Auto Backup",
+      "url": "https://developer.android.com/identity/data/autobackup"
+    },
+    {
+      "id": "android-esim",
+      "title": "Android Open Source Project : implémenter l’eSIM",
+      "url": "https://source.android.com/docs/core/connect/esim-overview"
+    }
+  ]
+}

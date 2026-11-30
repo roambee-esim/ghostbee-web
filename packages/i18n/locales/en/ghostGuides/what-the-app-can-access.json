@@ -1,0 +1,195 @@
+{
+  "meta": {
+    "status": "draft",
+    "level": "intermediate",
+    "factsChecked": "2026-11-30",
+    "related": ["download", "privacy", "verify-an-apk", "sign-in-and-sessions", "network-and-sensors-permissions"]
+  },
+  "title": "What the GhostBee app can and can't access",
+  "summary": "The app's permissions, where it connects, what it keeps on your phone and what it never touches, with the ways to check it yourself.",
+  "lede": "By the end, you know which permissions the GhostBee app has, which server it talks to, what it stores on the phone, and how to confirm all of it on your own device.",
+  "keywords": "GhostBee app, permissions, INTERNET, REQUEST_INSTALL_PACKAGES, in-app update, privacy, manifest, aapt2, App info, network access, storage, backup, IMEI, location, camera, contacts, notifications",
+  "sections": [
+    {
+      "id": "permissions",
+      "h2": "Permissions: internet, and installing updates",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The GhostBee app asks Android for two permissions. <code>INTERNET</code> lets it reach our server; Android grants it at install time without a prompt, like for every app that goes online. <code>REQUEST_INSTALL_PACKAGES</code> lets it install its own updates. The app uses it only when you tap <strong>Update</strong>, and Android lets it only after you allow it yourself, in <strong>Settings › Apps › Special app access › Install unknown apps</strong>.",
+          "src": ["android-permissions", "android-internet", "android-install-packages"]
+        },
+        {
+          "type": "p",
+          "text": "Before an update is installed, the app checks the downloaded file. Its size and SHA-256 must match <code>https://ghostbee.io/download/latest.json</code>, it must be GhostBee, newer than the version you have, and signed with our key, whose fingerprint is built into the app. If anything doesn't match, the file is deleted. Then Android asks you to confirm the install. The check for a new version runs at most once a day, sends nothing about you or your phone, and you can turn it off in <strong>Settings › About</strong>."
+        },
+        {
+          "type": "p",
+          "text": "Our build removes every other permission, including ones that libraries add on their own. There is no Google Play services, Firebase, analytics, crash reporting, advertising ID or push service in the app."
+        },
+        {
+          "type": "note",
+          "text": "A tool that lists the APK's permissions also shows one more entry, ending in <code>DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code>. An Android support library adds it. It is a permission the app defines for itself, at the signature level, so only apps signed with our key could use it. It gives the app no access to anything.",
+          "src": ["android-permissions"]
+        }
+      ]
+    },
+    {
+      "id": "where-it-connects",
+      "h2": "Where it connects",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The app talks to one site, ghostbee.io: the API at <code>https://ghostbee.io/api</code>, and <code>https://ghostbee.io/download/</code> to check for and download updates. It accepts only encrypted connections, and only certificates from the system's trusted list. A certificate authority that someone added to the phone by hand can't read the app's traffic."
+        },
+        {
+          "type": "p",
+          "text": "Our site passes the app's requests on to the API as new requests, with a short list of headers. They are your sign-in, the data format, a request ID and the app's version. It leaves out your IP address, country, user agent, language, cookies and everything else before the request reaches the API. We don't store IP addresses."
+        },
+        {
+          "type": "note",
+          "text": "The eSIM itself isn't downloaded by the GhostBee app. Android's eSIM component fetches it from the supplier's server (the SM-DP+). See <a href=\"/guide/how-esim-works\">How an eSIM gets onto your phone</a>."
+        }
+      ]
+    },
+    {
+      "id": "what-it-stores",
+      "h2": "What it stores on the phone",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Your session token and your handle, in encrypted storage with a key held by the Android Keystore.",
+            "Your language choice.",
+            "Whether you have checked your recovery phrase, as yes or no. Never the phrase itself."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The app turns off Android backups and device-to-device transfer for all its data. So the session token doesn't end up in a cloud backup or on another phone."
+        },
+        {
+          "type": "p",
+          "text": "While the recovery phrase or an activation code is on screen, the app blocks screenshots and screen recording. Its preview in Recents stays blank. When you copy an activation code, the app marks it as sensitive, and clears the clipboard later if the code is still there."
+        }
+      ]
+    },
+    {
+      "id": "never-touches",
+      "h2": "What it never touches",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Contacts, photos, files, the camera and the microphone.",
+            "Your location.",
+            "Phone state: your number, calls and SIM details."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The app couldn't read your IMEI or the phone's serial number even if it tried. Since Android 10, ordinary apps can't get these hardware identifiers.",
+          "src": ["gos-faq-identifiers"]
+        },
+        {
+          "type": "p",
+          "text": "The app registers no links that other apps or websites could open it with."
+        }
+      ]
+    },
+    {
+      "id": "open-esim-settings",
+      "h2": "Opening eSIM settings: a shortcut, not a permission",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The \"Open eSIM settings\" button asks Android to open the Settings screen for SIMs. Opening another app's screen needs no permission. You still add the eSIM yourself, in Settings."
+        },
+        {
+          "type": "p",
+          "text": "Before it shows that button, the app asks Android two yes-or-no questions: is eSIM support on, and are you in the Owner profile. Neither answer needs a permission, and the app reads nothing about your SIMs or eSIMs."
+        }
+      ]
+    },
+    {
+      "id": "coming-later",
+      "h2": "Coming later: local notifications",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "We plan notifications such as \"your eSIM is ready\" or \"data almost used up\". The app would check our server from time to time, with no push service involved. That needs three more permissions, which we will add only together with the feature:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<code>ACCESS_NETWORK_STATE</code>: check only when the phone is online.",
+            "<code>RECEIVE_BOOT_COMPLETED</code>: schedule the check again after a restart.",
+            "<code>POST_NOTIFICATIONS</code>: show notifications. Android asks you first, and the app asks only when you turn notifications on."
+          ],
+          "src": ["android-permissions"]
+        },
+        {
+          "type": "p",
+          "text": "When a release adds them, this page and the <a href=\"/guide/download\">Download</a> page will say so."
+        }
+      ]
+    },
+    {
+      "id": "check-yourself",
+      "h2": "How to check all this yourself",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "On the phone, long-press the GhostBee icon and open <strong>App info › Permissions</strong>. You should see Network and Sensors allowed, and Nearby devices under “Allowed to keep app working”. GhostBee asks for neither of the last two: GrapheneOS shows its Sensors switch for every app, and Android 17 adds local network access, listed as Nearby devices, for apps that go online. GhostBee reads no sensors and uses no local network; you can turn Sensors off. Installing updates has its own switch, under <strong>Settings › Apps › Special app access › Install unknown apps</strong>, and it stays off until you turn it on. More about these switches in <a href=\"/guide/network-and-sensors-permissions\">Network and Sensors permissions</a>.",
+            "On a computer, list the APK's permissions with <code>aapt2</code> from the Android SDK Build Tools.",
+            "Read the source code in the public repository, once it is published at release, and compare it with what this page says."
+          ]
+        },
+        {
+          "type": "code",
+          "code": "aapt2 dump permissions ghostbee.apk",
+          "label": "List the APK's permissions",
+          "command": true
+        },
+        {
+          "type": "shot",
+          "shot": "ghostbee-app-info-permissions",
+          "caption": "GhostBee's app permissions on GrapheneOS: Network and Sensors allowed, Nearby devices added by Android"
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "h2": "What this doesn't cover",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "This page is about the app. It doesn't change what others see: the mobile network still sees your phone and where it connects, and the eSIM supplier sees your data use. See the <a href=\"/guide/privacy\">Privacy FAQ</a>."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "android-permissions",
+      "title": "Android Developers: Permissions on Android",
+      "url": "https://developer.android.com/guide/topics/permissions/overview"
+    },
+    {
+      "id": "android-internet",
+      "title": "Android Developers: Manifest.permission, INTERNET",
+      "url": "https://developer.android.com/reference/android/Manifest.permission#INTERNET"
+    },
+    {
+      "id": "android-install-packages",
+      "title": "Android Developers: Manifest.permission, REQUEST_INSTALL_PACKAGES",
+      "url": "https://developer.android.com/reference/android/Manifest.permission#REQUEST_INSTALL_PACKAGES"
+    },
+    {
+      "id": "gos-faq-identifiers",
+      "title": "GrapheneOS FAQ: Can apps access hardware identifiers?",
+      "url": "https://grapheneos.org/faq#hardware-identifiers"
+    }
+  ]
+}

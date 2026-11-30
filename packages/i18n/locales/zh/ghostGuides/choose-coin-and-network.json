@@ -1,0 +1,353 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "用哪种币种和网络付款",
+  "summary": "Bitcoin，或 TRON、TON、EVM 网络上的 USDT 和 USDC：它们的手续费怎么算、多快计入，以及各自对钱包有什么要求。",
+  "lede": "读完后，你能选出钱包支持的币种和网络，并知道网络手续费取决于什么。",
+  "keywords": "选哪种加密货币, 币种, 网络, 区块链, 链, 稳定币, USDT, USDC, Tether, TRC-20, ERC-20, jetton, Bitcoin, BTC, TRON, TRX, TON, Gram, Ethereum, EVM, Arbitrum, Base, Polygon, BNB Chain, 网络手续费, gas, 能量, 带宽, 提现手续费, 最低金额",
+  "sections": [
+    {
+      "id": "coin-vs-network",
+      "h2": "币种和网络是两个选择",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<strong>币种</strong>是你发送的东西，比如 USDT。<strong>网络</strong>是承载它的区块链。Tether 在多条区块链上发行 USDT，包括 TRON、TON 和 Ethereum。",
+          "src": [
+            "tether-protocols"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "TRON 上的 USDT 和 TON 上的 USDT 是不同账本上的不同代币。在一个网络上的转账不会到达另一个网络。在多个网络上提供同一币种的交易所，会让你在每次充值和提现时选择一个网络。",
+          "src": [
+            "kraken-networks"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "GhostBee 应用把币种和网络作为一组显示，例如“USDT · TRON”。请选择你的钱包或交易所能发送的组合。"
+        },
+        {
+          "type": "shot",
+          "shot": "network-chooser",
+          "kind": "diagram",
+          "caption": "一个币种，多个网络：TRON、TON 和 EVM 网络上的 USDT 彼此独立，每笔付款都留在发送时所用的网络上"
+        },
+        {
+          "type": "note",
+          "text": "GhostBee 只提供我们能读取发送地址的币种，因为我们要将其与制裁名单比对：Bitcoin、EVM 网络上的稳定币代币、TRON（TRX 和 USDT）以及 TON（TON 和 USDT）。应用会显示当前可用的是哪些。"
+        }
+      ]
+    },
+    {
+      "id": "two-costs",
+      "h2": "网络手续费和我们的价格",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "一笔加密货币付款有两项不同的费用："
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>付款页面上的金额</strong>：套餐的 EUR 价格换算成你的币种，加上我们的加密货币手续费。这是必须到账的金额。",
+            "<strong>网络手续费</strong>：你的钱包付给网络、用于传输交易的费用。它归网络所有，不归我们，并且另外支付。"
+          ],
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "网络手续费随网络及其繁忙程度而变化。我们在这里不列出具体金额，因为变化太频繁。发送前，你的钱包会显示手续费。"
+        },
+        {
+          "type": "p",
+          "text": "有些币种设有最低订单金额，因为其网络手续费相对小额付款来说偏高。低于这个金额时，应用不会提供该币种。",
+          "src": [
+            "terms-crypto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bitcoin",
+      "h2": "Bitcoin",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bitcoin 手续费取决于交易的字节大小，而不是发送的金额。它随区块空间的需求涨落。大多数钱包会建议一个手续费，并让你查看确认。",
+          "src": [
+            "btc-fee"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "由于手续费不会随金额变小，它可能占小额订单的很大一部分。花掉许多之前收到的小额款项的交易体积更大，所以更贵。",
+          "src": [
+            "btc-fee"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "区块平均约每 10 分钟产生一个，波动很大。手续费低于网络当前偏好的水平，可能推迟第一次确认。",
+          "src": [
+            "btc-confirm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usdt-on-tron",
+      "h2": "TRON 上的 USDT：能量、带宽和浮动的手续费",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "在 TRON 上，每笔交易都会消耗<strong>带宽</strong>（Bandwidth），用来支付交易的大小。USDT 转账还会运行智能合约，消耗<strong>能量</strong>（Energy）。",
+          "src": [
+            "tron-resources"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "账户可以通过质押 TRX 获得能量，或由别人委托给它。没有能量时，网络会燃烧你账户中的 TRX 来支付费用。所以在 TRON 上发送 USDT 时，你的钱包通常也需要一些 TRX。",
+          "src": [
+            "tron-resources",
+            "tron-paying"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "手续费变化有三个原因：",
+          "src": [
+            "tron-paying"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "燃烧费率是网络参数，可以通过投票修改。",
+            "按照 TRON 的动态能量模型，使用量很大的合约（例如稳定币合约）在一段时间内可能消耗更多能量。",
+            "向从未使用过的地址转账可能更贵。对于普通的 TRX 转账，网络会收取一次性的新账户创建费。"
+          ],
+          "src": [
+            "tron-paying"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "普通 TRX 转账只消耗带宽。每个已激活账户都有一份免费带宽额度，24 小时内逐步恢复，可以覆盖一笔简单转账。",
+          "src": [
+            "tron-resources",
+            "tron-paying"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ton",
+      "h2": "TON 和 TON 上的 USDT",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "该网络自己的币在 GhostBee 应用中显示为 TON。TON 文档现在称它为 Gram。TON 上的 USDT 是一种 <strong>jetton</strong>，即该网络的代币标准。",
+          "src": [
+            "ton-payments"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "TON 手续费由几部分组成：存储、计算和转发消息。验证者通过投票设定其水平。转账在主链的一个区块后即为最终，通常不到一秒。",
+          "src": [
+            "ton-fees",
+            "ton-payments"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "所有 GhostBee 的 TON 付款都发到一个共用地址，所以每个订单都有自己的备注（memo）。你的钱包必须能添加备注。TON 文档指出，有些钱包应用不支持备注。",
+          "src": [
+            "terms-crypto",
+            "ton-deposits"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evm-networks",
+      "h2": "EVM 网络上的 USDC 和 USDT",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ethereum 以及按其方式运行的网络（EVM 网络）以代币形式承载 USDC 和 USDT。Circle 在其中多个网络上发行 USDC，包括 Ethereum、Arbitrum、Base 和 Polygon PoS。GhostBee 只提供应用中列出的网络。",
+          "src": [
+            "circle-usdc",
+            "tether-protocols"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "在 Ethereum 上，手续费（gas）用以太币（ETH）支付，费用水平随需求变化。所以除了稳定币，你还需要一些 ETH。其他 EVM 网络用各自的币收取手续费，例如 BNB Chain 上的 BNB 和 Polygon 上的 POL。",
+          "src": [
+            "eth-gas",
+            "metamask-fees"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "区块很短的网络需要更多确认，付款才会计入。付款页面会显示你所用网络需要的数量。",
+          "src": [
+            "terms-crypto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exchange-withdrawals",
+      "h2": "从交易所付款",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "交易所可能在多个网络上提供同一币种的提现，手续费也可能因网络而异。例如，Kraken 会在提现页面显示所选网络的手续费。",
+          "src": [
+            "kraken-networks"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "在 GhostBee 应用中，选择交易所可以提现的币种和网络。",
+            "在交易所中，为提现选择相同的网络。",
+            "确认交易所是否从你输入的金额中扣除手续费。如果是，请把手续费加上，让全额到账。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quick-chooser",
+      "h2": "快速选择表",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "没有一种币种适合所有人。下表把常见情况和需要检查的内容对应起来。"
+        },
+        {
+          "type": "table",
+          "head": [
+            "你的情况",
+            "要检查什么"
+          ],
+          "rows": [
+            [
+              "你在交易所持有 USDT 或 USDC",
+              "交易所支持在哪些网络提现，以及每个网络的手续费。选一个 GhostBee 也支持的网络。"
+            ],
+            [
+              "你的钱包里只有稳定币",
+              "代币转账需要用网络自己的币支付手续费：TRON 上用 TRX，Ethereum 上用 ETH，TON 上用 TON。"
+            ],
+            [
+              "订单金额较小",
+              "Bitcoin 手续费不会随金额变小。发送前把它和订单金额比较一下。"
+            ],
+            [
+              "你希望付款尽快计入",
+              "你的网络需要多少个确认，付款页面上会显示。TON 在一个区块后即为最终。"
+            ],
+            [
+              "你的钱包无法添加备注",
+              "不要用 TON 付款：那里必须填写备注。"
+            ]
+          ],
+          "src": [
+            "btc-fee",
+            "tron-resources",
+            "eth-gas",
+            "ton-fees",
+            "ton-payments",
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-asset-picker",
+          "caption": "结账时的币种和网络列表，并提示哪些币种需要更大的订单金额"
+        },
+        {
+          "type": "note",
+          "text": "本页讲的是为 eSIM 付款，不构成购买或持有加密货币的建议。"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "tether-protocols",
+      "title": "Tether：支持的协议与集成指南",
+      "url": "https://tether.to/en/supported-protocols/"
+    },
+    {
+      "id": "circle-usdc",
+      "title": "Circle 开发者文档：USDC 合约地址",
+      "url": "https://developers.circle.com/stablecoins/usdc-contract-addresses"
+    },
+    {
+      "id": "kraken-networks",
+      "title": "Kraken 支持：充值和提现的多种网络与方式",
+      "url": "https://support.kraken.com/articles/multiple-networks-and-methods-on-kraken"
+    },
+    {
+      "id": "terms-crypto",
+      "title": "使用条款：用加密货币付款",
+      "url": "https://roambee.io/legal/terms#paying-with-crypto"
+    },
+    {
+      "id": "btc-fee",
+      "title": "Bitcoin.org 常见问题：交易手续费是多少？",
+      "url": "https://bitcoin.org/en/faq#how-much-will-the-transaction-fee-be"
+    },
+    {
+      "id": "btc-confirm",
+      "title": "Bitcoin.org 常见问题：为什么我必须等待确认？",
+      "url": "https://bitcoin.org/en/faq#why-do-i-have-to-wait-10-minutes"
+    },
+    {
+      "id": "tron-resources",
+      "title": "TRON 开发者文档：资源模型",
+      "url": "https://developers.tron.network/docs/resource-model"
+    },
+    {
+      "id": "tron-paying",
+      "title": "TRON 开发者文档：支付资源与能量共享",
+      "url": "https://developers.tron.network/docs/paying-for-resources"
+    },
+    {
+      "id": "ton-payments",
+      "title": "TON 文档：付款处理概览",
+      "url": "https://docs.ton.org/applications/payments/overview"
+    },
+    {
+      "id": "ton-fees",
+      "title": "TON 文档：交易手续费",
+      "url": "https://docs.ton.org/foundations/fees"
+    },
+    {
+      "id": "ton-deposits",
+      "title": "TON 文档：Gram 付款处理",
+      "url": "https://docs.ton.org/applications/payments/gram"
+    },
+    {
+      "id": "eth-gas",
+      "title": "ethereum.org：gas 与手续费",
+      "url": "https://ethereum.org/en/developers/docs/gas/"
+    },
+    {
+      "id": "metamask-fees",
+      "title": "MetaMask 帮助中心：自定义网络和侧链使用指南",
+      "url": "https://support.metamask.com/more-web3/learn/user-guide-custom-networks-and-sidechains/"
+    }
+  ]
+}

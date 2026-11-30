@@ -1,0 +1,214 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "备份 GrapheneOS 手机",
+  "summary": "Seedvault 备份什么、备份放在哪里，以及任何备份都不包含的东西：eSIM、GhostBee 应用和你的恢复短语。",
+  "lede": "读完后，你会在自己掌控的地方有一份加密备份，它的恢复码妥善保存，还有一份清楚的清单，列出仍需手动设置的东西。",
+  "keywords": "备份, 恢复, Seedvault, 加密备份, U 盘, WebDAV, DAVx5, 云备份, 恢复码, 新手机, 迁移, 文件, allowBackup",
+  "sections": [
+    {
+      "id": "seedvault",
+      "h2": "Seedvault 及其未来",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS 自带 Seedvault，一个用于加密备份的应用。它备份应用数据，也可以备份你的文件。它可以每天在后台自动运行一次。",
+          "src": ["gos-features-backups", "seedvault-readme"]
+        },
+        {
+          "type": "p",
+          "text": "Seedvault 内置在系统中，不能像普通应用那样安装。GrapheneOS 表示计划用自己的新备份系统取代它。目前，它是系统提供的备份方式。",
+          "src": ["seedvault-readme", "gos-features-backups", "gos-faq-google"]
+        },
+        {
+          "type": "p",
+          "text": "要找到它，在设置里搜索 <strong>备份</strong>。打开备份时，手机会要求验证你的锁屏方式。",
+          "src": ["gos-releases"]
+        },
+        {
+          "type": "shot",
+          "shot": "seedvault-setup",
+          "caption": "Seedvault 的备份设置，可选择备份位置"
+        }
+      ]
+    },
+    {
+      "id": "usb-drive",
+      "h2": "备份到 U 盘",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "U 盘是放备份最简单的地方。什么都不会离开你的手。",
+          "src": ["seedvault-readme"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "先解锁手机，再插上 U 盘。先解锁很重要：在 USB-C 端口的默认设置下，锁屏的手机不接受新的 USB 设备。",
+            "在 Seedvault 的设置里，选择这个 U 盘作为备份位置。",
+            "抄下 Seedvault 显示给你的恢复码（见下文）。",
+            "做第一次备份，并把 U 盘放在和手机不同的地方。"
+          ],
+          "src": ["seedvault-readme", "gos-faq-file-transfer"]
+        },
+        {
+          "type": "p",
+          "text": "备份保存在名为 <code>.SeedVaultAndroidBackup</code> 的文件夹里。因为名字以点开头，有些电脑会把它隐藏。",
+          "src": ["seedvault-faq"]
+        },
+        {
+          "type": "shot",
+          "shot": "seedvault-usb",
+          "caption": "选作 Seedvault 备份位置的 U 盘"
+        }
+      ]
+    },
+    {
+      "id": "cloud-storage",
+      "h2": "备份到云存储",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "只要手机上有对应的存储提供程序应用，Seedvault 也能备份到任何云存储。例如 DAVx⁵，GrapheneOS 允许用它的 WebDAV 提供程序存放 Seedvault 备份。较新的 Seedvault 版本也有自己的 WebDAV 选项。",
+          "src": ["gos-features-backups", "gos-releases", "seedvault-readme"]
+        },
+        {
+          "type": "p",
+          "text": "备份在离开手机之前就已加密。",
+          "src": ["seedvault-readme"]
+        },
+        {
+          "type": "p",
+          "text": "存储服务仍然能看到备份什么时候到达、有多大。"
+        }
+      ]
+    },
+    {
+      "id": "recovery-code",
+      "h2": "恢复码：像保管恢复短语一样保管它",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Seedvault 用一把由一组单词生成的密钥加密你的备份，这组单词就是它的恢复码。它使用 BIP39 单词表，和很多加密货币钱包一样。没有这个恢复码，谁都无法恢复备份，包括你自己。",
+          "src": ["seedvault-readme"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "把它写在纸上，或刻在金属上，并与手机分开保存。",
+            "不要把它存在备份里、照片里或云笔记里。",
+            "它和你的 GhostBee 恢复短语是不同的两组单词。给每一份做好标记，免得弄混。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "not-in-a-backup",
+      "h2": "备份里没有什么",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>eSIM。</strong>eSIM 配置文件存放在手机的 eSIM 芯片里，而不在应用数据里，所以任何应用备份都不包含它。在新手机上，你需要一张新的 eSIM。",
+            "<strong>拒绝备份的应用。</strong>Android 允许应用拒绝被备份，系统会强制执行，对 Seedvault 也一样。很多处理敏感数据的应用都会这样做。",
+            "<strong>GhostBee 应用。</strong>它完全拒绝备份：它的数据从不出现在备份或设备间迁移中。",
+            "<strong>安装后或被强行停止后还没打开过的应用。</strong>在你再次使用之前，Android 会跳过它们。",
+            "<strong>Vanadium 浏览器的大部分数据。</strong>GrapheneOS 目前不把它们放进备份。"
+          ],
+          "src": ["android-esim", "android-autobackup", "seedvault-faq", "gos-features-vanadium"]
+        },
+        {
+          "type": "warn",
+          "text": "恢复备份不会恢复你的 GhostBee 登录状态。用你的用户名和恢复短语重新登录，或用你添加过的通行密钥登录。恢复短语要写在纸上或刻在金属上，绝不能放进备份、云端或密码管理器。"
+        }
+      ]
+    },
+    {
+      "id": "restore",
+      "h2": "在新手机上恢复",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "在新手机上安装 GrapheneOS。",
+            "在设置过程中选择恢复，并连接存有备份的 U 盘或存储提供程序。",
+            "输入恢复码。",
+            "等待你的应用重新安装、数据恢复回去。",
+            "用你的用户名和恢复短语登录 GhostBee，并在机主中添加一张新的 eSIM。"
+          ],
+          "src": ["seedvault-faq", "gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "如果你已经完成了设置，较新版本的 Seedvault 可以从主屏幕的菜单里恢复。",
+          "src": ["seedvault-faq"]
+        }
+      ]
+    },
+    {
+      "id": "files",
+      "h2": "文件：另外自己留一份",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "照片和文档另外留一份普通副本，不用 Seedvault 也能在任何地方打开。把 U 盘插到已解锁的手机上，用文件应用复制这些文件夹。",
+          "src": ["gos-faq-file-transfer"]
+        },
+        {
+          "type": "p",
+          "text": "你也可以通过 USB 用文件传输（MTP）把文件复制到电脑。这会让电脑访问你在该用户资料中的所有文件，所以 GrapheneOS FAQ 更推荐用 U 盘。",
+          "src": ["gos-faq-file-transfer"]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-features-backups",
+      "title": "GrapheneOS 功能介绍：加密备份",
+      "url": "https://grapheneos.org/features#encrypted-backups"
+    },
+    {
+      "id": "gos-faq-google",
+      "title": "GrapheneOS FAQ：GrapheneOS 会支持 Google 服务吗？",
+      "url": "https://grapheneos.org/faq#google-services"
+    },
+    {
+      "id": "gos-faq-file-transfer",
+      "title": "GrapheneOS FAQ：怎样把文件传到另一台设备？",
+      "url": "https://grapheneos.org/faq#file-transfer"
+    },
+    {
+      "id": "gos-features-vanadium",
+      "title": "GrapheneOS 功能介绍：Vanadium",
+      "url": "https://grapheneos.org/features#vanadium"
+    },
+    {
+      "id": "gos-releases",
+      "title": "GrapheneOS 版本发布和更新日志",
+      "url": "https://grapheneos.org/releases"
+    },
+    {
+      "id": "seedvault-readme",
+      "title": "GitHub 上的 Seedvault：README",
+      "url": "https://github.com/seedvault-app/seedvault"
+    },
+    {
+      "id": "seedvault-faq",
+      "title": "Seedvault Wiki：FAQ",
+      "url": "https://github.com/seedvault-app/seedvault/wiki/FAQ"
+    },
+    {
+      "id": "android-autobackup",
+      "title": "Android Developers：用 Auto Backup 备份用户数据",
+      "url": "https://developer.android.com/identity/data/autobackup"
+    },
+    {
+      "id": "android-esim",
+      "title": "Android 开源项目：实现 eSIM",
+      "url": "https://source.android.com/docs/core/connect/esim-overview"
+    }
+  ]
+}

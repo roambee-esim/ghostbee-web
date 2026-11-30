@@ -1,0 +1,141 @@
+{
+  "meta": {
+    "status": "published",
+    "level": "basic",
+    "factsChecked": "2026-11-29",
+    "related": ["privacy", "credit-and-top-ups", "screening-refunds-and-tax", "manage-esims"]
+  },
+  "title": "Deleting your GhostBee account",
+  "summary": "What is removed at once, what stays for accounting and why, and what happens to your eSIMs and your credit.",
+  "lede": "By the end, you know exactly what deleting your account removes and keeps, and you have done the steps before it in the right order.",
+  "keywords": "delete account, remove account, close account, erase, forget me, data retention, records, accounting, forfeit credit, leave GhostBee",
+  "sections": [
+    {
+      "id": "before-you-delete",
+      "h2": "Before you delete",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>Your eSIMs keep working</strong> until their data or days run out. Deleting the account doesn't remove them from your phone.",
+            "<strong>Credit is given up.</strong> Credit left in the account can't be refunded once the account is gone.",
+            "<strong>Copy what you still need.</strong> After deletion, the app can't show your orders, activation codes or usage any more.",
+            "<strong>You need your phrase.</strong> Deleting needs a sign-in from the last 10 minutes, so the app may ask for it."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refund-first",
+      "h2": "Getting unused credit back first",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Unused credit can be refunded within 14 days of the top-up, to the address the top-up came from. If that applies to you, ask for the refund first."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Open <strong>Account › Credit</strong> and tap <strong>Request refund</strong> under <strong>Refund unused credit</strong>.",
+            "Wait until the app shows that your refund request was paid.",
+            "Then delete the account."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The full rules are in <a href=\"/guide/credit-and-top-ups\">Prepaid credit and top-ups</a>."
+        }
+      ]
+    },
+    {
+      "id": "how-to-delete",
+      "h2": "How to delete",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Open <strong>Account</strong> and scroll to <strong>Sign out and delete</strong>.",
+            "Tap <strong>Delete account</strong>. If your last sign-in was more than 10 minutes ago, confirm with your recovery phrase.",
+            "Under <strong>Type your handle to confirm</strong>, type your handle.",
+            "If the account still has credit, the app shows the amount. Tick <strong>I give up my … of credit</strong> to go on.",
+            "Tap <strong>Delete account</strong>, or <strong>Delete and give up …</strong> if you have credit. The app confirms: \"Your account was deleted.\""
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-delete-confirm",
+          "caption": "The GhostBee app: the Delete account screen, with the handle field and the credit warning"
+        }
+      ]
+    },
+    {
+      "id": "what-is-removed",
+      "h2": "What is removed at once",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Your handle.",
+            "The keyed hash of your recovery phrase.",
+            "Your passkeys (the public keys we hold) and your sessions.",
+            "Your auto-renew and auto-extend settings."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The passkey in your provider app stays there until you delete it yourself. It can't sign in to anything once the account is gone."
+        }
+      ]
+    },
+    {
+      "id": "what-stays",
+      "h2": "What stays, and why",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Your orders and the credit records stay, because UK rules require a company to keep its accounting records. The rule is 6 years from the end of the company's financial year they belong to, and longer in some cases.",
+          "src": ["govuk-records"]
+        },
+        {
+          "type": "p",
+          "text": "These records are no longer linked to any account. They hold details such as the plan, the amount, the coin and the transaction ID, but no handle. We never stored your email, phone number, name or IP address in the first place."
+        },
+        {
+          "type": "note",
+          "text": "So deleting your account doesn't delete every trace. A payment on a public blockchain also stays there for good, whatever we delete."
+        }
+      ]
+    },
+    {
+      "id": "esims-after",
+      "h2": "Your eSIMs after deletion",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "An installed eSIM is on your phone, not in your account. It keeps working until it runs out. To remove it from the phone, see <a href=\"/guide/manage-esims\">Turning off, deleting and moving eSIMs</a>."
+        }
+      ]
+    },
+    {
+      "id": "coming-back",
+      "h2": "Coming back later",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "You can create a new account at any time, with a new handle and a new phrase. Nothing from the old account moves over: no orders, credit or passkeys."
+        },
+        {
+          "type": "p",
+          "text": "Your old handle becomes free when the account is deleted. You may get it again, but someone else could take it first."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "govuk-records",
+      "title": "GOV.UK: Running a limited company, company and accounting records",
+      "url": "https://www.gov.uk/running-a-limited-company/company-and-accounting-records"
+    }
+  ]
+}

@@ -1,0 +1,304 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "eSIM 故障排除详解",
+  "summary": "GrapheneOS 上常见的 eSIM 问题，从“正在检查网络信息…”到“已连接但没有网络”，以及各自的解决办法。",
+  "lede": "读完后，你会按顺序排查每个可能的原因，并知道如果 eSIM 仍然连不上，该把什么发给我们。",
+  "keywords": "eSIM 不能用, 正在检查网络信息, Checking network info, DSDS, 激活码被拒绝, 无服务, 没有网络, 移动数据不能用, 漫游, APN, 流量节省程序, 仅 LTE, 重置移动网络设置, 故障排除",
+  "sections": [
+    {
+      "id": "first-checks",
+      "h2": "先做这些检查",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "大多数问题在这几步就能解决。先按顺序做完，再试别的。"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "<strong>设置 › 网络和互联网 › eSIM 支持</strong> 已开启。GrapheneOS 默认关闭它。",
+            "开启后你重启过手机。eSIM 相关界面只有重启后才会出现。",
+            "你在 <strong>机主</strong> 用户中。其他用户或私密空间里不能添加 eSIM。",
+            "添加 eSIM 时手机有可用的网络连接，比如 Wi-Fi。它要通过互联网下载配置文件。"
+          ],
+          "src": [
+            "gos-esim",
+            "ghostbee-esim"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "checking-network-info",
+      "h2": "卡在“正在检查网络信息…”",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "如果网络正常，但添加 eSIM 一直停在“正在检查网络信息…”，可能是双卡模式没有打开。GrapheneOS 文档里给出了这个办法。",
+          "src": [
+            "gos-esim"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "打开电话应用，拨打下面的代码，会打开一个测试菜单。",
+            "开启 <strong>DSDS</strong>（双卡双待）。",
+            "再试一次添加 eSIM。"
+          ],
+          "src": [
+            "gos-esim"
+          ]
+        },
+        {
+          "type": "code",
+          "code": "*#*#4636#*#*",
+          "label": "在电话应用中拨打"
+        },
+        {
+          "type": "warn",
+          "text": "这是给工程师用的测试菜单。只改 DSDS，其他选项都保持原样。"
+        },
+        {
+          "type": "shot",
+          "shot": "dsds-toggle",
+          "caption": "测试菜单，显示 DSDS"
+        }
+      ]
+    },
+    {
+      "id": "code-rejected",
+      "h2": "代码被拒绝或已被使用",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "粘贴完整的代码，以 <code>LPA:1$</code> 开头，不要有空格或换行。",
+            "激活码只能用一次。如果它已经被用过，哪怕是在同一部手机上，请通过应用联系我们。",
+            "如果手机要求输入确认码，那是另一个单独的代码。不要去猜，请先联系我们。"
+          ],
+          "src": [
+            "ghostbee-esim"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "<a href=\"/guide/how-esim-works\">eSIM 是怎样装到手机上的</a> 解释了为什么一个代码不能用两次。"
+        }
+      ]
+    },
+    {
+      "id": "no-service",
+      "h2": "已安装，但显示“无服务”",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "打开 <strong>设置 › 网络和互联网 › SIM 卡</strong>，点按这张 eSIM。确认 <strong>使用 SIM 卡</strong> 已开启。",
+            "确认你所在的国家在套餐覆盖范围内。GhostBee eSIM 第一次在目的地连上网络时才开始工作。",
+            "打开飞行模式，等几秒钟，再关闭。",
+            "等一两分钟。在新国家第一次连接可能要一点时间。"
+          ],
+          "src": [
+            "pixel-dual",
+            "ghostbee-esim"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "SIM 卡列表里可能显示当地网络的名称，而不是 GhostBee。漫游中的 eSIM 这样很正常。",
+          "src": [
+            "ghostbee-esim"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "signal-no-data",
+      "h2": "有信号，但没有数据",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "在 <strong>设置 › 网络和互联网 › SIM 卡</strong> 中打开这张 eSIM，开启 <strong>漫游</strong>。GhostBee eSIM 需要开启数据漫游。",
+            "在 <strong>SIM 卡</strong> 中把这张 eSIM 设为 <strong>移动数据</strong> 卡。只有一张卡可以用于数据。",
+            "确认移动数据本身已开启。"
+          ],
+          "src": [
+            "ghostbee-esim",
+            "pixel-dual"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "在 Pixel 8 及更早机型上，通话期间数据会走正在通话的那张卡。通话结束后，会回到数据卡。",
+          "src": [
+            "pixel-dual"
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "APN"
+        },
+        {
+          "type": "p",
+          "text": "APN（接入点名称）告诉手机用哪个网关传输数据。GrapheneOS 会从原厂系统中取用已知网络的 APN 设置。你可以在 <strong>设置 › 网络和互联网 › SIM 卡 › SIM › 接入点名称 (APN)</strong> 中查看。",
+          "src": [
+            "gos-carrier"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "只有当 GhostBee 应用或我们的客服为你的套餐给出某个值时，才去改 APN。随便猜的值可能让数据完全断掉。"
+        },
+        {
+          "type": "shot",
+          "shot": "apn-list",
+          "caption": "这张 eSIM 的接入点名称 (APN)"
+        }
+      ]
+    },
+    {
+      "id": "app-cant-connect",
+      "h2": "数据正常，但某个应用连不上网",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "如果浏览器能用，但某个应用提示离线，原因在手机上，不在 eSIM。"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Network 权限</strong>：关闭后，应用完全看不到网络。检查该应用的 <strong>应用信息 › 权限</strong>。",
+            "<strong>流量节省程序</strong>：开启后，大多数应用只能在 Wi-Fi 下使用后台数据。检查 <strong>设置 › 网络和互联网 › 流量节省程序</strong>，如果应用需要后台数据，就在 <strong>不受限制的数据流量</strong> 中允许它。"
+          ],
+          "src": [
+            "gos-network",
+            "pixel-datasaver"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "data-saver",
+          "caption": "流量节省程序，显示可不受限制使用数据的应用列表"
+        }
+      ]
+    },
+    {
+      "id": "lte-2g-calls",
+      "h2": "仅 LTE 模式、“允许 2G”和通话",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "仅 LTE 模式会关闭 2G、3G 和 5G。如果当地网络只有 2G 或 3G，eSIM 就连不上。把 <strong>首选网络类型</strong> 改回默认值来测试。",
+          "src": [
+            "gos-lte"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "如果本地 SIM 卡打不了电话，就为那张卡关闭仅 LTE 模式。如果 <strong>允许 2G</strong> 已关闭，试着重新打开。有些网络对 LTE 通话支持得不好。",
+          "src": [
+            "gos-carrier"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reset",
+      "h2": "重置移动网络设置",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "如果上面的方法都不行，GrapheneOS 建议重置移动网络设置，然后重启手机。",
+          "src": [
+            "gos-carrier"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "打开 <strong>设置 › 系统 › 重置选项</strong>。",
+            "选择 <strong>重置移动网络设置</strong> 并确认。",
+            "重启手机，然后再检查一次漫游和移动数据卡。"
+          ],
+          "src": [
+            "gos-carrier"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "确认前请看清确认页面。要选重置移动网络，不要选会清除 eSIM 或全部数据的选项。"
+        },
+        {
+          "type": "shot",
+          "shot": "reset-mobile-network",
+          "caption": "重置选项，显示重置移动网络设置"
+        }
+      ]
+    },
+    {
+      "id": "contact-us",
+      "h2": "该发给我们什么，不该发什么",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "写信到 <a href=\"mailto:{{supportEmail}}\">{{supportEmail}}</a> 或使用应用。以下信息能帮我们更快找到原因："
+        },
+        {
+          "type": "list",
+          "items": [
+            "应用里的订单号。",
+            "你所在的国家，以及屏幕上的原文提示。",
+            "你的 Pixel 型号和 GrapheneOS 版本，在 <strong>设置 › 关于手机</strong> 中查看。",
+            "你已经试过本页的哪些步骤。"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "我们从不索要你的恢复短语：不要把它发给任何人。也不要把未使用的激活码发到公开场合，比如论坛或聊天群。"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-esim",
+      "title": "GrapheneOS 使用指南：eSIM 支持",
+      "url": "https://grapheneos.org/usage#esim-support"
+    },
+    {
+      "id": "gos-carrier",
+      "title": "GrapheneOS 使用指南：运营商功能",
+      "url": "https://grapheneos.org/usage#carrier-functionality"
+    },
+    {
+      "id": "gos-lte",
+      "title": "GrapheneOS 使用指南：仅 LTE 模式",
+      "url": "https://grapheneos.org/usage#lte-only-mode"
+    },
+    {
+      "id": "gos-network",
+      "title": "GrapheneOS 功能：Network 权限开关",
+      "url": "https://grapheneos.org/features#network-permission-toggle"
+    },
+    {
+      "id": "pixel-dual",
+      "title": "Pixel 手机帮助：如何在 Google Pixel 手机上使用双 SIM 卡",
+      "url": "https://support.google.com/pixelphone/answer/9449293?hl=en"
+    },
+    {
+      "id": "pixel-datasaver",
+      "title": "Pixel 手机帮助：使用流量节省程序减少移动数据用量",
+      "url": "https://support.google.com/pixelphone/answer/7055392?hl=en"
+    },
+    {
+      "id": "ghostbee-esim",
+      "title": "GhostBee 指南：在 GrapheneOS 上使用 eSIM",
+      "url": "https://ghostbee.io/guide/esim"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+---
+import { shortUrl } from '../lib/guide';
+/** "Official instructions: grapheneos.org/…" + the official page wins. */
+import type { Tr } from '../lib/i18n';
+import Chip from './Chip.astro';
+
+interface Props {
+  tr: Tr;
+  href: string;
+}
+const { tr, href } = Astro.props;
+const { t } = tr;
+---
+
+<aside class="official hud" aria-label={t('ui.official')}>
+  <Chip tr={tr} kind="source" />
+  <p class="official__t">{t('ui.official')}</p>
+  <a href={href} rel="noopener noreferrer" dir="ltr">{shortUrl(href)}</a>
+  <p>{t('ui.officialWins')}</p>
+</aside>

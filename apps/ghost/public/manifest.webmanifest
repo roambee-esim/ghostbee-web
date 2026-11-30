@@ -1,0 +1,27 @@
+{
+  "id": "/",
+  "name": "GhostBee",
+  "short_name": "GhostBee",
+  "description": "eSIM for GrapheneOS",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#07080A",
+  "theme_color": "#07080A",
+  "icons": [
+    {
+      "src": "/brand/ghost-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/ghost-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

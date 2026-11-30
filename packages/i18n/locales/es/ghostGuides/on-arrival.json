@@ -1,0 +1,131 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Cuando aterrizas",
+  "summary": "Activa la eSIM, dale itinerancia de datos y datos móviles, y qué revisar si no se conecta en los primeros diez minutos.",
+  "metaTitle": "Cuando aterrizas: activa tu eSIM y conéctate",
+  "lede": "Al final, tu eSIM de GhostBee lleva tus datos, o ya hiciste las tres comprobaciones que resuelven la mayoría de los problemas y sabes qué enviarnos.",
+  "keywords": "llegada, aterrizaje, aeropuerto, eSIM no funciona, sin señal, itinerancia de datos, datos móviles, modo avión, wifi del aeropuerto, carga pública, USB",
+  "sections": [
+    {
+      "id": "turn-it-on",
+      "h2": "Activa la eSIM, y la itinerancia de datos para ella",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Abre <strong>Ajustes › Redes e Internet › SIM</strong>.",
+            "Selecciona la eSIM de GhostBee y actívala. Puede mostrar el nombre de la red, no GhostBee.",
+            "Activa la <strong>Itinerancia</strong> para esta eSIM. Las eSIM de GhostBee necesitan la itinerancia de datos activada."
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "sims-data-roaming",
+          "caption": "Los ajustes de la eSIM con la itinerancia activada"
+        }
+      ]
+    },
+    {
+      "id": "mobile-data",
+      "h2": "Elígela para los datos móviles",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Si tu SIM de siempre también está en el teléfono, elige la eSIM de GhostBee para <strong>Datos móviles</strong> en <strong>SIM</strong>. Deja la SIM de siempre para llamadas y SMS, con su propia itinerancia desactivada."
+        },
+        {
+          "type": "p",
+          "text": "En uno o dos minutos, la barra de estado debería mostrar una red móvil y un símbolo de datos, como 4G o 5G. La app de GhostBee marca la eSIM como activa cuando el proveedor informa de su primera conexión. Ese aviso puede llegar más tarde que la conexión."
+        }
+      ]
+    },
+    {
+      "id": "no-signal",
+      "h2": "¿Aún sin señal? Modo avión activado y desactivado, y espera",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Justo después de aterrizar, el teléfono puede seguir buscando una red. Dale un minuto."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Activa el modo avión, espera unos segundos y desactívalo.",
+            "Espera un minuto, si puedes lejos de la puerta del avión o del fondo de la terminal.",
+            "Si sigue sin haber red, reinicia el teléfono."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "airport-wifi",
+      "h2": "Wifi del aeropuerto: sirve para salir del paso, luego vuelve a la eSIM",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "El wifi del aeropuerto ayuda cuando necesitas leer esta página, abrir la app de GhostBee o escribirnos. Cuando la eSIM funcione, puedes apagar el wifi."
+        },
+        {
+          "type": "p",
+          "text": "Una wifi pública la gestiona alguien que no conoces. Los sitios con HTTPS siguen cifrados, pero la red puede ver a qué servidores te conectas. Las ventajas y desventajas están en <a href=\"/guide/hotel-wifi-vs-esim\">¿Wifi del hotel o tu eSIM?</a>."
+        }
+      ]
+    },
+    {
+      "id": "public-charging",
+      "h2": "Puntos de carga públicos",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "El ajuste USB-C predeterminado de GrapheneOS es <strong>Charging-only when locked</strong>. Mientras el teléfono está bloqueado, se carga pero bloquea las nuevas conexiones de datos USB. Mantén el teléfono bloqueado mientras se carga en un puerto público y solo se cargará.",
+          "src": [
+            "gos-usage-usb"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Puedes hacer el ajuste más estricto en <strong>Ajustes › Seguridad y privacidad › Exploit protection › USB-C port</strong>, por ejemplo solo carga, incluso desbloqueado.",
+          "src": [
+            "gos-usage-usb"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "still-stuck",
+      "h2": "¿Sigue sin funcionar? Tres comprobaciones antes de escribirnos",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "<strong>¿Está activada la eSIM?</strong> En <strong>SIM</strong>, la eSIM de GhostBee debe estar activada.",
+            "<strong>¿Es la SIM de los datos móviles?</strong> Si tienes dos SIM, la eSIM debe ser la elegida para los datos móviles.",
+            "<strong>¿Tiene la itinerancia activada?</strong> Sin itinerancia de datos, una eSIM de GhostBee no puede conectarse."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Después de las tres comprobaciones, activa y desactiva el modo avión una vez más. Si sigues sin datos, escribe a <a href=\"mailto:{{supportEmail}}\">{{supportEmail}}</a> por wifi. Indica tu número de pedido y lo que muestra la barra de estado."
+        },
+        {
+          "type": "warn",
+          "text": "Nunca te pedimos tu frase de recuperación. No la pongas en un correo."
+        },
+        {
+          "type": "p",
+          "text": "Más causas y soluciones en <a href=\"/guide/esim-troubleshooting\">Solución de problemas de eSIM</a>."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-usage-usb",
+      "title": "Guía de uso de GrapheneOS: USB-C port and pogo pins control",
+      "url": "https://grapheneos.org/usage#usb-c-port-and-pogo-pins-control"
+    }
+  ]
+}

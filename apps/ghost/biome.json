@@ -1,0 +1,22 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.4/schema.json",
+  "root": false,
+  "extends": "//",
+  "files": {
+    "includes": ["**", "!dist", "!.astro", "!**/*.md", "!src/components/appkit/generated"]
+  },
+  "overrides": [
+    {
+      "includes": ["**/*.astro"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noUnusedVariables": "off",
+            "noUnusedImports": "off"
+          },
+          "style": { "useConst": "off" }
+        }
+      }
+    }
+  ]
+}

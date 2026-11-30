@@ -1,0 +1,353 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "بأي عملة وعلى أي شبكة تدفع",
+  "summary": "Bitcoin، أو USDT وUSDC على TRON أو TON أو شبكات EVM: كيف تعمل رسومها، وما سرعة احتسابها، وما الذي تحتاجه كل منها من محفظتك.",
+  "lede": "في النهاية ستستطيع اختيار عملة وشبكة تدعمهما محفظتك، وستعرف على ماذا تعتمد رسوم الشبكة.",
+  "keywords": "أي عملة مشفرة, عملة, شبكة, سلسلة كتل, بلوكتشين, عملة مستقرة, USDT, USDC, Tether, TRC-20, ERC-20, jetton, Bitcoin, BTC, TRON, TRX, TON, Gram, Ethereum, EVM, Arbitrum, Base, Polygon, BNB Chain, رسوم الشبكة, gas, الطاقة, عرض النطاق, رسوم السحب, الحد الأدنى",
+  "sections": [
+    {
+      "id": "coin-vs-network",
+      "h2": "العملة والشبكة اختياران منفصلان",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<strong>العملة</strong> هي ما ترسله، مثل USDT. و<strong>الشبكة</strong> هي سلسلة الكتل التي تنقلها. تُصدر Tether عملة USDT على عدة سلاسل، منها TRON وTON وEthereum.",
+          "src": [
+            "tether-protocols"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "USDT على TRON وUSDT على TON رمزان منفصلان في سجلين منفصلين. التحويل على شبكة لا يصل إلى شبكة أخرى. منصات التداول التي تعرض العملة على عدة شبكات تطلب منك اختيار شبكة عند كل إيداع وسحب.",
+          "src": [
+            "kraken-networks"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "يعرض تطبيق GhostBee العملة والشبكة كزوج، مثل «USDT · TRON». اختر زوجًا تستطيع محفظتك أو منصتك الإرسال به."
+        },
+        {
+          "type": "shot",
+          "shot": "network-chooser",
+          "kind": "diagram",
+          "caption": "عملة واحدة وشبكات عدة: USDT على TRON وعلى TON وعلى شبكة EVM منفصلة، وكل دفعة تبقى على الشبكة التي أُرسلت عليها"
+        },
+        {
+          "type": "note",
+          "text": "لا تقدم GhostBee إلا العملات التي نستطيع قراءة عناوين المُرسِل فيها، لأننا نقارنها بقائمة عقوبات: Bitcoin، ورموز العملات المستقرة على شبكات EVM، وTRON (TRX وUSDT)، وTON (TON وUSDT). ويعرض التطبيق المتاح منها الآن."
+        }
+      ]
+    },
+    {
+      "id": "two-costs",
+      "h2": "رسوم الشبكة والسعر الذي نطلبه",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "للدفع بالعملات المشفرة تكلفتان منفصلتان:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>المبلغ على شاشة الدفع</strong>: سعر الباقة باليورو محوّلًا إلى عملتك، مضافًا إليه رسوم العملات المشفرة لدينا. هذا ما يجب أن يصل.",
+            "<strong>رسوم الشبكة</strong>: ما تدفعه محفظتك للشبكة لنقل المعاملة. تذهب إلى الشبكة لا إلينا، وتُدفع فوق المبلغ."
+          ],
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "تتغير رسوم الشبكة حسب الشبكة ومدى ازدحامها. لا نذكر مبالغ هنا لأنها تتغير كثيرًا. تعرض محفظتك الرسوم قبل الإرسال."
+        },
+        {
+          "type": "p",
+          "text": "لبعض العملات حد أدنى لقيمة الطلب، لأن رسوم شبكتها مرتفعة مقارنة بدفعة صغيرة. تحت هذا الحد لا يعرض التطبيق تلك العملة.",
+          "src": [
+            "terms-crypto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bitcoin",
+      "h2": "Bitcoin",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "تعتمد رسوم Bitcoin على حجم المعاملة بالبايت، لا على المبلغ المرسل. ترتفع وتنخفض مع الطلب على المساحة في الكتل. تقترح معظم المحافظ رسومًا وتتيح لك مراجعتها.",
+          "src": [
+            "btc-fee"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "لأن الرسوم لا تصغر مع المبلغ، قد تشكل جزءًا كبيرًا من طلب صغير. والمعاملة التي تنفق مبالغ صغيرة كثيرة استلمتها سابقًا أكبر حجمًا، فتكلّف أكثر.",
+          "src": [
+            "btc-fee"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "تصل الكتل كل 10 دقائق تقريبًا في المتوسط، مع تفاوت كبير. والرسوم الأقل مما تفضله الشبكة حاليًا قد تؤخر التأكيد الأول.",
+          "src": [
+            "btc-confirm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usdt-on-tron",
+      "h2": "USDT على TRON: الطاقة وعرض النطاق ورسوم متغيرة",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "على TRON تستهلك كل معاملة <strong>عرض النطاق</strong> (Bandwidth) الذي يدفع ثمن حجمها. ويشغّل تحويل USDT أيضًا عقدًا ذكيًا يستهلك <strong>الطاقة</strong> (Energy).",
+          "src": [
+            "tron-resources"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "تحصل الحسابات على الطاقة بتخزين TRX (staking)، أو ممن يفوّضها لها. وبدونها تحرق الشبكة TRX من حسابك لتغطية التكلفة. لذلك تحتاج محفظتك عادة إلى قليل من TRX أيضًا لإرسال USDT على TRON.",
+          "src": [
+            "tron-resources",
+            "tron-paying"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "تتغير الرسوم لثلاثة أسباب:",
+          "src": [
+            "tron-paying"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "معدلات الحرق إعدادات للشبكة يمكن تغييرها بالتصويت.",
+            "العقد كثير الاستخدام، مثل عقد عملة مستقرة، قد يكلّف طاقة أكثر لفترة وفق نموذج الطاقة الديناميكي في TRON.",
+            "التحويل إلى عنوان لم يُستخدم قط قد يكلّف أكثر. في تحويل TRX عادي تفرض الشبكة رسمًا لمرة واحدة لإنشاء الحساب الجديد."
+          ],
+          "src": [
+            "tron-paying"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "تحويل TRX العادي يستهلك عرض النطاق فقط. يحصل كل حساب نشط على حصة مجانية من عرض النطاق تتجدد خلال 24 ساعة، وقد تكفي لتحويل بسيط.",
+          "src": [
+            "tron-resources",
+            "tron-paying"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ton",
+      "h2": "TON وUSDT على TON",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "تظهر العملة الخاصة بالشبكة باسم TON في تطبيق GhostBee. ويسميها توثيق TON الآن Gram. أما USDT على TON فهو <strong>jetton</strong>، أي معيار الرموز في تلك الشبكة.",
+          "src": [
+            "ton-payments"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "تتكون رسوم TON من عدة أجزاء: للتخزين والحوسبة وتمرير الرسائل. ويحدد المدققون مستواها بالتصويت. يصبح التحويل نهائيًا بعد كتلة واحدة من السلسلة الرئيسية، عادة خلال ثانية.",
+          "src": [
+            "ton-fees",
+            "ton-payments"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "كل مدفوعات GhostBee على TON تذهب إلى عنوان مشترك، لذا لكل طلب تعليق خاص (memo). يجب أن تستطيع محفظتك إضافته. ويشير توثيق TON إلى أن بعض تطبيقات المحافظ لا تدعم التعليقات.",
+          "src": [
+            "terms-crypto",
+            "ton-deposits"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evm-networks",
+      "h2": "USDC وUSDT على شبكات EVM",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "تنقل Ethereum والشبكات المصممة للعمل مثلها (شبكات EVM) عملتي USDC وUSDT كرموز. تُصدر Circle عملة USDC على عدد منها، منها Ethereum وArbitrum وBase وPolygon PoS. ولا تقدم GhostBee إلا ما يعرضه التطبيق.",
+          "src": [
+            "circle-usdc",
+            "tether-protocols"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "على Ethereum تُدفع الرسوم (gas) بعملة ether (ETH)، ويتبع مستواها الطلب. لذلك تحتاج إلى قليل من ETH إلى جانب العملة المستقرة. وتأخذ شبكات EVM الأخرى رسومها بعملتها الخاصة، مثل BNB على BNB Chain وPOL على Polygon.",
+          "src": [
+            "eth-gas",
+            "metamask-fees"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "الشبكات ذات الكتل القصيرة جدًا تحتاج إلى تأكيدات أكثر قبل احتساب الدفعة. تعرض شاشة الدفع العدد الخاص بشبكتك.",
+          "src": [
+            "terms-crypto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exchange-withdrawals",
+      "h2": "الدفع من منصة تداول",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "قد تتيح المنصة سحب العملة على عدة شبكات، وقد تختلف رسومها حسب الشبكة. فمثلًا تعرض Kraken في صفحة السحب رسوم الشبكة التي تختارها.",
+          "src": [
+            "kraken-networks"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "في تطبيق GhostBee اختر عملة وشبكة تستطيع المنصة السحب عليهما.",
+            "في المنصة اختر الشبكة نفسها للسحب.",
+            "تحقق مما إذا كانت المنصة تخصم رسومها من المبلغ الذي تكتبه. إن كانت تفعل، فأضف الرسوم ليصل المبلغ كاملًا."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quick-chooser",
+      "h2": "دليل اختيار سريع",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "لا توجد عملة مناسبة للجميع. يربط هذا الجدول مواقف شائعة بما يجب التحقق منه."
+        },
+        {
+          "type": "table",
+          "head": [
+            "وضعك",
+            "ما الذي تتحقق منه"
+          ],
+          "rows": [
+            [
+              "لديك USDT أو USDC على منصة تداول",
+              "الشبكات التي تسحب عليها المنصة ورسوم كل منها. اختر شبكة تقدمها GhostBee أيضًا."
+            ],
+            [
+              "محفظتك لا تحتوي إلا على عملة مستقرة",
+              "تحويلات الرموز تحتاج إلى عملة الشبكة نفسها لدفع الرسوم: TRX على TRON، وETH على Ethereum، وTON على TON."
+            ],
+            [
+              "الطلب صغير",
+              "رسوم Bitcoin لا تصغر مع المبلغ. قارنها بالطلب قبل الإرسال."
+            ],
+            [
+              "تريد أن تُحتسب الدفعة بسرعة",
+              "عدد التأكيدات التي تحتاجها شبكتك، كما يظهر على شاشة الدفع. TON نهائية بعد كتلة واحدة."
+            ],
+            [
+              "محفظتك لا تستطيع إضافة تعليق",
+              "لا تدفع على TON: التعليق إلزامي هناك."
+            ]
+          ],
+          "src": [
+            "btc-fee",
+            "tron-resources",
+            "eth-gas",
+            "ton-fees",
+            "ton-payments",
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-asset-picker",
+          "caption": "قائمة العملات والشبكات عند الدفع، مع ملاحظة عن العملات التي تحتاج إلى طلب أكبر"
+        },
+        {
+          "type": "note",
+          "text": "هذه الصفحة عن دفع ثمن شريحة eSIM، وليست نصيحة بشراء العملات المشفرة أو الاحتفاظ بها."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "tether-protocols",
+      "title": "Tether: البروتوكولات المدعومة وإرشادات التكامل",
+      "url": "https://tether.to/en/supported-protocols/"
+    },
+    {
+      "id": "circle-usdc",
+      "title": "توثيق Circle للمطورين: عناوين عقود USDC",
+      "url": "https://developers.circle.com/stablecoins/usdc-contract-addresses"
+    },
+    {
+      "id": "kraken-networks",
+      "title": "دعم Kraken: شبكات وطرق متعددة للإيداع والسحب",
+      "url": "https://support.kraken.com/articles/multiple-networks-and-methods-on-kraken"
+    },
+    {
+      "id": "terms-crypto",
+      "title": "شروط الاستخدام: الدفع بالعملات المشفرة",
+      "url": "https://roambee.io/legal/terms#paying-with-crypto"
+    },
+    {
+      "id": "btc-fee",
+      "title": "الأسئلة الشائعة في Bitcoin.org: كم ستكون رسوم المعاملة؟",
+      "url": "https://bitcoin.org/en/faq#how-much-will-the-transaction-fee-be"
+    },
+    {
+      "id": "btc-confirm",
+      "title": "الأسئلة الشائعة في Bitcoin.org: لماذا عليّ انتظار التأكيد؟",
+      "url": "https://bitcoin.org/en/faq#why-do-i-have-to-wait-10-minutes"
+    },
+    {
+      "id": "tron-resources",
+      "title": "توثيق TRON للمطورين: نموذج الموارد",
+      "url": "https://developers.tron.network/docs/resource-model"
+    },
+    {
+      "id": "tron-paying",
+      "title": "توثيق TRON للمطورين: دفع ثمن الموارد ومشاركة الطاقة",
+      "url": "https://developers.tron.network/docs/paying-for-resources"
+    },
+    {
+      "id": "ton-payments",
+      "title": "توثيق TON: نظرة عامة على معالجة المدفوعات",
+      "url": "https://docs.ton.org/applications/payments/overview"
+    },
+    {
+      "id": "ton-fees",
+      "title": "توثيق TON: رسوم المعاملات",
+      "url": "https://docs.ton.org/foundations/fees"
+    },
+    {
+      "id": "ton-deposits",
+      "title": "توثيق TON: معالجة مدفوعات Gram",
+      "url": "https://docs.ton.org/applications/payments/gram"
+    },
+    {
+      "id": "eth-gas",
+      "title": "ethereum.org: الغاز والرسوم",
+      "url": "https://ethereum.org/en/developers/docs/gas/"
+    },
+    {
+      "id": "metamask-fees",
+      "title": "مركز مساعدة MetaMask: دليل الشبكات المخصصة والسلاسل الجانبية",
+      "url": "https://support.metamask.com/more-web3/learn/user-guide-custom-networks-and-sidechains/"
+    }
+  ]
+}

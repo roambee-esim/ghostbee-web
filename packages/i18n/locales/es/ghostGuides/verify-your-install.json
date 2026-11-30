@@ -1,0 +1,252 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Comprobar que tu móvil ejecuta GrapheneOS auténtico",
+  "summary": "El arranque verificado, el hash de la clave de arranque en la pantalla de inicio y Auditor con un segundo móvil o con el servicio de atestación.",
+  "lede": "Al final, habrás comparado el hash de tu clave de arranque con la lista oficial, hecho una primera comprobación con Auditor y sabrás lo que ninguna de las dos puede decirte.",
+  "keywords": "arranque verificado, verified boot, hash de la clave de arranque, aviso amarillo, sistema alternativo, Auditor, Auditee, atestación, attestation.app, verificación remota, emparejamiento, confianza en el primer uso, TOFU, auténtico, manipulación, integridad",
+  "sections": [
+    {
+      "id": "verified-boot",
+      "h2": "Qué protege el arranque verificado y qué no",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cada vez que el móvil arranca, el arranque verificado comprueba el firmware y todo el sistema operativo antes de ejecutarlos. La clave que comprueba el firmware se graba en el chip en fábrica.",
+          "src": [
+            "gos-web-verify"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Al instalar GrapheneOS, su clave se guarda en el elemento seguro del móvil. En cada arranque, la última etapa del firmware usa esa clave para comprobar el sistema. Un índice de reversión, basado en el nivel del parche de seguridad, impide instalar una versión anterior.",
+          "src": [
+            "gos-web-verify"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "El arranque verificado necesita el bootloader bloqueado para funcionar del todo. La clave del elemento seguro solo puede cambiarse con el móvil desbloqueado. Desbloquearlo borra el elemento seguro, como un restablecimiento de fábrica.",
+          "src": [
+            "gos-web-lock",
+            "gos-web-hash"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "El arranque verificado y Auditor comprueban el sistema operativo y el firmware. No comprueban las apps que instalas y no pueden decirte que una app sea inofensiva."
+        }
+      ]
+    },
+    {
+      "id": "key-hash",
+      "h2": "El aviso amarillo al arrancar y el hash de la clave",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Como GrapheneOS no es el sistema original, el móvil muestra un momento un aviso amarillo al arrancar. El aviso incluye un identificador: un hash (SHA-256) de la clave de arranque verificado que usa el móvil.",
+          "src": [
+            "gos-web-hash"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Reinicia el móvil y fíjate en el aviso amarillo. Hazle una foto si pasa demasiado rápido.",
+            "Abre la <a href=\"https://grapheneos.org/install/web#verified-boot-key-hash\">lista oficial de hashes de claves de arranque verificado</a> y busca tu modelo.",
+            "Compara el hash entero, carácter a carácter. Debe coincidir con el oficial de tu modelo exacto."
+          ],
+          "src": [
+            "gos-web-hash"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "boot-key-notice",
+          "caption": "El aviso amarillo al arrancar, con el identificador de la clave de arranque verificado"
+        },
+        {
+          "type": "warn",
+          "text": "No copiamos los hashes en esta página. Compara siempre con la lista oficial, para que un error en otra web nunca pueda confundirte."
+        },
+        {
+          "type": "p",
+          "text": "No hace falta comprobar el hash para que el arranque verificado funcione. La comprobación es para ti: confirma, tras la instalación, que el móvil confía en la clave de GrapheneOS.",
+          "src": [
+            "gos-web-hash"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "auditor",
+      "h2": "Auditor: por qué el resultado aparece en el otro móvil",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Auditor es la app de GrapheneOS que verifica el hardware, el firmware y el sistema operativo mediante atestación por hardware. Viene incluida en GrapheneOS.",
+          "src": [
+            "gos-web-attestation",
+            "attestation-tutorial"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "La idea de Auditor es saber cosas de un móvil sin confiar en que ese móvil diga la verdad. Por eso el resultado nunca aparece en el móvil que se comprueba. Lo muestra un segundo móvil Android, o el servicio de atestación.",
+          "src": [
+            "gos-web-attestation"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "El móvil que compruebas es el <strong>Auditee</strong>. Tiene que ser un modelo compatible.",
+            "El móvil que comprueba es el <strong>Auditor</strong>. Sirve cualquier móvil con Android 13 o posterior y cámara. Auditor también está en Play Store para móviles que no usan GrapheneOS."
+          ],
+          "src": [
+            "attestation-tutorial"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Auditor verifica que el móvil ejecuta un sistema verificado con el bootloader bloqueado y que nada se ha manipulado. También detecta una vuelta a una versión anterior del sistema, del parche o de la app.",
+          "src": [
+            "attestation-about"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "auditor",
+          "caption": "La pantalla de inicio de Auditor, para elegir entre Auditor y Auditee"
+        }
+      ]
+    },
+    {
+      "id": "pairing",
+      "h2": "El emparejamiento y en qué confía la primera comprobación",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "En el móvil que comprueba, abre Auditor y elige <strong>Auditor</strong>. Muestra un código QR.",
+            "En tu móvil con GrapheneOS, abre Auditor y elige <strong>Auditee</strong>. Escanea el código QR del móvil que comprueba.",
+            "Toca el código QR en el móvil que comprueba para continuar. Después escanea el código QR que muestra el Auditee.",
+            "Lee el resultado en el móvil que comprueba."
+          ],
+          "src": [
+            "attestation-tutorial"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "auditor-pairing",
+          "caption": "Dos móviles durante una comprobación con Auditor: el Auditee escanea el desafío del Auditor"
+        },
+        {
+          "type": "p",
+          "text": "La primera comprobación crea un emparejamiento. Auditor genera claves en el hardware seguro del móvil y las recuerda. Las comprobaciones posteriores se comparan con ese emparejamiento: es un modelo de confianza en el primer uso.",
+          "src": [
+            "gos-web-attestation",
+            "attestation-about"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "La primera comprobación se basa en los certificados raíz de atestación de Android. GrapheneOS indica sus límites conocidos. Una clave de atestación filtrada podría engañar esa primera comprobación. También podría hacerlo reenviar la comprobación a otro móvil con el mismo modelo, sistema y nivel de parche. GrapheneOS planea resolver el caso del reenvío con una atestación opcional del número de serie.",
+          "src": [
+            "gos-web-attestation"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Haz el primer emparejamiento poco después de la instalación, mientras sabes que el móvil no ha salido de tus manos. Un resultado emparejado correcto muestra una huella y la hora de la primera o la última comprobación.",
+          "src": [
+            "attestation-tutorial"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote",
+      "h2": "Comprobaciones programadas con el servicio de atestación",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "En lugar de un segundo móvil, puedes usar el servicio de atestación opcional de attestation.app. Comprueba el móvil según un calendario y puede enviarte un correo si el móvil deja de mandar resultados válidos a tiempo.",
+          "src": [
+            "gos-web-attestation",
+            "attestation-tutorial"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "En otro dispositivo, crea una cuenta en attestation.app.",
+            "En tu móvil, abre Auditor y elige <strong>Enable remote verification</strong>.",
+            "Escanea el código QR de la cuenta que aparece en la web.",
+            "Indica la dirección de correo para las alertas y recarga la web para ver el primer resultado."
+          ],
+          "src": [
+            "attestation-tutorial"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "El servicio necesita una cuenta, y las alertas una dirección de correo. La comprobación local con un segundo móvil no necesita ninguna de las dos.",
+          "src": [
+            "attestation-tutorial"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "when-again",
+      "h2": "Cuándo volver a comprobar",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Cuando el móvil haya estado fuera de tu control, por ejemplo en un taller o en un control fronterizo.",
+            "Si el móvil se comporta de forma rara tras un arranque, o el aviso amarillo se ve distinto.",
+            "Si compraste el móvil con GrapheneOS ya instalado: consulta <a href=\"/guide/preinstalled-and-back-to-stock\">móviles vendidos con GrapheneOS</a>.",
+            "De vez en cuando, por costumbre. Una comprobación local con el mismo móvil Auditor es rápida."
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-web-verify",
+      "title": "Instalador web de GrapheneOS: verificar la instalación",
+      "url": "https://grapheneos.org/install/web#verifying-installation"
+    },
+    {
+      "id": "gos-web-hash",
+      "title": "Instalador web de GrapheneOS: hash de la clave de arranque verificado",
+      "url": "https://grapheneos.org/install/web#verified-boot-key-hash"
+    },
+    {
+      "id": "gos-web-lock",
+      "title": "Instalador web de GrapheneOS: bloquear el bootloader",
+      "url": "https://grapheneos.org/install/web#locking-the-bootloader"
+    },
+    {
+      "id": "gos-web-attestation",
+      "title": "Instalador web de GrapheneOS: atestación por hardware",
+      "url": "https://grapheneos.org/install/web#hardware-based-attestation"
+    },
+    {
+      "id": "attestation-tutorial",
+      "title": "attestation.app: tutorial de Auditor",
+      "url": "https://attestation.app/tutorial"
+    },
+    {
+      "id": "attestation-about",
+      "title": "attestation.app: acerca de la app Auditor",
+      "url": "https://attestation.app/about"
+    }
+  ]
+}

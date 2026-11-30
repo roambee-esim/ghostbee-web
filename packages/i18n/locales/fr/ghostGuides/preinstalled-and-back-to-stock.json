@@ -1,0 +1,208 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Téléphones vendus avec GrapheneOS, et retour au système d’origine",
+  "summary": "Si quelqu’un d’autre a installé GrapheneOS, vérifiez-le et réinitialisez le téléphone. Si vous vendez ou rendez le téléphone, restaurez correctement le système d’origine.",
+  "lede": "À la fin, vous saurez faire vôtre un téléphone préinstallé grâce à une vérification de l’empreinte, une réinitialisation et Auditor, et remettre proprement un téléphone sous son système d’origine.",
+  "keywords": "préinstallé, pré-installé, acheté avec GrapheneOS, vendeur, revendeur, réinitialisation d’usine, mode recovery, Recovery Mode, effacer les données, retour au système d’origine, Android d’origine, stock, flash.android.com, supprimer la clé non d’origine, avb custom key, vendre son téléphone, rendre son téléphone, supprimer une eSIM",
+  "sections": [
+    {
+      "id": "what-the-project-says",
+      "h2": "Peut-on l’acheter préinstallé ? Ce que dit le projet",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Certaines entreprises vendent des téléphones avec GrapheneOS déjà installé. La licence de GrapheneOS le permet, à condition que le vendeur indique clairement qu’il ne s’agit pas de GrapheneOS et que ce n’est pas officiellement lié au projet.",
+          "src": ["gos-faq-preinstalled"]
+        },
+        {
+          "type": "p",
+          "text": "Le projet n’est affilié à aucun de ces vendeurs et n’en cautionne aucun. Son conseil officiel est d’acheter un téléphone compatible et d’installer GrapheneOS vous-même, ce qui, selon lui, coûte aussi probablement moins cher.",
+          "src": ["gos-faq-preinstalled"]
+        },
+        {
+          "type": "p",
+          "text": "Si vous en achetez un malgré tout, vérifiez d’abord qu’il n’est pas en fin de support, ni proche de celle-ci : le modèle doit figurer sur la liste des appareils recommandés. Faites ensuite les trois vérifications ci-dessous, dans l’ordre, avant de mettre quoi que ce soit sur le téléphone.",
+          "src": ["gos-faq-preinstalled", "gos-faq-recommended"]
+        },
+        {
+          "type": "note",
+          "text": "GhostBee ne vend pas de téléphones et n’est affilié ni au projet GrapheneOS ni à aucun vendeur."
+        }
+      ]
+    },
+    {
+      "id": "check-hash",
+      "h2": "Vérifiez l’empreinte de la clé de démarrage avant tout",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Redémarrez le téléphone et lisez l’identifiant sur l’avertissement jaune au démarrage. Comparez-le à l’empreinte officielle de la clé de démarrage vérifié pour votre modèle exact. S’il ne correspond pas, le téléphone n’exécute pas un GrapheneOS authentique : ne l’utilisez pas.",
+          "src": ["gos-faq-preinstalled", "gos-web-hash"]
+        },
+        {
+          "type": "p",
+          "text": "Le <a href=\"/guide/verify-your-install\">guide de vérification</a> détaille la comparaison. Nous renvoyons à la liste officielle au lieu de la copier."
+        }
+      ]
+    },
+    {
+      "id": "factory-reset",
+      "h2": "Réinitialisation d’usine depuis le mode recovery",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Une fois l’empreinte confirmée, la FAQ de GrapheneOS indique de réinitialiser le téléphone depuis le mode recovery, pour être sûr que personne ne l’a trafiqué. Cela efface tout le contenu du téléphone : faites-le avant d’ajouter vos données.",
+          "src": ["gos-faq-preinstalled"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Éteignez le téléphone. Maintenez les boutons volume bas et marche/arrêt enfoncés ensemble jusqu’à l’écran du mode fastboot.",
+            "Appuyez sur les boutons de volume jusqu’à afficher <strong>Recovery Mode</strong>, puis appuyez sur le bouton marche/arrêt pour le choisir.",
+            "Dans le mode recovery, utilisez les boutons de volume pour aller à l’option de réinitialisation d’usine, puis appuyez sur le bouton marche/arrêt pour la choisir. Confirmez la réinitialisation.",
+            "Une fois l’effacement terminé, choisissez l’option qui redémarre le téléphone, puis suivez la première configuration."
+          ],
+          "src": ["google-fastboot-reset"]
+        },
+        {
+          "type": "shot",
+          "shot": "recovery-factory-reset",
+          "caption": "Le menu recovery d’un Pixel sous GrapheneOS, avec l’option de réinitialisation d’usine"
+        },
+        {
+          "type": "note",
+          "text": "Ces étapes suivent les instructions de Google pour les téléphones Pixel. Les libellés du menu recovery de GrapheneOS peuvent légèrement différer ; choisissez l’option qui efface les données ou réinitialise le téléphone.",
+          "src": ["google-fastboot-reset"]
+        }
+      ]
+    },
+    {
+      "id": "auditor",
+      "h2": "Configurer Auditor",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Après la réinitialisation, la FAQ recommande de configurer Auditor, avec un second téléphone ou avec le service d’attestation à distance. Le premier appairage sert de référence pour toutes les vérifications suivantes.",
+          "src": ["gos-faq-preinstalled", "gos-web-attestation"]
+        },
+        {
+          "type": "p",
+          "text": "Auditor vérifie le matériel, le firmware et le système d’exploitation. Il ne contrôle pas les applications : installez les vôtres seulement après la réinitialisation, depuis des sources de confiance.",
+          "src": ["gos-web-attestation"]
+        }
+      ]
+    },
+    {
+      "id": "back-to-stock",
+      "h2": "Retour au système d’origine : supprimer la clé de démarrage personnalisée",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "L’installation de GrapheneOS ajoute sa propre clé de démarrage vérifié au téléphone. Flasher le système d’origine par-dessus ne suffit pas pour un état d’usine propre : il faut aussi effacer cette clé supplémentaire.",
+          "src": ["gos-web-stock"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Sauvegardez tout ce que vous voulez garder. Le retour au système d’origine efface le téléphone.",
+            "Démarrez le téléphone en mode fastboot et vérifiez que le bootloader est déverrouillé. Le déverrouillage efface le téléphone ; voir le <a href=\"/guide/web-installer-explained\">guide de l’installateur web</a>.",
+            "Dans l’installateur web officiel de GrapheneOS, utilisez le bouton qui supprime la clé non d’origine. En ligne de commande, le guide officiel donne la commande fastboot correspondante.",
+            "Flashez le système d’origine avec l’<a href=\"https://flash.android.com/back-to-public\">Android Flash Tool de Google</a>, puis verrouillez le bootloader."
+          ],
+          "src": ["gos-web-stock", "gos-cli-stock", "google-flash-tool"]
+        },
+        {
+          "type": "warn",
+          "text": "Faites ces étapes dans cet ordre. Supprimez la clé personnalisée pendant que le bootloader est déverrouillé, et avant de flasher et de verrouiller le système d’origine."
+        }
+      ]
+    },
+    {
+      "id": "before-you-sell",
+      "h2": "Avant de vendre : supprimer les eSIM et effacer le téléphone",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Les profils eSIM se trouvent sur leur propre puce dans le téléphone, à part de vos fichiers. Supprimez vous-même chaque eSIM dont vous n’avez plus besoin, avant l’effacement. Le <a href=\"/guide/manage-esims\">guide de gestion des eSIM</a> montre où."
+        },
+        {
+          "type": "p",
+          "text": "Restez connecté pendant la suppression. Après la suppression d’une eSIM, le téléphone envoie un avis au serveur du fournisseur, et il lui faut une connexion pour cela. Sinon, le serveur peut encore considérer le profil comme actif, et le même code QR peut ne plus fonctionner tant que le fournisseur n’a pas émis un nouveau profil.",
+          "src": ["gsma-sgp22"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Avec une eSIM GhostBee, contactez-nous depuis l’app avant de la supprimer, pour que nous puissions vous aider si vous avez besoin des données sur un autre téléphone.",
+            "Revenez ensuite au système d’origine comme ci-dessus, ou réinitialisez le téléphone si l’acheteur veut GrapheneOS."
+          ]
+        },
+        {
+          "type": "note",
+          "text": "GrapheneOS n’a pas de Factory Reset Protection : un téléphone que vous réinitialisez sous GrapheneOS ne reste donc pas lié à vous. Après le retour au système d’origine, retirez votre compte Google avant de remettre le téléphone, si vous en avez ajouté un.",
+          "src": ["gos-faq-frp", "google-frp"]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-faq-preinstalled",
+      "title": "FAQ GrapheneOS : peut-on acheter un appareil avec GrapheneOS préinstallé ?",
+      "url": "https://grapheneos.org/faq#preinstalled-devices"
+    },
+    {
+      "id": "gos-faq-recommended",
+      "title": "FAQ GrapheneOS : quels appareils sont recommandés ?",
+      "url": "https://grapheneos.org/faq#recommended-devices"
+    },
+    {
+      "id": "gos-web-hash",
+      "title": "Installateur web GrapheneOS : empreinte de la clé de démarrage vérifié",
+      "url": "https://grapheneos.org/install/web#verified-boot-key-hash"
+    },
+    {
+      "id": "google-fastboot-reset",
+      "title": "Aide Pixel : réinitialiser manuellement votre téléphone Pixel en mode fastboot",
+      "url": "https://support.google.com/pixelphone/answer/16493042"
+    },
+    {
+      "id": "gos-web-attestation",
+      "title": "Installateur web GrapheneOS : attestation matérielle",
+      "url": "https://grapheneos.org/install/web#hardware-based-attestation"
+    },
+    {
+      "id": "gos-web-stock",
+      "title": "Installateur web GrapheneOS : remplacer GrapheneOS par le système d’origine",
+      "url": "https://grapheneos.org/install/web#replacing-grapheneos-with-the-stock-os"
+    },
+    {
+      "id": "gos-cli-stock",
+      "title": "Installation de GrapheneOS en ligne de commande : remplacer GrapheneOS par le système d’origine",
+      "url": "https://grapheneos.org/install/cli#replacing-grapheneos-with-the-stock-os"
+    },
+    {
+      "id": "google-flash-tool",
+      "title": "Google Android Flash Tool : retour aux versions publiques (d’origine)",
+      "url": "https://flash.android.com/back-to-public"
+    },
+    {
+      "id": "gsma-sgp22",
+      "title": "GSMA SGP.22, RSP Technical Specification, version 2.6 (PDF)",
+      "url": "https://www.gsma.com/solutions-and-impact/technologies/esim/wp-content/uploads/2024/09/SGP.22-v2.6.pdf"
+    },
+    {
+      "id": "gos-faq-frp",
+      "title": "FAQ GrapheneOS : GrapheneOS propose-t-il la Factory Reset Protection ?",
+      "url": "https://grapheneos.org/faq#anti-theft"
+    },
+    {
+      "id": "google-frp",
+      "title": "Aide Pixel : empêcher d’autres personnes d’utiliser votre appareil sans autorisation",
+      "url": "https://support.google.com/pixelphone/answer/6172890"
+    }
+  ]
+}

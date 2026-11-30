@@ -1,0 +1,172 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Code et mot de passe de contrainte : ce qu’ils font, et ce que vous perdez",
+  "summary": "Un deuxième code qui efface d’un coup le téléphone et ses eSIM. Lisez ceci avant de l’activer.",
+  "lede": "À la fin, vous savez exactement ce qu’un code de contrainte efface, ce qu’il vous faudrait pour repartir, et comment éviter de le déclencher par erreur.",
+  "keywords": "Duress PIN, Duress Password, code de contrainte, effacement, code panique, réinitialisation, effacer le téléphone, eSIM supprimée, effacement d’urgence, écran de verrouillage, récupération",
+  "sections": [
+    {
+      "id": "what-happens",
+      "h2": "Ce qui se passe quand on le saisit",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Un code ou mot de passe de contrainte (duress) est un deuxième code que vous choisissez. Quand quelqu’un le tape là où le téléphone demande votre code ou mot de passe, le téléphone s’efface. Cela vaut pour l’écran de verrouillage et toute autre demande de votre méthode de verrouillage.",
+          "src": ["gos-features-duress"]
+        },
+        {
+          "type": "p",
+          "text": "L’effacement est irréversible et ne peut pas être interrompu. Le téléphone ne redémarre pas avant. Il détruit les clés qui protègent vos données, qui ne peuvent donc pas être récupérées. Il supprime aussi chaque eSIM installée, puis s’éteint.",
+          "src": ["gos-features-duress", "gos-releases"]
+        }
+      ]
+    },
+    {
+      "id": "set-up",
+      "h2": "La mise en place : un code et un mot de passe",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Dans le profil Propriétaire, ouvrez <strong>Paramètres › Sécurité et confidentialité › Déverrouillage de l’appareil › Duress Password</strong>.",
+            "Choisissez un code de contrainte. Il ne sert que là où le téléphone demande un code.",
+            "Choisissez un mot de passe de contrainte. Il ne sert que là où le téléphone demande un mot de passe."
+          ],
+          "src": ["gos-features-duress"]
+        },
+        {
+          "type": "p",
+          "text": "Il faut les deux, même si vous n’utilisez qu’un code. Des profils différents peuvent avoir des méthodes de verrouillage différentes, et la fonction doit toutes les couvrir.",
+          "src": ["gos-features-duress"]
+        },
+        {
+          "type": "shot",
+          "shot": "duress-setting",
+          "caption": "L’écran Duress Password dans le profil Propriétaire"
+        }
+      ]
+    },
+    {
+      "id": "where-it-works",
+      "h2": "Où il marche, et où il ne marche pas",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Il marche sur l’écran de verrouillage et dans les autres demandes de votre méthode de verrouillage.",
+            "Le code de contrainte marche aussi comme deuxième code du déverrouillage par empreinte à deux facteurs.",
+            "Il ne marche pas quand on le tape comme code PIN de la SIM.",
+            "Si un code de contrainte est identique à votre vrai code ou mot de passe, le vrai l’emporte, et rien n’est effacé."
+          ],
+          "src": ["gos-features-duress"]
+        }
+      ]
+    },
+    {
+      "id": "what-you-lose",
+      "h2": "Ce que vous perdez",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Tout ce qui est sur le téléphone : applis, photos, messages et réglages, dans chaque profil.",
+            "<strong>Vos eSIM GhostBee.</strong> Elles sont supprimées du téléphone avec tout le reste. Un code d’activation ne marche qu’une fois : l’ancien code ne ramènera pas l’eSIM.",
+            "Votre connexion à l’appli GhostBee sur ce téléphone."
+          ],
+          "src": ["gos-features-duress", "ghostbee-esim-once"]
+        },
+        {
+          "type": "warn",
+          "text": "Un effacement que vous déclenchez vous-même n’est pas une faute de notre part. Un forfait qui s’est connecté et a consommé des données n’est pas remboursé pour cette raison. La <a href=\"https://roambee.io/legal/refund\">politique de remboursement</a> donne les détails. Avant de compter sur une réinstallation, contactez-nous depuis l’appli : savoir si une eSIM utilisée peut être réémise dépend du réseau qui l’a émise.",
+          "src": ["ghostbee-refund", "ghostbee-esim-once"]
+        }
+      ]
+    },
+    {
+      "id": "recovery",
+      "h2": "Repartir",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Votre compte GhostBee n’est pas sur le téléphone : un effacement ne le supprime pas. Sur le téléphone réinitialisé, installez l’appli et connectez-vous avec votre pseudo et votre phrase de récupération. C’est pourquoi la phrase va sur papier ou sur métal, loin du téléphone, jamais dans un cloud ni dans un gestionnaire de mots de passe."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Réinstallez GrapheneOS, puis restaurez vos applis et vos données depuis une sauvegarde, si vous en avez fait une.",
+            "Connectez-vous à GhostBee avec votre pseudo et votre phrase de récupération.",
+            "Achetez une nouvelle eSIM et ajoutez-la dans le profil Propriétaire."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Faites des sauvegardes régulières avant d’activer cette fonction. Une sauvegarde rangée loin du téléphone est le seul moyen de récupérer vos données."
+        }
+      ]
+    },
+    {
+      "id": "avoiding-accidents",
+      "h2": "Éviter les accidents",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Choisissez des codes de contrainte nettement différents des vrais, pas à un chiffre près.",
+            "N’utilisez pas un code qu’un enfant ou un ami pourrait deviner et essayer pour s’amuser.",
+            "Entraînez-vous à votre vrai déverrouillage jusqu’à ce qu’il soit automatique, avant d’ajouter un code de contrainte.",
+            "Ne le testez jamais sur un téléphone dont vous avez besoin. Rien ne demande « Êtes-vous sûr ? »"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Si vous ne voyez aucune situation où vous l’utiliseriez, vous n’en avez sans doute pas besoin. Il convient à un modèle de menace à haut risque, pas à la vie privée du quotidien."
+        }
+      ]
+    },
+    {
+      "id": "the-law",
+      "h2": "La loi",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Dans certaines situations, effacer un appareil peut être en soi une infraction. Un exemple : au Royaume-Uni, c’est une infraction de faire volontairement obstacle à un examen au titre du Schedule 7 du Terrorism Act 2000, ou de chercher à le faire échouer. D’autres pays ont leurs propres règles.",
+          "src": ["uk-tact-sch7-18"]
+        },
+        {
+          "type": "note",
+          "text": "Ce guide explique une fonction. Ce n’est pas un conseil juridique, et nous ne suggérons pas de l’utiliser à une frontière, face à la police ou lors d’un contrôle."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-features-duress",
+      "title": "Fonctionnalités de GrapheneOS : code et mot de passe de contrainte",
+      "url": "https://grapheneos.org/features#duress"
+    },
+    {
+      "id": "gos-releases",
+      "title": "Versions de GrapheneOS et changelogs",
+      "url": "https://grapheneos.org/releases"
+    },
+    {
+      "id": "uk-tact-sch7-18",
+      "title": "legislation.gov.uk : Terrorism Act 2000, Schedule 7, paragraphe 18",
+      "url": "https://www.legislation.gov.uk/ukpga/2000/11/schedule/7/paragraph/18"
+    },
+    {
+      "id": "ghostbee-esim-once",
+      "title": "Guide GhostBee : Comment une eSIM arrive sur votre téléphone (pourquoi un code ne marche qu’une fois)",
+      "url": "https://ghostbee.io/guide/how-esim-works#sec-works-once"
+    },
+    {
+      "id": "ghostbee-refund",
+      "title": "Politique de remboursement de Roambee (s’applique à GhostBee)",
+      "url": "https://roambee.io/legal/refund"
+    }
+  ]
+}

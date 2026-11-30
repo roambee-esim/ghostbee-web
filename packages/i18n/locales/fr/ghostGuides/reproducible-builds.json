@@ -1,0 +1,174 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Les builds reproductibles, expliqués",
+  "summary": "Ce que cela veut dire quand n’importe qui peut recompiler une application depuis son code source et obtenir le même fichier, qui le vérifie aujourd’hui, et où en est GhostBee.",
+  "lede": "À la fin, vous savez ce que prouve un build reproductible, pourquoi les signatures le compliquent, quelles sources d’applications le vérifient, et ce que GhostBee propose ou pas encore.",
+  "keywords": "builds reproductibles, build déterministe, recompiler, code source, vérifier, F-Droid, IzzyOnDroid, rbtlog, signature APK, build GrapheneOS, chaîne d’approvisionnement",
+  "sections": [
+    {
+      "id": "the-idea",
+      "h2": "L’idée en une image",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Un build est reproductible quand n’importe qui peut prendre le même code source, le même environnement et les mêmes étapes de build, et obtenir un fichier identique au fichier publié, bit pour bit. On compare les deux fichiers par leurs empreintes.",
+          "src": [
+            "rb-definition"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "reproducible-flow",
+          "kind": "diagram",
+          "caption": "La même source, les mêmes outils et les mêmes étapes, compilés par deux personnes, donnent deux fichiers avec la même empreinte"
+        },
+        {
+          "type": "p",
+          "text": "Pourquoi c’est important : un code source ouvert vous permet de lire ce qu’une application doit faire. Un build reproductible vous permet de vérifier que l’application installée a bien été produite à partir de ce code, sans rien d’ajouté en route."
+        }
+      ]
+    },
+    {
+      "id": "signatures",
+      "h2": "Pourquoi les signatures rendent « identique » délicat",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Une application Android est signée avec la clé privée du développeur, et la signature fait partie de l’APK. Personne d’autre n’a cette clé, donc personne d’autre ne peut produire exactement le fichier signé.",
+          "src": [
+            "android-app-signing"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Les vérificateurs contournent cela de deux façons. Ils comparent tout sauf la signature. Ou, comme F-Droid, ils copient la signature du développeur sur leur propre build non signé et vérifient qu’elle reste valide. Avec les signatures APK modernes, cela ne marche que si le reste du fichier correspond octet par octet.",
+          "src": [
+            "fdroid-rb"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grapheneos",
+      "h2": "Les builds de GrapheneOS et la reproductibilité",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "La documentation de build de GrapheneOS explique comment reproduire un build passé. Vous fixez la date et le numéro de build de cette version, puis vous la compilez comme un build officiel.",
+          "src": [
+            "gos-build-rb"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Elle indique aussi la limite. La signature des versions a lieu après le build et remplace les signatures et les données de vérification : seul quelqu’un ayant les mêmes clés privées peut reproduire ces parties. Pour comparer avec une version officielle, vous comparez tout sauf les signatures.",
+          "src": [
+            "gos-build-rb"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "app-stores",
+      "h2": "Les sources d’applications qui vérifient la reproductibilité",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>F-Droid</strong> recompile une application depuis son code source et la compare à l’APK du développeur en copiant la signature. Il ne publie l’APK signé par le développeur que s’ils correspondent, et saute une version qui ne correspond pas.",
+            "<strong>IzzyOnDroid</strong> ne compile pas les applications lui-même. Des builders de vérification séparés recompilent les applications et les comparent à l’APK du développeur. Une application qui passe reçoit un badge ; un échec n’est pas forcément dangereux, car un build peut différer pour des raisons sans gravité."
+          ],
+          "src": [
+            "fdroid-rb",
+            "izzy-rb"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Dans les deux cas, une vérification couvre les versions recompilées. Elle ne dit rien des versions que personne n’a recompilées.",
+          "src": [
+            "fdroid-rb",
+            "izzy-rb"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ghostbee-today",
+      "h2": "GhostBee aujourd’hui",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nous n’affirmons pas que l’application GhostBee est reproductible. Personne ne l’a encore recompilée de façon indépendante avec un résultat identique à notre version, donc nous disons « pas encore »."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Ce que nous publions : l’APK, son empreinte SHA-256 et l’empreinte de notre certificat de signature sur la page <a href=\"/guide/download\">Téléchargement</a>.",
+            "Ce que nous prévoyons : le code source de l’application dans un dépôt public à la sortie. Le serveur n’est pas open source.",
+            "Ce que cela vous apporte : vous pouvez lire ce que fait l’application et vérifier que votre fichier est celui que nous avons signé. Cela ne prouve pas encore que notre APK a été compilé depuis ce code source."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "D’ici là, <a href=\"/guide/verify-an-apk\">vérifier l’APK</a> est le contrôle que vous pouvez faire. La page Téléchargement liste aussi ce que l’application demande à Android."
+        }
+      ]
+    },
+    {
+      "id": "check-it-yourself",
+      "h2": "Comment vous pourriez vérifier une application vous-même",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Pour une application dont le développeur documente un build reproductible, le travail ressemble à ceci. Les étapes exactes viennent du développeur, pas de nous."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Récupérez le code source à la version exacte de la publication.",
+            "Préparez l’environnement de build décrit par le développeur : mêmes outils et mêmes versions.",
+            "Compilez l’application sans la signer.",
+            "Comparez votre fichier à l’APK publié, sans la signature, ou utilisez un outil qui recopie la signature et la vérifie.",
+            "Toute différence signifie que les builds ne correspondent pas. Elle peut être sans gravité, comme un horodatage, mais l’affirmation n’est prouvée que lorsque tout correspond."
+          ],
+          "src": [
+            "rb-definition",
+            "fdroid-rb",
+            "izzy-rb"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "rb-definition",
+      "title": "Reproducible Builds : définitions",
+      "url": "https://reproducible-builds.org/docs/definition/"
+    },
+    {
+      "id": "android-app-signing",
+      "title": "Android Developers : Sign your app",
+      "url": "https://developer.android.com/studio/publish/app-signing"
+    },
+    {
+      "id": "fdroid-rb",
+      "title": "Documentation F-Droid : Reproducible Builds",
+      "url": "https://f-droid.org/en/docs/Reproducible_Builds/"
+    },
+    {
+      "id": "gos-build-rb",
+      "title": "Documentation de build de GrapheneOS : Reproducible builds",
+      "url": "https://grapheneos.org/build#reproducible-builds"
+    },
+    {
+      "id": "izzy-rb",
+      "title": "IzzyOnDroid : Reproducible Builds",
+      "url": "https://izzyondroid.org/about/security/ReproducibleBuilds/"
+    }
+  ]
+}

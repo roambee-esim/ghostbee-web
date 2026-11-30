@@ -1,0 +1,273 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "So funktioniert eine Krypto-Zahlung bei GhostBee",
+  "summary": "Von „Zahlung erstellen“ bis „eSIM bereit“: das Angebot, der genaue Betrag, die Frist, Bestätigungen und was passiert, wenn du zu wenig, zu viel oder zu spät sendest.",
+  "lede": "Am Ende kannst du den Zahlungsbildschirm lesen, weißt, warum eine Zahlung Zeit braucht, und was zu tun ist, wenn etwas schiefgeht.",
+  "keywords": "Krypto-Zahlung, Kasse, mit Krypto bezahlen, Angebot, Kurs, Einzahlungsadresse, Zahlungsadresse, QR-Code, Bestätigungen, zu wenig bezahlt, zu viel bezahlt, verspätete Zahlung, abgelaufen, zurückgehaltene Zahlung, Guthaben, Bitcoin, USDT, USDC, TRON, TON",
+  "sections": [
+    {
+      "id": "price-and-quote",
+      "h2": "Der Preis ist in EUR, das Angebot in deiner Coin",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Jeder GhostBee-Tarif hat einen Preis in EUR. An der Kasse wählst du eine Coin und ein Netzwerk, und die App rechnet den Preis in einen genauen Betrag dieser Coin um.",
+          "src": [
+            "ghostbee-pay"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Dieser Betrag ist das <strong>Angebot</strong>. Es nutzt den aktuellen Marktpreis der Coin und schlägt eine Krypto-Gebühr auf. Die <a href=\"https://roambee.io/legal/terms#paying-with-crypto\">Nutzungsbedingungen</a> nennen die aktuelle Gebühr und wie lange ein Angebot gilt.",
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Das Angebot ist für begrenzte Zeit fest. Ändert sich der Kurs in dieser Zeit, ändert sich dein Betrag nicht. Der Zahlungsbildschirm zeigt, wie viel Zeit bleibt.",
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-checkout",
+          "caption": "Der Kassenbildschirm: der Tarif, sein Preis in EUR und die Liste der Coins und Netzwerke zum Bezahlen"
+        }
+      ]
+    },
+    {
+      "id": "the-payment-screen",
+      "h2": "Adresse, Betrag und Frist",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nachdem du <strong>Zahlung erstellen</strong> gewählt hast, zeigt der Zahlungsbildschirm alles, was deine Wallet braucht:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Coin und Netzwerk</strong>: was du sendest und auf welcher Blockchain. USDT auf TRON und USDT auf TON sind verschiedene Zahlungen.",
+            "<strong>Betrag</strong>: der genaue Betrag in dieser Coin.",
+            "<strong>Adresse</strong>: wohin du sendest. In den meisten Netzwerken bekommt jede Bestellung eine eigene Adresse.",
+            "<strong>Kommentar (Memo)</strong>, nur bei TON: Alle TON-Bestellungen teilen sich eine Adresse. Der Kommentar sagt uns, zu welcher Bestellung eine Überweisung gehört.",
+            "<strong>Verbleibende Zeit</strong>: wie lange das Angebot fest bleibt."
+          ],
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Sende nur die angezeigte Coin, im angezeigten Netzwerk, an die angezeigte Adresse. Eine andere Coin oder ein anderes Netzwerk erreicht deine Bestellung nie, und das Geld kann verloren sein. <a href=\"/guide/send-without-mistakes\">Krypto senden, ohne sie zu verlieren</a> erklärt die Prüfungen.",
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Deine Wallet zahlt die Netzwerkgebühr zusätzlich zum Betrag. Was ankommt, muss trotzdem das Angebot decken. Zahlst du von einer Börse, prüfe, ob sie ihre Auszahlungsgebühr vom eingegebenen Betrag abzieht.",
+          "src": [
+            "terms-crypto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qr-or-copy",
+      "h2": "Von einem anderen Gerät oder von diesem Handy bezahlen",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ein Handy kann keinen QR-Code auf seinem eigenen Bildschirm scannen. Wie du bezahlst, hängt also davon ab, wo deine Wallet ist."
+        },
+        {
+          "type": "h3",
+          "text": "Wallet auf einem anderen Gerät"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Öffne die Wallet auf dem anderen Gerät und wähle Senden oder Scannen.",
+            "Scanne den QR-Code auf dem GhostBee-Zahlungsbildschirm. Er enthält die Adresse, den Betrag und bei TON den Kommentar.",
+            "Vergleiche vor dem Bestätigen Adresse, Betrag und Netzwerk in der Wallet mit dem GhostBee-Bildschirm. Manche Wallets lesen aus einem QR-Code nur die Adresse."
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-pay-qr",
+          "caption": "Der Zahlungsbildschirm mit QR-Code, Betrag, Netzwerk und verbleibender Zeit"
+        },
+        {
+          "type": "h3",
+          "text": "Wallet auf diesem Handy"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Wähle <strong>In Wallet-App öffnen</strong>. Kann eine Wallet-App auf dem Handy die Zahlung verarbeiten, öffnet sie sich mit ausgefüllten Angaben.",
+            "Öffnet sich keine App, kopiere die Adresse und füge sie in deine Wallet ein. Kopiere dann auch den Betrag und füge ihn ein. Bei TON kopierst du zusätzlich den Kommentar.",
+            "Vergleiche die eingefügte Adresse mit dem GhostBee-Bildschirm und sende dann."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confirmations",
+      "h2": "Bestätigungen: warum eine Zahlung nicht sofort zählt",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Beim Senden übergibt deine Wallet die Transaktion an das Netzwerk. Sie zählt, sobald sie in einem Block steht, und jeder folgende Block fügt eine weitere <strong>Bestätigung</strong> hinzu. Jede Bestätigung macht eine Umkehrung unwahrscheinlicher.",
+          "src": [
+            "btc-confirm"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Die Geschwindigkeit hängt vom Netzwerk ab. Bitcoin fügt im Schnitt etwa alle 10 Minuten einen Block hinzu, aber ein einzelner Block kann viel früher oder später kommen. Eine niedrige Gebühr kann die erste Bestätigung verzögern. Bei TON ist eine Überweisung nach einem Block der Hauptkette endgültig, meist innerhalb einer Sekunde.",
+          "src": [
+            "btc-confirm",
+            "ton-finality"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Der Zahlungsbildschirm zeigt, wie viele Bestätigungen deine Coin braucht und wie viele sie hat. Er prüft selbst, solange er offen ist. Hören die automatischen Prüfungen auf, wähle <strong>Jetzt prüfen</strong>."
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Warten auf Zahlung</strong>: Es ist noch nichts angekommen.",
+            "<strong>Zahlung erkannt</strong>: Deine Überweisung ist im Netzwerk und sammelt Bestätigungen.",
+            "<strong>Bezahlt</strong>: Die Zahlung ist bestätigt, und die eSIM wird vorbereitet.",
+            "<strong>Geliefert</strong>: Der Aktivierungscode ist in der App."
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-pay-status",
+          "caption": "Der Zahlungsstatus: Zahlung erkannt, mit der Zahl der bisherigen und der nötigen Bestätigungen"
+        }
+      ]
+    },
+    {
+      "id": "under-over-late",
+      "h2": "Zu wenig, zu viel oder zu spät",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Beträge stimmen nicht immer bis zur letzten Stelle. Die Nutzungsbedingungen erlauben eine kleine Abweichung unter dem Angebot, damit Rundungen keine Bestellung blockieren. Darüber hinaus gilt:",
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Zu wenig</strong> („Betrag zu niedrig“): Nichts ist verloren. Sende den Rest an dieselbe Adresse, mit derselben Coin im selben Netzwerk, und die Bestellung wird von selbst abgeschlossen. Oder schreib uns, damit wir die Bestellung für den angekommenen Betrag abschließen oder ihn erstatten.",
+            "<strong>Zu viel</strong>: Die Bestellung geht durch. Du kannst uns bitten, den Überschuss zurückzusenden.",
+            "<strong>Zu spät</strong> („Abgelaufen“): Kommt rechtzeitig nichts an, wird die Bestellung storniert. Später ankommende Coins werden trotzdem erkannt, aber nicht automatisch bearbeitet. Schreib uns: Wir liefern die Bestellung, wenn die Zahlung sie deckt, oder erstatten sie."
+          ],
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Coins zurückzusenden kostet eine Netzwerkgebühr und unseren Aufwand. Die <a href=\"https://roambee.io/legal/refund#crypto-refunds\">Erstattungsrichtlinie</a> erklärt die Bearbeitungsgebühr, die von einer Krypto-Erstattung abgezogen wird.",
+          "src": [
+            "refund-crypto"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Du erreichst uns unter <a href=\"mailto:{{supportEmail}}\">{{supportEmail}}</a>, mit deiner Bestellnummer. Wir fragen nie nach deiner Wiederherstellungsphrase oder den Schlüsseln deiner Wallet."
+        }
+      ]
+    },
+    {
+      "id": "held-payments",
+      "h2": "Zurückgehaltene Zahlungen",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Wir prüfen die Adressen, von denen eine Zahlung kommt, mit einer lokalen Kopie der Krypto-Adressen auf der US-Sanktionsliste (der OFAC-SDN-Liste). Die Adressen werden nie an einen externen Dienst gesendet.",
+          "src": [
+            "ghostbee-pay",
+            "ofac-562"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Passt eine Absenderadresse, oder können wir die Absenderadressen nicht lesen, wird die Bestellung zurückgehalten. Sie zeigt <strong>Wird geprüft</strong>, und es wird keine eSIM ausgegeben, bis unser Team sie geprüft hat. Danach liefert es die Bestellung oder erstattet sie."
+        },
+        {
+          "type": "p",
+          "text": "Wir bieten nur Coins an, deren Absenderadressen wir lesen können. Deshalb fehlen in der Liste manche Coins, die du aus anderen Shops kennst."
+        }
+      ]
+    },
+    {
+      "id": "pay-from-credit",
+      "h2": "Stattdessen mit Guthaben bezahlen",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Du kannst auch Prepaid-Guthaben aufladen und damit Tarife bezahlen. Ein Tarif aus Guthaben kostet seinen EUR-Preis und ist sofort bezahlt: kein Angebot, keine Adresse und kein Warten auf Bestätigungen.",
+          "src": [
+            "ghostbee-credit"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Eine Aufladung selbst ist eine Krypto-Zahlung wie oben beschrieben. Das Guthaben wird gutgeschrieben, sobald diese Zahlung bestätigt ist. Reicht dein Guthaben für einen Tarif nicht, zeigt die App die Differenz. Eine Bestellung lässt sich nicht zwischen Guthaben und Krypto aufteilen.",
+          "src": [
+            "ghostbee-credit"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghostbee-pay",
+      "title": "GhostBee-Konto: mit Krypto bezahlen",
+      "url": "https://ghostbee.io/guide/account#h-pay"
+    },
+    {
+      "id": "ghostbee-credit",
+      "title": "GhostBee-Konto: Prepaid-Guthaben",
+      "url": "https://ghostbee.io/guide/account#h-credit"
+    },
+    {
+      "id": "terms-crypto",
+      "title": "Nutzungsbedingungen: mit Krypto bezahlen",
+      "url": "https://roambee.io/legal/terms#paying-with-crypto"
+    },
+    {
+      "id": "refund-crypto",
+      "title": "Erstattungsrichtlinie: Krypto-Zahlungen",
+      "url": "https://roambee.io/legal/refund#crypto-refunds"
+    },
+    {
+      "id": "btc-confirm",
+      "title": "Bitcoin.org FAQ: Warum muss ich auf eine Bestätigung warten?",
+      "url": "https://bitcoin.org/en/faq#why-do-i-have-to-wait-10-minutes"
+    },
+    {
+      "id": "ton-finality",
+      "title": "TON-Dokumentation: Zahlungsabwicklung, Endgültigkeit von Transaktionen",
+      "url": "https://docs.ton.org/applications/payments/overview#transaction-finality"
+    },
+    {
+      "id": "ofac-562",
+      "title": "OFAC FAQ 562: Adressen digitaler Währungen auf der SDN-Liste",
+      "url": "https://ofac.treasury.gov/faqs/562"
+    }
+  ]
+}

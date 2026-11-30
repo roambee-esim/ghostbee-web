@@ -1,0 +1,299 @@
+/*
+ * ghostbee.io effects, v2 (on top of the ones in ghost.css). CSS first; src/scripts/fx.ts only adds
+ * classes / custom properties (CSSOM, allowed by `style-src 'self'`). Everything that moves sits
+ * under `prefers-reduced-motion: no-preference`, never blocks a click (pointer-events: none) and
+ * animates transform / opacity / clip-path only (no layout shift). Without JS every text is
+ * simply there.
+ */
+
+/* (a) Decrypt: the heading's own text turns transparent while an aria-hidden canvas on top draws
+   glyphs at each grapheme's real position, resolving into the text (fx.ts, <= 600 ms, once).
+   Markers (::before) and chips stay visible. */
+.dx {
+  position: relative;
+}
+.dx-run {
+  -webkit-text-fill-color: transparent;
+}
+.dx-run::before,
+.dx-run::after,
+.dx-run .chip {
+  -webkit-text-fill-color: initial;
+}
+.dx__layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+/* (b) HUD reticle that follows a fine pointer (fx.ts creates it; never on touch or reduced
+   motion, hidden over text inputs). */
+.reticle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  will-change: transform;
+}
+.reticle[data-mode="on"],
+.reticle[data-mode="lock"] {
+  opacity: 1;
+}
+.reticle__r {
+  --c: 7px;
+  position: absolute;
+  left: -15px;
+  top: -15px;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgb(232 230 225 / 0.45);
+  -webkit-mask:
+    conic-gradient(at var(--c) var(--c), #0000 75%, #000 0) 0 0 / calc(100% - var(--c))
+    calc(100% - var(--c));
+  mask:
+    conic-gradient(at var(--c) var(--c), #0000 75%, #000 0) 0 0 / calc(100% - var(--c))
+    calc(100% - var(--c));
+  transition:
+    transform 0.22s var(--gh-ease),
+    border-color 0.16s ease;
+}
+.reticle__d {
+  position: absolute;
+  left: -2px;
+  top: -2px;
+  width: 4px;
+  height: 4px;
+  background: var(--gh-red);
+  box-shadow: 0 0 8px var(--gh-red);
+  opacity: 0.8;
+}
+.reticle[data-mode="lock"] .reticle__r {
+  transform: scale(0.72) rotate(45deg);
+  border-color: var(--gh-red);
+}
+@media (forced-colors: active) {
+  .reticle {
+    display: none;
+  }
+}
+
+/* (c) Terminal lines that type on first view (fx.ts arms them below the fold). */
+.tt-arm {
+  clip-path: inset(0 100% 0 0);
+}
+.tt-arm:dir(rtl) {
+  clip-path: inset(0 0 0 100%);
+}
+.tt-go {
+  animation: gh-type var(--tt-d, 600ms) steps(var(--tt-n, 24), end) both;
+}
+.tt-go:dir(rtl) {
+  animation-name: gh-type-rtl;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* (d) Hero parallax: transform only, the image is a little larger than its frame so the shift
+     never shows an edge. fx.ts sets --py / --px on .hero__media. */
+  .hero__media img {
+    scale: 1.08;
+    translate: var(--px, 0px) var(--py, 0px);
+  }
+
+  /* (e) Scan line over a card on hover / keyboard focus, once. */
+  :is(.card, .pathcard, .readout__col, .pager a, .hud)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0;
+    background:
+      linear-gradient(
+        to bottom,
+        transparent 0,
+        rgb(255 68 56 / 0.06) 44%,
+        rgb(255 68 56 / 0.4) 49.6%,
+        rgb(255 68 56 / 0.4) 50%,
+        transparent 50.4%
+      )
+      no-repeat 0 100% / 100% 220%;
+  }
+  :is(.card, .pathcard, .readout__col, .pager a, .hud):is(
+    :hover,
+    :focus-visible,
+    :focus-within
+  )::before {
+    animation: gh-scanline 0.95s var(--gh-ease) 1 both;
+  }
+  .foot__id.hud::before {
+    content: none;
+  }
+
+  /* (e) Red lock-on pulse on the primary buttons: brackets close in and fade, while hovered or
+     focused. */
+  .btn--eye::before {
+    --c: 9px;
+    content: "";
+    position: absolute;
+    inset: 5px;
+    pointer-events: none;
+    opacity: 0;
+    border: 1.5px solid var(--gh-on-red);
+    -webkit-mask:
+      conic-gradient(at var(--c) var(--c), #0000 75%, #000 0) 0 0 / calc(100% - var(--c))
+      calc(100% - var(--c));
+    mask:
+      conic-gradient(at var(--c) var(--c), #0000 75%, #000 0) 0 0 / calc(100% - var(--c))
+      calc(100% - var(--c));
+  }
+  .btn--eye:is(:hover, :focus-visible)::before {
+    animation: gh-lockon 1.1s var(--gh-ease) infinite;
+  }
+  .btn--eye:is(:hover, :focus-visible) {
+    animation: gh-eye-pulse 1.1s ease-out infinite;
+  }
+
+  /* (f) Language switch: the list opens through a burst of noise and scan slices (CSS only); a
+     link glitches on hover / focus and when pressed. */
+  .lang[open] .lang__list {
+    animation: gh-noise-in 300ms steps(5, end) 1 both;
+  }
+  .lang__list::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background:
+      repeating-linear-gradient(to bottom, rgb(255 68 56 / 0.22) 0 1px, transparent 1px 3px),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: screen;
+  }
+  .lang[open] .lang__list::before {
+    animation: gh-noise-flash 420ms steps(6, end) 1 both;
+  }
+  :is(.lang__list, .foot__langs) a:is(:hover, :focus-visible) {
+    animation: gh-glitch 160ms steps(2, end) 1;
+  }
+  :is(.lang__list, .foot__langs) a:active {
+    animation: gh-glitch-hard 240ms steps(3, end) infinite;
+  }
+}
+
+@keyframes gh-scanline {
+  0% {
+    opacity: 0;
+    background-position: 0 100%;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    background-position: 0 0;
+  }
+}
+@keyframes gh-lockon {
+  0% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+  40% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+@keyframes gh-eye-pulse {
+  0%,
+  100% {
+    background-color: var(--gh-red);
+  }
+  40% {
+    background-color: #ff6a60;
+  }
+}
+@keyframes gh-noise-in {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 0 92% 0);
+    transform: translateX(-3px);
+  }
+  25% {
+    opacity: 1;
+    clip-path: inset(30% 0 40% 0);
+    transform: translateX(3px);
+  }
+  50% {
+    clip-path: inset(0 0 55% 0);
+    transform: translateX(-2px);
+  }
+  75% {
+    clip-path: inset(10% 0 0 0);
+    transform: translateX(1px);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0);
+    transform: none;
+  }
+}
+@keyframes gh-noise-flash {
+  0% {
+    opacity: 0.7;
+  }
+  60% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes gh-glitch-hard {
+  0% {
+    text-shadow:
+      3px 0 var(--gh-red),
+      -3px 0 rgb(232 230 225 / 0.7);
+    transform: translateX(2px);
+  }
+  50% {
+    text-shadow:
+      -3px 0 var(--gh-red),
+      3px 0 rgb(232 230 225 / 0.7);
+    transform: translateX(-2px);
+  }
+  100% {
+    text-shadow: none;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reticle {
+    display: none;
+  }
+  .tt-arm {
+    clip-path: none;
+  }
+}
+@media print {
+  .reticle,
+  .dx__layer {
+    display: none;
+  }
+  .dx-run {
+    -webkit-text-fill-color: initial;
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Supprimer votre compte GhostBee",
+  "summary": "Ce qui est supprimé tout de suite, ce qui reste pour la comptabilité et pourquoi, et ce qu’il advient de vos eSIM et de votre crédit.",
+  "lede": "À la fin, vous savez exactement ce que la suppression de votre compte efface et conserve, et vous avez fait les étapes préalables dans le bon ordre.",
+  "keywords": "supprimer le compte, effacer le compte, fermer le compte, effacement, droit à l’oubli, conservation des données, registres, comptabilité, renoncer au crédit, quitter GhostBee",
+  "sections": [
+    {
+      "id": "before-you-delete",
+      "h2": "Avant de supprimer",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>Vos eSIM continuent de fonctionner</strong> jusqu’à épuisement de leurs données ou de leurs jours. Supprimer le compte ne les retire pas de votre téléphone.",
+            "<strong>Le crédit est abandonné.</strong> Le crédit restant ne peut plus être remboursé une fois le compte supprimé.",
+            "<strong>Copiez ce dont vous avez encore besoin.</strong> Après la suppression, l’app ne peut plus afficher vos commandes, codes d’activation ni votre consommation.",
+            "<strong>Il vous faut votre phrase.</strong> La suppression demande une connexion datant de moins de 10 minutes, l’app peut donc vous la demander."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refund-first",
+      "h2": "Récupérer d’abord le crédit inutilisé",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Le crédit inutilisé peut être remboursé dans les 14 jours suivant la recharge, à l’adresse d’où venait la recharge. Si c’est votre cas, demandez d’abord le remboursement."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Ouvrez <strong>Compte › Crédit</strong> et touchez <strong>Demander un remboursement</strong> sous <strong>Rembourser le crédit inutilisé</strong>.",
+            "Attendez que l’app indique que votre demande de remboursement a été payée.",
+            "Supprimez ensuite le compte."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Les règles complètes sont dans <a href=\"/guide/credit-and-top-ups\">Crédit prépayé et recharges</a>."
+        }
+      ]
+    },
+    {
+      "id": "how-to-delete",
+      "h2": "Comment supprimer",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Ouvrez <strong>Compte</strong> et faites défiler jusqu’à <strong>Déconnexion et suppression</strong>.",
+            "Touchez <strong>Supprimer le compte</strong>. Si votre dernière connexion date de plus de 10 minutes, confirmez avec votre phrase de récupération.",
+            "Sous <strong>Saisissez votre pseudo pour confirmer</strong>, tapez votre pseudo.",
+            "Si le compte a encore du crédit, l’app affiche le montant. Cochez <strong>Je renonce à mes … de crédit</strong> pour continuer.",
+            "Touchez <strong>Supprimer le compte</strong>, ou <strong>Supprimer et renoncer à …</strong> si vous avez du crédit. L’app confirme : « Votre compte a été supprimé. »"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-delete-confirm",
+          "caption": "L’app GhostBee : l’écran Supprimer le compte, avec le champ du pseudo et l’avertissement sur le crédit"
+        }
+      ]
+    },
+    {
+      "id": "what-is-removed",
+      "h2": "Ce qui est supprimé tout de suite",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Votre pseudo.",
+            "Le hachage à clé de votre phrase de récupération.",
+            "Vos clés d’accès (les clés publiques que nous gardons) et vos sessions.",
+            "Vos réglages de renouvellement et de prolongation automatiques."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "La clé d’accès dans l’app de votre fournisseur y reste jusqu’à ce que vous la supprimiez. Une fois le compte supprimé, elle ne permet plus de se connecter à rien."
+        }
+      ]
+    },
+    {
+      "id": "what-stays",
+      "h2": "Ce qui reste, et pourquoi",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Vos commandes et les écritures de crédit restent, car les règles britanniques obligent une société à conserver sa comptabilité. La règle est de 6 ans à compter de la fin de l’exercice auquel elles se rapportent, et plus dans certains cas.",
+          "src": [
+            "govuk-records"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ces écritures ne sont plus liées à aucun compte. Elles contiennent des informations comme le forfait, le montant, la cryptomonnaie et l’identifiant de transaction, mais pas de pseudo. Nous n’avons de toute façon jamais enregistré votre e-mail, numéro de téléphone, nom ou adresse IP."
+        },
+        {
+          "type": "note",
+          "text": "Supprimer votre compte n’efface donc pas toute trace. Un paiement sur une blockchain publique y reste aussi pour toujours, quoi que nous supprimions."
+        }
+      ]
+    },
+    {
+      "id": "esims-after",
+      "h2": "Vos eSIM après la suppression",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Une eSIM installée se trouve sur votre téléphone, pas dans votre compte. Elle fonctionne jusqu’à épuisement. Pour la retirer du téléphone, voir <a href=\"/guide/manage-esims\">Désactiver, supprimer et transférer des eSIM</a>."
+        }
+      ]
+    },
+    {
+      "id": "coming-back",
+      "h2": "Revenir plus tard",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Vous pouvez créer un nouveau compte à tout moment, avec un nouveau pseudo et une nouvelle phrase. Rien ne passe de l’ancien compte : ni commandes, ni crédit, ni clés d’accès."
+        },
+        {
+          "type": "p",
+          "text": "Votre ancien pseudo redevient libre quand le compte est supprimé. Vous pourrez peut-être le reprendre, mais quelqu’un d’autre pourrait le prendre avant."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "govuk-records",
+      "title": "GOV.UK : gérer une société à responsabilité limitée, registres et comptabilité",
+      "url": "https://www.gov.uk/running-a-limited-company/company-and-accounting-records"
+    }
+  ]
+}

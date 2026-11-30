@@ -1,0 +1,299 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "GrapheneOS के लिए Pixel खरीदना, बिना किसी परेशानी के",
+  "summary": "नया, पुराना या रिफ़र्बिश्ड: पैसे देने से पहले कैसे जाँचें कि Pixel पर GrapheneOS चल सकता है।",
+  "metaDescription": "नया, पुराना या रिफ़र्बिश्ड: पैसे देने से पहले जाँचें कि Pixel पर GrapheneOS चलेगा। कैरियर लॉक, OEM अनलॉकिंग, IMEI जाँच और अपडेट कितने साल मिलेंगे।",
+  "lede": "आख़िर तक आप कुछ ही मिनटों में जाँच पाएँगे कि Pixel पर GrapheneOS चल सकता है या नहीं, वह चोरी की रिपोर्ट में है या नहीं, और उसे कब तक अपडेट मिलेंगे।",
+  "keywords": "Pixel खरीदें, पुराना Pixel, सेकंड-हैंड, रिफ़र्बिश्ड, कैरियर लॉक, OEM unlocking, ग्रे, SKU, मॉडल नंबर, IMEI, चोरी का फ़ोन, ब्लॉक लिस्ट, Factory Reset Protection, FRP, सपोर्ट का अंत",
+  "sections": [
+    {
+      "id": "which-model",
+      "h2": "कौन-सा मॉडल, एक मिनट में",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<a href=\"/guide/pixel\">Pixel चुनें</a> वाले चरण में समर्थित मॉडल दिए गए हैं और बताया गया है कि Pixel 8 या नया मॉडल बेहतर ख़रीद क्यों है। यह गाइड अगले सवाल के बारे में है: क्या आपके सामने रखे फ़ोन पर सच में GrapheneOS इंस्टॉल हो सकता है।"
+        },
+        {
+          "type": "p",
+          "text": "GrapheneOS FAQ Pixel 8 और उसके बाद के मॉडल की सलाह देता है। इन मॉडलों को लॉन्च से कम से कम 7 साल का सपोर्ट मिलता है, और इनमें हार्डवेयर मेमोरी टैगिंग है, जिसका इस्तेमाल GrapheneOS एक्सप्लॉइट से बचाव के लिए करता है।",
+          "src": [
+            "gos-faq-recommended"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shop-or-carrier",
+      "h2": "दुकान से नया या कैरियर से",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "दोनों में हार्डवेयर एक ही है। फ़र्क़ एक सेटिंग का है: मोबाइल कैरियर का बेचा फ़ोन बूटलोडर अनलॉक पर रोक के साथ आ सकता है, और तब आप GrapheneOS इंस्टॉल नहीं कर सकते।",
+          "src": [
+            "gos-faq-recommended",
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "GrapheneOS के अनुसार यह मुख्य रूप से अमेरिका के कुछ कैरियर के बेचे फ़ोन में होता है, और दूसरी जगहों पर आम नहीं है। सुरक्षित विकल्प है अनलॉक्ड बेचा गया फ़ोन, निर्माता या दुकान से, कैरियर कॉन्ट्रैक्ट के हिस्से के रूप में नहीं।",
+          "src": [
+            "gos-faq-recommended"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "\"SIM-अनलॉक्ड\" और \"बूटलोडर अनलॉक हो सकने वाला\" दो अलग बातें हैं। कोई फ़ोन हर SIM कार्ड ले सकता है और फिर भी OEM unlocking से मना कर सकता है। OEM unlocking के बारे में पूछें, SIM के बारे में नहीं।"
+        }
+      ]
+    },
+    {
+      "id": "carrier-locked",
+      "h2": "कैरियर-लॉक फ़ोन और OEM unlocking",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "कैरियर फ़ोन पर फ़ैक्टरी एक कैरियर ID लिख देती है। मूल सिस्टम उसे पढ़कर बूटलोडर अनलॉक बंद कर देता है। कैरियर शायद यह लॉक दूर से हटा सके, लेकिन GrapheneOS चेतावनी देता है कि सपोर्ट स्टाफ़ को अक्सर इसका तरीका नहीं पता होता।",
+          "src": [
+            "gos-web-prereq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "जिन मॉडलों को कैरियर-लॉक के साथ बेचा जा सकता है, उन पर OEM unlocking चालू करने से पहले मूल सिस्टम को इंटरनेट कनेक्शन चाहिए। इससे वह जाँचता है कि फ़ोन लॉक करके बेचा गया था या नहीं। इसलिए स्विच आज़माने से पहले फ़ोन को Wi-Fi से जोड़ें।",
+          "src": [
+            "gos-web-oem"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Pixel 6a एक ख़ास मामला है। उसका फ़ैक्टरी सॉफ़्टवेयर OEM unlocking चालू नहीं कर सकता। उसे over-the-air अपडेट से जून 2022 या बाद के रिलीज़ पर लाएँ, फिर फ़ैक्टरी रीसेट करें, तब स्विच काम करता है।",
+          "src": [
+            "gos-web-oem"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "oem-unlocking-greyed",
+          "caption": "मूल सिस्टम वाले Pixel पर Developer options, जहाँ OEM unlocking ग्रे है और चालू नहीं हो सकता"
+        }
+      ]
+    },
+    {
+      "id": "five-minute-test",
+      "h2": "पुराने फ़ोन की आमने-सामने जाँच: 5 मिनट का टेस्ट",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "पैसे देने से पहले यह विक्रेता के साथ, फ़ोन पर ही करें। आपको Wi-Fi चाहिए, जैसे अपने फ़ोन का हॉटस्पॉट।"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "विक्रेता से कहें कि वह अपना Google अकाउंट और स्क्रीन लॉक हटाए, फिर आपके सामने फ़ोन फ़ैक्टरी रीसेट करे। किसी और के अकाउंट से जुड़ा फ़ोन रीसेट के बाद भी ब्लॉक रह सकता है (नीचे देखें)।",
+            "पहली सेटअप स्क्रीन पूरी करें और Wi-Fi से जुड़ें। Google अकाउंट न जोड़ें।",
+            "<strong>Settings › About phone</strong> खोलें और <strong>Build number</strong> पर कई बार टैप करें, जब तक फ़ोन न बताए कि Developer options चालू हो गए हैं।",
+            "<strong>Settings › System › Developer options</strong> खोलें और जाँचें कि <strong>OEM unlocking</strong> चालू हो सकता है। अगर Wi-Fi जुड़ा होने पर भी यह ग्रे है, तो GrapheneOS के लिए यह फ़ोन न ख़रीदें।",
+            "नीचे की जाँच के लिए <strong>Settings › About phone</strong> से IMEI और मॉडल नंबर लिख लें।"
+          ],
+          "src": [
+            "gos-web-oem",
+            "google-frp"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "dev-oem-unlocking",
+          "caption": "Developer options, OEM unlocking चालू के साथ"
+        },
+        {
+          "type": "p",
+          "text": "पहले चरण की वजह Factory Reset Protection है। मूल Android पर, मालिक की सहमति के बिना रीसेट किया गया फ़ोन स्क्रीन लॉक या पहले से मौजूद Google अकाउंट माँगता है। अगर आप दोनों में से कुछ नहीं दे सकते, तो फ़ोन बिल्कुल इस्तेमाल नहीं कर सकते।",
+          "src": [
+            "google-frp"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "GrapheneOS इंस्टॉल होने के बाद इसका कोई महत्व नहीं रहता: GrapheneOS में Factory Reset Protection नहीं है। यह जाँच इंस्टॉल से पहले आपकी रक्षा करती है, जब फ़ोन पर अभी मूल सिस्टम है।",
+          "src": [
+            "gos-faq-frp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "model-and-sku",
+      "h2": "मॉडल और SKU की जाँच",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "हर Pixel मॉडल अलग-अलग क्षेत्रों के लिए कई वेरिएंट में आता है, हर एक का अपना मॉडल नंबर होता है। Google का टेक स्पेक्स पेज इन्हें हर वेरिएंट के मोबाइल बैंड के साथ दिखाता है।",
+          "src": [
+            "google-specs"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "मूल सिस्टम में मॉडल नंबर <strong>Settings › About phone</strong> में होता है। इंस्टॉल के बाद GrapheneOS इसे <strong>Settings › About phone › Model › Hardware SKU</strong> में दिखाता है।",
+          "src": [
+            "gos-usage-carrier"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "यह क्यों मायने रखता है: कुछ कैरियर दूसरे क्षेत्र से आयात किए Pixel पर VoLTE जैसी सुविधाएँ सीमित करते हैं, क्योंकि वे सिर्फ़ स्थानीय रूप से बिके वेरिएंट की IMEI रेंज को अनुमति देते हैं। अगर आपको स्थानीय कैरियर से कॉल करनी हैं, तो अपने क्षेत्र में बिका वेरिएंट ज़्यादा सुरक्षित विकल्प है। सिर्फ़ GhostBee डेटा के लिए यह जाँच कम ज़रूरी है।",
+          "src": [
+            "gos-usage-carrier"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "about-model-sku",
+          "caption": "GrapheneOS पर Settings › About phone › Model, Hardware SKU लाइन के साथ (सीरियल नंबर छिपा हुआ)"
+        }
+      ]
+    },
+    {
+      "id": "stolen-phones",
+      "h2": "चोरी के फ़ोन और IMEI जाँच",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "IMEI वह नंबर है जिससे मोबाइल नेटवर्क पर फ़ोन की पहचान होती है। Pixel इसे <strong>Settings › About phone</strong> में दिखाता है, और यह बॉक्स व SIM ट्रे पर भी छपा होता है। SIM स्लॉट और eSIM दोनों वाले फ़ोन में 2 IMEI नंबर होते हैं।",
+          "src": [
+            "google-imei"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "जाँचें कि Settings वाला IMEI बॉक्स और ट्रे वाले से मेल खाता है। मेल न खाए तो ख़रीदारी छोड़ दें।",
+            "मोबाइल ऑपरेटर खोए या चोरी हुए फ़ोन के IMEI GSMA Device Registry के ज़रिए साझा करते हैं। तब चोरी का फ़ोन दूसरे देशों में भी ब्लॉक हो सकता है।",
+            "GSMA Device Check भी चलाता है, जो उस ब्लॉक लिस्ट में किसी IMEI को खोजने वाली सेवा है। आपका मोबाइल ऑपरेटर भी शायद आपके लिए यह जाँच कर सके।"
+          ],
+          "src": [
+            "google-imei",
+            "gsma-imei-db"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "सिर्फ़ GSMA या मोबाइल ऑपरेटर की जाँच का इस्तेमाल करें। जो साइटें \"IMEI जाँचने\" के लिए पैसे या कुछ इंस्टॉल करने को कहें, वे ब्लॉक लिस्ट नहीं हैं।"
+        }
+      ]
+    },
+    {
+      "id": "refurbished-and-marketplaces",
+      "h2": "रिफ़र्बिश्ड, \"पहले से इंस्टॉल\" और मार्केटप्लेस विक्रेता",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "दुकान से रिफ़र्बिश्ड फ़ोन ठीक है, बशर्ते वह वही टेस्ट पास करे: OEM unlocking चालू हो सके और IMEI मेल खाए। पैसे देने से पहले टेस्ट माँगें, या वहाँ से ख़रीदें जहाँ फ़ोन लौटा सकें।"
+        },
+        {
+          "type": "p",
+          "text": "कुछ विक्रेता पहले से GrapheneOS इंस्टॉल किए Pixel बेचते हैं। GrapheneOS का लाइसेंस इसकी अनुमति देता है, लेकिन प्रोजेक्ट इनमें से किसी विक्रेता का समर्थन नहीं करता। उसकी आधिकारिक सलाह है कि समर्थित फ़ोन ख़रीदें और GrapheneOS ख़ुद इंस्टॉल करें।",
+          "src": [
+            "gos-faq-preinstalled"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "अगर फिर भी ख़रीदते हैं, तो <a href=\"/guide/preinstalled-and-back-to-stock\">पहले उसे जाँचें और रीसेट करें</a>: बूट की हैश मिलाएँ, recovery से फ़ैक्टरी रीसेट करें, फिर Auditor सेट करें।",
+          "src": [
+            "gos-faq-preinstalled"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end-of-support",
+      "h2": "सपोर्ट का अंत: आप असल में क्या ख़रीद रहे हैं",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS पूरे सुरक्षा अपडेट तभी तक दे सकता है जब तक निर्माता उन्हें जारी करता है। उसके बाद वह कुछ समय तक विस्तारित रिलीज़ दे सकता है, लेकिन उनमें हर सुधार नहीं हो सकता और वे आख़िरी उपाय के तौर पर हैं।",
+          "src": [
+            "gos-faq-lifetime"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "इसलिए पुराने फ़ोन की असली क़ीमत उसके सपोर्ट ख़त्म होने की तारीख़ पर निर्भर करती है। उदाहरण के लिए, Pixel 8 और 8 Pro को अक्टूबर 2030 तक सपोर्ट मिलता है। Pixel 7 और 7 Pro का सपोर्ट अक्टूबर 2027 में और Pixel 6a का जुलाई 2027 में ख़त्म होता है। Pixel 6 और 6 Pro के लिए निर्माता का न्यूनतम सपोर्ट अक्टूबर 2026 में ख़त्म हो गया।",
+          "src": [
+            "gos-faq-lifetime"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "ख़रीदने के दिन अपने मॉडल की तारीख़ आधिकारिक तालिका में जाँचें। नए मॉडल आने पर तालिका बदलती है।",
+          "src": [
+            "gos-faq-lifetime"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-faq-recommended",
+      "title": "GrapheneOS FAQ: कौन-से डिवाइस सुझाए जाते हैं?",
+      "url": "https://grapheneos.org/faq#recommended-devices"
+    },
+    {
+      "id": "gos-web-prereq",
+      "title": "GrapheneOS वेब इंस्टॉलर: ज़रूरी शर्तें",
+      "url": "https://grapheneos.org/install/web#prerequisites"
+    },
+    {
+      "id": "gos-web-oem",
+      "title": "GrapheneOS वेब इंस्टॉलर: OEM unlocking चालू करना",
+      "url": "https://grapheneos.org/install/web#enabling-oem-unlocking"
+    },
+    {
+      "id": "gos-faq-frp",
+      "title": "GrapheneOS FAQ: क्या GrapheneOS में Factory Reset Protection है?",
+      "url": "https://grapheneos.org/faq#anti-theft"
+    },
+    {
+      "id": "google-frp",
+      "title": "Pixel फ़ोन सहायता: दूसरों को बिना अनुमति आपका डिवाइस इस्तेमाल करने से रोकें",
+      "url": "https://support.google.com/pixelphone/answer/6172890"
+    },
+    {
+      "id": "google-specs",
+      "title": "Pixel फ़ोन सहायता: Pixel फ़ोन हार्डवेयर टेक स्पेक्स",
+      "url": "https://support.google.com/pixelphone/answer/7158570"
+    },
+    {
+      "id": "gos-usage-carrier",
+      "title": "GrapheneOS उपयोग गाइड: कैरियर सुविधाएँ",
+      "url": "https://grapheneos.org/usage#carrier-functionality"
+    },
+    {
+      "id": "google-imei",
+      "title": "Pixel फ़ोन सहायता: अपना IMEI और Pixel फ़ोन के दूसरे ID नंबर खोजें",
+      "url": "https://support.google.com/pixelphone/answer/10402530"
+    },
+    {
+      "id": "gsma-imei-db",
+      "title": "GSMA: IMEI डेटाबेस, Device Registry और Device Check",
+      "url": "https://www.gsma.com/get-involved/working-groups/terminal-steering-group/imei-database/"
+    },
+    {
+      "id": "gos-faq-preinstalled",
+      "title": "GrapheneOS FAQ: क्या मैं पहले से GrapheneOS इंस्टॉल डिवाइस ख़रीद सकता हूँ?",
+      "url": "https://grapheneos.org/faq#preinstalled-devices"
+    },
+    {
+      "id": "gos-faq-lifetime",
+      "title": "GrapheneOS FAQ: GrapheneOS मेरे डिवाइस को कब तक सपोर्ट कर सकता है?",
+      "url": "https://grapheneos.org/faq#device-lifetime"
+    }
+  ]
+}

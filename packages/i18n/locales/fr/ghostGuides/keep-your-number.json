@@ -1,0 +1,250 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Garder votre numéro, et appeler les urgences",
+  "summary": "Comment garder un numéro pour la banque et la famille sans l’avoir toujours sur vous, et ce qu’une eSIM data uniquement change pour les appels d’urgence.",
+  "lede": "À la fin, vous savez quels comptes ont besoin de votre numéro, où le garder, comment le protéger et comment vous passerez un appel d’urgence.",
+  "keywords": "numéro de téléphone, garder son numéro, SIM principale, deuxième téléphone, double SIM, recyclage des numéros, code PIN de la SIM, verrouillage de la SIM, PUK, portabilité, SIM swap, blocage du compte, appel d’urgence, 112, 999, 911, sans SIM, data uniquement, Backup Calling, appels inter-SIM",
+  "sections": [
+    {
+      "id": "inventory",
+      "h2": "Avez-vous vraiment besoin du numéro ? Faites l’inventaire",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Une eSIM GhostBee sert uniquement aux données et n’a pas de numéro de téléphone. Avant de décider où va votre ancien numéro, listez ce qui en dépend encore.",
+          "src": [
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Les banques et les applis de paiement qui envoient des codes par SMS ou vous appellent pour confirmer un paiement.",
+            "Les comptes qui utilisent le numéro pour la double authentification ou la récupération du compte.",
+            "Les messageries enregistrées avec le numéro, comme Signal.",
+            "Les personnes et services qui vous appellent ou vous écrivent : famille, médecins, travail, livreurs."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Déplacez d’abord ce que vous pouvez. <a href=\"/guide/two-factor-without-sms\">La double authentification sans SMS</a> traite la partie connexion. Ce qui reste décide quelle option ci-dessous vous convient."
+        }
+      ]
+    },
+    {
+      "id": "home-sim-same-phone",
+      "h2": "Option A : la SIM principale dans le même téléphone",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Votre Pixel peut accueillir votre SIM principale et l’eSIM GhostBee en même temps. Votre numéro continue de fonctionner pour les appels et les SMS, et GhostBee fournit les données. <a href=\"/guide/dual-sim\">Double SIM</a> explique comment le configurer.",
+          "src": [
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "À l’étranger, GrapheneOS peut aussi passer des appels avec votre SIM principale via les données de l’autre SIM, comme les appels Wi-Fi. C’est ce qu’on appelle Backup Calling (appels inter-SIM). Il faut activer <strong>Changement automatique des données</strong> dans <strong>Paramètres › Réseau et Internet › SIM</strong>, et votre opérateur doit le prendre en charge.",
+          "src": [
+            "gos-cross-sim",
+            "gos-carrier"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Avec la SIM principale dans le téléphone, votre opérateur voit toujours ce téléphone sur son réseau, comme avant. Si vous voulez garder le numéro loin du téléphone, voyez l’option B."
+        }
+      ]
+    },
+    {
+      "id": "second-device",
+      "h2": "Option B : le numéro sur un forfait bon marché, dans un deuxième appareil",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Passez le numéro sur un forfait peu cher et mettez cette SIM dans un téléphone simple qui reste à la maison. Vous le consultez quand une banque envoie un code, et vous n’emportez que le téléphone GrapheneOS avec les données GhostBee."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Gardez le forfait actif. Demandez à votre opérateur combien de temps un numéro peut rester inutilisé avant d’être coupé.",
+            "Mettez aussi un code PIN de SIM sur ce téléphone (voir plus bas).",
+            "Dites aux personnes qui comptent comment vous joindre pendant votre absence, par exemple dans une messagerie de <a href=\"/guide/messengers-without-numbers\">ce guide</a>."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "number-recycling",
+      "h2": "Recyclage des numéros : pourquoi laisser expirer un numéro est risqué",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Quand vous abandonnez un numéro, l’opérateur peut plus tard le donner à un nouveau client. Le nouveau titulaire reçoit alors les SMS et les appels qui vous sont destinés, y compris les codes de connexion.",
+          "src": [
+            "princeton-recycling"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Des chercheurs de Princeton ont étudié la question aux États-Unis en 2021. Sur 259 numéros que 2 grands opérateurs proposaient à de nouveaux clients, 171 étaient encore liés à des comptes sur des sites connus. Un nouveau titulaire aurait pu prendre le contrôle de ces comptes.",
+          "src": [
+            "princeton-recycling"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Avant de laisser partir un numéro, retirez-le donc de chaque compte qui l’utilise, et passez d’abord ces comptes à une autre méthode de connexion. Signal conseille aussi de rester titulaire du numéro utilisé pour l’inscription.",
+          "src": [
+            "princeton-recycling",
+            "signal-protect"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sim-pin-and-port-out",
+      "h2": "Code PIN de la SIM et protection contre la portabilité",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Un code PIN de SIM empêche une personne qui prend votre SIM d’utiliser votre numéro dans un autre téléphone. Le téléphone le demande à chaque démarrage, et chaque fois que la SIM passe dans un autre téléphone.",
+          "src": [
+            "google-theft"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Ouvrez <strong>Paramètres › Sécurité et confidentialité › Plus de paramètres de sécurité et de confidentialité</strong>.",
+            "Ouvrez <strong>SIM lock</strong> et activez <strong>Lock SIM</strong>.",
+            "Saisissez le code PIN actuel fourni par votre opérateur, puis remplacez-le par un code que vous seul connaissez."
+          ],
+          "src": [
+            "google-theft"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "sim-pin-setting",
+          "caption": "Les réglages SIM lock, avec Lock SIM activé"
+        },
+        {
+          "type": "warn",
+          "text": "Si vous oubliez le code PIN de la SIM, il vous faut le code PUK de la SIM, fourni par votre opérateur, pour la débloquer. Trouvez le PUK avant de changer le PIN. Si vous verrouillez une eSIM avec un PIN, GrapheneOS conseille de laisser la prise en charge de l’eSIM activée. Vous pouvez alors toujours désactiver cette eSIM depuis l’écran de verrouillage.",
+          "src": [
+            "gos-esim"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Un code PIN de SIM n’empêche pas quelqu’un de convaincre votre opérateur de transférer votre numéro sur sa SIM ou chez un autre opérateur. Demandez à votre opérateur un code PIN de compte et un blocage des changements de SIM et des transferts de numéro (portabilité).",
+          "src": [
+            "fcc-sim-swap"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Aux États-Unis, la FCC a adopté des règles à ce sujet en novembre 2023. Les opérateurs doivent proposer un blocage gratuit contre les changements de SIM et la portabilité, et prévenir les clients de ces demandes. Ailleurs, demandez à votre opérateur ce qu’il propose.",
+          "src": [
+            "fcc-sim-swap"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emergency-calls",
+      "h2": "Appels d’urgence",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GhostBee sert uniquement aux données. Ce n’est pas un forfait voix, et nous ne disons pas qu’il permet d’appeler les urgences.",
+          "src": [
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Dans l’UE, le 112 est gratuit et fonctionne depuis les téléphones fixes et mobiles dans chaque État membre.",
+            "Au Royaume-Uni, l’Ofcom indique que les appels au 999 et au 112 sont gratuits, fonctionnent sans crédit et passent par un autre réseau si le vôtre est en panne.",
+            "Dans de nombreux pays, un téléphone peut joindre les numéros d’urgence même sans SIM qui fonctionne. Cela varie selon le pays et le réseau, et ce n’est pas garanti."
+          ],
+          "src": [
+            "eu-112",
+            "ofcom-emergency"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Là où c’est important, gardez un moyen de passer un appel normal : votre SIM principale dans le téléphone (option A), une SIM locale ou un deuxième téléphone. Ne comptez pas sur une eSIM data uniquement ni sur les appels dans une appli pour les urgences."
+        }
+      ]
+    },
+    {
+      "id": "calls-over-internet",
+      "h2": "Appels et messages par Internet",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Pour les appels et messages du quotidien, les applis fonctionnent avec vos données GhostBee. <a href=\"/guide/messengers-without-numbers\">Écrire et appeler sans donner de numéro</a> compare ce que chacune demande à l’inscription et ce qu’elle montre aux autres."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghostbee-home",
+      "title": "GhostBee : ce qu’est GhostBee (data uniquement, pas de numéro de téléphone)",
+      "url": "https://ghostbee.io/"
+    },
+    {
+      "id": "gos-cross-sim",
+      "title": "Guide d’utilisation de GrapheneOS : appels inter-SIM",
+      "url": "https://grapheneos.org/usage#cross-sim-calling"
+    },
+    {
+      "id": "gos-carrier",
+      "title": "Guide d’utilisation de GrapheneOS : fonctions de l’opérateur",
+      "url": "https://grapheneos.org/usage#carrier-functionality"
+    },
+    {
+      "id": "princeton-recycling",
+      "title": "Lee et Narayanan, \"Security and Privacy Risks of Number Recycling at Mobile Carriers in the United States\", eCrime 2021",
+      "url": "https://recyclednumbers.cs.princeton.edu/"
+    },
+    {
+      "id": "signal-protect",
+      "title": "Assistance Signal : comment vous protéger sur Signal",
+      "url": "https://support.signal.org/hc/en-us/articles/9932632052378-How-to-protect-yourself-on-Signal"
+    },
+    {
+      "id": "google-theft",
+      "title": "Aide Pixel : protéger vos données personnelles contre le vol (code PIN de la SIM)",
+      "url": "https://support.google.com/pixelphone/answer/15146908"
+    },
+    {
+      "id": "gos-esim",
+      "title": "Guide d’utilisation de GrapheneOS : eSIM support",
+      "url": "https://grapheneos.org/usage#esim-support"
+    },
+    {
+      "id": "fcc-sim-swap",
+      "title": "FCC : protéger les consommateurs contre la fraude au SIM swap et à la portabilité, Report and Order FCC-23-95 (novembre 2023)",
+      "url": "https://www.fcc.gov/document/fcc-adopts-rules-protect-consumers-cell-phone-accounts-0"
+    },
+    {
+      "id": "eu-112",
+      "title": "Commission européenne : le 112, numéro d’urgence européen",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/112"
+    },
+    {
+      "id": "ofcom-emergency",
+      "title": "Ofcom : rester connecté par mauvais temps (appeler le 999 et le 112)",
+      "url": "https://www.ofcom.org.uk/phones-and-broadband/vulnerable-customers/stay-connected-in-severe-weather"
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "meta": {
+    "status": "published",
+    "level": "basic",
+    "factsChecked": "2026-11-29",
+    "related": ["setup", "data-usage-and-hotspot", "before-you-fly", "locked-phone-protections"]
+  },
+  "title": "Updates without thinking about them",
+  "summary": "How GrapheneOS updates itself, the few settings worth changing, and why the restart matters.",
+  "metaDescription": "How GrapheneOS updates itself, what the update server learns, the few settings worth changing, updating while abroad, and why the restart matters.",
+  "lede": "By the end, you know what the updater does on its own, you have set it for your connection and battery, and you know when to restart.",
+  "keywords": "system update, OTA, security update, updater, release channel, Stable, Beta, permitted networks, roaming, unmetered, automatic reboot, restart, App Store, Vanadium, changelog, release notes",
+  "sections": [
+    {
+      "id": "how-it-works",
+      "h2": "How updates work",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS looks for a new version about every 6 hours while the phone has a connection. When one is out, it downloads and installs it in the background. An interrupted download carries on later from where it stopped.",
+          "src": ["gos-usage-updates"]
+        },
+        {
+          "type": "p",
+          "text": "The new version goes onto a second copy of the system, not the one you are using. Only a restart switches you to it. If the new version fails to start, the phone goes back to the previous one, and the updater tries again.",
+          "src": ["gos-usage-updates"]
+        },
+        {
+          "type": "p",
+          "text": "When an update is ready, a notification asks you to restart. Use its button, or restart the phone the usual way. The updater also runs while the phone is locked, even before you unlock it for the first time after a restart.",
+          "src": ["gos-usage-updates"]
+        },
+        {
+          "type": "p",
+          "text": "Most of the time the phone downloads only the changes between your version and the new one (a delta update). That works best when you restart soon after each update.",
+          "src": ["gos-usage-updates"]
+        }
+      ]
+    },
+    {
+      "id": "what-the-server-learns",
+      "h2": "What the update server learns",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "To find your update, the phone asks for a file named after your device model, your release channel and your current version. Nothing else is sent with the request. The server also sees the IP address the request comes from, as any server does.",
+          "src": ["gos-faq-connections", "gos-usage-updates"]
+        },
+        {
+          "type": "p",
+          "text": "Updates are signed, and the phone checks the signature before it installs anything. It also refuses older versions. So the server doesn't have to be trusted with the content of the update.",
+          "src": ["gos-usage-updates", "gos-faq-connections"]
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "h2": "The settings worth a look",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Open <strong>Settings › System › System update</strong>. The defaults suit most people. These are the options:",
+          "src": ["gos-usage-updates-settings"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Check for updates</strong>: asks for a check now. It still waits until the other conditions below are met.",
+            "<strong>Release channel</strong>: Stable is the default. Beta is for people who want to help test, and usually follows Stable closely.",
+            "<strong>Permitted networks</strong>: which connections the updater may use. More on this below.",
+            "<strong>Require battery above warning level</strong>: updates wait while the battery is low.",
+            "<strong>Require device to be charging</strong>: updates run only while the phone charges.",
+            "<strong>Automatic reboot</strong>: lets the phone restart by itself after an update. It is off until you turn it on."
+          ],
+          "src": ["gos-usage-updates-settings"]
+        },
+        {
+          "type": "shot",
+          "shot": "system-update",
+          "caption": "Settings › System › System update, with the release channel and the update status"
+        }
+      ]
+    },
+    {
+      "id": "automatic-reboot",
+      "h2": "Automatic reboot",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "An installed update does nothing until the phone restarts. With <strong>Automatic reboot</strong> on, the phone restarts by itself once it has been idle for a long time after an update. A phone you rarely touch then stays up to date with no help from you.",
+          "src": ["gos-usage-updates-settings"]
+        },
+        {
+          "type": "p",
+          "text": "If a restart you didn't plan would come at a bad moment, leave the setting off and restart when the notification asks."
+        },
+        {
+          "type": "note",
+          "text": "This is a different feature from the auto reboot timer for a locked phone. See <a href=\"/guide/locked-phone-protections\">Protecting the phone while it's locked</a>."
+        }
+      ]
+    },
+    {
+      "id": "abroad",
+      "h2": "Updating while abroad",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<strong>Permitted networks</strong> has three choices. <strong>Any</strong> is the default and uses every connection. <strong>Non-roaming</strong> pauses updates while the mobile connection is marked as roaming. <strong>Unmetered</strong> pauses them on mobile data and on Wi-Fi networks marked as metered.",
+          "src": ["gos-usage-updates-settings"]
+        },
+        {
+          "type": "p",
+          "text": "A GhostBee eSIM needs data roaming on, so with <strong>Non-roaming</strong> or <strong>Unmetered</strong> the updater waits for Wi-Fi. That saves your plan's data. It also means you can go days without an update if you never use Wi-Fi.",
+          "src": ["gos-usage-updates-settings"]
+        },
+        {
+          "type": "p",
+          "text": "Update sizes vary, so there is no fixed number to plan for. If your plan is small, set <strong>Unmetered</strong> and join a Wi-Fi network you trust now and then."
+        },
+        {
+          "type": "shot",
+          "shot": "update-permitted-networks",
+          "caption": "The Permitted networks choice: Any, Non-roaming or Unmetered"
+        }
+      ]
+    },
+    {
+      "id": "keep-it-on",
+      "h2": "Keep the updater on",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The System Updater app can be turned off, but the GrapheneOS docs strongly advise against it. Security fixes sometimes ship outside the usual monthly rhythm, and a phone without the updater misses them. If data use is the worry, change <strong>Permitted networks</strong> instead.",
+          "src": ["gos-usage-updates-disabling", "gos-faq-connections"]
+        }
+      ]
+    },
+    {
+      "id": "app-updates",
+      "h2": "App updates: App Store and Vanadium",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS has its own app repository client, called <strong>App Store</strong>. It delivers updates to some apps that come with the system, and to the other apps in the GrapheneOS repository. These updates can arrive between system updates.",
+          "src": ["gos-features-app-store", "gos-faq-connections"]
+        },
+        {
+          "type": "p",
+          "text": "Vanadium, the built-in browser, is one of them. It also supplies the WebView that other apps use to show web pages, so a Vanadium update matters even if you use another browser. New Vanadium versions have been released through the App Store between system releases.",
+          "src": ["gos-features-vanadium", "gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "Apps you installed from elsewhere update through the place you got them, for example another app store."
+        }
+      ]
+    },
+    {
+      "id": "release-notes",
+      "h2": "What changed: release notes",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Each version has a changelog on the official releases page. The built-in Info app shows the same notes on the phone: it fetches them from the GrapheneOS website when you open it.",
+          "src": ["gos-releases", "gos-faq-connections"]
+        },
+        {
+          "type": "tip",
+          "text": "Release notes mention new settings and changed menus. A quick look after an update tells you if something on your phone moved."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-usage-updates",
+      "title": "GrapheneOS usage guide: Updates",
+      "url": "https://grapheneos.org/usage#updates"
+    },
+    {
+      "id": "gos-usage-updates-settings",
+      "title": "GrapheneOS usage guide: Updates, Settings",
+      "url": "https://grapheneos.org/usage#updates-settings"
+    },
+    {
+      "id": "gos-usage-updates-disabling",
+      "title": "GrapheneOS usage guide: Updates, Disabling",
+      "url": "https://grapheneos.org/usage#updates-disabling"
+    },
+    {
+      "id": "gos-faq-connections",
+      "title": "GrapheneOS FAQ: What kind of connections do the OS and bundled apps make by default?",
+      "url": "https://grapheneos.org/faq#default-connections"
+    },
+    {
+      "id": "gos-features-app-store",
+      "title": "GrapheneOS features: GrapheneOS app repository",
+      "url": "https://grapheneos.org/features#grapheneos-app-repository"
+    },
+    {
+      "id": "gos-features-vanadium",
+      "title": "GrapheneOS features: Vanadium",
+      "url": "https://grapheneos.org/features#vanadium"
+    },
+    {
+      "id": "gos-releases",
+      "title": "GrapheneOS releases and changelogs",
+      "url": "https://grapheneos.org/releases"
+    }
+  ]
+}

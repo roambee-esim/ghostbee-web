@@ -1,0 +1,217 @@
+{
+  "meta": {
+    "status": "published",
+    "level": "basic",
+    "factsChecked": "2026-11-29",
+    "related": ["network-and-sensors-permissions", "updates", "nonstop-and-auto-renew", "esim-troubleshooting"]
+  },
+  "title": "Data usage, Data Saver and sharing data",
+  "summary": "See which apps use your plan, stop background waste, and share data with a laptop through a hotspot.",
+  "lede": "By the end, you can see where your data goes, cap what apps use in the background, and share your eSIM's data with another device.",
+  "keywords": "data usage, mobile data, app data usage, data warning, data limit, Data Saver, background data, unrestricted data, hotspot, tethering, share data, laptop, updates on mobile data, Nonstop",
+  "sections": [
+    {
+      "id": "see-usage",
+      "h2": "Where to see your usage",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Open <strong>Settings › Network & internet › SIMs</strong>. The total for the period is at the top.",
+            "Tap <strong>App data usage</strong> for a graph and a list of apps.",
+            "Use the arrow next to the dates to pick another period."
+          ],
+          "src": ["pixel-usage"]
+        },
+        {
+          "type": "shot",
+          "shot": "data-usage-sim",
+          "caption": "App data usage for the eSIM, with the period and the list of apps"
+        },
+        {
+          "type": "note",
+          "text": "The phone counts data itself, and networks can count differently. The figure that ends your plan is the supplier's. The GhostBee app tells you when a plan's data is used up.",
+          "src": ["pixel-usage"]
+        }
+      ]
+    },
+    {
+      "id": "warning-limit",
+      "h2": "Warnings and limits",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Android can warn you at a level you choose, and can turn mobile data off at a limit.",
+          "src": ["pixel-usage"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Open <strong>Settings › Network & internet › SIMs › Data warning & limit</strong>.",
+            "Turn on <strong>Set data warning</strong> and enter an amount. You get a notification when you reach it.",
+            "If you want a hard stop, turn on <strong>Set data limit</strong> and enter an amount. Mobile data turns off when you reach it."
+          ],
+          "src": ["pixel-usage"]
+        },
+        {
+          "type": "tip",
+          "text": "Set the limit a little below your plan's size, because the phone's count and the supplier's can differ."
+        }
+      ]
+    },
+    {
+      "id": "data-saver",
+      "h2": "Data Saver and background data",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Data Saver stops most apps from using mobile data in the background. They get background data only on Wi-Fi. The app you are using can still use mobile data.",
+          "src": ["pixel-datasaver"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Open <strong>Settings › Network & internet › Data Saver</strong> and turn it on.",
+            "Under <strong>Unrestricted data</strong>, allow the few apps that must work in the background, such as a messenger."
+          ],
+          "src": ["pixel-datasaver"]
+        }
+      ]
+    },
+    {
+      "id": "network-permission",
+      "h2": "The Network permission as a data tool",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS's Network permission blocks an app from every network, mobile data included. For apps that never need to go online, that is the simplest way to stop them using your plan.",
+          "src": ["gos-network"]
+        },
+        {
+          "type": "p",
+          "text": "<a href=\"/guide/network-and-sensors-permissions\">Network and Sensors permissions</a> shows how to turn it off at install or later."
+        }
+      ]
+    },
+    {
+      "id": "updates-on-data",
+      "h2": "Updates on mobile data",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS updates can be large. The updater's <strong>Permitted networks</strong> setting, in <strong>Settings › System › System update</strong>, decides where they download.",
+          "src": ["gos-updates"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Any</strong> (the default): any connection, including your eSIM.",
+            "<strong>Non-roaming</strong>: not when the mobile connection is marked as roaming. A GhostBee eSIM roams, so updates then wait for Wi-Fi.",
+            "<strong>Unmetered</strong>: no mobile data, and no Wi-Fi networks marked as metered."
+          ],
+          "src": ["gos-updates"]
+        },
+        {
+          "type": "warn",
+          "text": "Don't leave updates off for long. If you pause them on mobile data, connect to Wi-Fi regularly so that security updates still arrive."
+        }
+      ]
+    },
+    {
+      "id": "hotspot",
+      "h2": "Sharing data with a hotspot",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A hotspot lets a laptop or tablet use your eSIM's data over Wi-Fi. Up to 10 devices can connect.",
+          "src": ["pixel-hotspot"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Turn Data Saver off first. A Wi-Fi hotspot doesn't work while it is on.",
+            "Open <strong>Settings › Network & internet › Hotspot & tethering › Wi-Fi hotspot</strong>.",
+            "Set a name and a long password. Leave <strong>Security</strong> on: never choose <strong>None</strong>.",
+            "Keep <strong>Turn off hotspot automatically</strong> on. The hotspot then stops when nothing is connected.",
+            "Turn the hotspot on, and join it from the other device."
+          ],
+          "src": ["pixel-hotspot"]
+        },
+        {
+          "type": "shot",
+          "shot": "hotspot-settings",
+          "caption": "Wi-Fi hotspot settings, with security on and automatic turn-off"
+        },
+        {
+          "type": "note",
+          "text": "A laptop often uses much more data than a phone, for example for its own updates. Watch your usage while it is connected."
+        }
+      ]
+    },
+    {
+      "id": "tethering-allowed",
+      "h2": "Does your plan allow tethering?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Some networks limit tethering or charge extra for it. GrapheneOS removes carrier settings that would make tethering depend on the carrier's approval, but the plan's terms still apply.",
+          "src": ["pixel-hotspot", "gos-carrier-support"]
+        },
+        {
+          "type": "p",
+          "text": "Check the plan details in the GhostBee app before you rely on a hotspot. Nonstop plans are for personal use: no reselling, no servers, and no permanent hotspot use."
+        }
+      ]
+    },
+    {
+      "id": "nonstop",
+      "h2": "Nonstop plans and the daily allowance",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A Nonstop plan gives you a daily allowance at full speed. After that, data continues at a lower speed for the rest of the day, and the allowance starts again the next day."
+        },
+        {
+          "type": "p",
+          "text": "The app shows the exact allowance and speed for each plan. Android's data warning counts per period, not per day, so it doesn't track the daily allowance for you."
+        },
+        {
+          "type": "p",
+          "text": "<a href=\"/guide/nonstop-and-auto-renew\">Nonstop plans, auto-extend and auto-renew</a> explains how a Nonstop plan can extend itself from credit."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "pixel-usage",
+      "title": "Pixel Phone Help: Reduce & manage mobile data usage",
+      "url": "https://support.google.com/pixelphone/answer/2819524?hl=en"
+    },
+    {
+      "id": "pixel-datasaver",
+      "title": "Pixel Phone Help: Use less mobile data with Data Saver",
+      "url": "https://support.google.com/pixelphone/answer/7055392?hl=en"
+    },
+    {
+      "id": "pixel-hotspot",
+      "title": "Pixel Phone Help: Share a mobile connection by tethering or hotspot",
+      "url": "https://support.google.com/pixelphone/answer/2812516?hl=en"
+    },
+    {
+      "id": "gos-network",
+      "title": "GrapheneOS features: Network permission toggle",
+      "url": "https://grapheneos.org/features#network-permission-toggle"
+    },
+    {
+      "id": "gos-updates",
+      "title": "GrapheneOS usage guide: Updates, settings",
+      "url": "https://grapheneos.org/usage#updates-settings"
+    },
+    {
+      "id": "gos-carrier-support",
+      "title": "GrapheneOS features: Broad carrier support without invasive carrier access",
+      "url": "https://grapheneos.org/features#broad-carrier-support"
+    }
+  ]
+}

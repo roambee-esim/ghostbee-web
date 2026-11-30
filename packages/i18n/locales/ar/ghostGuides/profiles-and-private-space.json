@@ -1,0 +1,229 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "ملفات المستخدمين والمساحة الخاصة",
+  "summary": "افصل أجزاء حياتك على هاتف واحد: متى تستخدم ملفًا ثانيًا، ومتى مساحة خاصة، ومتى لا هذا ولا ذاك.",
+  "lede": "في النهاية ستعرف ما الذي يفصله الملف، ومتى يستحق الأمر ملفًا ثانيًا أو مساحة خاصة، وكيف تعيد ملفًا إلى حالة السكون.",
+  "keywords": "ملف المستخدم, مستخدم ثانوي, عدة مستخدمين, المالك, Owner, المساحة الخاصة, Private Space, إنهاء الجلسة, تسجيل الخروج, إعادة توجيه الإشعارات, هوية منفصلة, ملف Google Play, ملف العمل, مفاتيح التشفير",
+  "sections": [
+    {
+      "id": "what-a-profile-separates",
+      "h2": "ما الذي يفصله الملف",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "ملف المستخدم مساحة منفصلة على الهاتف. له تطبيقاته وبيانات تطبيقاته، وجهات اتصاله وصوره وملفاته. لا ترى التطبيقات تطبيقات ملف آخر، ولا تتواصل إلا مع تطبيقات ملفها، وبموافقة الطرفين.",
+          "src": ["gos-features-profiles"]
+        },
+        {
+          "type": "p",
+          "text": "ولكل ملف أيضًا مفاتيح تشفير خاصة به، مرتبطة بطريقة القفل الخاصة به. والملف الذي لم تفتح قفله يبقى مشفّرًا، حتى أثناء استخدام ملف آخر.",
+          "src": ["gos-features-profiles", "gos-faq-encryption"]
+        },
+        {
+          "type": "p",
+          "text": "يسمح GrapheneOS بما يصل إلى 31 ملفًا ثانويًا إضافة إلى ضيف، بدلًا من 3 وضيف كالمعتاد. وتديرها من <strong>الإعدادات › النظام › المستخدمون</strong>.",
+          "src": ["gos-features-more-profiles"]
+        },
+        {
+          "type": "shot",
+          "shot": "users",
+          "caption": "الإعدادات › النظام › المستخدمون، مع قائمة الملفات وزر إضافة مستخدم"
+        }
+      ]
+    },
+    {
+      "id": "owner-profile",
+      "h2": "ملف المالك مختلف",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "أول ملف على الهاتف هو المالك (Owner). وهو يحفظ أيضًا بيانات يحتاجها النظام كله. لذلك تفتح قفل المالك أولًا بعد كل إعادة تشغيل، قبل أن يصبح أي ملف آخر قابلًا للاستخدام.",
+          "src": ["gos-faq-encryption"]
+        },
+        {
+          "type": "p",
+          "text": "لا يستطيع المالك قراءة البيانات داخل الملفات الأخرى. ويستطيع حذف ملف دون فتح قفله.",
+          "src": ["gos-faq-encryption"]
+        }
+      ]
+    },
+    {
+      "id": "second-profile",
+      "h2": "ملف ثانٍ لـ Google Play أو للتطبيقات المزعجة",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "تقترح GrapheneOS FAQ استخدام الملفات كهويات منفصلة. فتطبيقات ملف ما لا تملك طريقة مباشرة لربط نفسها بتطبيقات ملف آخر. والملف الذي أنشأته لغرض واحد يمكن حذفه حين تنتهي منه.",
+          "src": ["gos-faq-identifiers"]
+        },
+        {
+          "type": "p",
+          "text": "إعداد شائع: أبقِ المالك للتطبيقات التي تثق بها أكثر، وضع التطبيقات التي تحتاج إلى Google Play، أو التي تثق بها أقل، في ملف ثانٍ. يُثبَّت Sandboxed Google Play لكل ملف على حدة، فلا يوجد إلا حيث تضيفه.",
+          "src": ["gos-faq-google", "gos-faq-identifiers"]
+        },
+        {
+          "type": "tip",
+          "text": "من المالك يمكنك تثبيت تطبيق موجود فيه داخل ملف آخر دون تنزيله من جديد. ويمكنك أيضًا منع ملف ثانوي من تثبيت التطبيقات بنفسه.",
+          "src": ["gos-features-install-available", "gos-features-disable-install"]
+        }
+      ]
+    },
+    {
+      "id": "private-space",
+      "h2": "المساحة الخاصة، وما لا يفعله إخفاؤها",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "المساحة الخاصة (Private Space) ميزة في Android 15، ويدعمها GrapheneOS. وهي ملف منفصل داخل ملفك الرئيسي. تظهر تطبيقاتها في قسم خاص بها من درج التطبيقات، ولها قفلها الخاص أو تستخدم قفلك الرئيسي.",
+          "src": ["android-private-space", "gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "عندما تقفلها، يوقف Android الملف: لا تعمل تطبيقاتها ولا تعرض إشعارات. وتبقى ملفاتها وحساباتها منفصلة عن مساحتك الرئيسية.",
+          "src": ["android-private-space"]
+        },
+        {
+          "type": "warn",
+          "text": "يستطيع Android أيضًا إخفاء المساحة الخاصة. ويضيف GrapheneOS في الإعدادات تحذيرًا من أن هذا الإخفاء سطحي فقط، وأن هناك طرقًا معروفة لاكتشافها. لا تعتمد عليه لإخفاء أي شيء عن شخص يتفحّص هاتفك.",
+          "src": ["gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "استخدم المساحة الخاصة للراحة، مثل التطبيقات التي تريدها بعيدة عن النظر وصامتة حتى تفتحها. ولفصل أقوى، استخدم ملفًا ثانويًا كاملًا."
+        },
+        {
+          "type": "shot",
+          "shot": "private-space-setup",
+          "caption": "إعداد مساحة خاصة، مع اختيار القفل"
+        }
+      ]
+    },
+    {
+      "id": "end-session",
+      "h2": "إنهاء الجلسة، ولماذا يهمّ",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "الانتقال من ملف إلى آخر يتركه يعمل. أما <strong>End session</strong> فيسجّل خروجه: تتوقف تطبيقاته، وتُزال مفاتيح تشفيره من الذاكرة. وتعود بيانات الملف إلى السكون، كأن الهاتف أُعيد تشغيله للتو.",
+          "src": ["gos-features-end-session", "gos-faq-encryption"]
+        },
+        {
+          "type": "p",
+          "text": "تجد <strong>End session</strong> في القائمة التي تظهر عند الضغط مطولًا على زر التشغيل، وفي مبدّل المستخدمين. ويعمل مع الملفات الثانوية. أما المالك فلا يعود إلى السكون إلا بإعادة تشغيل الهاتف.",
+          "src": ["gos-faq-encryption", "gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "فمن الأفكار أن تقضي أمورك اليومية في ملف ثانوي، وتنهي جلسته حين تضع الهاتف جانبًا. يبقى المالك مفتوح القفل، لكن بياناتك اليومية لا.",
+          "src": ["gos-faq-encryption"]
+        },
+        {
+          "type": "shot",
+          "shot": "end-session-menu",
+          "caption": "قائمة زر التشغيل مع End session"
+        }
+      ]
+    },
+    {
+      "id": "notification-forwarding",
+      "h2": "الإشعارات من الملفات الأخرى",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "يستطيع ملف يعمل في الخلفية أن يعيد توجيه إشعاراته إلى الملف الذي تستخدمه. وهذا معطّل تلقائيًا. وتفعّله داخل كل ملف تريد رؤية إشعاراته.",
+          "src": ["gos-features-notification-forwarding"]
+        },
+        {
+          "type": "p",
+          "text": "الملف الذي أنهيت جلسته لا يرسل شيئًا، لأن تطبيقاته لا تعمل.",
+          "src": ["gos-features-end-session"]
+        }
+      ]
+    },
+    {
+      "id": "esim-and-ghostbee",
+      "h2": "شرائح eSIM وGhostBee عبر الملفات",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "يعطّل GrapheneOS تطبيقات إدارة eSIM في الملفات الثانوية. أضف شرائح eSIM وأدرها في ملف المالك.",
+          "src": ["gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "إذا كنت تستخدم تطبيق GhostBee في ملف آخر، فانتقل إلى المالك لإضافة الشريحة. افتح GhostBee في المالك أيضًا، أو اكتب رمز التفعيل هناك في <strong>الإعدادات › الشبكة والإنترنت › شرائح SIM</strong>. الخطوات موجودة في <a href=\"/guide/esim\">خطوة eSIM</a>."
+        },
+        {
+          "type": "p",
+          "text": "لكل ملف إعدادات VPN خاصة به. والـ VPN الذي تضبطه في ملف لا يغطي الملفات الأخرى.",
+          "src": ["gos-features-vpn-leaks"]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-features-profiles",
+      "title": "ميزات GrapheneOS: ملفات مستخدمين محسّنة",
+      "url": "https://grapheneos.org/features#improved-user-profiles"
+    },
+    {
+      "id": "gos-features-more-profiles",
+      "title": "ميزات GrapheneOS: المزيد من ملفات المستخدمين",
+      "url": "https://grapheneos.org/features#more-user-profiles"
+    },
+    {
+      "id": "gos-features-end-session",
+      "title": "ميزات GrapheneOS: إنهاء الجلسة",
+      "url": "https://grapheneos.org/features#end-session"
+    },
+    {
+      "id": "gos-features-notification-forwarding",
+      "title": "ميزات GrapheneOS: إعادة توجيه الإشعارات",
+      "url": "https://grapheneos.org/features#notification-forwarding"
+    },
+    {
+      "id": "gos-features-install-available",
+      "title": "ميزات GrapheneOS: تحسين تثبيت التطبيقات المتاحة",
+      "url": "https://grapheneos.org/features#install-available-apps"
+    },
+    {
+      "id": "gos-features-disable-install",
+      "title": "ميزات GrapheneOS: تعطيل تثبيت التطبيقات",
+      "url": "https://grapheneos.org/features#disabling-app-installation"
+    },
+    {
+      "id": "gos-features-vpn-leaks",
+      "title": "ميزات GrapheneOS: تحسين منع تسرّب VPN",
+      "url": "https://grapheneos.org/features#improved-vpn-leak-blocking"
+    },
+    {
+      "id": "gos-faq-encryption",
+      "title": "GrapheneOS FAQ: كيف يُطبَّق تشفير القرص؟",
+      "url": "https://grapheneos.org/faq#encryption"
+    },
+    {
+      "id": "gos-faq-identifiers",
+      "title": "GrapheneOS FAQ: ماذا عن المعرّفات غير المرتبطة بالعتاد؟",
+      "url": "https://grapheneos.org/faq#non-hardware-identifiers"
+    },
+    {
+      "id": "gos-faq-google",
+      "title": "GrapheneOS FAQ: هل سيدعم GrapheneOS خدمات Google؟",
+      "url": "https://grapheneos.org/faq#google-services"
+    },
+    {
+      "id": "android-private-space",
+      "title": "Android Developers: ميزات Android 15، المساحة الخاصة",
+      "url": "https://developer.android.com/about/versions/15/features#private-space"
+    },
+    {
+      "id": "gos-releases",
+      "title": "إصدارات GrapheneOS وسجلات التغييرات",
+      "url": "https://grapheneos.org/releases"
+    }
+  ]
+}

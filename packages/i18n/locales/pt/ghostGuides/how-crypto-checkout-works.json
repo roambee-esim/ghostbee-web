@@ -1,0 +1,273 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Como funciona um pagamento em cripto na GhostBee",
+  "summary": "De “Criar pagamento” a “eSIM pronto”: a cotação, o valor exato, o prazo, as confirmações e o que acontece se você enviar de menos, de mais ou atrasado.",
+  "lede": "No fim, você sabe ler a tela de pagamento, por que um pagamento demora a contar e o que fazer se algo der errado.",
+  "keywords": "pagamento em cripto, checkout, pagar com cripto, cotação, câmbio, endereço de depósito, endereço de pagamento, QR code, confirmações, pagamento a menos, pagamento a mais, pagamento atrasado, expirado, pagamento retido, crédito pré-pago, Bitcoin, USDT, USDC, TRON, TON",
+  "sections": [
+    {
+      "id": "price-and-quote",
+      "h2": "O preço é em EUR; a cotação, na sua moeda",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Todo plano da GhostBee tem um preço em EUR. No checkout, você escolhe uma moeda e uma rede, e o app converte esse preço em um valor exato dessa moeda.",
+          "src": [
+            "ghostbee-pay"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Esse valor é a <strong>cotação</strong>. Ela usa o preço de mercado atual da moeda e soma uma taxa cripto. Os <a href=\"https://roambee.io/legal/terms#paying-with-crypto\">Termos de uso</a> informam a taxa atual e por quanto tempo uma cotação vale.",
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A cotação fica fixa por um tempo limitado, então uma mudança de preço nesse período não muda o que você deve. A tela de pagamento mostra quanto tempo resta.",
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-checkout",
+          "caption": "A tela de checkout: o plano, o preço em EUR e a lista de moedas e redes para pagar"
+        }
+      ]
+    },
+    {
+      "id": "the-payment-screen",
+      "h2": "O endereço, o valor e o prazo",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Depois de tocar em <strong>Criar pagamento</strong>, a tela de pagamento mostra tudo de que sua carteira precisa:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Moeda e rede</strong>: o que enviar e em qual blockchain. USDT na TRON e USDT na TON são pagamentos diferentes.",
+            "<strong>Valor</strong>: a quantia exata a enviar, nessa moeda.",
+            "<strong>Endereço</strong>: para onde enviar. Na maioria das redes, cada pedido tem seu próprio endereço.",
+            "<strong>Comentário (memo)</strong>, só na TON: todos os pedidos na TON usam o mesmo endereço, e o comentário nos diz a qual pedido uma transferência pertence.",
+            "<strong>Tempo restante</strong>: por quanto tempo a cotação continua fixa."
+          ],
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Envie só a moeda indicada, na rede indicada, para o endereço indicado. Outra moeda ou outra rede nunca chega ao seu pedido, e os fundos podem ser perdidos. <a href=\"/guide/send-without-mistakes\">Enviar cripto sem perder</a> explica as verificações.",
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Sua carteira paga a taxa de rede além do valor. O que chega ainda precisa cobrir a cotação. Se você pagar de uma corretora, veja se ela desconta a taxa de saque do valor que você digita.",
+          "src": [
+            "terms-crypto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qr-or-copy",
+      "h2": "Pagar de outro aparelho ou deste celular",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Um celular não consegue escanear um QR code na própria tela. Então, o jeito de pagar depende de onde está sua carteira."
+        },
+        {
+          "type": "h3",
+          "text": "Carteira em outro aparelho"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Abra a carteira no outro aparelho e escolha enviar ou escanear.",
+            "Escaneie o QR code da tela de pagamento da GhostBee. Ele contém o endereço, o valor e, na TON, o comentário.",
+            "Antes de confirmar, compare o endereço, o valor e a rede na carteira com a tela da GhostBee. Algumas carteiras leem só o endereço de um QR code."
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-pay-qr",
+          "caption": "A tela de pagamento com o QR code, o valor, a rede e o tempo restante"
+        },
+        {
+          "type": "h3",
+          "text": "Carteira neste celular"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Toque em <strong>Abrir no app da carteira</strong>. Se um app de carteira do celular puder processar o pagamento, ele abre com os dados preenchidos.",
+            "Se nenhum app abrir, copie o endereço e cole na sua carteira. Depois copie o valor e cole também. Na TON, copie também o comentário.",
+            "Compare o endereço colado com a tela da GhostBee e depois envie."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confirmations",
+      "h2": "Confirmações: por que um pagamento não é instantâneo",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Quando você envia, sua carteira entrega a transação à rede. Ela conta quando entra em um bloco, e cada bloco seguinte soma mais uma <strong>confirmação</strong>. Cada confirmação torna uma reversão menos provável.",
+          "src": [
+            "btc-confirm"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A velocidade depende da rede. O Bitcoin adiciona um bloco a cada 10 minutos em média, mas um bloco pode vir bem antes ou depois. Uma taxa baixa também pode atrasar a primeira confirmação. Na TON, uma transferência é final depois de um bloco da cadeia principal, em geral em menos de um segundo.",
+          "src": [
+            "btc-confirm",
+            "ton-finality"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A tela de pagamento mostra quantas confirmações sua moeda precisa e quantas já tem. Ela verifica sozinha enquanto está aberta. Se as verificações automáticas pararem, toque em <strong>Verificar agora</strong>."
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Aguardando pagamento</strong>: nada chegou ainda.",
+            "<strong>Pagamento detectado</strong>: sua transferência está na rede e acumulando confirmações.",
+            "<strong>Pago</strong>: o pagamento foi confirmado, e o eSIM está sendo preparado.",
+            "<strong>Entregue</strong>: o código de ativação está no app."
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-pay-status",
+          "caption": "O status do pagamento: pagamento detectado, com as confirmações que já tem e as necessárias"
+        }
+      ]
+    },
+    {
+      "id": "under-over-late",
+      "h2": "De menos, de mais ou atrasado",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Os valores nem sempre batem até o último dígito. Os Termos de uso aceitam uma pequena diferença abaixo da cotação, para que o arredondamento não bloqueie um pedido. Além disso:",
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>De menos</strong> (“Valor insuficiente”): nada se perde. Envie o restante para o mesmo endereço, com a mesma moeda na mesma rede, e o pedido se conclui sozinho. Ou escreva para nós para concluir o pedido com o que chegou ou pedir um reembolso.",
+            "<strong>De mais</strong>: o pedido segue normalmente. Você pode nos pedir para devolver o excedente.",
+            "<strong>Atrasado</strong> (“Expirado”): se nada chegar a tempo, o pedido é cancelado. Moedas que chegam depois ainda são detectadas, mas não são tratadas automaticamente. Escreva para nós: entregamos o pedido se o pagamento cobrir, ou reembolsamos."
+          ],
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Devolver moedas custa uma taxa de rede e nosso trabalho. A <a href=\"https://roambee.io/legal/refund#crypto-refunds\">Política de reembolso</a> explica a taxa de processamento descontada de um reembolso em cripto.",
+          "src": [
+            "refund-crypto"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Para falar conosco, escreva para <a href=\"mailto:{{supportEmail}}\">{{supportEmail}}</a> com o número do pedido. Nunca pedimos sua frase de recuperação nem as chaves da sua carteira."
+        }
+      ]
+    },
+    {
+      "id": "held-payments",
+      "h2": "Pagamentos retidos",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Comparamos os endereços de onde vem um pagamento com uma cópia local dos endereços cripto da lista de sanções dos EUA (a lista SDN da OFAC). Os endereços nunca são enviados a um serviço externo.",
+          "src": [
+            "ghostbee-pay",
+            "ofac-562"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Se um endereço de envio coincidir, ou se não conseguirmos ler os endereços de envio, o pedido fica retido. Ele mostra <strong>Em verificação</strong>, e nenhum eSIM é emitido até nossa equipe analisar. Depois, ela entrega o pedido ou o reembolsa."
+        },
+        {
+          "type": "p",
+          "text": "Só oferecemos moedas cujos endereços de envio conseguimos ler. Por isso, algumas moedas que você conhece de outras lojas não estão na lista."
+        }
+      ]
+    },
+    {
+      "id": "pay-from-credit",
+      "h2": "Pagar com crédito",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Você também pode recarregar crédito pré-pago e pagar planos com ele. Um plano pago com crédito custa o preço em EUR e é pago na hora: sem cotação, sem endereço e sem esperar confirmações.",
+          "src": [
+            "ghostbee-credit"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Uma recarga é um pagamento em cripto como o descrito acima. O crédito é adicionado quando esse pagamento é confirmado. Se o seu crédito não bastar para um plano, o app mostra a diferença. Não é possível dividir um pedido entre crédito e cripto.",
+          "src": [
+            "ghostbee-credit"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghostbee-pay",
+      "title": "Conta GhostBee: pagar com cripto",
+      "url": "https://ghostbee.io/guide/account#h-pay"
+    },
+    {
+      "id": "ghostbee-credit",
+      "title": "Conta GhostBee: crédito pré-pago",
+      "url": "https://ghostbee.io/guide/account#h-credit"
+    },
+    {
+      "id": "terms-crypto",
+      "title": "Termos de uso: pagar com cripto",
+      "url": "https://roambee.io/legal/terms#paying-with-crypto"
+    },
+    {
+      "id": "refund-crypto",
+      "title": "Política de reembolso: pagamentos em cripto",
+      "url": "https://roambee.io/legal/refund#crypto-refunds"
+    },
+    {
+      "id": "btc-confirm",
+      "title": "FAQ do Bitcoin.org: Por que preciso esperar uma confirmação?",
+      "url": "https://bitcoin.org/en/faq#why-do-i-have-to-wait-10-minutes"
+    },
+    {
+      "id": "ton-finality",
+      "title": "Documentação da TON: processamento de pagamentos, finalidade das transações",
+      "url": "https://docs.ton.org/applications/payments/overview#transaction-finality"
+    },
+    {
+      "id": "ofac-562",
+      "title": "FAQ 562 da OFAC: endereços de moeda digital na lista SDN",
+      "url": "https://ofac.treasury.gov/faqs/562"
+    }
+  ]
+}

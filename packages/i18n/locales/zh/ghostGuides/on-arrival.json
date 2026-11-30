@@ -1,0 +1,131 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "落地之后",
+  "summary": "打开 eSIM，为它开启数据漫游并设为移动数据，以及在头十分钟连不上网时该检查什么。",
+  "metaTitle": "落地之后：打开 eSIM 并连上网络",
+  "lede": "读完后，你的 GhostBee eSIM 已在传输数据；或者你已做完能解决大多数问题的三项检查，并知道要给我们发什么。",
+  "keywords": "抵达, 落地, 机场, eSIM 不能用, 没有信号, 数据漫游, 移动数据, 飞行模式, 机场 Wi-Fi, 公共充电, USB",
+  "sections": [
+    {
+      "id": "turn-it-on",
+      "h2": "打开 eSIM，并为它开启数据漫游",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "打开<strong>设置 › 网络和互联网 › SIM 卡</strong>。",
+            "选择 GhostBee eSIM 并打开它。它可能显示运营商网络的名称，而不是 GhostBee。",
+            "为这张 eSIM 打开<strong>漫游</strong>。GhostBee eSIM 需要开启数据漫游。"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "sims-data-roaming",
+          "caption": "eSIM 的设置，漫游已打开"
+        }
+      ]
+    },
+    {
+      "id": "mobile-data",
+      "h2": "选它作为移动数据卡",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "如果你平时用的 SIM 卡也在手机里，请在<strong>SIM 卡</strong>中把 GhostBee eSIM 设为<strong>移动数据</strong>。平时的 SIM 卡留给通话和短信，并关闭它的漫游。"
+        },
+        {
+          "type": "p",
+          "text": "一两分钟内，状态栏应显示移动网络和数据图标，例如 4G 或 5G。供应商报告首次连接后，GhostBee 应用会把 eSIM 标为已激活。这个报告可能比实际连接晚一些。"
+        }
+      ]
+    },
+    {
+      "id": "no-signal",
+      "h2": "还没有信号？开关一次飞行模式，然后等待",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "刚落地时，手机可能还在搜索网络。给它一分钟。"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "打开飞行模式，等几秒钟，再关闭。",
+            "等一分钟，如有可能，离机舱门或航站楼深处远一点。",
+            "如果仍然没有网络，重启手机。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "airport-wifi",
+      "h2": "机场 Wi-Fi：临时用一下，然后换回来",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "需要阅读本页、打开 GhostBee 应用或给我们写信时，机场 Wi-Fi 很有用。eSIM 能用后，你可以再关掉 Wi-Fi。"
+        },
+        {
+          "type": "p",
+          "text": "公共 Wi-Fi 由你不认识的人运营。使用 HTTPS 的网站仍是加密的，但网络能看到你连接了哪些服务器。利弊见<a href=\"/guide/hotel-wifi-vs-esim\">酒店 Wi-Fi 还是你的 eSIM？</a>。"
+        }
+      ]
+    },
+    {
+      "id": "public-charging",
+      "h2": "公共充电点",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS 默认的 USB-C 设置是 <strong>Charging-only when locked</strong>。手机锁定时可以充电，但会阻止新的 USB 数据连接。在公共接口充电时保持手机锁定，它就只会充电。",
+          "src": [
+            "gos-usage-usb"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "你可以在<strong>设置 › 安全和隐私 › Exploit protection › USB-C port</strong>中把它设得更严格，例如即使解锁也只充电。",
+          "src": [
+            "gos-usage-usb"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "still-stuck",
+      "h2": "仍然不行：联系我们之前的三项检查",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "<strong>eSIM 打开了吗？</strong>在<strong>SIM 卡</strong>中，GhostBee eSIM 应处于打开状态。",
+            "<strong>它是移动数据卡吗？</strong>如果你有两张 SIM 卡，必须选择 eSIM 作为移动数据卡。",
+            "<strong>它的漫游打开了吗？</strong>没有数据漫游，GhostBee eSIM 无法连接。"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "做完三项检查后，再开关一次飞行模式。如果仍然没有数据，请通过 Wi-Fi 写信到 <a href=\"mailto:{{supportEmail}}\">{{supportEmail}}</a>。写明订单号以及状态栏显示的内容。"
+        },
+        {
+          "type": "warn",
+          "text": "我们从不索要你的恢复短语。不要把它写进邮件。"
+        },
+        {
+          "type": "p",
+          "text": "更多原因和解决办法见<a href=\"/guide/esim-troubleshooting\">eSIM 故障排除</a>。"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-usage-usb",
+      "title": "GrapheneOS 使用指南：USB-C port and pogo pins control",
+      "url": "https://grapheneos.org/usage#usb-c-port-and-pogo-pins-control"
+    }
+  ]
+}

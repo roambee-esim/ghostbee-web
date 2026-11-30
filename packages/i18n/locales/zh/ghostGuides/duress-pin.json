@@ -1,0 +1,172 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "胁迫 PIN 码和密码：它们做什么，你会失去什么",
+  "summary": "一个能把手机及其 eSIM 一次性清除的第二密码。打开之前请先读完本文。",
+  "lede": "读完后，你会确切知道胁迫密码会清除什么、重新开始需要什么，以及怎样避免误触。",
+  "keywords": "Duress PIN, Duress Password, 胁迫密码, 清除, 应急密码, 恢复出厂设置, 清空手机, eSIM 被删除, 紧急清除, 锁屏, 恢复",
+  "sections": [
+    {
+      "id": "what-happens",
+      "h2": "输入后会发生什么",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "胁迫 PIN 码或密码（duress）是你另外设定的一个密码。有人在手机要求输入 PIN 码或密码的地方输入它，手机就会自行清除。这包括锁屏，以及其他任何要求验证锁屏方式的地方。",
+          "src": ["gos-features-duress"]
+        },
+        {
+          "type": "p",
+          "text": "清除无法撤销，也无法中断。手机不会先重启。它会销毁保护你数据的密钥，所以数据无法恢复。它还会删除所有已安装的 eSIM，然后关机。",
+          "src": ["gos-features-duress", "gos-releases"]
+        }
+      ]
+    },
+    {
+      "id": "set-up",
+      "h2": "设置：一个 PIN 码和一个密码",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "在机主中，打开 <strong>设置 › 安全和隐私 › 设备解锁 › Duress Password</strong>。",
+            "设置一个胁迫 PIN 码。它只在手机要求输入 PIN 码时起作用。",
+            "设置一个胁迫密码。它只在手机要求输入密码时起作用。"
+          ],
+          "src": ["gos-features-duress"]
+        },
+        {
+          "type": "p",
+          "text": "即使你只用 PIN 码，两个也都需要。不同用户资料可能使用不同的锁屏方式，这个功能必须全部覆盖。",
+          "src": ["gos-features-duress"]
+        },
+        {
+          "type": "shot",
+          "shot": "duress-setting",
+          "caption": "机主中的 Duress Password 页面"
+        }
+      ]
+    },
+    {
+      "id": "where-it-works",
+      "h2": "哪里有效，哪里无效",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "在锁屏和其他验证锁屏方式的地方有效。",
+            "胁迫 PIN 码也可以作为双重验证指纹解锁的第二个 PIN 码使用。",
+            "作为 SIM 卡 PIN 码输入时无效。",
+            "如果胁迫密码和你真正的 PIN 码或密码相同，以真正的为准，不会清除任何东西。"
+          ],
+          "src": ["gos-features-duress"]
+        }
+      ]
+    },
+    {
+      "id": "what-you-lose",
+      "h2": "你会失去什么",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "手机上的一切：所有用户资料里的应用、照片、消息和设置。",
+            "<strong>你的 GhostBee eSIM。</strong>它们会和其他内容一起从手机上删除。激活码只能用一次，所以旧激活码无法找回 eSIM。",
+            "你在这部手机上的 GhostBee 应用登录状态。"
+          ],
+          "src": ["gos-features-duress", "ghostbee-esim-once"]
+        },
+        {
+          "type": "warn",
+          "text": "你自己触发的清除不是我们的过错。已经联网并使用过流量的套餐，不会因此退款。详情见 <a href=\"https://roambee.io/legal/refund\">退款政策</a>。在指望重新安装之前，请先从应用里联系我们：用过的 eSIM 能否重新签发，由签发它的网络决定。",
+          "src": ["ghostbee-refund", "ghostbee-esim-once"]
+        }
+      ]
+    },
+    {
+      "id": "recovery",
+      "h2": "重新恢复使用",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "你的 GhostBee 账户不在手机上，所以清除不会删掉它。在重置后的手机上安装应用，用你的用户名和恢复短语登录。正因如此，恢复短语要写在纸上或刻在金属上，与手机分开存放，绝不能放在云端或密码管理器里。"
+        },
+        {
+          "type": "list",
+          "items": [
+            "重新设置 GrapheneOS，如果做过备份，再从备份恢复你的应用和数据。",
+            "用你的用户名和恢复短语登录 GhostBee。",
+            "购买新的 eSIM，并在机主中添加。"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "打开这个功能之前，先定期做好备份。存放在手机之外的备份，是找回数据的唯一办法。"
+        }
+      ]
+    },
+    {
+      "id": "avoiding-accidents",
+      "h2": "避免误触",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "选择和真实密码明显不同的胁迫密码，不要只差一位数字。",
+            "不要用小孩或朋友可能猜到、拿来开玩笑试一试的密码。",
+            "在添加胁迫密码之前，先把真实的解锁练到不假思索。",
+            "绝不要在你需要用的手机上测试它。不会有任何“确定吗？”的提示。"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "如果你想不出会在什么情况下用到它，那你多半不需要它。它适合高风险的威胁模型，而不是日常隐私。"
+        }
+      ]
+    },
+    {
+      "id": "the-law",
+      "h2": "法律",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "在某些情况下，清除设备本身就可能构成违法。举个例子：在英国，故意妨碍或企图阻挠依据 Terrorism Act 2000 的 Schedule 7 进行的检查，属于违法行为。其他国家有各自的规定。",
+          "src": ["uk-tact-sch7-18"]
+        },
+        {
+          "type": "note",
+          "text": "本指南只是解释一项功能。它不是法律建议，我们也不建议在边境、面对警方或任何检查时使用它。"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-features-duress",
+      "title": "GrapheneOS 功能介绍：胁迫 PIN 码和密码",
+      "url": "https://grapheneos.org/features#duress"
+    },
+    {
+      "id": "gos-releases",
+      "title": "GrapheneOS 版本发布和更新日志",
+      "url": "https://grapheneos.org/releases"
+    },
+    {
+      "id": "uk-tact-sch7-18",
+      "title": "legislation.gov.uk：Terrorism Act 2000，Schedule 7，第 18 段",
+      "url": "https://www.legislation.gov.uk/ukpga/2000/11/schedule/7/paragraph/18"
+    },
+    {
+      "id": "ghostbee-esim-once",
+      "title": "GhostBee 指南：eSIM 是怎样装到你手机上的（为什么激活码只能用一次）",
+      "url": "https://ghostbee.io/guide/how-esim-works#sec-works-once"
+    },
+    {
+      "id": "ghostbee-refund",
+      "title": "Roambee 退款政策（适用于 GhostBee）",
+      "url": "https://roambee.io/legal/refund"
+    }
+  ]
+}

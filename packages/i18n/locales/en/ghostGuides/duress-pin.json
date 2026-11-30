@@ -1,0 +1,180 @@
+{
+  "meta": {
+    "status": "draft",
+    "level": "intermediate",
+    "factsChecked": "2026-11-29",
+    "related": [
+      "locked-phone-protections",
+      "backups",
+      "manage-esims",
+      "store-your-recovery-phrase",
+      "border-inspections"
+    ]
+  },
+  "title": "Duress PIN and password: what they do, and what you lose",
+  "summary": "A second code that wipes the phone and its eSIMs at once. Read this before you turn it on.",
+  "lede": "By the end, you know exactly what a duress code erases, what you would need to start again, and how to avoid setting it off by accident.",
+  "keywords": "duress PIN, duress password, wipe, panic code, factory reset, erase phone, eSIM deleted, emergency wipe, lock screen, recovery",
+  "sections": [
+    {
+      "id": "what-happens",
+      "h2": "What happens when it's entered",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A duress PIN or password is a second code you choose. When someone types it where the phone asks for your PIN or password, the phone erases itself. That includes the lock screen and any other prompt for your lock method.",
+          "src": ["gos-features-duress"]
+        },
+        {
+          "type": "p",
+          "text": "The wipe can't be undone, and it can't be interrupted. The phone doesn't restart first. It destroys the keys that protect your data, so the data can't be recovered. It also deletes every installed eSIM, then shuts down.",
+          "src": ["gos-features-duress", "gos-releases"]
+        }
+      ]
+    },
+    {
+      "id": "set-up",
+      "h2": "Setting it up: a PIN and a password",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "In the Owner profile, open <strong>Settings › Security & privacy › Device unlock › Duress Password</strong>.",
+            "Set a duress PIN. It is used only where the phone asks for a PIN.",
+            "Set a duress password. It is used only where the phone asks for a password."
+          ],
+          "src": ["gos-features-duress"]
+        },
+        {
+          "type": "p",
+          "text": "You need both, even if you only use a PIN. Different profiles can use different lock methods, and the feature has to cover all of them.",
+          "src": ["gos-features-duress"]
+        },
+        {
+          "type": "shot",
+          "shot": "duress-setting",
+          "caption": "The Duress Password screen in the Owner profile"
+        }
+      ]
+    },
+    {
+      "id": "where-it-works",
+      "h2": "Where it works, and where it doesn't",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "It works on the lock screen and in other prompts for your lock method.",
+            "The duress PIN also works as the second PIN of two-factor fingerprint unlock.",
+            "It doesn't work when typed as the SIM PIN.",
+            "If a duress code is the same as your real PIN or password, the real one wins, and nothing is wiped."
+          ],
+          "src": ["gos-features-duress"]
+        }
+      ]
+    },
+    {
+      "id": "what-you-lose",
+      "h2": "What you lose",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Everything on the phone: apps, photos, messages and settings, in every profile.",
+            "<strong>Your GhostBee eSIMs.</strong> They are deleted from the phone with everything else. An activation code works only once, so the old code won't bring an eSIM back.",
+            "Your sign-in to the GhostBee app on that phone."
+          ],
+          "src": ["gos-features-duress", "ghostbee-esim-once"]
+        },
+        {
+          "type": "warn",
+          "text": "A wipe you trigger yourself isn't a fault on our side. A plan that has connected and used data isn't refunded because of it. The <a href=\"https://roambee.io/legal/refund\">Refund Policy</a> has the details. Before you count on a reinstall, contact us from the app: whether a used eSIM can ever be issued again is up to the network that issued it.",
+          "src": ["ghostbee-refund", "ghostbee-esim-once"]
+        }
+      ]
+    },
+    {
+      "id": "recovery",
+      "h2": "Getting back up",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Your GhostBee account isn't on the phone, so a wipe doesn't delete it. On a reset phone, install the app and sign in with your handle and recovery phrase. This is why the phrase belongs on paper or metal, away from the phone, never in a cloud or a password manager."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Set up GrapheneOS again, then restore your apps and data from a backup, if you made one.",
+            "Sign in to GhostBee with your handle and recovery phrase.",
+            "Buy a new eSIM and add it in the Owner profile."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Make a backup on a schedule before you turn this on. A backup stored away from the phone is the only way to get your data back."
+        }
+      ]
+    },
+    {
+      "id": "avoiding-accidents",
+      "h2": "Avoiding accidents",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Pick duress codes that are clearly different from your real ones, not one digit apart.",
+            "Don't use a code a child or a friend might guess and try for fun.",
+            "Practise your real unlock until it is automatic before you add a duress code.",
+            "Never test it on a phone you need. Nothing asks \"Are you sure?\""
+          ]
+        },
+        {
+          "type": "p",
+          "text": "If you can't think of a situation where you would use it, you probably don't need it. It suits a high-risk threat model, not everyday privacy."
+        }
+      ]
+    },
+    {
+      "id": "the-law",
+      "h2": "The law",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "In some situations, wiping a device can itself be an offence. One example: in the UK, it is an offence to wilfully obstruct or seek to frustrate an examination under Schedule 7 of the Terrorism Act 2000. Other countries have their own rules.",
+          "src": ["uk-tact-sch7-18"]
+        },
+        {
+          "type": "note",
+          "text": "This guide explains a feature. It isn't legal advice, and we don't suggest using it at a border, with police or during any inspection."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-features-duress",
+      "title": "GrapheneOS features: Duress PIN/Password",
+      "url": "https://grapheneos.org/features#duress"
+    },
+    {
+      "id": "gos-releases",
+      "title": "GrapheneOS releases and changelogs",
+      "url": "https://grapheneos.org/releases"
+    },
+    {
+      "id": "uk-tact-sch7-18",
+      "title": "legislation.gov.uk: Terrorism Act 2000, Schedule 7, paragraph 18",
+      "url": "https://www.legislation.gov.uk/ukpga/2000/11/schedule/7/paragraph/18"
+    },
+    {
+      "id": "ghostbee-esim-once",
+      "title": "GhostBee guide: How an eSIM gets onto your phone (why a code works only once)",
+      "url": "https://ghostbee.io/guide/how-esim-works#sec-works-once"
+    },
+    {
+      "id": "ghostbee-refund",
+      "title": "Roambee Refund Policy (applies to GhostBee)",
+      "url": "https://roambee.io/legal/refund"
+    }
+  ]
+}

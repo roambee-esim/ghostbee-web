@@ -1,0 +1,53 @@
+---
+/**
+ * A screenshot / photo / diagram slot of a library guide, same phone-frame HUD look as Shot.astro,
+ * but the caption comes from the guide file (new shots need no ghost.json key). Until the owner's
+ * file exists at public/shots/<id>.webp (screens, photos) or public/shots/<id>.svg (diagrams) it
+ * renders a labelled placeholder. Captions double as alt text.
+ */
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import type { GhostLocale } from '../../lib/i18n';
+import { ui } from '../../lib/library';
+
+interface Props {
+  locale: GhostLocale;
+  id: string;
+  kind?: 'screen' | 'photo' | 'diagram';
+  caption: string;
+}
+const { locale, id, kind = 'screen', caption } = Astro.props;
+const u = ui(locale);
+const file = `/shots/${id}.${kind === 'diagram' ? 'svg' : 'webp'}`;
+const real = existsSync(join(process.cwd(), 'public', file));
+const pending =
+  kind === 'diagram'
+    ? u('page.diagramPending')
+    : kind === 'photo'
+      ? u('page.photoPending')
+      : u('page.shotPending');
+// Launched site: a slot without its file renders nothing (no "screenshot coming" boxes); the
+// labelled placeholder only shows in dev / preview builds, as a to-do for the shot list.
+const show = real || import.meta.env.PUBLIC_LAUNCH !== 'true';
+---
+
+{show && (
+<figure class:list={['shot', { 'shot--diagram': kind === 'diagram' }]} id={`shot-${id}`}>
+  <div class="shot__phone">
+    {real ? (
+      kind === 'diagram' ? (
+        <img src={file} alt={caption} loading="lazy" decoding="async" />
+      ) : (
+        <img src={file} width="1080" height="2400" alt={caption} loading="lazy" decoding="async" />
+      )
+    ) : (
+      <div class="shot__screen" role="img" aria-label={`${pending}: ${caption}`}>
+        <span class="shot__bar" aria-hidden="true"></span>
+        <span class="shot__tag" aria-hidden="true">{pending}</span>
+        <span class="shot__id" aria-hidden="true" dir="ltr">{id}</span>
+      </div>
+    )}
+  </div>
+  <figcaption>{caption}</figcaption>
+</figure>
+)}

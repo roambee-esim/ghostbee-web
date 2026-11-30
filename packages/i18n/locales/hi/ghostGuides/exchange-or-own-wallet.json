@@ -1,0 +1,257 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "एक्सचेंज या आपका अपना वॉलेट?",
+  "summary": "एक्सचेंज अकाउंट से या अपने नियंत्रण वाले वॉलेट से भुगतान करने पर क्या बदलता है: कुंजियाँ किसके पास हैं, रिकॉर्ड कौन रखता है, और रिफ़ंड कहाँ जा सकता है।",
+  "lede": "आख़िर तक आप जानेंगे कि हर स्थिति में आपके कॉइन किसके पास हैं, हर पक्ष क्या जानता है, और हमें कौन-सा रिफ़ंड पता देना है।",
+  "keywords": "एक्सचेंज, कस्टोडियल, नॉन-कस्टोडियल, सेल्फ़-कस्टडी, अपना वॉलेट, वॉलेट ऐप, हॉट वॉलेट, कोल्ड वॉलेट, प्राइवेट कुंजी, सीड फ़्रेज़, रिकवरी फ़्रेज़, KYC, पहचान, टैक्स रिपोर्टिंग, CARF, रिफ़ंड का पता, विदड्रॉल",
+  "sections": [
+    {
+      "id": "custody",
+      "h2": "कस्टडी एक वाक्य में",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "जिसके पास प्राइवेट कुंजियाँ हैं, वही कॉइन को नियंत्रित करता है। एक्सचेंज पर एक्सचेंज उन्हें आपके लिए रखता है (कस्टडी)। आपके अपने वॉलेट में आप उन्हें ख़ुद रखते हैं (सेल्फ़-कस्टडी)।",
+          "src": [
+            "btc-self-custody",
+            "btc-keys"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "custody-diagram",
+          "kind": "diagram",
+          "caption": "एक ही GhostBee पते तक दो रास्ते: एक्सचेंज से, जो आपकी कुंजियाँ रखता है, और वॉलेट से, जिसकी कुंजियाँ आपके पास हैं"
+        }
+      ]
+    },
+    {
+      "id": "from-an-exchange",
+      "h2": "एक्सचेंज से भुगतान",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "एक्सचेंज से भुगतान अक्सर सबसे आसान होता है: कॉइन पहले से वहाँ हैं, और उसका ऐप भेजने का काम करता है। फिर भी नेटवर्क आप ही चुनते हैं और पता आप ही जाँचते हैं।"
+        },
+        {
+          "type": "p",
+          "text": "एक्सचेंज जानता है कि आप कौन हैं और विदड्रॉल का रिकॉर्ड रखता है: पता, रकम और समय। उदाहरण के लिए, ब्रिटेन में आपको हर इस्तेमाल की जाने वाली क्रिप्टो सेवा को अपना पूरा नाम, जन्मतिथि, पता और टैक्स नंबर देना होता है। ये सेवाएँ HMRC को रिपोर्ट करती हैं, ऐसे नियमों के तहत जिनमें देशों के बीच डेटा साझा करने का एक अंतरराष्ट्रीय समझौता शामिल है।",
+          "src": [
+            "hmrc-carf"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "जब तक कॉइन एक्सचेंज पर हैं, आप उस कंपनी पर निर्भर हैं। एक्सचेंज हैक हो सकते हैं, बंद हो सकते हैं या विदड्रॉल रोक सकते हैं। ब्रिटेन का नियामक FCA चेतावनी देता है कि कुछ ग़लत होने पर क्रिप्टो में कोई सुरक्षा नहीं होती।",
+          "src": [
+            "btc-online",
+            "fca-crypto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "own-wallet",
+      "h2": "अपने वॉलेट से भुगतान",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "आपके अपने वॉलेट में आपके और आपके कॉइन के बीच कोई कंपनी नहीं है: कोई एक्सचेंज उन्हें खो नहीं सकता या विदड्रॉल नहीं रोक सकता। बदले में, ग़लतियाँ आपकी हैं। कन्फ़र्म ट्रांज़ैक्शन पलटा नहीं जा सकता, और खोई कुंजी कोई आपके लिए वापस नहीं ला सकता।",
+          "src": [
+            "btc-self-custody",
+            "btc-wrong-address"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "सेल्फ़-कस्टडी से स्टेबलकॉइन के नियम नहीं बदलते। Tether और Circle किसी पते को ब्लॉक कर सकते हैं, जिससे उस पर उनके टोकन (USDT या USDC) हिल नहीं सकते, चाहे कुंजियाँ किसी के भी पास हों।",
+          "src": [
+            "tether-terms",
+            "circle-terms"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "फ़ोन पर वॉलेट ऐप एक “हॉट” वॉलेट है: इसकी कुंजियाँ ऑनलाइन डिवाइस पर रहती हैं। इसमें सिर्फ़ ख़र्च के लिए छोटी रकम रखें, जैसे जेब में नक़दी।",
+          "src": [
+            "btc-hot-cold",
+            "btc-everyday"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wallet-apps",
+      "h2": "GrapheneOS पर वॉलेट ऐप चुनना",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "हम कोई वॉलेट ऐप सुझाते नहीं हैं। किसी भी ऐप के बारे में ये सवाल पूछें:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "क्या यह उस कॉइन <em>और</em> नेटवर्क को सपोर्ट करता है जिससे आप भुगतान करेंगे?",
+            "TON पेमेंट के लिए: क्या यह ट्रांसफ़र में कमेंट (memo) जोड़ सकता है?",
+            "क्या यह कन्फ़र्म करने से पहले नेटवर्क फ़ीस दिखाता है?",
+            "क्या आप इसे डेवलपर के अपने रिलीज़ चैनल से लेते हैं, और क्या जाँच सकते हैं कि यह असली है?",
+            "क्या यह लिखकर रखे गए रिकवरी फ़्रेज़ से वॉलेट का बैकअप लेने देता है?"
+          ],
+          "src": [
+            "ton-deposits",
+            "btc-fee",
+            "btc-backup"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seed-phrases",
+      "h2": "आपके वॉलेट का फ़्रेज़ आपका GhostBee फ़्रेज़ नहीं है",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "ज़्यादातर वॉलेट बनाते समय आपको एक रिकवरी फ़्रेज़ (सीड फ़्रेज़) देते हैं। जिसके पास यह हो, वह उस वॉलेट के कॉइन ले सकता है।",
+          "src": [
+            "btc-recovery-phrase"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "आपका GhostBee रिकवरी फ़्रेज़ अलग चीज़ है। यह आपके GhostBee अकाउंट में साइन इन करता है और इसमें कोई कॉइन नहीं होते। एक की जगह दूसरे का इस्तेमाल कभी न करें।"
+        },
+        {
+          "type": "warn",
+          "text": "हर फ़्रेज़ काग़ज़ पर लिखें या धातु पर उकेरें, और ऑफ़लाइन रखें। इसे फ़ोटो के रूप में, क्लाउड सेवा में या पासवर्ड मैनेजर में न रखें। कोई भी भरोसेमंद व्यक्ति, GhostBee सपोर्ट भी, आपसे यह कभी नहीं माँगेगा।",
+          "src": [
+            "btc-backup",
+            "btc-recovery-phrase"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refund-addresses",
+      "h2": "रिफ़ंड के पते और एक्सचेंज",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "ऑर्डर का रिफ़ंड उस पते पर जाता है जो आप ऐप में देते हैं। यह उसी कॉइन में, उसी नेटवर्क पर दिया जाता है जिससे आपने भुगतान किया। यह ज़रूरी नहीं कि वही पता हो जिससे आपने भुगतान किया था।",
+          "src": [
+            "ghostbee-pay",
+            "refund-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "अगर आप एक्सचेंज का डिपॉज़िट पता देते हैं, तो जाँच लें कि एक्सचेंज उस नेटवर्क पर वह कॉइन लेता है। एक्सचेंज के डिपॉज़िट पते एक्सपायर हो सकते हैं, और पुराने पते पर डिपॉज़िट खो सकता है।",
+          "src": [
+            "kraken-recovery"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "बचा हुआ क्रेडिट सिर्फ़ उसी पते पर रिफ़ंड होता है जिससे टॉप-अप आया था। अगर आप एक्सचेंज से टॉप-अप करते हैं, तो वह आमतौर पर एक्सचेंज का पता होता है, जो शायद कॉइन आपके खाते में न डाले। यह विकल्प खुला रखने के लिए अपने नियंत्रण वाले वॉलेट से टॉप-अप करें।",
+          "src": [
+            "ghostbee-credit"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "btc-self-custody",
+      "title": "Bitcoin.org FAQ: सेल्फ़-कस्टडी क्या है?",
+      "url": "https://bitcoin.org/en/faq#what-is-self-custody"
+    },
+    {
+      "id": "btc-keys",
+      "title": "Bitcoin.org FAQ: लोग “not your keys, not your coins” क्यों कहते हैं?",
+      "url": "https://bitcoin.org/en/faq#not-your-keys-not-your-coins"
+    },
+    {
+      "id": "btc-hot-cold",
+      "title": "Bitcoin.org FAQ: हॉट वॉलेट और कोल्ड वॉलेट",
+      "url": "https://bitcoin.org/en/faq#hot-wallet-vs-cold-wallet"
+    },
+    {
+      "id": "btc-wrong-address",
+      "title": "Bitcoin.org FAQ: अगर मैं ग़लत पते पर बिटकॉइन भेज दूँ तो क्या होगा?",
+      "url": "https://bitcoin.org/en/faq#what-happens-if-i-send-bitcoins-to-the-wrong-address"
+    },
+    {
+      "id": "btc-recovery-phrase",
+      "title": "Bitcoin.org FAQ: रिकवरी फ़्रेज़ (सीड फ़्रेज़) क्या है?",
+      "url": "https://bitcoin.org/en/faq#what-is-a-recovery-phrase"
+    },
+    {
+      "id": "btc-backup",
+      "title": "Bitcoin.org FAQ: मैं अपने वॉलेट का बैकअप कैसे लूँ?",
+      "url": "https://bitcoin.org/en/faq#how-do-i-back-up-my-wallet"
+    },
+    {
+      "id": "btc-fee",
+      "title": "Bitcoin.org FAQ: ट्रांज़ैक्शन फ़ीस कितनी होगी?",
+      "url": "https://bitcoin.org/en/faq#how-much-will-the-transaction-fee-be"
+    },
+    {
+      "id": "btc-online",
+      "title": "Bitcoin.org: अपने वॉलेट की हिफ़ाज़त, ऑनलाइन सेवाओं से सावधान",
+      "url": "https://bitcoin.org/en/secure-your-wallet#online"
+    },
+    {
+      "id": "btc-everyday",
+      "title": "Bitcoin.org: अपने वॉलेट की हिफ़ाज़त, रोज़ के लिए छोटी रकम",
+      "url": "https://bitcoin.org/en/secure-your-wallet#everyday"
+    },
+    {
+      "id": "hmrc-carf",
+      "title": "GOV.UK (HMRC): ब्रिटेन के क्रिप्टोएसेट सेवा प्रदाताओं को दी जाने वाली जानकारी",
+      "url": "https://www.gov.uk/guidance/information-youll-need-to-give-to-uk-cryptoasset-service-providers"
+    },
+    {
+      "id": "fca-crypto",
+      "title": "FCA InvestSmart: क्रिप्टो की बुनियादी बातें",
+      "url": "https://www.fca.org.uk/investsmart/crypto-basics"
+    },
+    {
+      "id": "ton-deposits",
+      "title": "TON डॉक्यूमेंटेशन: Gram पेमेंट प्रोसेसिंग",
+      "url": "https://docs.ton.org/applications/payments/gram"
+    },
+    {
+      "id": "kraken-recovery",
+      "title": "Kraken सपोर्ट: क्रिप्टो एसेट डिपॉज़िट रिकवरी",
+      "url": "https://support.kraken.com/articles/crypto-assets-deposit-recovery"
+    },
+    {
+      "id": "ghostbee-pay",
+      "title": "GhostBee अकाउंट: क्रिप्टो से भुगतान",
+      "url": "https://ghostbee.io/guide/account#h-pay"
+    },
+    {
+      "id": "ghostbee-credit",
+      "title": "GhostBee अकाउंट: प्रीपेड क्रेडिट",
+      "url": "https://ghostbee.io/guide/account#h-credit"
+    },
+    {
+      "id": "refund-crypto",
+      "title": "रिफ़ंड नीति: क्रिप्टो पेमेंट",
+      "url": "https://roambee.io/legal/refund#crypto-refunds"
+    },
+    {
+      "id": "tether-terms",
+      "title": "Tether: सेवा की शर्तें",
+      "url": "https://tether.to/en/legal/"
+    },
+    {
+      "id": "circle-terms",
+      "title": "Circle: USDC की शर्तें",
+      "url": "https://www.circle.com/legal/usdc-terms"
+    }
+  ]
+}

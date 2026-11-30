@@ -1,0 +1,20 @@
+{
+  "name": "@ghostbee/i18n",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "i18next setup, locale registry, formatters and the GhostBee translations (10 locales).",
+  "exports": {
+    ".": "./src/index.ts",
+    "./ghost-guides": "./src/ghost-guides.ts",
+    "./static/*": "./src/generated/*.ts",
+    "./locales/*": "./locales/*"
+  },
+  "sideEffects": false,
+  "dependencies": {
+    "@ghostbee/catalog": "workspace:*",
+    "@ghostbee/i18n": "workspace:*",
+    "i18next": "26.5.12"
+  }
+}

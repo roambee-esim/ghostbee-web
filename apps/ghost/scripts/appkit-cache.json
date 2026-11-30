@@ -1,0 +1,1404 @@
+{
+  "apks": {
+    "im.molly.app": {
+      "key": "{\"type\":\"github\",\"repo\":\"mollyim/mollyim-android\",\"endpoint\":\"https://api.github.com/repos/mollyim/mollyim-android/releases/latest\",\"asset\":\"\\\\.apk$\"}",
+      "url": "https://github.com/mollyim/mollyim-android/releases/download/v8.34.2-1/Molly-v8.34.2-1.apk",
+      "size": 95689412,
+      "version": "8.34.2-1",
+      "date": "2026-11-21",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:39.104Z"
+    },
+    "org.thoughtcrime.securesms": {
+      "key": "{\"type\":\"json\",\"url\":\"https://updates.signal.org/android/latest.json\",\"urlField\":\"url\",\"versionField\":\"versionName\"}",
+      "url": "https://updates.signal.org/android/Signal-Android-website-prod-universal-release-8.37.3.apk",
+      "size": 116400893,
+      "version": "8.37.3",
+      "date": "2026-11-25",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:39.537Z"
+    },
+    "net.mullvad.mullvadvpn": {
+      "key": "{\"type\":\"head\",\"url\":\"https://mullvad.net/en/download/app/apk/latest\"}",
+      "url": "https://cdn.mullvad.net/app/android/releases/2026.12/MullvadVPN-2026.12.apk",
+      "size": 39008494,
+      "version": "2026.12",
+      "date": "2026-09-30",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:41.818Z"
+    },
+    "com.x8bit.bitwarden": {
+      "key": "{\"type\":\"github\",\"repo\":\"bitwarden/android\",\"endpoint\":\"https://api.github.com/repos/bitwarden/android/releases/latest\",\"asset\":\"bitwarden-fdroid\\\\.apk$\"}",
+      "url": "https://github.com/bitwarden/android/releases/download/v2026.11.1-bwpm/com.x8bit.bitwarden-fdroid.apk",
+      "size": 98233523,
+      "version": "2026.11.1-bwpm",
+      "date": "2026-11-18",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:49.942Z"
+    },
+    "com.beemdevelopment.aegis": {
+      "key": "{\"type\":\"github\",\"repo\":\"beemdevelopment/Aegis\",\"endpoint\":\"https://api.github.com/repos/beemdevelopment/Aegis/releases/latest\",\"asset\":\"\\\\.apk$\"}",
+      "url": "https://github.com/beemdevelopment/Aegis/releases/download/v3.4.3/aegis-v3.4.3.apk",
+      "size": 6881897,
+      "version": "3.4.3",
+      "date": "2026-09-06",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:50.629Z"
+    },
+    "app.organicmaps.web": {
+      "key": "{\"type\":\"github\",\"repo\":\"organicmaps/organicmaps\",\"endpoint\":\"https://api.github.com/repos/organicmaps/organicmaps/releases/latest\",\"asset\":\"web-release\\\\.apk$\"}",
+      "url": "https://github.com/organicmaps/organicmaps/releases/download/2026.11.11-39-android/OrganicMaps-26111139-web-release.apk",
+      "size": 65750108,
+      "version": "2026.11.11-39-android",
+      "date": "2026-11-11",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:56.065Z"
+    },
+    "helium314.keyboard": {
+      "key": "{\"type\":\"github\",\"repo\":\"HeliBorg/HeliBoard\",\"endpoint\":\"https://api.github.com/repos/HeliBorg/HeliBoard/releases/latest\",\"asset\":\"-release\\\\.apk$\"}",
+      "url": "https://github.com/HeliBorg/HeliBoard/releases/download/v4.2/HeliBoard_4.2-release.apk",
+      "size": 22431797,
+      "version": "4.2",
+      "date": "2026-10-12",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:00.009Z"
+    },
+    "dev.imranr.obtainium": {
+      "key": "{\"type\":\"github\",\"repo\":\"ImranR98/Obtainium\",\"endpoint\":\"https://api.github.com/repos/ImranR98/Obtainium/releases/latest\",\"asset\":\"^app-arm64-v8a-release\\\\.apk$\"}",
+      "url": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.5/app-arm64-v8a-release.apk",
+      "size": 34089646,
+      "version": "1.7.5",
+      "date": "2026-11-23",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:36.473Z"
+    },
+    "org.torproject.android": {
+      "key": "{\"type\":\"github\",\"repo\":\"guardianproject/orbot-android\",\"endpoint\":\"https://api.github.com/repos/guardianproject/orbot-android/releases/latest\",\"asset\":\"arm64-v8a-release\\\\.apk$\"}",
+      "url": "https://github.com/guardianproject/orbot-android/releases/download/17.9.9-RC-1-tor-0.4.9.17.1/Orbot-17.9.9-RC-1-tor-0.4.9.17.1-fullperm-play-arm64-v8a-release.apk",
+      "size": 36116041,
+      "version": "17.9.9-RC-1-tor-0.4.9.17.1",
+      "date": "2026-11-24",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:47.060Z"
+    },
+    "com.kylecorry.trail_sense": {
+      "key": "{\"type\":\"github\",\"repo\":\"kylecorry31/Trail-Sense\",\"endpoint\":\"https://api.github.com/repos/kylecorry31/Trail-Sense/releases/latest\",\"asset\":\"\\\\.apk$\"}",
+      "url": "https://github.com/kylecorry31/Trail-Sense/releases/download/8.3.0/Trail-Sense-8.3.0-release.apk",
+      "size": 13410205,
+      "version": "8.3.0",
+      "date": "2026-11-25",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:35.866Z"
+    },
+    "app.accrescent.client": {
+      "key": "{\"type\":\"github\",\"repo\":\"accrescent/accrescent\",\"endpoint\":\"https://api.github.com/repos/accrescent/accrescent/releases/latest\",\"asset\":\"\\\\.apk$\"}",
+      "url": "https://github.com/accrescent/accrescent/releases/download/0.29.1/accrescent-0.29.1.apk",
+      "size": 7574636,
+      "version": "0.29.1",
+      "date": "2026-11-04",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:36.185Z"
+    },
+    "dev.soupslurpr.appverifier": {
+      "key": "{\"type\":\"github\",\"repo\":\"soupslurpr/AppVerifier\",\"endpoint\":\"https://api.github.com/repos/soupslurpr/AppVerifier/releases/latest\",\"asset\":\"\\\\.apk$\"}",
+      "url": "https://github.com/soupslurpr/AppVerifier/releases/download/13/AppVerifier-13.apk",
+      "size": 2512030,
+      "version": "13",
+      "date": "2025-04-23",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:36.715Z"
+    },
+    "org.privacyguides.verifiedapps": {
+      "key": "{\"type\":\"github\",\"repo\":\"privacyguides/verified-apps-android\",\"endpoint\":\"https://api.github.com/repos/privacyguides/verified-apps-android/releases/latest\",\"asset\":\"\\\\.apk$\"}",
+      "url": "https://github.com/privacyguides/verified-apps-android/releases/download/26.11.3/VerifiedApps-26.11.3.apk",
+      "size": 3510405,
+      "version": "26.11.3",
+      "date": "2026-11-30",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:36.965Z"
+    },
+    "org.briarproject.briar.android": {
+      "key": "{\"type\":\"head\",\"url\":\"https://briarproject.org/apk/briar.apk\"}",
+      "url": "https://briarproject.org/apk/briar.apk",
+      "size": 50686498,
+      "version": "",
+      "date": "2026-10-30",
+      "exact": false,
+      "checkedAt": "2026-11-30T12:24:37.074Z"
+    },
+    "chat.delta": {
+      "key": "{\"type\":\"github\",\"repo\":\"deltachat/deltachat-android\",\"endpoint\":\"https://api.github.com/repos/deltachat/deltachat-android/releases/latest\",\"asset\":\"\\\\.apk$\"}",
+      "url": "https://github.com/deltachat/deltachat-android/releases/download/v2.69.0/deltachat-gplay-release-2.69.0.apk",
+      "size": 69946203,
+      "version": "2.69.0",
+      "date": "2026-11-10",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:37.475Z"
+    },
+    "io.element.android.x": {
+      "key": "{\"type\":\"github\",\"repo\":\"element-hq/element-x-android\",\"endpoint\":\"https://api.github.com/repos/element-hq/element-x-android/releases/latest\",\"asset\":\"app-fdroid-arm64-v8a-release-signed\\\\.apk$\"}",
+      "url": "https://github.com/element-hq/element-x-android/releases/download/v26.11.1/app-fdroid-arm64-v8a-release-signed.apk",
+      "size": 125942450,
+      "version": "26.11.1",
+      "date": "2026-11-17",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:37.833Z"
+    },
+    "network.loki.messenger": {
+      "key": "{\"type\":\"github\",\"repo\":\"session-foundation/session-android\",\"endpoint\":\"https://api.github.com/repos/session-foundation/session-android/releases/latest\",\"asset\":\"arm64-v8a-play-release\\\\.apk$\"}",
+      "url": "https://github.com/session-foundation/session-android/releases/download/1.33.9/session-1.33.9-arm64-v8a-play-release.apk",
+      "size": 58810939,
+      "version": "1.33.9",
+      "date": "2026-11-18",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:39.410Z"
+    },
+    "chat.simplex.app": {
+      "key": "{\"type\":\"github\",\"repo\":\"simplex-chat/simplex-chat\",\"endpoint\":\"https://api.github.com/repos/simplex-chat/simplex-chat/releases/latest\",\"asset\":\"^simplex-aarch64\\\\.apk$\"}",
+      "url": "https://github.com/simplex-chat/simplex-chat/releases/download/v7.1.5/simplex-aarch64.apk",
+      "size": 93312681,
+      "version": "7.1.5",
+      "date": "2026-11-25",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:39.834Z"
+    },
+    "com.wire": {
+      "key": "{\"type\":\"github\",\"repo\":\"wireapp/wire-android\",\"endpoint\":\"https://api.github.com/repos/wireapp/wire-android/releases/latest\",\"asset\":\"\\\\.apk$\"}",
+      "url": "https://github.com/wireapp/wire-android/releases/download/v4.39.0/com.wire.android-v4.39.0-56291-prod-compatrelease.apk",
+      "size": 124534261,
+      "version": "4.39.0",
+      "date": "2026-11-24",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:40.136Z"
+    },
+    "net.ivpn.client": {
+      "key": "{\"type\":\"github\",\"repo\":\"ivpn/android-app\",\"endpoint\":\"https://api.github.com/repos/ivpn/android-app/releases/latest\",\"asset\":\"\\\\.apk$\"}",
+      "url": "https://github.com/ivpn/android-app/releases/download/v2.13.1/IVPNv2.13.1site.apk",
+      "size": 91909954,
+      "version": "2.13.1",
+      "date": "2026-06-24",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:41.396Z"
+    },
+    "ch.protonvpn.android": {
+      "key": "{\"type\":\"head\",\"url\":\"https://protonvpn.com/download/ProtonVPN.apk\"}",
+      "url": "https://protonvpn.com/download/ProtonVPN.apk",
+      "size": 61141753,
+      "version": "",
+      "date": "2026-11-17",
+      "exact": false,
+      "checkedAt": "2026-11-30T12:24:44.067Z"
+    },
+    "com.wireguard.android": {
+      "key": "{\"type\":\"html-index\",\"url\":\"https://download.wireguard.com/android-client/\",\"asset\":\"href=\\\"(com\\\\.wireguard\\\\.android-[0-9.]+\\\\.apk)\\\"\"}",
+      "url": "https://download.wireguard.com/android-client/com.wireguard.android-1.0.20260315.apk",
+      "size": 16943472,
+      "version": "1.0.20260315",
+      "date": "2026-03-15",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:46.767Z"
+    },
+    "com.celzero.bravedns": {
+      "key": "{\"type\":\"github\",\"repo\":\"celzero/rethink-app\",\"endpoint\":\"https://api.github.com/repos/celzero/rethink-app/releases/latest\",\"asset\":\"^rethink-[0-9]+-arm64-v8a\\\\.apk$\"}",
+      "url": "https://github.com/celzero/rethink-app/releases/download/v0.5.8/rethink-70-arm64-v8a.apk",
+      "size": 31780409,
+      "version": "0.5.8",
+      "date": "2026-10-13",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:47.407Z"
+    },
+    "com.trianguloy.urlchecker": {
+      "key": "{\"type\":\"github\",\"repo\":\"TrianguloY/URLCheck\",\"endpoint\":\"https://api.github.com/repos/TrianguloY/URLCheck/releases/latest\",\"asset\":\"\\\\.apk$\"}",
+      "url": "https://github.com/TrianguloY/URLCheck/releases/download/v3.5/URLCheck-3.5.apk",
+      "size": 1185512,
+      "version": "3.5",
+      "date": "2026-04-07",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:47.671Z"
+    },
+    "com.brave.browser": {
+      "key": "{\"type\":\"github\",\"repo\":\"brave/brave-browser\",\"endpoint\":\"https://api.github.com/repos/brave/brave-browser/releases/latest\",\"asset\":\"^Bravearm64Universal\\\\.apk$\"}",
+      "url": "https://github.com/brave/brave-browser/releases/download/v1.100.59/Bravearm64Universal.apk",
+      "size": 213076728,
+      "version": "1.100.59",
+      "date": "2026-11-24",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:48.118Z"
+    },
+    "org.torproject.torbrowser": {
+      "key": "{\"type\":\"html-index\",\"url\":\"https://dist.torproject.org/torbrowser/\",\"folderFile\":\"tor-browser-android-aarch64-<ver>.apk\"}",
+      "url": "https://dist.torproject.org/torbrowser/16.0.3/tor-browser-android-aarch64-16.0.3.apk",
+      "size": 115571119,
+      "version": "16.0.3",
+      "date": "2026-11-24",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:49.668Z"
+    },
+    "com.kunzisoft.keepass.libre": {
+      "key": "{\"type\":\"github\",\"repo\":\"Kunzisoft/KeePassDX\",\"endpoint\":\"https://api.github.com/repos/Kunzisoft/KeePassDX/releases/latest\",\"asset\":\"libre\\\\.apk$\"}",
+      "url": "https://github.com/Kunzisoft/KeePassDX/releases/download/4.5.9/KeePassDX-4.5.9-libre.apk",
+      "size": 16831506,
+      "version": "4.5.9",
+      "date": "2026-11-23",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:50.242Z"
+    },
+    "proton.android.pass": {
+      "key": "{\"type\":\"head\",\"url\":\"https://proton.me/download/PassAndroid/ProtonPass-Android.apk\"}",
+      "url": "https://proton.me/download/PassAndroid/ProtonPass-Android.apk",
+      "size": 105076827,
+      "version": "",
+      "date": "2026-10-21",
+      "exact": false,
+      "checkedAt": "2026-11-30T12:24:50.393Z"
+    },
+    "io.ente.auth.independent": {
+      "key": "{\"type\":\"github\",\"repo\":\"ente/ente\",\"endpoint\":\"https://api.github.com/repos/ente/ente/releases\",\"asset\":\"^ente-auth-v[0-9.]+\\\\.apk$\",\"tag\":\"^auth-v\"}",
+      "url": "https://github.com/ente/ente/releases/download/auth-v4.4.27/ente-auth-v4.4.27.apk",
+      "size": 72428887,
+      "version": "4.4.27",
+      "date": "2026-11-12",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:51.299Z"
+    },
+    "eu.faircode.email": {
+      "key": "{\"type\":\"github\",\"repo\":\"M66B/FairEmail\",\"endpoint\":\"https://api.github.com/repos/M66B/FairEmail/releases/latest\",\"asset\":\"github-release\\\\.apk$\"}",
+      "url": "https://github.com/M66B/FairEmail/releases/download/1.2342/FairEmail-v1.2342a-github-release.apk",
+      "size": 29512756,
+      "version": "1.2342",
+      "date": "2026-11-26",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:54.136Z"
+    },
+    "ch.protonmail.android": {
+      "key": "{\"type\":\"github\",\"repo\":\"ProtonMail/android-mail\",\"endpoint\":\"https://api.github.com/repos/ProtonMail/android-mail/releases/latest\",\"asset\":\"\\\\.apk$\"}",
+      "url": "https://github.com/ProtonMail/android-mail/releases/download/7.12.4%2819338%29/ProtonMail-7.12.4_19338.apk",
+      "size": 175441570,
+      "version": "7.12.4(19338)",
+      "date": "2026-11-24",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:54.470Z"
+    },
+    "net.thunderbird.android": {
+      "key": "{\"type\":\"github\",\"repo\":\"thunderbird/thunderbird-android\",\"endpoint\":\"https://api.github.com/repos/thunderbird/thunderbird-android/releases\",\"asset\":\"^thunderbird-[0-9.]+\\\\.apk$\",\"tag\":\"^THUNDERBIRD_[0-9]+_[0-9]+$\"}",
+      "url": "https://github.com/thunderbird/thunderbird-android/releases/download/THUNDERBIRD_25_0/thunderbird-25.0.apk",
+      "size": 11807657,
+      "version": "THUNDERBIRD_25_0",
+      "date": "2026-11-10",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:55.096Z"
+    },
+    "de.tutao.tutanota": {
+      "key": "{\"type\":\"github\",\"repo\":\"tutao/tutanota\",\"endpoint\":\"https://api.github.com/repos/tutao/tutanota/releases\",\"asset\":\"^tutanota-app-tutao-release-.*\\\\.apk$\",\"tag\":\"^tutanota-android-release\"}",
+      "url": "https://github.com/tutao/tutanota/releases/download/tutanota-android-release-373.261126.0/tutanota-app-tutao-release-373.261126.0.apk",
+      "size": 70968913,
+      "version": "373.261126.0",
+      "date": "2026-11-30",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:55.593Z"
+    },
+    "app.comaps": {
+      "key": "{\"type\":\"codeberg\",\"endpoint\":\"https://codeberg.org/api/v1/repos/comaps/comaps/releases/latest\",\"asset\":\"\\\\.apk$\"}",
+      "url": "https://codeberg.org/comaps/comaps/releases/download/v2026.11.07-16/CoMaps-26110716-main-release.apk",
+      "size": 65283524,
+      "version": "2026.11.07-16",
+      "date": "2026-11-07",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:55.747Z"
+    },
+    "org.breezyweather": {
+      "key": "{\"type\":\"github\",\"repo\":\"breezy-weather/breezy-weather\",\"endpoint\":\"https://api.github.com/repos/breezy-weather/breezy-weather/releases/latest\",\"asset\":\"arm64-v8a-.*_standard\\\\.apk$\"}",
+      "url": "https://github.com/breezy-weather/breezy-weather/releases/download/v6.2.2/breezy-weather-arm64-v8a-v6.2.2_standard.apk",
+      "size": 15737358,
+      "version": "6.2.2",
+      "date": "2026-08-23",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:57.115Z"
+    },
+    "org.futo.inputmethod.latin": {
+      "key": "{\"type\":\"github\",\"repo\":\"futo-org/android-keyboard\",\"endpoint\":\"https://api.github.com/repos/futo-org/android-keyboard/releases/latest\",\"asset\":\"\\\\.apk$\"}",
+      "url": "https://github.com/futo-org/android-keyboard/releases/download/0.1.30/keyboard-0.1.30.apk",
+      "size": 140230562,
+      "version": "0.1.30",
+      "date": "2026-08-04",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:59.732Z"
+    },
+    "net.cozic.joplin": {
+      "key": "{\"type\":\"github\",\"repo\":\"laurent22/joplin-android\",\"endpoint\":\"https://api.github.com/repos/laurent22/joplin-android/releases/latest\",\"asset\":\"\\\\.apk$\"}",
+      "url": "https://github.com/laurent22/joplin-android/releases/download/android-v3.7.12/joplin-v3.7.12.apk",
+      "size": 177188735,
+      "version": "3.7.12",
+      "date": "2026-11-19",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:02.055Z"
+    },
+    "com.streetwriters.notesnook": {
+      "key": "{\"type\":\"github\",\"repo\":\"streetwriters/notesnook\",\"endpoint\":\"https://api.github.com/repos/streetwriters/notesnook/releases\",\"asset\":\"notesnook-arm64-v8a\\\\.apk$\",\"tag\":\"android\"}",
+      "url": "https://github.com/streetwriters/notesnook/releases/download/3.4.17-android/notesnook-arm64-v8a.apk",
+      "size": 43081848,
+      "version": "3.4.17-android",
+      "date": "2026-11-23",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:03.503Z"
+    },
+    "org.cryptomator": {
+      "key": "{\"type\":\"github\",\"repo\":\"cryptomator/android\",\"endpoint\":\"https://api.github.com/repos/cryptomator/android/releases/latest\",\"asset\":\"^Cryptomator-[0-9.]+_signed\\\\.apk$\"}",
+      "url": "https://github.com/cryptomator/android/releases/download/3.0.0/Cryptomator-3.0.0_signed.apk",
+      "size": 29262573,
+      "version": "3.0.0",
+      "date": "2026-11-17",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:06.140Z"
+    },
+    "org.localsend.localsend_app": {
+      "key": "{\"type\":\"github\",\"repo\":\"localsend/localsend\",\"endpoint\":\"https://api.github.com/repos/localsend/localsend/releases/latest\",\"asset\":\"android-arm64v8\\\\.apk$\"}",
+      "url": "https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0-android-arm64v8.apk",
+      "size": 46760593,
+      "version": "1.19.0",
+      "date": "2026-11-23",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:07.253Z"
+    },
+    "me.zhanghai.android.files": {
+      "key": "{\"type\":\"github\",\"repo\":\"zhanghai/MaterialFiles\",\"endpoint\":\"https://api.github.com/repos/zhanghai/MaterialFiles/releases/latest\",\"asset\":\"app-release-fdroid\\\\.apk$\"}",
+      "url": "https://github.com/zhanghai/MaterialFiles/releases/download/v1.7.5/app-release-fdroid.apk",
+      "size": 10944578,
+      "version": "1.7.5",
+      "date": "2026-09-23",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:07.516Z"
+    },
+    "com.nextcloud.client": {
+      "key": "{\"type\":\"github\",\"repo\":\"nextcloud/android\",\"endpoint\":\"https://api.github.com/repos/nextcloud/android/releases/latest\",\"asset\":\"generic-[0-9]+\\\\.apk$\"}",
+      "url": "https://github.com/nextcloud/android/releases/download/35.1.0/nextcloud-files-generic-350010090.apk",
+      "size": 108451756,
+      "version": "35.1.0",
+      "date": "2026-11-18",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:07.763Z"
+    },
+    "me.proton.android.drive": {
+      "key": "{\"type\":\"head\",\"url\":\"https://proton.me/download/DriveAndroid/ProtonDrive-Android.apk\"}",
+      "url": "https://proton.me/download/DriveAndroid/ProtonDrive-Android.apk",
+      "size": 224262567,
+      "version": "",
+      "date": "2026-11-27",
+      "exact": false,
+      "checkedAt": "2026-11-30T12:25:08.080Z"
+    },
+    "com.github.catfriend1.syncthingfork": {
+      "key": "{\"type\":\"github\",\"repo\":\"researchxxl/syncthing-android\",\"endpoint\":\"https://api.github.com/repos/researchxxl/syncthing-android/releases/latest\",\"asset\":\"_arm64-v8a\\\\.apk$\"}",
+      "url": "https://github.com/researchxxl/syncthing-android/releases/download/v2.1.7.1/com.github.catfriend1.syncthingfork_release_v2.1.7.1_arm64-v8a.apk",
+      "size": 19011825,
+      "version": "2.1.7.1",
+      "date": "2026-11-24",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:08.341Z"
+    },
+    "io.bluewallet.bluewallet": {
+      "key": "{\"type\":\"github\",\"repo\":\"BlueWallet/BlueWallet\",\"endpoint\":\"https://api.github.com/repos/BlueWallet/BlueWallet/releases\",\"asset\":\"\\\\.apk$\"}",
+      "url": "https://github.com/BlueWallet/BlueWallet/releases/download/v8.0.2/BlueWallet-8.0.2.apk",
+      "size": 77484863,
+      "version": "8.0.2",
+      "date": "2026-10-07",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:41.289Z"
+    },
+    "com.cakewallet.cake_wallet": {
+      "key": "{\"type\":\"github\",\"repo\":\"cake-tech/cake_wallet\",\"endpoint\":\"https://api.github.com/repos/cake-tech/cake_wallet/releases/latest\",\"asset\":\"^Cake_Wallet_.*arm64-v8a\\\\.apk$\"}",
+      "url": "https://github.com/cake-tech/cake_wallet/releases/download/v6.5.4/Cake_Wallet_v6.5.4-arm64-v8a.apk",
+      "size": 135046494,
+      "version": "6.5.4",
+      "date": "2026-11-15",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:15.662Z"
+    },
+    "org.electrum.electrum": {
+      "key": "{\"type\":\"html-index\",\"url\":\"https://download.electrum.org/\",\"folderFile\":\"Electrum-<ver>-arm64-v8a-release.apk\"}",
+      "url": "https://download.electrum.org/4.8.4/Electrum-4.8.4-arm64-v8a-release.apk",
+      "size": 47895546,
+      "version": "4.8.4",
+      "date": "2026-11-08",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:15.854Z"
+    },
+    "io.horizontalsystems.bankwallet": {
+      "key": "{\"type\":\"github\",\"repo\":\"horizontalsystems/unstoppable-wallet-android\",\"endpoint\":\"https://api.github.com/repos/horizontalsystems/unstoppable-wallet-android/releases/latest\",\"asset\":\"github_.*\\\\.apk$\"}",
+      "url": "https://github.com/horizontalsystems/unstoppable-wallet-android/releases/download/0.53.0/unstoppable_wallet_github_0.53.0.apk",
+      "size": 89809637,
+      "version": "0.53.0",
+      "date": "2026-10-26",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:18.459Z"
+    },
+    "org.fossify.gallery": {
+      "key": "{\"type\":\"github\",\"repo\":\"FossifyOrg/Gallery\",\"endpoint\":\"https://api.github.com/repos/FossifyOrg/Gallery/releases/latest\",\"asset\":\"foss-arm64-v8a-release\\\\.apk$\"}",
+      "url": "https://github.com/FossifyOrg/Gallery/releases/download/1.14.3/gallery-52-foss-arm64-v8a-release.apk",
+      "size": 17488062,
+      "version": "1.14.3",
+      "date": "2026-11-21",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:10.417Z"
+    },
+    "org.schabi.newpipe": {
+      "key": "{\"type\":\"github\",\"repo\":\"TeamNewPipe/NewPipe\",\"endpoint\":\"https://api.github.com/repos/TeamNewPipe/NewPipe/releases/latest\",\"asset\":\"^NewPipe_v[0-9.]+\\\\.apk$\"}",
+      "url": "https://github.com/TeamNewPipe/NewPipe/releases/download/v0.29.3/NewPipe_v0.29.3.apk",
+      "size": 16980865,
+      "version": "0.29.3",
+      "date": "2026-11-10",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:21.576Z"
+    },
+    "org.videolan.vlc": {
+      "key": "{\"type\":\"html-index\",\"url\":\"https://download.videolan.org/pub/videolan/vlc-android/\",\"folderFile\":\"VLC-Android-<ver>-arm64-v8a.apk\"}",
+      "url": "https://download.videolan.org/pub/videolan/vlc-android/3.7.2/VLC-Android-3.7.2-arm64-v8a.apk",
+      "size": 49645764,
+      "version": "3.7.2",
+      "date": "2026-10-14",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:21.926Z"
+    },
+    "org.oxycblt.auxio": {
+      "key": "{\"type\":\"github\",\"repo\":\"OxygenCobalt/Auxio\",\"endpoint\":\"https://api.github.com/repos/OxygenCobalt/Auxio/releases/latest\",\"asset\":\"\\\\.apk$\"}",
+      "url": "https://github.com/OxygenCobalt/Auxio/releases/download/v4.1.5/Auxio_v4.1.5.apk",
+      "size": 11149659,
+      "version": "4.1.5",
+      "date": "2026-08-04",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:22.384Z"
+    },
+    "at.bitfire.davdroid": {
+      "key": "{\"type\":\"github\",\"repo\":\"bitfireAT/davx5-ose\",\"endpoint\":\"https://api.github.com/repos/bitfireAT/davx5-ose/releases/latest\",\"asset\":\"\\\\.apk$\"}",
+      "url": "https://github.com/bitfireAT/davx5-ose/releases/download/v4.5.22-ose/davx5-405220004-4.5.22-ose-release.apk",
+      "size": 17946162,
+      "version": "4.5.22-ose",
+      "date": "2026-11-24",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:11.554Z"
+    },
+    "org.fossify.calendar": {
+      "key": "{\"type\":\"github\",\"repo\":\"FossifyOrg/Calendar\",\"endpoint\":\"https://api.github.com/repos/FossifyOrg/Calendar/releases/latest\",\"asset\":\"foss-release\\\\.apk$\"}",
+      "url": "https://github.com/FossifyOrg/Calendar/releases/download/1.12.2/calendar-25-foss-release.apk",
+      "size": 8228441,
+      "version": "1.12.2",
+      "date": "2026-11-07",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:11.817Z"
+    },
+    "com.collabora.libreoffice": {
+      "key": "{\"type\":\"html-index\",\"url\":\"https://www.collaboraoffice.com/downloads/Collabora-Office-Android-Release/\",\"asset\":\"href=\\\"(collabora-office-mobile-[^\\\"]*arm64-v8a[^\\\"]*\\\\.apk)\\\"\"}",
+      "url": "https://www.collaboraoffice.com/downloads/Collabora-Office-Android-Release/collabora-office-mobile-26.04.4.2-937-release-arm64-v8a-2026-10-05.apk",
+      "size": 254391190,
+      "version": "26.04.4.2",
+      "date": "2026-10-16",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:29.805Z"
+    },
+    "com.standardnotes": {
+      "key": "{\"type\":\"github\",\"repo\":\"standardnotes/app\",\"endpoint\":\"https://api.github.com/repos/standardnotes/app/releases\",\"asset\":\"\\\\.apk$\",\"tag\":\"mobile\",\"prerelease\":true}",
+      "url": "https://github.com/standardnotes/app/releases/download/%40standardnotes/mobile%403.203.3/app-prod-release.apk",
+      "size": 79723949,
+      "version": "3.203.3",
+      "date": "2026-11-23",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:05.892Z"
+    },
+    "chat.fluffy.fluffychat": {
+      "key": "{\"type\":\"github\",\"repo\":\"krille-chan/fluffychat\",\"endpoint\":\"https://api.github.com/repos/krille-chan/fluffychat/releases\",\"asset\":\"^fluffychat\\\\.apk$\"}",
+      "url": "https://github.com/krille-chan/fluffychat/releases/download/v2.11.6/fluffychat.apk",
+      "size": 198533580,
+      "version": "2.11.6",
+      "date": "2026-11-19",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:38.398Z"
+    },
+    "org.amnezia.vpn": {
+      "key": "{\"type\":\"github\",\"repo\":\"amnezia-vpn/amnezia-client\",\"endpoint\":\"https://api.github.com/repos/amnezia-vpn/amnezia-client/releases\",\"asset\":\"_arm64-v8a\\\\.apk$\"}",
+      "url": "https://github.com/amnezia-vpn/amnezia-client/releases/download/5.1.1.10/AmneziaVPN_5.1.1.10_android11%2B_arm64-v8a.apk",
+      "size": 77619170,
+      "version": "5.1.1.10",
+      "date": "2026-11-19",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:40.851Z"
+    },
+    "net.nymtech.nymvpn": {
+      "key": "{\"type\":\"github\",\"repo\":\"nymtech/nym-vpn-client\",\"endpoint\":\"https://api.github.com/repos/nymtech/nym-vpn-client/releases\",\"asset\":\"^nym-vpn-fdroid-[\\\\d.]+-release\\\\.apk$\"}",
+      "url": "https://github.com/nymtech/nym-vpn-client/releases/download/nym-vpn-v2026.16.0/nym-vpn-fdroid-2026.16.0-release.apk",
+      "size": 207749790,
+      "version": "2026.16.0",
+      "date": "2026-11-18",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:42.798Z"
+    },
+    "de.blinkt.openvpn": {
+      "key": "{\"type\":\"github\",\"repo\":\"schwabe/ics-openvpn\",\"endpoint\":\"https://api.github.com/repos/schwabe/ics-openvpn/releases\",\"asset\":\"^ics-openvpn-[\\\\d.]+\\\\.apk$\"}",
+      "url": "https://github.com/schwabe/ics-openvpn/releases/download/v0.7.69/ics-openvpn-0.7.69.apk",
+      "size": 39458029,
+      "version": "0.7.69",
+      "date": "2026-10-25",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:43.583Z"
+    },
+    "com.tailscale.ipn": {
+      "key": "{\"type\":\"github\",\"repo\":\"tailscale/tailscale-android\",\"endpoint\":\"https://api.github.com/repos/tailscale/tailscale-android/releases\",\"asset\":\"^tailscale-android-universal-[\\\\d.]+\\\\.apk$\"}",
+      "url": "https://github.com/tailscale/tailscale-android/releases/download/1.104.7-tfb3b9b296-g226f029a3/tailscale-android-universal-1.104.7.apk",
+      "size": 105727207,
+      "version": "1.104.7-tfb3b9b296-g226f029a3",
+      "date": "2026-11-17",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:44.584Z"
+    },
+    "com.zaneschepke.wireguardautotunnel": {
+      "key": "{\"type\":\"github\",\"repo\":\"wgtunnel/android\",\"endpoint\":\"https://api.github.com/repos/wgtunnel/android/releases\",\"asset\":\"^wgtunnel-standalone-v[\\\\d.]+-arm64\\\\.apk$\"}",
+      "url": "https://github.com/wgtunnel/android/releases/download/5.9.1/wgtunnel-standalone-v5.9.1-arm64.apk",
+      "size": 18916313,
+      "version": "5.9.1",
+      "date": "2026-11-22",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:45.601Z"
+    },
+    "com.windscribe.vpn": {
+      "key": "{\"type\":\"github\",\"repo\":\"Windscribe/Android-App\",\"endpoint\":\"https://api.github.com/repos/Windscribe/Android-App/releases\",\"asset\":\"^mobile-v[\\\\d.]+\\\\.apk$\"}",
+      "url": "https://github.com/Windscribe/Android-App/releases/download/v4.4/mobile-v4.4.apk",
+      "size": 101603695,
+      "version": "4.4",
+      "date": "2026-11-03",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:46.299Z"
+    },
+    "com.duckduckgo.mobile.android": {
+      "key": "{\"type\":\"github\",\"repo\":\"duckduckgo/Android\",\"endpoint\":\"https://api.github.com/repos/duckduckgo/Android/releases\",\"asset\":\"^duckduckgo-[\\\\d.]+-play-release\\\\.apk$\"}",
+      "url": "https://github.com/duckduckgo/Android/releases/download/5.306.0/duckduckgo-5.306.0-play-release.apk",
+      "size": 82847813,
+      "version": "5.306.0",
+      "date": "2026-11-30",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:48.638Z"
+    },
+    "com.stratumauth.app": {
+      "key": "{\"type\":\"github\",\"repo\":\"stratumauth/app\",\"endpoint\":\"https://api.github.com/repos/stratumauth/app/releases\",\"asset\":\"^com\\\\.stratumauth\\\\.app\\\\.fdroid\\\\.apk$\"}",
+      "url": "https://github.com/stratumauth/app/releases/download/v1.7.0/com.stratumauth.app.fdroid.apk",
+      "size": 58285599,
+      "version": "1.7.0",
+      "date": "2026-11-01",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:51.877Z"
+    },
+    "com.yubico.yubioath": {
+      "key": "{\"type\":\"github\",\"repo\":\"Yubico/yubioath-flutter\",\"endpoint\":\"https://api.github.com/repos/Yubico/yubioath-flutter/releases\",\"asset\":\"-android\\\\.apk$\"}",
+      "url": "https://github.com/Yubico/yubioath-flutter/releases/download/7.5.0/yubico-authenticator-7.5.0-android.apk",
+      "size": 82060165,
+      "version": "7.5.0",
+      "date": "2026-10-29",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:52.740Z"
+    },
+    "host.stjin.anonaddy": {
+      "key": "{\"type\":\"github\",\"repo\":\"anonaddy/addy-android\",\"endpoint\":\"https://api.github.com/repos/anonaddy/addy-android/releases\",\"asset\":\"^app-gplayless-release\\\\.apk$\"}",
+      "url": "https://github.com/anonaddy/addy-android/releases/download/v6.6.3/app-gplayless-release.apk",
+      "size": 6192334,
+      "version": "6.6.3",
+      "date": "2026-11-27",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:53.623Z"
+    },
+    "de.westnordost.streetcomplete": {
+      "key": "{\"type\":\"github\",\"repo\":\"streetcomplete/StreetComplete\",\"endpoint\":\"https://api.github.com/repos/streetcomplete/StreetComplete/releases\",\"asset\":\"^StreetComplete-v[\\\\d.]+\\\\.apk$\"}",
+      "url": "https://github.com/streetcomplete/StreetComplete/releases/download/v64.1/StreetComplete-v64.1.apk",
+      "size": 89623876,
+      "version": "64.1",
+      "date": "2026-11-01",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:56.604Z"
+    },
+    "com.davidtakac.bura": {
+      "key": "{\"type\":\"github\",\"repo\":\"davidtakac/bura\",\"endpoint\":\"https://api.github.com/repos/davidtakac/bura/releases\",\"asset\":\"^bura-[\\\\d.]+\\\\.apk$\"}",
+      "url": "https://github.com/davidtakac/bura/releases/download/1.9.3/bura-1.9.3.apk",
+      "size": 3405805,
+      "version": "1.9.3",
+      "date": "2026-11-03",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:57.592Z"
+    },
+    "com.pranshulgg.weather_master_app": {
+      "key": "{\"type\":\"github\",\"repo\":\"PranshulGG/WeatherMaster\",\"endpoint\":\"https://api.github.com/repos/PranshulGG/WeatherMaster/releases\",\"asset\":\"^WeatherMaster\\\\.v[\\\\d.]+\\\\.apk$\"}",
+      "url": "https://github.com/PranshulGG/WeatherMaster/releases/download/v3.11.0/WeatherMaster.v3.11.0.apk",
+      "size": 26365877,
+      "version": "3.11.0",
+      "date": "2026-10-17",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:58.431Z"
+    },
+    "org.fossify.keyboard": {
+      "key": "{\"type\":\"github\",\"repo\":\"FossifyOrg/Keyboard\",\"endpoint\":\"https://api.github.com/repos/FossifyOrg/Keyboard/releases\",\"asset\":\"-foss-release\\\\.apk$\"}",
+      "url": "https://github.com/FossifyOrg/Keyboard/releases/download/1.9.1/keyboard-14-foss-release.apk",
+      "size": 17098779,
+      "version": "1.9.1",
+      "date": "2026-02-02",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:24:59.189Z"
+    },
+    "com.dessalines.thumbkey": {
+      "key": "{\"type\":\"github\",\"repo\":\"dessalines/thumb-key\",\"endpoint\":\"https://api.github.com/repos/dessalines/thumb-key/releases\",\"asset\":\"^app-release\\\\.apk$\"}",
+      "url": "https://github.com/dessalines/thumb-key/releases/download/5.1.22/app-release.apk",
+      "size": 9554559,
+      "version": "5.1.22",
+      "date": "2026-11-17",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:00.753Z"
+    },
+    "org.fossify.notes": {
+      "key": "{\"type\":\"github\",\"repo\":\"FossifyOrg/Notes\",\"endpoint\":\"https://api.github.com/repos/FossifyOrg/Notes/releases\",\"asset\":\"-foss-release\\\\.apk$\"}",
+      "url": "https://github.com/FossifyOrg/Notes/releases/download/1.7.0/notes-13-foss-release.apk",
+      "size": 9528948,
+      "version": "1.7.0",
+      "date": "2026-01-30",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:01.543Z"
+    },
+    "net.gsantner.markor": {
+      "key": "{\"type\":\"github\",\"repo\":\"gsantner/markor\",\"endpoint\":\"https://api.github.com/repos/gsantner/markor/releases\",\"asset\":\"flavorDefault-release\\\\.apk$\"}",
+      "url": "https://github.com/gsantner/markor/releases/download/v2026.10.0/net.gsantner.markor-v164-2026.10.0-flavorDefault-release.apk",
+      "size": 11861047,
+      "version": "2026.10.0",
+      "date": "2026-10-25",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:02.563Z"
+    },
+    "com.orgzlyrevived": {
+      "key": "{\"type\":\"github\",\"repo\":\"orgzly-revived/orgzly-android-revived\",\"endpoint\":\"https://api.github.com/repos/orgzly-revived/orgzly-android-revived/releases\",\"asset\":\"^orgzly-revived-[\\\\d.]+\\\\.apk$\"}",
+      "url": "https://github.com/orgzly-revived/orgzly-android-revived/releases/download/v1.25.0/orgzly-revived-1.25.0.apk",
+      "size": 8896280,
+      "version": "1.25.0",
+      "date": "2026-10-31",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:04.186Z"
+    },
+    "io.github.quillpad": {
+      "key": "{\"type\":\"github\",\"repo\":\"quillpad/quillpad\",\"endpoint\":\"https://api.github.com/repos/quillpad/quillpad/releases\",\"asset\":\"^quillpad-[\\\\d.]+\\\\.apk$\"}",
+      "url": "https://github.com/quillpad/quillpad/releases/download/v1.5.16/quillpad-1.5.16.apk",
+      "size": 4560063,
+      "version": "1.5.16",
+      "date": "2026-11-11",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:05.054Z"
+    },
+    "org.fossify.filemanager": {
+      "key": "{\"type\":\"github\",\"repo\":\"FossifyOrg/File-Manager\",\"endpoint\":\"https://api.github.com/repos/FossifyOrg/File-Manager/releases\",\"asset\":\"-foss-release\\\\.apk$\"}",
+      "url": "https://github.com/FossifyOrg/File-Manager/releases/download/1.6.5/file-manager-17-foss-release.apk",
+      "size": 10033818,
+      "version": "1.6.5",
+      "date": "2026-11-21",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:06.658Z"
+    },
+    "deckers.thibault.aves.libre": {
+      "key": "{\"type\":\"github\",\"repo\":\"deckerst/aves\",\"endpoint\":\"https://api.github.com/repos/deckerst/aves/releases\",\"asset\":\"^app-libre-arm64-v8a-release\\\\.apk$\"}",
+      "url": "https://github.com/deckerst/aves/releases/download/v1.15.13/app-libre-arm64-v8a-release.apk",
+      "size": 81038688,
+      "version": "1.15.13",
+      "date": "2026-11-28",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:09.076Z"
+    },
+    "io.ente.photos.independent": {
+      "key": "{\"type\":\"github\",\"repo\":\"ente/ente\",\"endpoint\":\"https://api.github.com/repos/ente/ente/releases\",\"asset\":\"^ente-photos-v[\\\\d.]+\\\\.apk$\"}",
+      "url": "https://github.com/ente/ente/releases/download/photos-v1.3.71/ente-photos-v1.3.71.apk",
+      "size": 310315788,
+      "version": "1.3.71",
+      "date": "2026-11-27",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:09.916Z"
+    },
+    "app.alextran.immich": {
+      "key": "{\"type\":\"github\",\"repo\":\"immich-app/immich\",\"endpoint\":\"https://api.github.com/repos/immich-app/immich/releases\",\"asset\":\"^app-arm64-v8a-release\\\\.apk$\"}",
+      "url": "https://github.com/immich-app/immich/releases/download/v3.4.2/app-arm64-v8a-release.apk",
+      "size": 71851873,
+      "version": "3.4.2",
+      "date": "2026-11-18",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:11.277Z"
+    },
+    "org.fossify.contacts": {
+      "key": "{\"type\":\"github\",\"repo\":\"FossifyOrg/Contacts\",\"endpoint\":\"https://api.github.com/repos/FossifyOrg/Contacts/releases\",\"asset\":\"-foss-release\\\\.apk$\"}",
+      "url": "https://github.com/FossifyOrg/Contacts/releases/download/1.6.0/contacts-13-foss-release.apk",
+      "size": 8602985,
+      "version": "1.6.0",
+      "date": "2026-01-30",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:12.331Z"
+    },
+    "at.techbee.jtx": {
+      "key": "{\"type\":\"github\",\"repo\":\"TechbeeAT/jtxBoard\",\"endpoint\":\"https://api.github.com/repos/TechbeeAT/jtxBoard/releases\",\"asset\":\"^jtxBoard-v[\\\\d.]+\\\\.apk$\"}",
+      "url": "https://github.com/TechbeeAT/jtxBoard/releases/download/v2.17.04/jtxBoard-v2.17.04.apk",
+      "size": 8654926,
+      "version": "2.17.04",
+      "date": "2026-11-13",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:13.269Z"
+    },
+    "de.mm20.launcher2.release": {
+      "key": "{\"type\":\"github\",\"repo\":\"MM2-0/Kvaesitso\",\"endpoint\":\"https://api.github.com/repos/MM2-0/Kvaesitso/releases\",\"asset\":\"^de\\\\.mm20\\\\.launcher2\\\\.release-v[\\\\d.]+\\\\.apk$\"}",
+      "url": "https://github.com/MM2-0/Kvaesitso/releases/download/v1.41.0/de.mm20.launcher2.release-v1.41.0.apk",
+      "size": 13936180,
+      "version": "1.41.0",
+      "date": "2026-09-15",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:14.034Z"
+    },
+    "app.olauncher": {
+      "key": "{\"type\":\"github\",\"repo\":\"tanujnotes/Olauncher\",\"endpoint\":\"https://api.github.com/repos/tanujnotes/Olauncher/releases\",\"asset\":\"^Olauncher-v[\\\\d.]+\\\\.apk$\"}",
+      "url": "https://github.com/tanujnotes/Olauncher/releases/download/v6.9.17/Olauncher-v6.9.17.apk",
+      "size": 2401356,
+      "version": "6.9.17",
+      "date": "2026-09-17",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:14.785Z"
+    },
+    "fr.acinq.phoenix.mainnet": {
+      "key": "{\"type\":\"github\",\"repo\":\"ACINQ/phoenix\",\"endpoint\":\"https://api.github.com/repos/ACINQ/phoenix/releases\",\"asset\":\"^phoenix-\\\\d+-[\\\\d.]+-mainnet\\\\.apk$\"}",
+      "url": "https://github.com/ACINQ/phoenix/releases/download/android-v2.8.4/phoenix-120-2.8.4-mainnet.apk",
+      "size": 18298658,
+      "version": "2.8.4",
+      "date": "2026-10-02",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:16.439Z"
+    },
+    "com.cypherstack.stackwallet": {
+      "key": "{\"type\":\"github\",\"repo\":\"cypherstack/stack_wallet\",\"endpoint\":\"https://api.github.com/repos/cypherstack/stack_wallet/releases\",\"asset\":\"^sw-v[\\\\d.]+-arm64-v8a-release\\\\.apk$\"}",
+      "url": "https://github.com/cypherstack/stack_wallet/releases/download/build_325/sw-v2.7.5-arm64-v8a-release.apk",
+      "size": 214948267,
+      "version": "build_325",
+      "date": "2026-11-11",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:17.858Z"
+    },
+    "app.zeusln.zeus": {
+      "key": "{\"type\":\"github\",\"repo\":\"ZeusLN/zeus\",\"endpoint\":\"https://api.github.com/repos/ZeusLN/zeus/releases\",\"asset\":\"^zeus-v[\\\\d.]+-arm64-v8a\\\\.apk$\"}",
+      "url": "https://github.com/ZeusLN/zeus/releases/download/v13.2.5/zeus-v13.2.5-arm64-v8a.apk",
+      "size": 99273942,
+      "version": "13.2.5",
+      "date": "2026-11-16",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:19.071Z"
+    },
+    "org.jellyfin.mobile": {
+      "key": "{\"type\":\"github\",\"repo\":\"jellyfin/jellyfin-android\",\"endpoint\":\"https://api.github.com/repos/jellyfin/jellyfin-android/releases\",\"asset\":\"-libre-release\\\\.apk$\"}",
+      "url": "https://github.com/jellyfin/jellyfin-android/releases/download/v2.7.3/jellyfin-android-v2.7.3-libre-release.apk",
+      "size": 8964986,
+      "version": "2.7.3",
+      "date": "2026-09-14",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:20.211Z"
+    },
+    "is.xyz.mpv": {
+      "key": "{\"type\":\"github\",\"repo\":\"mpv-android/mpv-android\",\"endpoint\":\"https://api.github.com/repos/mpv-android/mpv-android/releases\",\"asset\":\"^app-default-arm64-v8a-release\\\\.apk$\"}",
+      "url": "https://github.com/mpv-android/mpv-android/releases/download/2026-09-17/app-default-arm64-v8a-release.apk",
+      "size": 34290346,
+      "version": "2026-09-17",
+      "date": "2026-09-17",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:21.117Z"
+    },
+    "org.fossify.musicplayer": {
+      "key": "{\"type\":\"github\",\"repo\":\"FossifyOrg/Music-Player\",\"endpoint\":\"https://api.github.com/repos/FossifyOrg/Music-Player/releases\",\"asset\":\"-foss-release\\\\.apk$\"}",
+      "url": "https://github.com/FossifyOrg/Music-Player/releases/download/1.8.6/musicplayer-19-foss-release.apk",
+      "size": 11115855,
+      "version": "1.8.6",
+      "date": "2026-11-21",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:22.911Z"
+    },
+    "com.nononsenseapps.feeder": {
+      "key": "{\"type\":\"github\",\"repo\":\"spacecowboy/Feeder\",\"endpoint\":\"https://api.github.com/repos/spacecowboy/Feeder/releases\",\"asset\":\"^app-fdroid-release\\\\.apk$\"}",
+      "url": "https://github.com/spacecowboy/Feeder/releases/download/2.26.0/app-fdroid-release.apk",
+      "size": 64665838,
+      "version": "2.26.0",
+      "date": "2026-11-22",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:23.676Z"
+    },
+    "org.kiwix.kiwixmobile.standalone": {
+      "key": "{\"type\":\"github\",\"repo\":\"kiwix/kiwix-android\",\"endpoint\":\"https://api.github.com/repos/kiwix/kiwix-android/releases\",\"asset\":\"^app-arm64-v8a-standalone\\\\.apk$\"}",
+      "url": "https://github.com/kiwix/kiwix-android/releases/download/4.0.1/app-arm64-v8a-standalone.apk",
+      "size": 33112485,
+      "version": "4.0.1",
+      "date": "2026-11-18",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:24.609Z"
+    },
+    "org.koreader.launcher": {
+      "key": "{\"type\":\"github\",\"repo\":\"koreader/koreader\",\"endpoint\":\"https://api.github.com/repos/koreader/koreader/releases\",\"asset\":\"^koreader-android-arm64-v[\\\\d.]+\\\\.apk$\"}",
+      "url": "https://github.com/koreader/koreader/releases/download/v2026.07.1/koreader-android-arm64-v2026.07.1.apk",
+      "size": 30084751,
+      "version": "2026.07.1",
+      "date": "2026-08-01",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:25.940Z"
+    },
+    "com.ichi2.anki": {
+      "key": "{\"type\":\"github\",\"repo\":\"ankidroid/Anki-Android\",\"endpoint\":\"https://api.github.com/repos/ankidroid/Anki-Android/releases\",\"asset\":\"^AnkiDroid-[\\\\d.]+-arm64-v8a\\\\.apk$\"}",
+      "url": "https://github.com/ankidroid/Anki-Android/releases/download/v2.25.3/AnkiDroid-2.25.3-arm64-v8a.apk",
+      "size": 41173951,
+      "version": "2.25.3",
+      "date": "2026-10-17",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:26.594Z"
+    },
+    "de.markusfisch.android.binaryeye": {
+      "key": "{\"type\":\"github\",\"repo\":\"markusfisch/BinaryEye\",\"endpoint\":\"https://api.github.com/repos/markusfisch/BinaryEye/releases\",\"asset\":\"^app-release\\\\.apk$\"}",
+      "url": "https://github.com/markusfisch/BinaryEye/releases/download/1.76.1/app-release.apk",
+      "size": 7546519,
+      "version": "1.76.1",
+      "date": "2026-11-19",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:27.341Z"
+    },
+    "me.hackerchick.catima": {
+      "key": "{\"type\":\"github\",\"repo\":\"CatimaLoyalty/Android\",\"endpoint\":\"https://api.github.com/repos/CatimaLoyalty/Android/releases\",\"asset\":\"^app-foss-release\\\\.apk$\"}",
+      "url": "https://github.com/CatimaLoyalty/Android/releases/download/v2.46.1/app-foss-release.apk",
+      "size": 5332178,
+      "version": "2.46.1",
+      "date": "2026-11-25",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:28.219Z"
+    },
+    "ru.tech.imageresizershrinker": {
+      "key": "{\"type\":\"github\",\"repo\":\"T8RIN/ImageToolbox\",\"endpoint\":\"https://api.github.com/repos/T8RIN/ImageToolbox/releases\",\"asset\":\"^image-toolbox-[\\\\d.]+-foss-arm64-v8a\\\\.apk$\"}",
+      "url": "https://github.com/T8RIN/ImageToolbox/releases/download/4.2.0/image-toolbox-4.2.0-foss-arm64-v8a.apk",
+      "size": 107826476,
+      "version": "4.2.0",
+      "date": "2026-09-04",
+      "exact": true,
+      "checkedAt": "2026-11-30T12:25:29.138Z"
+    }
+  },
+  "logos": {
+    "io.ghostbee.app": {
+      "sourceUrl": "local:public/brand/ghost-mark-512.png",
+      "sha256": "a7873ce082c0d694427d6dc7a61c452cca3d8c56449896f3e90c6fa304e51400",
+      "fetchedAt": "2026-11-29"
+    },
+    "im.molly.app": {
+      "sourceUrl": "https://github.com/mollyim.png",
+      "sha256": "b701fb5f9bb1fa65dc5fb260b51ca408de54def9da7227ef0bbfac4f48041176",
+      "fetchedAt": "2026-11-29"
+    },
+    "org.thoughtcrime.securesms": {
+      "sourceUrl": "https://raw.githubusercontent.com/signalapp/Signal-Android/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "sha256": "a454ab368ed312b0f89ea583a1f8604b910ec266c45de8c6e212d16c5875ac6e",
+      "fetchedAt": "2026-11-29"
+    },
+    "net.mullvad.mullvadvpn": {
+      "sourceUrl": "https://github.com/mullvad.png",
+      "sha256": "0eff9fed94a2bfb96989d48ed3184ef2b11982fed8aec62ac3d98be918b00268",
+      "fetchedAt": "2026-11-29"
+    },
+    "com.x8bit.bitwarden": {
+      "sourceUrl": "https://github.com/bitwarden.png",
+      "sha256": "53c91fabb6528070511efd20a66569f34059cba9cdd67396c36ae6c9a2514bb2",
+      "fetchedAt": "2026-11-29"
+    },
+    "com.beemdevelopment.aegis": {
+      "sourceUrl": "https://raw.githubusercontent.com/beemdevelopment/Aegis/master/metadata/en-US/images/icon.png",
+      "sha256": "82fe8d7bed207bc3ebc37d642bf48dfc45d7fc4c503dc3587bcf430a3f9e33dd",
+      "fetchedAt": "2026-11-29"
+    },
+    "app.organicmaps.web": {
+      "sourceUrl": "https://github.com/organicmaps.png",
+      "sha256": "e55c0a50fc385a61e9697dbbc99c391811b98235dd86cbabd5840f1d15f8c213",
+      "fetchedAt": "2026-11-29"
+    },
+    "helium314.keyboard": {
+      "sourceUrl": "https://raw.githubusercontent.com/HeliBorg/HeliBoard/main/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "37acf6bc38b7a6ab18bb9e5f77a44ccb8874d639b2dd7b7555cfed18c764b1d0",
+      "fetchedAt": "2026-11-29"
+    },
+    "dev.imranr.obtainium": {
+      "sourceUrl": "https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/icon.svg",
+      "sha256": "eabace68ab48fb6a29b15dfcd57aacbdebf225143ca336909c8943038168eebc",
+      "fetchedAt": "2026-11-29"
+    },
+    "org.torproject.android": {
+      "sourceUrl": "https://raw.githubusercontent.com/guardianproject/orbot-android/master/app/src/main/ic_launcher-playstore.png",
+      "sha256": "059db02b0fb106fe42f27a312a820bf2918e960827cf1198df63be42315b0ea8",
+      "fetchedAt": "2026-11-29"
+    },
+    "com.kylecorry.trail_sense": {
+      "sourceUrl": "https://raw.githubusercontent.com/kylecorry31/Trail-Sense/main/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "ff709ed272453e2bbdf050de31f12150058f49683842015e581dfa48e2b66eca",
+      "fetchedAt": "2026-11-29"
+    },
+    "app.accrescent.client": {
+      "sourceUrl": "https://raw.githubusercontent.com/accrescent/accrescent/main/app/src/main/ic_launcher-playstore.png",
+      "sha256": "7f84c813c305bdc4e1af3c6769bd12b1608dd51eec0b5df8b14812b9e2c0f57a",
+      "fetchedAt": "2026-11-29"
+    },
+    "dev.soupslurpr.appverifier": {
+      "sourceUrl": "https://raw.githubusercontent.com/soupslurpr/AppVerifier/main/ic_launcher.svg",
+      "sha256": "b3bf4bf9b5663489a60eb82dd109eda77b8ddaee5704a303ba5b538ba30c4398",
+      "fetchedAt": "2026-11-29"
+    },
+    "org.privacyguides.verifiedapps": {
+      "sourceUrl": "https://raw.githubusercontent.com/privacyguides/verified-apps-android/main/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "5205ef66aa47b063a5ce3201edf4321cecb84cc7d398574a0f26e19b60e6d412",
+      "fetchedAt": "2026-11-29"
+    },
+    "org.briarproject.briar.android": {
+      "sourceUrl": "https://github.com/briar.png?size=256",
+      "sha256": "8f2d1c3ff9ecbccc578a17bed43b55285e4d6e4f3519189c766382d47426e42c",
+      "fetchedAt": "2026-11-29"
+    },
+    "chat.delta": {
+      "sourceUrl": "https://delta.chat/assets/logos/delta-chat.svg",
+      "sha256": "d7cbfb1a13f9bb9a4a58a5ce12da711747d6236bab91e38949527c034fac0b65",
+      "fetchedAt": "2026-11-29"
+    },
+    "io.element.android.x": {
+      "sourceUrl": "https://raw.githubusercontent.com/element-hq/element-x-android/develop/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "d6af523d3297b453a009e0526f6e6abf3a95aed9afcb3456dbb1d1f3c3517471",
+      "fetchedAt": "2026-11-29"
+    },
+    "network.loki.messenger": {
+      "sourceUrl": "https://raw.githubusercontent.com/session-foundation/session-android/dev/app/src/main/ic_launcher-playstore.png",
+      "sha256": "3e486d09663df6ee8706d5886f31e018a19e627fdc75531158a67c48f9633779",
+      "fetchedAt": "2026-11-29"
+    },
+    "chat.simplex.app": {
+      "sourceUrl": "https://raw.githubusercontent.com/simplex-chat/simplex-chat/stable/images/logo.svg",
+      "sha256": "ad89966177cc929fbdfd7687aa7d5829a4f8b7ee3ca85e60d2f6823f8326311e",
+      "fetchedAt": "2026-11-29"
+    },
+    "ch.threema.app": {
+      "sourceUrl": "https://raw.githubusercontent.com/threema-ch/threema-android/main/app/src/main/ic_launcher-playstore.png",
+      "sha256": "613f97df1ba32868a5332a7ed92aa087ad1220366d871633337ea20462ca6cab",
+      "fetchedAt": "2026-11-29"
+    },
+    "com.wire": {
+      "sourceUrl": "https://raw.githubusercontent.com/wireapp/wire-android/develop/app/src/main/res/playstore-icon.png",
+      "sha256": "dcd83f9534efb9c1364a9b3556fca4cf1617679dc86d025e62331458a9ea552f",
+      "fetchedAt": "2026-11-29"
+    },
+    "net.ivpn.client": {
+      "sourceUrl": "https://github.com/ivpn.png",
+      "sha256": "c9abb947a3592f5c95028b293b05fb715a9daae00f23dd80f1094c23fce111ec",
+      "fetchedAt": "2026-11-29"
+    },
+    "ch.protonvpn.android": {
+      "sourceUrl": "https://raw.githubusercontent.com/ProtonVPN/android-app/master/metadata/en-US/images/icon.png",
+      "sha256": "ed7f006b84e71de88f1333b690d948bae1268ff93ad90fbb14ff19e538d1cc39",
+      "fetchedAt": "2026-11-29"
+    },
+    "com.wireguard.android": {
+      "sourceUrl": "https://raw.githubusercontent.com/WireGuard/wireguard-android/master/ui/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "sha256": "1a7bba2f595a13eb45a03d23cec7abdfa0925ba4d6a2ffc63aaa5f3e9cc28d51",
+      "fetchedAt": "2026-11-29"
+    },
+    "com.celzero.bravedns": {
+      "sourceUrl": "https://raw.githubusercontent.com/celzero/rethink-app/main/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "0682cebdb9435147a86d9e24c27433c9824cbf9f0023bb2743bbf5ef88915005",
+      "fetchedAt": "2026-11-29"
+    },
+    "com.trianguloy.urlchecker": {
+      "sourceUrl": "https://raw.githubusercontent.com/TrianguloY/URLCheck/master/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "ad8818273ac6462480418f88c1b57044760bdf2b8c39640671accdca9bc75097",
+      "fetchedAt": "2026-11-29"
+    },
+    "com.brave.browser": {
+      "sourceUrl": "https://github.com/brave.png?size=256",
+      "sha256": "aee65c6e86fc5ebb32312978e41e6d6a23a2bd3ace79a3ddb001591d327e3a0e",
+      "fetchedAt": "2026-11-29"
+    },
+    "org.torproject.torbrowser": {
+      "sourceUrl": "https://github.com/torproject.png?size=256",
+      "sha256": "a58a36d433771db613fe83e960a49cc9bbcfc6ff48343c235f627c4895a03a2e",
+      "fetchedAt": "2026-11-29"
+    },
+    "com.kunzisoft.keepass.libre": {
+      "sourceUrl": "https://raw.githubusercontent.com/Kunzisoft/KeePassDX/master/art/ic_launcher.svg",
+      "sha256": "3e528aedf7fc9f133f32aaa0443e7ad2457925082a740abaacc57991b73e9851",
+      "fetchedAt": "2026-11-29"
+    },
+    "proton.android.pass": {
+      "sourceUrl": "https://raw.githubusercontent.com/protonpass/android-pass/main/metadata/en-US/images/icon.png",
+      "sha256": "0953a2d7bddb7c63b9f8b9b5b2562cb5d5091cf7650988f72864a6d07313d324",
+      "fetchedAt": "2026-11-29"
+    },
+    "io.ente.auth.independent": {
+      "sourceUrl": "https://github.com/ente-io.png",
+      "sha256": "6ec0584b02363441ce0d8ea18a55ec87756a9c6608b65d9738382fbc9a1ade4b",
+      "fetchedAt": "2026-11-29"
+    },
+    "eu.faircode.email": {
+      "sourceUrl": "https://raw.githubusercontent.com/M66B/FairEmail/master/metadata/en-US/images/icon.png",
+      "sha256": "a3c9201c09c60bf2baa504e25a134463578496b1a87f2281c0179052ebc29abb",
+      "fetchedAt": "2026-11-29"
+    },
+    "ch.protonmail.android": {
+      "sourceUrl": "https://raw.githubusercontent.com/ProtonMail/android-mail/main/app/src/main/ic_launcher-playstore.png",
+      "sha256": "b69400a9e701ca53a47c4e78fb97ddbd0c8f183f790f2a32784dafe55eb564bc",
+      "fetchedAt": "2026-11-29"
+    },
+    "net.thunderbird.android": {
+      "sourceUrl": "https://raw.githubusercontent.com/thunderbird/thunderbird-android/main/images/thunderbird/logo.svg",
+      "sha256": "8119381956b4a44c06f65e2d23a36ffd203bd223307997cf50fa6c2c709ce359",
+      "fetchedAt": "2026-11-29"
+    },
+    "de.tutao.tutanota": {
+      "sourceUrl": "https://raw.githubusercontent.com/tutao/tutanota/master/app-android/app/src/main/ic_logo-playstore.png",
+      "sha256": "483bf432160282d331c573f3884f931fa38fa47005d4066afc0d687f2a6da750",
+      "fetchedAt": "2026-11-29"
+    },
+    "org.breezyweather": {
+      "sourceUrl": "https://raw.githubusercontent.com/breezy-weather/breezy-weather/main/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "6a17a7b2e81e79d3092043c7bc477f9ef3bdb3fcbf3372a8eca313ff14401799",
+      "fetchedAt": "2026-11-29"
+    },
+    "org.futo.inputmethod.latin": {
+      "sourceUrl": "https://raw.githubusercontent.com/futo-org/android-keyboard/master/java/ic_launcher-playstore.png",
+      "sha256": "c92e8f8dcd1c2c9eabbe21cdebcdcfd3e7bd1bc535c186a973d405304c76fcf8",
+      "fetchedAt": "2026-11-29"
+    },
+    "net.cozic.joplin": {
+      "sourceUrl": "https://raw.githubusercontent.com/laurent22/joplin/dev/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "1d361fce8c01eb88d818261c31680bf797e09312514260f549655002a769662e",
+      "fetchedAt": "2026-11-29"
+    },
+    "com.streetwriters.notesnook": {
+      "sourceUrl": "https://raw.githubusercontent.com/streetwriters/notesnook/master/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "3d3c4274c823b5ccc8a4ad8d3bb5ba969c0a9a5e47503778f02ea409ee037fd5",
+      "fetchedAt": "2026-11-29"
+    },
+    "com.standardnotes": {
+      "sourceUrl": "https://raw.githubusercontent.com/standardnotes/app/main/packages/icons/src/Icons/ic-sn-logo-full.svg",
+      "sha256": "e80455c0705015bfa981aecfcf681e7a802cf722e11be7b7db39004e959c1d27",
+      "fetchedAt": "2026-11-29"
+    },
+    "org.cryptomator": {
+      "sourceUrl": "https://raw.githubusercontent.com/cryptomator/android/develop/src/playstore/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "8f383f0ab8233c9ee3289792d4e9cfbdc7c778e35617c3a99903eb8277942ce4",
+      "fetchedAt": "2026-11-29"
+    },
+    "org.localsend.localsend_app": {
+      "sourceUrl": "https://raw.githubusercontent.com/localsend/localsend/main/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "12456388a41af537b0bcc85e32b365778dedf2d28de7532d078e8a48698f84e0",
+      "fetchedAt": "2026-11-29"
+    },
+    "me.zhanghai.android.files": {
+      "sourceUrl": "https://raw.githubusercontent.com/zhanghai/MaterialFiles/master/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "1548286dac32f81c6256941b7e80a6331ad12266a91134e6f82afdb69b7409c3",
+      "fetchedAt": "2026-11-29"
+    },
+    "com.nextcloud.client": {
+      "sourceUrl": "https://raw.githubusercontent.com/nextcloud/android/master/.idea/icon.svg",
+      "sha256": "fa240f571f8007d22d69688aed750cb760c83f807df912bbde181367a07e76da",
+      "fetchedAt": "2026-11-29"
+    },
+    "me.proton.android.drive": {
+      "sourceUrl": "https://raw.githubusercontent.com/ProtonDriveApps/android-drive/main/app/src/main/ic_launcher-playstore.png",
+      "sha256": "cee467e4976f05e62492db3026e35f30d0f1f812b2f59b91de1624eafd948cab",
+      "fetchedAt": "2026-11-29"
+    },
+    "com.github.catfriend1.syncthingfork": {
+      "sourceUrl": "https://raw.githubusercontent.com/researchxxl/syncthing-android/main/app/src/main/play/listings/en-US/graphics/icon/1.png",
+      "sha256": "0c836b8d4a77bbefcf6896a3b8d17fe262a6105c1680672c597b4644a53a841b",
+      "fetchedAt": "2026-11-29"
+    },
+    "io.bluewallet.bluewallet": {
+      "sourceUrl": "https://raw.githubusercontent.com/BlueWallet/BlueWallet/master/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "3a2f11506d0d9fab60ce83f20133fd7c5a07d47f3cc56da547ba93efecb194c7",
+      "fetchedAt": "2026-11-29"
+    },
+    "com.cakewallet.cake_wallet": {
+      "sourceUrl": "https://raw.githubusercontent.com/cake-tech/cake_wallet/dev/assets/images/cakewallet_android_icon/mipmap-xxxhdpi/ic_launcher.png",
+      "sha256": "5f632565958aae58c8f5b7299effed089226e914f0ea8e8319f4dde0d6348f96",
+      "fetchedAt": "2026-11-29"
+    },
+    "org.electrum.electrum": {
+      "sourceUrl": "https://raw.githubusercontent.com/spesmilo/electrum/master/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "8d8038f92ad5c31c9b27db2255b050e31fe83b78add2e5f40cf67a73ac4a2e9e",
+      "fetchedAt": "2026-11-29"
+    },
+    "io.horizontalsystems.bankwallet": {
+      "sourceUrl": "https://raw.githubusercontent.com/horizontalsystems/unstoppable-wallet-android/develop/metadata/en-US/images/icon.png",
+      "sha256": "7735464cfcaf1ae89051785f15a8ba414678d42e4b708e433e0d6340bae72a60",
+      "fetchedAt": "2026-11-29"
+    },
+    "org.fossify.gallery": {
+      "sourceUrl": "https://raw.githubusercontent.com/FossifyOrg/Gallery/main/graphics/icon.svg",
+      "sha256": "41580e721aa1d739bfb17abe667ed00a5d73b785a8f4a8a5be0dee3caf268d0c",
+      "fetchedAt": "2026-11-29"
+    },
+    "org.schabi.newpipe": {
+      "sourceUrl": "https://raw.githubusercontent.com/TeamNewPipe/NewPipe/dev/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "36399fcba19e4e66e3769d656faa4779ccf277ace8ab31854af79c03bb441004",
+      "fetchedAt": "2026-11-29"
+    },
+    "org.videolan.vlc": {
+      "sourceUrl": "https://raw.githubusercontent.com/videolan/vlc-android/master/application/resources/assets/images/svg/ic_launcher.svg",
+      "sha256": "795ebe500737b0e641481c720bf9c361bc1461a8f1e20383801e99ec02d5abad",
+      "fetchedAt": "2026-11-29"
+    },
+    "org.oxycblt.auxio": {
+      "sourceUrl": "https://raw.githubusercontent.com/OxygenCobalt/Auxio/dev/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "5845587f49c2d4e021d2e3c0f4a5459f74314fdbf57851fda5454c71cbb1b899",
+      "fetchedAt": "2026-11-29"
+    },
+    "at.bitfire.davdroid": {
+      "sourceUrl": "https://raw.githubusercontent.com/bitfireAT/davx5-ose/main/core/src/main/ic_launcher-web.png",
+      "sha256": "7d514cdc877c47c4e0971d9dd21731e02e5035cf236e15b7e2bf3edc0c2f068c",
+      "fetchedAt": "2026-11-29"
+    },
+    "org.fossify.calendar": {
+      "sourceUrl": "https://raw.githubusercontent.com/FossifyOrg/Calendar/main/graphics/icon.svg",
+      "sha256": "54dc0e667e4c1adf1803ad113d34a04f38a101682fb5bed329de16b6a61896b5",
+      "fetchedAt": "2026-11-29"
+    },
+    "com.collabora.libreoffice": {
+      "sourceUrl": "https://github.com/CollaboraOnline.png?size=256",
+      "sha256": "5047b17c6fd464c97985ee41a4c36be28c19c471517d16f99f1ee4453c06e824",
+      "fetchedAt": "2026-11-29"
+    },
+    "app.vanadium.browser": {
+      "sourceUrl": "https://github.com/GrapheneOS.png?size=256",
+      "sha256": "85c83923951e38c0d20603a2bb5f76c853cc3b5875ffd2ae1f19feaa54437aaa",
+      "fetchedAt": "2026-11-29"
+    },
+    "app.grapheneos.camera": {
+      "sourceUrl": "https://raw.githubusercontent.com/GrapheneOS/Camera/main/app/src/main/ic_launcher-playstore.png",
+      "sha256": "6651cc298e36c313c8a4a74cc19bfd069792cfbaa64884f9197a49615d6102be",
+      "fetchedAt": "2026-11-29"
+    },
+    "app.attestation.auditor": {
+      "sourceUrl": "https://raw.githubusercontent.com/GrapheneOS/Auditor/main/app/src/main/ic_launcher-playstore.png",
+      "sha256": "84e488c964ddff0600fabe050bad2767e665f6f3412a59f977a60ede21135477",
+      "fetchedAt": "2026-11-29"
+    },
+    "app.grapheneos.info": {
+      "sourceUrl": "https://raw.githubusercontent.com/GrapheneOS/Info/main/app/src/main/ic_launcher-playstore.png",
+      "sha256": "fc8a2473d0069312e94c22bcffb10ac5e3b8360da87a99a4ec839466df166482",
+      "fetchedAt": "2026-11-29"
+    },
+    "app.grapheneos.pdfviewer": {
+      "sourceUrl": "https://raw.githubusercontent.com/GrapheneOS/PdfViewer/main/app/src/main/ic_launcher-playstore.png",
+      "sha256": "da1e4bc45a2320d3aae8b4c025859459f1fb2e75d14e413189ed64471f8d54e8",
+      "fetchedAt": "2026-11-29"
+    },
+    "app.grapheneos.apps": {
+      "sourceUrl": "https://github.com/GrapheneOS.png?size=256",
+      "sha256": "85c83923951e38c0d20603a2bb5f76c853cc3b5875ffd2ae1f19feaa54437aaa",
+      "fetchedAt": "2026-11-29"
+    },
+    "app.comaps": {
+      "sourceUrl": "https://codeberg.org/avatars/e0a707be4c94d861ba0ce32327528056df4362dba9845f2780a328a9d1e95e55",
+      "sha256": "65856aa0785713b7fdfbf0b935e1ea88782ee32ae7b6df155228ff600cc15509",
+      "fetchedAt": "2026-11-29"
+    },
+    "chat.fluffy.fluffychat": {
+      "sourceUrl": "https://raw.githubusercontent.com/krille-chan/fluffychat/main/android/fastlane/metadata/android/en-US/images/logo.png",
+      "sha256": "9bada7c23c4f010fd9054edb2168423fd1ca1483ab4c85ac884b1661d028a4bf",
+      "fetchedAt": "2026-11-30"
+    },
+    "org.amnezia.vpn": {
+      "sourceUrl": "https://raw.githubusercontent.com/amnezia-vpn/amnezia-client/dev/client/android/res/mipmap-xxxhdpi/icon.png",
+      "sha256": "6bff63a01d23d92d80111fdb6a8af1d36b532c2478cdf824d6688cd135801ead",
+      "fetchedAt": "2026-11-30"
+    },
+    "net.nymtech.nymvpn": {
+      "sourceUrl": "https://raw.githubusercontent.com/nymtech/nym-vpn-client/develop/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "cd3da1e86edc956db09ca69b075b3f8f447346b4c10d6efc937a18e7651be2b6",
+      "fetchedAt": "2026-11-30"
+    },
+    "de.blinkt.openvpn": {
+      "sourceUrl": "https://raw.githubusercontent.com/schwabe/ics-openvpn/master/misc/icon-512.png",
+      "sha256": "cbdcd43adf7e41eec9bcbd6dcfe852d2a4da8c95e552fabda9a870f217d9195a",
+      "fetchedAt": "2026-11-30"
+    },
+    "com.tailscale.ipn": {
+      "sourceUrl": "https://raw.githubusercontent.com/tailscale/tailscale-android/main/metadata/en-US/images/icon.png",
+      "sha256": "01d9d6f4e141b83ceb9444889ee76c5b9ca0868a5bbad80964730774def4b119",
+      "fetchedAt": "2026-11-30"
+    },
+    "com.zaneschepke.wireguardautotunnel": {
+      "sourceUrl": "https://raw.githubusercontent.com/wgtunnel/android/master/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "f997a5266dd4db8cffc1383959d133e3a0e6dbd3e40c09815316f0dba9554532",
+      "fetchedAt": "2026-11-30"
+    },
+    "com.windscribe.vpn": {
+      "sourceUrl": "https://raw.githubusercontent.com/Windscribe/Android-App/main/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "a3ee79343e5138fdb58498bf053220fb4a96d6fe5dd335f9b72ebd5a98cb6e30",
+      "fetchedAt": "2026-11-30"
+    },
+    "com.duckduckgo.mobile.android": {
+      "sourceUrl": "https://raw.githubusercontent.com/duckduckgo/Android/develop/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "e3161a9118824f13d01fc2aea8950bf4b6278e07b17e44a02fb7409863ece39d",
+      "fetchedAt": "2026-11-30"
+    },
+    "com.stratumauth.app": {
+      "sourceUrl": "https://raw.githubusercontent.com/stratumauth/app/master/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "9fd23ce0365682da421f98e2fd8656ffedd88c3c252a4563cb5fced2b6718043",
+      "fetchedAt": "2026-11-30"
+    },
+    "com.yubico.yubioath": {
+      "sourceUrl": "https://raw.githubusercontent.com/Yubico/yubioath-flutter/main/android/app/src/main/ic_launcher-playstore.png",
+      "sha256": "cccac741f32a65cb83f718e94cbabe6d13479e504b662ed52e1dece64643fe0e",
+      "fetchedAt": "2026-11-30"
+    },
+    "host.stjin.anonaddy": {
+      "sourceUrl": "https://raw.githubusercontent.com/anonaddy/addy-android/master/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "65bb395475ad8f2ff907d2efe6c470be554731844ccd975ed938cad4a135dfa7",
+      "fetchedAt": "2026-11-30"
+    },
+    "de.westnordost.streetcomplete": {
+      "sourceUrl": "https://raw.githubusercontent.com/streetcomplete/StreetComplete/master/metadata/en/images/icon.png",
+      "sha256": "8195c3f7fa57c013e525aa32ac38407a751ca32381934168248b374b88203395",
+      "fetchedAt": "2026-11-30"
+    },
+    "com.davidtakac.bura": {
+      "sourceUrl": "https://raw.githubusercontent.com/davidtakac/bura/dev/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "f0ef8d17e9c8a19e4e542841f933c5d008a0f9408ad9b90c0b1f667e9989c759",
+      "fetchedAt": "2026-11-30"
+    },
+    "com.pranshulgg.weather_master_app": {
+      "sourceUrl": "https://raw.githubusercontent.com/PranshulGG/WeatherMaster/main/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "6241bd4023ed344a5ff8b06a874a1e6a22818322d8c2aebec852f77308dff5e2",
+      "fetchedAt": "2026-11-30"
+    },
+    "org.fossify.keyboard": {
+      "sourceUrl": "https://raw.githubusercontent.com/FossifyOrg/Keyboard/main/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "d439487fe16c1699d4d2feb1f5c2ccbadb0b9c512c31a08995d769c85e97abae",
+      "fetchedAt": "2026-11-30"
+    },
+    "com.dessalines.thumbkey": {
+      "sourceUrl": "https://raw.githubusercontent.com/dessalines/thumb-key/main/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "55c3ec4dfd9371042882472bbfdbad77323cf6fefbda7e2a74e95cb8221acb0e",
+      "fetchedAt": "2026-11-30"
+    },
+    "org.fossify.notes": {
+      "sourceUrl": "https://raw.githubusercontent.com/FossifyOrg/Notes/main/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "23e0ac480f475a1518d073a9c2ebf3241b6c337e9861c33179ec5444e0aba32a",
+      "fetchedAt": "2026-11-30"
+    },
+    "net.gsantner.markor": {
+      "sourceUrl": "https://raw.githubusercontent.com/gsantner/markor/master/app/src/main/ic_launcher-web.png",
+      "sha256": "816c04337968b266b84406eaa421e6b174b5f51e978665f3f4573d7e8d22df03",
+      "fetchedAt": "2026-11-30"
+    },
+    "com.orgzlyrevived": {
+      "sourceUrl": "https://raw.githubusercontent.com/orgzly-revived/orgzly-android-revived/master/metadata/en-US/images/icon.png",
+      "sha256": "5aad40523b44794faf0741a38ed2a01fcc7840862ac2629a6d3e5ea00d94d240",
+      "fetchedAt": "2026-11-30"
+    },
+    "io.github.quillpad": {
+      "sourceUrl": "https://raw.githubusercontent.com/quillpad/quillpad/master/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "1b0dab8af5398017f73136d32e175eb7b2ea3c31b5b7b4925bbc0bc3eef387d7",
+      "fetchedAt": "2026-11-30"
+    },
+    "org.fossify.filemanager": {
+      "sourceUrl": "https://raw.githubusercontent.com/FossifyOrg/File-Manager/main/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "efb11d8666d7378c5874eb9cba5701268742b18256b35d1dff0c67b8cd86d036",
+      "fetchedAt": "2026-11-30"
+    },
+    "deckers.thibault.aves.libre": {
+      "sourceUrl": "https://raw.githubusercontent.com/deckerst/aves/develop/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "aaeb73a589cdd346c94e8fea811912aef82e8173a3b10c839e90f3014d7c5d5e",
+      "fetchedAt": "2026-11-30"
+    },
+    "io.ente.photos.independent": {
+      "sourceUrl": "https://raw.githubusercontent.com/ente-io/ente/main/mobile/apps/photos/android/app/src/main/play/listings/en-US/graphics/icon/icon.png",
+      "sha256": "5cd7b389db47f766756ece2bd2b67509e43efa00b1882d73dc085e3dfa742d15",
+      "fetchedAt": "2026-11-30"
+    },
+    "app.alextran.immich": {
+      "sourceUrl": "https://raw.githubusercontent.com/immich-app/immich/main/design/immich-logo.svg",
+      "sha256": "158ded80f90d0afa10e68fe5447f735f3e0d62cea8373418bc00a4f82d3a33e2",
+      "fetchedAt": "2026-11-30"
+    },
+    "org.fossify.contacts": {
+      "sourceUrl": "https://raw.githubusercontent.com/FossifyOrg/Contacts/main/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "ee521f893883342fcf1fbb8938552c80dc5f8dc0ea563079f74bb9915cc1c2b0",
+      "fetchedAt": "2026-11-30"
+    },
+    "at.techbee.jtx": {
+      "sourceUrl": "https://raw.githubusercontent.com/TechbeeAT/jtxBoard/develop/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "73a830547857104fbb33df3d06b1b06cbcedfc9d79e92cf9c65ae7f1a1f4a3ae",
+      "fetchedAt": "2026-11-30"
+    },
+    "de.mm20.launcher2.release": {
+      "sourceUrl": "https://raw.githubusercontent.com/MM2-0/Kvaesitso/main/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "f7117558314373fe88c3d71c0ef6ee7e86972255d2b80b9bea40a1aa52f08f63",
+      "fetchedAt": "2026-11-30"
+    },
+    "app.olauncher": {
+      "sourceUrl": "https://raw.githubusercontent.com/tanujnotes/Olauncher/master/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "3696916c083e62efda3d8a3542c74ba0cf0e7ca41bead27e7e2f4e8ab8c80d6f",
+      "fetchedAt": "2026-11-30"
+    },
+    "fr.acinq.phoenix.mainnet": {
+      "sourceUrl": "https://raw.githubusercontent.com/ACINQ/phoenix/master/phoenix-android/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "sha256": "58bbfad9f459314dfe535f6d665e19afe5e23110dab5ecb91167ed9ff4c6514f",
+      "fetchedAt": "2026-11-30"
+    },
+    "com.cypherstack.stackwallet": {
+      "sourceUrl": "https://raw.githubusercontent.com/cypherstack/stack_wallet/staging/asset_sources/icon/stack_wallet/icon.png",
+      "sha256": "3b9ed5385028eb576bc541223c8ffc04cc3a8c2777da96a01d792d1b453cd58a",
+      "fetchedAt": "2026-11-30"
+    },
+    "app.zeusln.zeus": {
+      "sourceUrl": "https://raw.githubusercontent.com/ZeusLN/zeus/master/android/app/src/main/playstore-icon.png",
+      "sha256": "c641cb23cee5e7c5173bf09a1d6066bbdd13ad10bcdb74eb54b6d791fe4ead90",
+      "fetchedAt": "2026-11-30"
+    },
+    "org.jellyfin.mobile": {
+      "sourceUrl": "https://raw.githubusercontent.com/jellyfin/jellyfin-android/master/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "dcb6fccfd847ede73da79c7959d10f053db59f5ee70080413b9e12d093923a97",
+      "fetchedAt": "2026-11-30"
+    },
+    "is.xyz.mpv": {
+      "sourceUrl": "https://raw.githubusercontent.com/mpv-android/mpv-android/master/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "be5441734e6419a1c0e4ffb87d1c78fb3a7905aca112f0ee392bfbaccc83c681",
+      "fetchedAt": "2026-11-30"
+    },
+    "org.fossify.musicplayer": {
+      "sourceUrl": "https://raw.githubusercontent.com/FossifyOrg/Music-Player/main/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "3b6e69e2ab668a064ef79a91c673ee59b68c4f22f9972cf9819f26990fb3dd82",
+      "fetchedAt": "2026-11-30"
+    },
+    "com.nononsenseapps.feeder": {
+      "sourceUrl": "https://raw.githubusercontent.com/spacecowboy/Feeder/master/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "e4799fbd3e3e4f0ca64b35f4d0b50ddf8acd45566f8ed8e1bafe3d20f65dca54",
+      "fetchedAt": "2026-11-30"
+    },
+    "org.kiwix.kiwixmobile.standalone": {
+      "sourceUrl": "https://raw.githubusercontent.com/kiwix/kiwix-android/main/core/src/main/ic_launcher-playstore.png",
+      "sha256": "f9c751d739dc8b959b8ca382cc2e5ce80d57564870db6e86007a224361ca8759",
+      "fetchedAt": "2026-11-30"
+    },
+    "org.koreader.launcher": {
+      "sourceUrl": "https://raw.githubusercontent.com/koreader/koreader/master/metadata/en-US/images/icon.png",
+      "sha256": "47f6a9368082d57d85c8a7bb8293ab5199f5d49a0cf4da5f2af0f840013b6ae7",
+      "fetchedAt": "2026-11-30"
+    },
+    "com.ichi2.anki": {
+      "sourceUrl": "https://raw.githubusercontent.com/ankidroid/Anki-Android/main/docs/marketing/android_market/logo512-512-alpha.png",
+      "sha256": "cfb72bae54278305f58492b13c363620d14f8a606c658e51f253d9dcbc6a6bb0",
+      "fetchedAt": "2026-11-30"
+    },
+    "de.markusfisch.android.binaryeye": {
+      "sourceUrl": "https://raw.githubusercontent.com/markusfisch/BinaryEye/master/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "73ed84e1d3b7506d3c9f9b767de9aae2f6690b2f57cce37c47c2773de724670a",
+      "fetchedAt": "2026-11-30"
+    },
+    "me.hackerchick.catima": {
+      "sourceUrl": "https://raw.githubusercontent.com/CatimaLoyalty/Android/main/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "ce152c815a68ff9dd220ee9dce407e881a3754098e28e890f3b68a03229fd86f",
+      "fetchedAt": "2026-11-30"
+    },
+    "ru.tech.imageresizershrinker": {
+      "sourceUrl": "https://raw.githubusercontent.com/T8RIN/ImageToolbox/master/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "9d1387ae4448166263e5d4097455e9ff552b3a860d43a7b12609ff25402cd0e6",
+      "fetchedAt": "2026-11-30"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "@ghostbee/shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "GhostBee API contract: the Ghost routes (/v1/ghost/*) with their zod schemas.",
+  "exports": {
+    "./payment-marks": "./src/payment-marks.ts"
+  },
+  "sideEffects": false
+}

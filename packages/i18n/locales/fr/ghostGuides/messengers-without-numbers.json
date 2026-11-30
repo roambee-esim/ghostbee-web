@@ -1,0 +1,410 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Messages et appels sans donner de numéro",
+  "summary": "Noms d’utilisateur Signal, Molly, SimpleX, Session et Matrix : ce que chacun demande à l’inscription, comment on vous joint, et les appels sur données mobiles.",
+  "lede": "À la fin, vous savez ce que cinq messageries demandent à l’inscription et ce qu’elles montrent aux autres, pour en choisir une avec une eSIM de données uniquement.",
+  "keywords": "messagerie, chat, Signal, nom d’utilisateur, confidentialité du numéro de téléphone, Molly, Molly-FOSS, UnifiedPush, SimpleX, Session, Account ID, Matrix, Element, homeserver, appel vocal, appel vidéo, sans numéro de téléphone, données uniquement",
+  "sections": [
+    {
+      "id": "data-only",
+      "h2": "Pourquoi une eSIM de données uniquement change l’inscription",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Une eSIM GhostBee ne transporte que des données. Elle n’a pas de numéro de téléphone propre, donc elle ne peut pas recevoir les codes SMS que de nombreuses apps envoient à l’inscription.",
+          "src": [
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Certaines messageries demandent un numéro une seule fois, à l’inscription. D’autres n’en demandent aucun. Si un service exige un numéro, c’est sa règle ; la réponse juste est de choisir un service qui ne l’exige pas."
+        },
+        {
+          "type": "note",
+          "text": "Les apps ci-dessous sont des exemples, pas des recommandations. Nous décrivons ce que chacune documente ; nous ne les classons pas. Les faits ont été vérifiés à la date indiquée en haut de cette page."
+        }
+      ]
+    },
+    {
+      "id": "signal",
+      "h2": "Signal : un numéro une fois, puis les noms d’utilisateur le masquent",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Signal demande toujours un numéro de téléphone pour l’inscription, même si vous utilisez ensuite un nom d’utilisateur. Vous pouvez vous inscrire avec un numéro que vous gardez ailleurs, par exemple votre SIM habituelle.",
+          "src": [
+            "signal-usernames-deeper",
+            "privacyguides-rtc"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Un nom d’utilisateur Signal permet de lancer une conversation sans partager votre numéro. Ce n’est pas votre nom de profil, et vos contacts ne le voient pas. Il doit finir par au moins 2 chiffres, et vous pouvez le changer.",
+          "src": [
+            "signal-usernames",
+            "signal-usernames-deeper"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Ouvrez <strong>Signal › Settings › Privacy › Phone Number</strong>.",
+            "Réglez <strong>Who can see my number</strong> sur <strong>Nobody</strong>. C’est le réglage par défaut : les gens voient votre numéro seulement s’il figure déjà dans leurs contacts.",
+            "Pour le masquer aussi à ces personnes, réglez <strong>Who can find me by my number</strong> sur <strong>Nobody</strong>. Les autres ne peuvent alors vous joindre qu’avec votre nom d’utilisateur exact, son code QR ou son lien."
+          ],
+          "src": [
+            "signal-usernames",
+            "signal-usernames-deeper"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "signal-username-settings",
+          "caption": "Les réglages de confidentialité du numéro dans Signal, avec les deux options sur Nobody"
+        },
+        {
+          "type": "warn",
+          "text": "Gardez le numéro utilisé pour l’inscription, et activez <strong>Registration Lock</strong> dans les réglages du compte Signal. Signal conseille de rester titulaire du numéro. Le verrou exige votre code PIN Signal pour toute nouvelle inscription de ce numéro.",
+          "src": [
+            "signal-protect",
+            "signal-pin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "molly",
+      "h2": "Molly : une app Signal renforcée, le même réseau",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Molly est une version renforcée de l’app Signal pour Android, faite par un projet distinct. Elle utilise les serveurs de Signal, vous parlez donc aux mêmes contacts Signal. Elle demande aussi un numéro de téléphone pour l’inscription, ou vous pouvez la lier comme second appareil d’un compte Signal existant.",
+          "src": [
+            "molly-github"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Elle peut chiffrer sa base de données avec une phrase secrète, se verrouiller dans les conditions que vous fixez, et effacer les données sensibles de la mémoire.",
+            "Elle existe en 2 versions. <strong>Molly</strong> inclut des composants Google comme le push FCM. <strong>Molly-FOSS</strong> les retire et reçoit les messages par une connexion directe ou par UnifiedPush.",
+            "UnifiedPush dans Molly demande un serveur MollySocket : le vôtre, ou un serveur public."
+          ],
+          "src": [
+            "molly-github"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Si vous inscrivez le même numéro séparément dans Signal et dans Molly, seule l’inscription la plus récente reste active. Liez plutôt Molly comme appareil si vous voulez les deux.",
+          "src": [
+            "molly-github"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "simplex",
+      "h2": "SimpleX : aucun identifiant de compte",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "SimpleX n’attribue aucun identifiant d’utilisateur : ni numéro de téléphone, ni nom d’utilisateur, pas même un nombre aléatoire. Votre profil reste sur votre appareil et n’est partagé qu’avec vos contacts.",
+          "src": [
+            "simplex-readme",
+            "simplex-guide"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Comme il n’y a rien à rechercher, personne ne peut vous contacter avant que vous partagiez un lien. Un lien à usage unique (ou son code QR) ne sert qu’à une personne. Une adresse permanente, en option, peut être partagée largement, et vous pouvez la supprimer plus tard sans perdre les contacts obtenus grâce à elle.",
+          "src": [
+            "simplex-connections"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Selon SimpleX, les liens ne contiennent que des clés publiques, vous pouvez donc les partager par n’importe quel canal. Une personne qui remplace le lien en chemin pourrait quand même écouter. Si ce risque compte pour vous, comparez le code de sécurité avec votre contact.",
+          "src": [
+            "simplex-connections",
+            "simplex-faq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Sur Android, SimpleX peut recevoir les messages par son propre service en arrière-plan, sans push Google. Pour que cela marche, désactivez l’optimisation de la batterie pour l’app quand elle vous le demande.",
+          "src": [
+            "simplex-notifications",
+            "simplex-settings"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "session",
+      "h2": "Session : Account ID et routage en oignon",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Session ne demande ni numéro de téléphone ni e-mail pour créer un compte. Votre compte est un Account ID, une longue chaîne aléatoire. Sur un nouvel appareil, vous le restaurez avec un mot de passe de récupération fait de mots.",
+          "src": [
+            "session-faq",
+            "session-docs"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Session envoie les messages à travers un réseau de nœuds, avec un routage en oignon. Aucun nœud ne sait à la fois qui a envoyé un message et où il va. Il n’existe pas d’annuaire public des Account ID ; vous partagez le vôtre vous-même.",
+          "src": [
+            "session-faq",
+            "session-response-2025"
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Le débat sur le protocole"
+        },
+        {
+          "type": "p",
+          "text": "Session utilisait autrefois le Signal Protocol, puis l’a abandonné. Depuis, ses messages n’ont pas de confidentialité persistante (forward secrecy) : une seule clé à long terme les protège, donc une clé volée pourrait aussi exposer des messages plus anciens.",
+          "src": [
+            "session-v2"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "En janvier 2025, Session a répondu à des critiques publiées sur sa conception. En décembre 2025, il a annoncé Protocol V2, pour rétablir la forward secrecy et ajouter un chiffrement post-quantique. En octobre 2026, il a indiqué que la partie pour les conversations à deux est en place dans sa bibliothèque principale, mais pas encore active dans les apps.",
+          "src": [
+            "session-response-2025",
+            "session-v2",
+            "session-v2-update"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "matrix",
+      "h2": "Matrix et Element : tout dépend du serveur",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Matrix est un réseau ouvert de serveurs gérés par de nombreux fournisseurs, et Element est l’une de ses apps. Votre identifiant Matrix ressemble à <code>@name:provider</code>. Vous choisissez le fournisseur, ou vous gérez le vôtre.",
+          "src": [
+            "matrix-im"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ce que demande l’inscription dépend du fournisseur. Le serveur matrix.org, par exemple, demande une adresse e-mail que vous confirmez. Lisez les règles de votre fournisseur avant de vous inscrire.",
+          "src": [
+            "matrix-im"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Les messages d’un salon sont copiés sur les serveurs de tous ses membres. Dans les salons chiffrés, les serveurs stockent des messages qu’ils ne peuvent pas lire, car les clés restent sur vos appareils. Les salons enregistrent aussi qui en est membre. Selon matrix.org, votre nom d’utilisateur reste lié aux salons auxquels vous avez participé, même après l’effacement des données de votre compte.",
+          "src": [
+            "matrix-privacy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calls",
+      "h2": "Appels vocaux et vidéo sur données mobiles",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Dans ces apps, les appels passent par internet, pas par le réseau téléphonique. Ils fonctionnent donc avec une eSIM de données uniquement, et ils consomment votre forfait de données au lieu de minutes.",
+          "src": [
+            "signal-calls",
+            "simplex-faq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Signal et SimpleX proposent tous deux des appels vocaux et vidéo. SimpleX précise que sur Android, ses appels passent par la WebView du système.",
+          "src": [
+            "signal-calls",
+            "simplex-faq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ces appels ne remplacent pas les appels d’urgence. Voir <a href=\"/guide/keep-your-number\">garder votre numéro, et les appels d’urgence</a>."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "h2": "Côte à côte",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "App",
+            "Demande à l’inscription",
+            "Comment on vous joint",
+            "Remarques"
+          ],
+          "rows": [
+            [
+              "Signal",
+              "Un numéro de téléphone",
+              "Numéro, ou un nom d’utilisateur que vous partagez",
+              "Le numéro peut être masqué avec les deux réglages de confidentialité sur Nobody"
+            ],
+            [
+              "Molly",
+              "Un numéro de téléphone, ou une liaison à un compte Signal",
+              "Comme Signal",
+              "Molly-FOSS fonctionne sans composants Google"
+            ],
+            [
+              "SimpleX",
+              "Rien",
+              "Un lien à usage unique ou une adresse que vous partagez",
+              "Aucun identifiant d’utilisateur"
+            ],
+            [
+              "Session",
+              "Rien",
+              "Votre Account ID",
+              "Routage en oignon ; forward secrecy prévue dans Protocol V2"
+            ],
+            [
+              "Matrix",
+              "Dépend du fournisseur",
+              "<code>@name:provider</code>",
+              "Les serveurs gardent la liste des membres des salons"
+            ]
+          ],
+          "src": [
+            "signal-usernames-deeper",
+            "molly-github",
+            "simplex-readme",
+            "session-faq",
+            "session-v2-update",
+            "matrix-im",
+            "matrix-privacy"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Aucune messagerie ne cache tout : chacune se connecte toujours à ses serveurs par votre connexion de données. Choisissez selon ce que vous devez garder privé, et vis-à-vis de qui."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghostbee-home",
+      "title": "GhostBee : ce qu’est GhostBee (données uniquement, sans numéro de téléphone)",
+      "url": "https://ghostbee.io/"
+    },
+    {
+      "id": "signal-usernames",
+      "title": "Assistance Signal : confidentialité du numéro de téléphone et noms d’utilisateur",
+      "url": "https://support.signal.org/hc/en-us/articles/6712070553754-Phone-Number-Privacy-and-Usernames"
+    },
+    {
+      "id": "signal-usernames-deeper",
+      "title": "Assistance Signal : confidentialité du numéro de téléphone et noms d’utilisateur, en détail",
+      "url": "https://support.signal.org/hc/en-us/articles/6829998083994-Phone-Number-Privacy-and-Usernames-Deeper-Dive"
+    },
+    {
+      "id": "signal-protect",
+      "title": "Assistance Signal : comment vous protéger sur Signal",
+      "url": "https://support.signal.org/hc/en-us/articles/9932632052378-How-to-protect-yourself-on-Signal"
+    },
+    {
+      "id": "signal-pin",
+      "title": "Assistance Signal : code PIN Signal (verrou d’inscription)",
+      "url": "https://support.signal.org/hc/en-us/articles/360007059792-Signal-PIN"
+    },
+    {
+      "id": "signal-calls",
+      "title": "Assistance Signal : appels vocaux ou vidéo",
+      "url": "https://support.signal.org/hc/en-us/articles/360007060492-Voice-or-Video-Calling"
+    },
+    {
+      "id": "molly-github",
+      "title": "Molly pour Android (code source et README)",
+      "url": "https://github.com/mollyim/mollyim-android"
+    },
+    {
+      "id": "simplex-readme",
+      "title": "SimpleX Chat : README, détails sur la confidentialité et la sécurité",
+      "url": "https://git.simplex.chat/simplex-chat/simplex-chat"
+    },
+    {
+      "id": "simplex-guide",
+      "title": "Guide d’utilisation SimpleX Chat : démarrage rapide",
+      "url": "https://simplex.chat/docs/guide/readme.html"
+    },
+    {
+      "id": "simplex-connections",
+      "title": "Guide d’utilisation SimpleX Chat : établir des connexions",
+      "url": "https://simplex.chat/docs/guide/making-connections.html"
+    },
+    {
+      "id": "simplex-settings",
+      "title": "Guide d’utilisation SimpleX Chat : réglages de l’app (notifications)",
+      "url": "https://simplex.chat/docs/guide/app-settings.html"
+    },
+    {
+      "id": "simplex-notifications",
+      "title": "Blog SimpleX : notifications instantanées pour les apps mobiles SimpleX Chat",
+      "url": "https://simplex.chat/blog/20220404-simplex-chat-instant-notifications.html"
+    },
+    {
+      "id": "simplex-faq",
+      "title": "SimpleX Chat : questions fréquentes",
+      "url": "https://simplex.chat/faq/"
+    },
+    {
+      "id": "session-faq",
+      "title": "Session : questions fréquentes",
+      "url": "https://getsession.org/faq"
+    },
+    {
+      "id": "session-docs",
+      "title": "Session Docs : Session Messenger",
+      "url": "https://docs.getsession.org/"
+    },
+    {
+      "id": "session-response-2025",
+      "title": "Session : réponse aux récentes affirmations sur l’architecture de sécurité de Session (janvier 2025)",
+      "url": "https://getsession.org/a-response-to-recent-claims-about-sessions-security-architecture"
+    },
+    {
+      "id": "session-v2",
+      "title": "Session : Session Protocol V2, PFS, post-quantique et l’avenir de la messagerie privée (décembre 2025)",
+      "url": "https://getsession.org/blog/session-protocol-v2"
+    },
+    {
+      "id": "session-v2-update",
+      "title": "Session : Session Protocol v2, point sur la PFS, le post-quantique et les appareils liés (octobre 2026)",
+      "url": "https://getsession.org/session-protocol-v2-update"
+    },
+    {
+      "id": "matrix-im",
+      "title": "Matrix.org : Matrix pour la messagerie instantanée",
+      "url": "https://matrix.org/docs/chat_basics/matrix-for-im/"
+    },
+    {
+      "id": "matrix-privacy",
+      "title": "The Matrix.org Foundation : avis de confidentialité (fédération, salons chiffrés, membres des salons)",
+      "url": "https://matrix.org/legal/privacy-notice/"
+    },
+    {
+      "id": "privacyguides-rtc",
+      "title": "Privacy Guides : communication en temps réel",
+      "url": "https://www.privacyguides.org/en/real-time-communication/"
+    }
+  ]
+}

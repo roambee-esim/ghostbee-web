@@ -1,0 +1,201 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Teléfonos en los controles fronterizos: lo que debes saber",
+  "summary": "Una guía breve y tranquila: dónde leer las normas oficiales sobre registros de teléfonos en la frontera y cómo viajar con menos datos en el teléfono. No es asesoría legal.",
+  "lede": "Al final, sabrás dónde publica cada país sus propias normas sobre registros de teléfonos, qué significa un reinicio para tus datos y por qué nunca debes obstaculizar una inspección.",
+  "keywords": "frontera, aduana, control fronterizo, inspección, registro del teléfono, registro de dispositivos, CBP, CBSA, Schedule 7, Schedule 3, viaje, código, privacidad, legal",
+  "sections": [
+    {
+      "id": "rules-not-tricks",
+      "h2": "Por qué se trata de normas, no de trucos",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "En muchos países, los agentes de fronteras y de aduanas pueden inspeccionar teléfonos y otros dispositivos. Las normas varían según el país y cambian con el tiempo. Solo los textos oficiales te dicen qué se aplica a ti."
+        },
+        {
+          "type": "p",
+          "text": "Esta página no resume ninguna ley y no es asesoría legal. Te remite a las páginas propias de cada autoridad y explica algunos datos sobre tu teléfono."
+        }
+      ]
+    },
+    {
+      "id": "united-states",
+      "h2": "Estados Unidos: páginas oficiales",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "U.S. Customs and Border Protection (CBP) publica una página sobre el registro de dispositivos electrónicos en los puntos de entrada. Enlaza la CBP Directive 3340-049B y una hoja informativa para viajeros. Enlaces comprobados el 29 de noviembre de 2026.",
+          "src": [
+            "cbp-page",
+            "cbp-directive",
+            "cbp-tearsheet"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "united-kingdom",
+      "h2": "Reino Unido: páginas oficiales",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Las facultades para los controles en puertos y fronteras están en dos leyes. Son el Schedule 7 de la Terrorism Act 2000 y el Schedule 3 de la Counter-Terrorism and Border Security Act 2019. El Home Office publica los códigos de conducta (codes of practice) para los agentes que usan estas facultades. Enlaces comprobados el 29 de noviembre de 2026.",
+          "src": [
+            "uk-tact-sch7",
+            "uk-ctbsa-sch3",
+            "uk-codes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "canada",
+      "h2": "Canadá: página oficial",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "La Canada Border Services Agency (CBSA) explica cuándo sus agentes pueden examinar dispositivos digitales personales y qué pueden esperar los viajeros. Enlace comprobado el 29 de noviembre de 2026.",
+          "src": [
+            "cbsa-page"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "other-countries",
+      "h2": "Schengen, la UE y otros países",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Para los países de la UE y de Schengen, y para cualquier otro país de tu ruta, busca el sitio web oficial de su policía de fronteras o de su autoridad aduanera. Lee lo que dice sobre los dispositivos antes de viajar."
+        }
+      ]
+    },
+    {
+      "id": "travel-with-less",
+      "h2": "Viajar con menos",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Los datos que no llevas no pueden salir a relucir en una frontera. Antes de un viaje, piensa qué necesitas en el teléfono para esos días."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Deja en casa lo que no necesitas en este viaje, como archivos de fotos antiguos o documentos de trabajo que no vas a usar.",
+            "Cierra sesión en las cuentas que no vas a usar durante el viaje. Puedes volver a iniciar sesión más tarde.",
+            "Guarda tu frase de recuperación en casa, en papel o en metal, no en tu equipaje."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Son decisiones sobre lo que llevas, tomadas en casa. No cambian lo que un agente puede pedirte en la frontera."
+        }
+      ]
+    },
+    {
+      "id": "before-first-unlock",
+      "h2": "Qué significa un reinicio para tus datos",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "En GrapheneOS, los datos de cada perfil de usuario se cifran con claves que se derivan de tu PIN o frase de contraseña al desbloquear. Tras un reinicio, los datos siguen cifrados hasta que desbloqueas por primera vez. Este estado se llama Before First Unlock (BFU).",
+          "src": [
+            "gos-faq-encryption",
+            "gos-features-auto-reboot"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "GrapheneOS también reinicia por sí solo un teléfono bloqueado tras un tiempo fijado, 18 horas por defecto, para que los datos vuelvan a estar en reposo. Consulta <a href=\"/guide/locked-phone-protections\">Proteger el teléfono mientras está bloqueado</a>.",
+          "src": [
+            "gos-features-auto-reboot"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Son datos sobre cómo el teléfono guarda la información. No son una forma de negarse a una solicitud legal."
+        }
+      ]
+    },
+    {
+      "id": "what-not-to-do",
+      "h2": "Qué no hacer",
+      "blocks": [
+        {
+          "type": "warn",
+          "text": "No borres ni destruyas datos durante una inspección, no mientas a los agentes y no los obstaculices. En algunos países, eso puede ser un delito en sí mismo. Lee las normas oficiales antes de viajar y busca asesoría legal si tienes dudas."
+        }
+      ]
+    },
+    {
+      "id": "real-advice",
+      "h2": "Dónde conseguir asesoría real",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Un abogado que conozca la ley del país al que viajas.",
+            "Las recomendaciones de viaje oficiales de tu propio gobierno para ese país.",
+            "El equipo de seguridad o el equipo legal de tu empresa, si llevas datos de trabajo."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Si tu situación conlleva un riesgo mayor, consulta <a href=\"/guide/threat-models\">Modelos de amenaza</a> para ver dónde GhostBee y GrapheneOS no ayudan."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "cbp-page",
+      "title": "U.S. Customs and Border Protection: registro de dispositivos electrónicos en los puntos de entrada",
+      "url": "https://www.cbp.gov/travel/cbp-search-authority/border-search-electronic-devices"
+    },
+    {
+      "id": "cbp-directive",
+      "title": "CBP Directive No. 3340-049B: registro de dispositivos electrónicos en la frontera",
+      "url": "https://www.cbp.gov/document/directives/cbp-directive-no-3340-049b-border-search-electronic-devices"
+    },
+    {
+      "id": "cbp-tearsheet",
+      "title": "CBP: hoja informativa sobre el registro de dispositivos electrónicos en la frontera",
+      "url": "https://www.cbp.gov/document/guidance/border-search-electronic-devices-tear-sheet"
+    },
+    {
+      "id": "uk-tact-sch7",
+      "title": "legislation.gov.uk: Terrorism Act 2000, Schedule 7 (controles en puertos y fronteras)",
+      "url": "https://www.legislation.gov.uk/ukpga/2000/11/schedule/7"
+    },
+    {
+      "id": "uk-ctbsa-sch3",
+      "title": "legislation.gov.uk: Counter-Terrorism and Border Security Act 2019, Schedule 3 (seguridad fronteriza)",
+      "url": "https://www.legislation.gov.uk/ukpga/2019/3/schedule/3"
+    },
+    {
+      "id": "uk-codes",
+      "title": "GOV.UK (Home Office): códigos de conducta para agentes que usan facultades de control en los puertos",
+      "url": "https://www.gov.uk/government/publications/codes-of-practice-for-officers-using-examination-powers-at-ports"
+    },
+    {
+      "id": "cbsa-page",
+      "title": "Canada Border Services Agency: examen de dispositivos digitales personales en la frontera canadiense",
+      "url": "https://www.cbsa-asfc.gc.ca/travel-voyage/edd-ean-eng.html"
+    },
+    {
+      "id": "gos-faq-encryption",
+      "title": "GrapheneOS FAQ: ¿cómo se implementa el cifrado del disco?",
+      "url": "https://grapheneos.org/faq#encryption"
+    },
+    {
+      "id": "gos-features-auto-reboot",
+      "title": "Funciones de GrapheneOS: reinicio automático",
+      "url": "https://grapheneos.org/features#auto-reboot"
+    }
+  ]
+}

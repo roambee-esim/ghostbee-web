@@ -1,0 +1,288 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "用酒店 Wi-Fi 还是你的 eSIM？",
+  "summary": "酒店或咖啡馆的网络能看到什么，GrapheneOS 如何改变你的 Wi-Fi 地址，以及什么时候用移动数据更合适。",
+  "lede": "读完后，你知道共享 Wi-Fi 能了解你什么，哪些设置能加以限制，以及它和 eSIM 相比如何。",
+  "keywords": "酒店 Wi-Fi, 公共 Wi-Fi, 咖啡馆 Wi-Fi, 强制门户, 登录页面, MAC 地址, MAC 地址随机化, WLAN 扫描, 蓝牙扫描, 连接检查, HTTPS, VPN, DNS, 热点",
+  "sections": [
+    {
+      "id": "who-sees",
+      "h2": "谁在运营网络，他们能看到什么",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "酒店或咖啡馆的网络由商家自己或其雇用的公司运营。和任何网络服务商一样，这个运营方能看到一些东西，看不到另一些。",
+          "src": [
+            "gos-dns-visited",
+            "gos-default-dns"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "你手机的 Wi-Fi 地址（MAC 地址），GrapheneOS 会把它随机化。",
+            "你什么时候连接、连了多久、用了多少流量。",
+            "你连接的 IP 地址，以及大多数网站的名称，即使使用加密 DNS 也是如此。",
+            "你的 DNS 查询，如果你用的是网络自带的 DNS（默认如此）。"
+          ],
+          "src": [
+            "gos-wifi-assoc",
+            "gos-dns-visited",
+            "gos-default-dns"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "它读不到你通过 HTTPS 或端到端加密应用发送的内容。",
+          "src": [
+            "gos-cellular"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "captive-portals",
+      "h2": "登录页面和连接检查",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "很多酒店在你上网前会显示一个登录页面（强制门户）。GrapheneOS 通过连接检查发现它：向测试服务器请求一个空页面。如果网络返回的是自己的页面，手机就知道需要登录。",
+          "src": [
+            "gos-connections"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "这项检查不会发送任何关于你的数据。你可以在 <strong>设置 › 网络和互联网 › Internet connectivity check</strong> 中选择它的服务器：GrapheneOS 服务器（默认）、Google 标准服务器，或者关闭。",
+          "src": [
+            "gos-connections"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "登录页面可能会要房间号、姓名或电子邮件地址。只提供你愿意和这次住宿关联起来的信息。"
+        }
+      ]
+    },
+    {
+      "id": "mac-randomization",
+      "h2": "每次连接都换一个新的 Wi-Fi 地址",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "默认情况下，GrapheneOS 每次连接网络都会使用一个新的随机 MAC 地址。标准 Android 则为每个网络保留一个固定的随机地址。",
+          "src": [
+            "gos-wifi-assoc",
+            "gos-features-wifi"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "重新连接前，GrapheneOS 还会清除它的网络地址状态，也不发送设备名称。这样网络更难判断回来的是同一部手机。",
+          "src": [
+            "gos-wifi-assoc",
+            "gos-features-wifi"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "你可以在 <strong>设置 › 网络和互联网 › 互联网 › 网络名称 › 隐私</strong> 中按网络修改。共有三个选项：每次连接使用新的随机地址、为这个网络使用一个随机地址，或使用设备的真实地址。",
+          "src": [
+            "gos-wifi-assoc"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "wifi-privacy-options",
+          "caption": "Wi-Fi 网络的隐私设置，显示三个 MAC 地址选项"
+        },
+        {
+          "type": "note",
+          "text": "如果酒店的登录页面每次重连都要你重新登录，就只为这个网络选择“每个网络一个随机地址”。"
+        }
+      ]
+    },
+    {
+      "id": "scanning",
+      "h2": "WLAN 和蓝牙扫描",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "手机搜索网络时，总是使用随机地址。Pixel 的固件还会在扫描时隐藏其他可能识别手机的信息。",
+          "src": [
+            "gos-wifi-scanning"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "即使 Wi-Fi 和蓝牙已关闭，Android 也能扫描它们来辅助定位。GrapheneOS 默认把这两项都关闭。请检查 <strong>设置 › 位置信息 › 位置信息服务 › WLAN 和蓝牙扫描</strong>。",
+          "src": [
+            "gos-wifi-scanning"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "scanning-toggles",
+          "caption": "位置信息服务，WLAN 扫描和蓝牙扫描均已关闭"
+        },
+        {
+          "type": "tip",
+          "text": "不要保存隐藏网络。为了重新找到它们，手机必须四处广播它们的名称，无论你在哪里。",
+          "src": [
+            "gos-wifi-scanning"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "https-vpn-dns",
+      "h2": "共享 Wi-Fi 上的 HTTPS、VPN 和 DNS",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>HTTPS</strong> 保护每个网站的内容，但不隐藏你打开了哪些网站。",
+            "<strong>私人 DNS</strong> 会加密 DNS 查询。但建立连接时网站名称仍会泄露，所以它隐藏的比看起来要少。",
+            "<strong>VPN</strong> 对 Wi-Fi 运营方隐藏你访问的目标。换成由 VPN 服务商看到它们。"
+          ],
+          "src": [
+            "gos-dns-visited",
+            "gos-vpn"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "如果你使用 VPN 应用，GrapheneOS 建议开启 <strong>屏蔽未使用 VPN 的所有连接</strong>，并且不要同时使用私人 DNS。<a href=\"/guide/vpn-and-private-dns\">VPN 和私人 DNS</a> 介绍了相关设置。",
+          "src": [
+            "gos-vpn"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "h2": "什么时候优先用 eSIM",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "两种方式都不是在所有方面都更私密。不同的一方看到不同的东西。"
+        },
+        {
+          "type": "table",
+          "head": [
+            "",
+            "酒店 Wi-Fi",
+            "你的 eSIM"
+          ],
+          "rows": [
+            [
+              "设备地址",
+              "一个随机 MAC 地址",
+              "你手机的 IMEI"
+            ],
+            [
+              "位置",
+              "你在这家店里",
+              "根据基站得出的大致位置"
+            ],
+            [
+              "你的姓名",
+              "只有登录页面要求而你又提供了时",
+              "不会从 GhostBee 获得"
+            ],
+            [
+              "网站和流量",
+              "Wi-Fi 运营方",
+              "你的数据出口所在的网络"
+            ],
+            [
+              "用量",
+              "Wi-Fi 运营方",
+              "eSIM 供应商"
+            ]
+          ],
+          "src": [
+            "gos-wifi-assoc",
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "当登录页面要个人信息，或者 Wi-Fi 不稳定时，用 eSIM 更合适。它还能让你的上网记录和房间分开。如果你的套餐流量少，大文件下载（比如更新）更适合用 Wi-Fi。"
+        }
+      ]
+    },
+    {
+      "id": "hotspot",
+      "h2": "改为共享你的 eSIM 数据",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "如果你不想让笔记本电脑连酒店网络，就把 eSIM 的数据共享给它。打开 <strong>设置 › 网络和互联网 › 热点和网络共享 › WLAN 热点</strong>，并保持设置密码。",
+          "src": [
+            "pixel-hotspot"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "笔记本电脑用的所有流量都算在你的套餐里。<a href=\"/guide/data-usage-and-hotspot\">流量用量和热点</a> 里有详细说明。"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-wifi-scanning",
+      "title": "GrapheneOS 使用指南：Wi-Fi 隐私，扫描",
+      "url": "https://grapheneos.org/usage#wifi-privacy-scanning"
+    },
+    {
+      "id": "gos-wifi-assoc",
+      "title": "GrapheneOS 使用指南：Wi-Fi 隐私，连接到接入点时",
+      "url": "https://grapheneos.org/usage#wifi-privacy-associated"
+    },
+    {
+      "id": "gos-features-wifi",
+      "title": "GrapheneOS 功能：Wi-Fi 隐私",
+      "url": "https://grapheneos.org/features#wifi-privacy"
+    },
+    {
+      "id": "gos-connections",
+      "title": "GrapheneOS 常见问题：系统和内置应用默认会建立哪些连接？",
+      "url": "https://grapheneos.org/faq#default-connections"
+    },
+    {
+      "id": "gos-dns-visited",
+      "title": "GrapheneOS 常见问题：DNS-over-TLS（私人 DNS）能隐藏访问了哪些网站吗？",
+      "url": "https://grapheneos.org/faq#private-dns-visited"
+    },
+    {
+      "id": "gos-default-dns",
+      "title": "GrapheneOS 常见问题：默认使用哪些 DNS 服务器？",
+      "url": "https://grapheneos.org/faq#default-dns"
+    },
+    {
+      "id": "gos-vpn",
+      "title": "GrapheneOS 常见问题：支持哪些 VPN 和 Tor？",
+      "url": "https://grapheneos.org/faq#vpn-support"
+    },
+    {
+      "id": "gos-cellular",
+      "title": "GrapheneOS 常见问题：蜂窝网络跟踪、窃听和静默短信",
+      "url": "https://grapheneos.org/faq#cellular-tracking"
+    },
+    {
+      "id": "pixel-hotspot",
+      "title": "Pixel 手机帮助：通过网络共享或热点共享移动网络连接",
+      "url": "https://support.google.com/pixelphone/answer/2812516?hl=en"
+    },
+    {
+      "id": "ghostbee-home",
+      "title": "GhostBee：我们保存什么，别人仍能看到什么",
+      "url": "https://ghostbee.io/"
+    }
+  ]
+}

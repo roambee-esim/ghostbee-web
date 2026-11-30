@@ -1,0 +1,410 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "المراسلة والمكالمات دون إعطاء رقم هاتف",
+  "summary": "أسماء المستخدمين في Signal، وMolly وSimpleX وSession وMatrix: ما يحتاجه كل منها عند التسجيل، وكيف يصل إليك الآخرون، والمكالمات عبر بيانات الجوال.",
+  "lede": "في النهاية، ستعرف ما تطلبه خمسة تطبيقات مراسلة عند التسجيل وما تعرضه للآخرين، لتختار واحدًا يناسب شريحة eSIM للبيانات فقط.",
+  "keywords": "تطبيق مراسلة، دردشة، Signal، اسم مستخدم، خصوصية رقم الهاتف، Molly، Molly-FOSS، UnifiedPush، SimpleX، Session، Account ID، Matrix، Element، homeserver، مكالمة صوتية، مكالمة فيديو، بدون رقم هاتف، بيانات فقط",
+  "sections": [
+    {
+      "id": "data-only",
+      "h2": "لماذا تغيّر شريحة eSIM للبيانات فقط طريقة التسجيل",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "شريحة GhostBee الإلكترونية للبيانات فقط. ليس لها رقم هاتف خاص بها، لذا لا تستقبل رموز SMS التي ترسلها تطبيقات كثيرة عند التسجيل.",
+          "src": [
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "بعض تطبيقات المراسلة تحتاج إلى رقم مرة واحدة، عند التسجيل. وبعضها لا يحتاج إلى رقم أبدًا. إذا أصرّت خدمة على رقم، فهذه قاعدتها؛ والرد المنصف هو اختيار خدمة لا تطلبه."
+        },
+        {
+          "type": "note",
+          "text": "التطبيقات أدناه أمثلة، وليست توصيات. نصف ما يوثّقه كل تطبيق؛ ولا نرتّبها. تم التحقق من المعلومات في التاريخ الظاهر أعلى هذه الصفحة."
+        }
+      ]
+    },
+    {
+      "id": "signal",
+      "h2": "Signal: رقم مرة واحدة، ثم تخفيه أسماء المستخدمين",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "ما زال Signal يحتاج إلى رقم هاتف للتسجيل، حتى لو استخدمت اسم مستخدم بعد ذلك. يمكنك التسجيل برقم تحتفظ به في مكان آخر، مثل شريحة SIM التي تستخدمها في بلدك.",
+          "src": [
+            "signal-usernames-deeper",
+            "privacyguides-rtc"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "اسم المستخدم في Signal طريقة لبدء محادثة دون مشاركة رقمك. وهو ليس اسم ملفك الشخصي، ولا يراه من تتحدث معهم. يجب أن ينتهي برقمين على الأقل، ويمكنك تغييره.",
+          "src": [
+            "signal-usernames",
+            "signal-usernames-deeper"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "افتح <strong>Signal › Settings › Privacy › Phone Number</strong>.",
+            "اضبط <strong>Who can see my number</strong> على <strong>Nobody</strong>. هذا هو الإعداد الافتراضي: لا يرى الناس رقمك إلا إذا كان موجودًا في جهات اتصالهم أصلًا.",
+            "لتخفيه عن هؤلاء أيضًا، اضبط <strong>Who can find me by my number</strong> على <strong>Nobody</strong>. عندها لا يستطيع الآخرون الوصول إليك إلا باسم المستخدم الدقيق، أو رمز QR الخاص به، أو رابطه."
+          ],
+          "src": [
+            "signal-usernames",
+            "signal-usernames-deeper"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "signal-username-settings",
+          "caption": "إعدادات خصوصية رقم الهاتف في Signal، مع ضبط الخيارين على Nobody"
+        },
+        {
+          "type": "warn",
+          "text": "احتفظ بالرقم الذي سجّلت به، وفعّل <strong>Registration Lock</strong> في إعدادات الحساب في Signal. ينصح Signal بأن تبقى مالك الرقم. يضيف القفل رمز PIN الخاص بك في Signal إلى أي تسجيل جديد لهذا الرقم.",
+          "src": [
+            "signal-protect",
+            "signal-pin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "molly",
+      "h2": "Molly: تطبيق Signal مُعزَّز، والشبكة نفسها",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Molly نسخة مُعزَّزة من تطبيق Signal لنظام Android، يطوّرها مشروع مستقل. يستخدم خوادم Signal، لذا تتواصل مع جهات اتصال Signal نفسها. ويحتاج هو أيضًا إلى رقم هاتف للتسجيل، أو يمكنك ربطه كجهاز ثانٍ بحساب Signal موجود.",
+          "src": [
+            "molly-github"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "يمكنه تشفير قاعدة بياناته بعبارة مرور، وقفل نفسه وفق شروط تحددها، ومسح البيانات الحساسة من الذاكرة.",
+            "يأتي في نسختين. <strong>Molly</strong> يتضمن مكوّنات Google مثل إشعارات FCM. أما <strong>Molly-FOSS</strong> فلا يتضمنها، ويستقبل الرسائل عبر اتصال مباشر أو عبر UnifiedPush.",
+            "يحتاج UnifiedPush في Molly إلى خادم MollySocket: خادمك الخاص، أو خادم عام."
+          ],
+          "src": [
+            "molly-github"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "إذا سجّلت الرقم نفسه بشكل منفصل في Signal وفي Molly، يبقى التسجيل الأحدث فقط نشطًا. اربط Molly كجهاز بدلًا من ذلك إذا أردت الاثنين.",
+          "src": [
+            "molly-github"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "simplex",
+      "h2": "SimpleX: لا معرّف للحساب على الإطلاق",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "لا يمنح SimpleX أي نوع من معرّفات المستخدم: لا رقم هاتف، ولا اسم مستخدم، ولا حتى رقمًا عشوائيًا. يبقى ملفك الشخصي على جهازك، ولا يُشارَك إلا مع جهات اتصالك.",
+          "src": [
+            "simplex-readme",
+            "simplex-guide"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "لأنه لا يوجد ما يمكن البحث عنه، لا يستطيع أحد التواصل معك حتى تشارك رابطًا. الرابط لمرة واحدة (أو رمز QR الخاص به) يصلح لشخص واحد فقط. ويمكن مشاركة عنوان دائم اختياري على نطاق واسع، ويمكنك حذفه لاحقًا دون أن تفقد جهات الاتصال التي جاءت عبره.",
+          "src": [
+            "simplex-connections"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "يقول SimpleX إن الروابط لا تحتوي إلا على مفاتيح عامة، لذا يمكن مشاركتها عبر أي قناة. لكن من يستبدل الرابط في الطريق قد يتمكن من التنصّت. إذا كان هذا الخطر يهمّك، فقارن رمز الأمان مع جهة اتصالك.",
+          "src": [
+            "simplex-connections",
+            "simplex-faq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "على Android، يستطيع SimpleX استقبال الرسائل عبر خدمته الخاصة في الخلفية، دون إشعارات Google. لكي يعمل ذلك، أوقف تحسين البطارية للتطبيق عندما يطلب ذلك.",
+          "src": [
+            "simplex-notifications",
+            "simplex-settings"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "session",
+      "h2": "Session: معرّفات Account ID والتوجيه البصلي",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "لا يحتاج Session إلى رقم هاتف أو بريد إلكتروني لإنشاء حساب. حسابك هو Account ID، أي سلسلة طويلة عشوائية، وتستعيده على جهاز جديد بكلمة مرور استرداد مكوّنة من كلمات.",
+          "src": [
+            "session-faq",
+            "session-docs"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "يرسل Session الرسائل عبر شبكة من العُقد باستخدام التوجيه البصلي. لا تعرف أي عقدة وحدها من أرسل الرسالة وإلى أين تذهب معًا. لا يوجد دليل عام لمعرّفات Account ID؛ أنت من يشارك معرّفه بنفسه.",
+          "src": [
+            "session-faq",
+            "session-response-2025"
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "الجدل حول البروتوكول"
+        },
+        {
+          "type": "p",
+          "text": "استخدم Session في الماضي Signal Protocol ثم تخلّى عنه. ومنذ ذلك الحين، لا تتمتع رسائله بالسرية المستقبلية (forward secrecy): يحميها مفتاح واحد طويل الأمد، لذا قد يكشف مفتاح مسروق الرسائل الأقدم أيضًا.",
+          "src": [
+            "session-v2"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "في يناير 2025، ردّ Session على انتقادات منشورة لتصميمه. وفي ديسمبر 2025 أعلن Protocol V2، لإعادة السرية المستقبلية وإضافة تشفير ما بعد الكم. وفي أكتوبر 2026 قال إن جزء المحادثات الفردية مُنفَّذ في مكتبته الأساسية، لكنه لم يصل بعد إلى التطبيقات.",
+          "src": [
+            "session-response-2025",
+            "session-v2",
+            "session-v2-update"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "matrix",
+      "h2": "Matrix وElement: الأمر يعتمد على الخادم",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Matrix شبكة مفتوحة من الخوادم يديرها مزوّدون كثيرون، وElement أحد تطبيقاتها. يبدو معرّفك في Matrix هكذا: <code>@name:provider</code>. أنت تختار المزوّد، أو تدير خادمك الخاص.",
+          "src": [
+            "matrix-im"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "ما يحتاجه التسجيل يعتمد على المزوّد. خادم matrix.org مثلًا يطلب عنوان بريد إلكتروني تؤكّده. اقرأ قواعد مزوّدك قبل التسجيل.",
+          "src": [
+            "matrix-im"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "تُنسخ الرسائل في الغرفة إلى خوادم جميع أعضائها. في الغرف المشفّرة، تخزّن الخوادم رسائل لا تستطيع قراءتها، لأن المفاتيح تبقى على أجهزتك. وتسجّل الغرف أيضًا من هم أعضاؤها. يقول matrix.org إن اسم المستخدم الخاص بك يبقى مرتبطًا بالغرف التي شاركت فيها، حتى بعد مسح بيانات حسابك.",
+          "src": [
+            "matrix-privacy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calls",
+      "h2": "المكالمات الصوتية ومكالمات الفيديو عبر بيانات الجوال",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "المكالمات في هذه التطبيقات تمرّ عبر الإنترنت، لا عبر شبكة الهاتف. لذا تعمل على شريحة eSIM للبيانات فقط، وتستهلك باقة بياناتك بدلًا من الدقائق.",
+          "src": [
+            "signal-calls",
+            "simplex-faq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "يقدّم Signal وSimpleX كلاهما مكالمات صوتية ومكالمات فيديو. ويذكر SimpleX أن مكالماته على Android تعمل داخل WebView الخاص بالنظام.",
+          "src": [
+            "signal-calls",
+            "simplex-faq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "هذه المكالمات لا تحلّ محل مكالمات الطوارئ. انظر <a href=\"/guide/keep-your-number\">الاحتفاظ برقمك، ومكالمات الطوارئ</a>."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "h2": "مقارنة جنبًا إلى جنب",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "التطبيق",
+            "ما يحتاجه عند التسجيل",
+            "كيف يصل إليك الآخرون",
+            "ملاحظات"
+          ],
+          "rows": [
+            [
+              "Signal",
+              "رقم هاتف",
+              "الرقم، أو اسم مستخدم تشاركه",
+              "يمكن إخفاء الرقم بضبط إعدادَي الخصوصية على Nobody"
+            ],
+            [
+              "Molly",
+              "رقم هاتف، أو الربط بحساب Signal",
+              "مثل Signal",
+              "يعمل Molly-FOSS دون مكوّنات Google"
+            ],
+            [
+              "SimpleX",
+              "لا شيء",
+              "رابط لمرة واحدة أو عنوان تشاركه",
+              "لا أي نوع من معرّفات المستخدم"
+            ],
+            [
+              "Session",
+              "لا شيء",
+              "معرّف Account ID الخاص بك",
+              "توجيه بصلي؛ السرية المستقبلية مخطط لها في Protocol V2"
+            ],
+            [
+              "Matrix",
+              "يعتمد على المزوّد",
+              "<code>@name:provider</code>",
+              "تحتفظ الخوادم بعضوية الغرف"
+            ]
+          ],
+          "src": [
+            "signal-usernames-deeper",
+            "molly-github",
+            "simplex-readme",
+            "session-faq",
+            "session-v2-update",
+            "matrix-im",
+            "matrix-privacy"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "لا يخفي أي تطبيق مراسلة كل شيء: فكل تطبيق يتصل بخوادمه عبر اتصال بياناتك. اختر حسب ما تحتاج إلى إبقائه خاصًا، وممّن."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghostbee-home",
+      "title": "GhostBee: ما هو GhostBee (بيانات فقط، بلا رقم هاتف)",
+      "url": "https://ghostbee.io/"
+    },
+    {
+      "id": "signal-usernames",
+      "title": "دعم Signal: خصوصية رقم الهاتف وأسماء المستخدمين",
+      "url": "https://support.signal.org/hc/en-us/articles/6712070553754-Phone-Number-Privacy-and-Usernames"
+    },
+    {
+      "id": "signal-usernames-deeper",
+      "title": "دعم Signal: خصوصية رقم الهاتف وأسماء المستخدمين، بالتفصيل",
+      "url": "https://support.signal.org/hc/en-us/articles/6829998083994-Phone-Number-Privacy-and-Usernames-Deeper-Dive"
+    },
+    {
+      "id": "signal-protect",
+      "title": "دعم Signal: كيف تحمي نفسك على Signal",
+      "url": "https://support.signal.org/hc/en-us/articles/9932632052378-How-to-protect-yourself-on-Signal"
+    },
+    {
+      "id": "signal-pin",
+      "title": "دعم Signal: رمز PIN في Signal (قفل التسجيل)",
+      "url": "https://support.signal.org/hc/en-us/articles/360007059792-Signal-PIN"
+    },
+    {
+      "id": "signal-calls",
+      "title": "دعم Signal: المكالمات الصوتية أو مكالمات الفيديو",
+      "url": "https://support.signal.org/hc/en-us/articles/360007060492-Voice-or-Video-Calling"
+    },
+    {
+      "id": "molly-github",
+      "title": "Molly لنظام Android (الشيفرة المصدرية وملف README)",
+      "url": "https://github.com/mollyim/mollyim-android"
+    },
+    {
+      "id": "simplex-readme",
+      "title": "SimpleX Chat: ملف README، تفاصيل الخصوصية والأمان",
+      "url": "https://git.simplex.chat/simplex-chat/simplex-chat"
+    },
+    {
+      "id": "simplex-guide",
+      "title": "دليل مستخدم SimpleX Chat: البدء السريع",
+      "url": "https://simplex.chat/docs/guide/readme.html"
+    },
+    {
+      "id": "simplex-connections",
+      "title": "دليل مستخدم SimpleX Chat: إنشاء الاتصالات",
+      "url": "https://simplex.chat/docs/guide/making-connections.html"
+    },
+    {
+      "id": "simplex-settings",
+      "title": "دليل مستخدم SimpleX Chat: إعدادات التطبيق (الإشعارات)",
+      "url": "https://simplex.chat/docs/guide/app-settings.html"
+    },
+    {
+      "id": "simplex-notifications",
+      "title": "مدونة SimpleX: إشعارات فورية لتطبيقات SimpleX Chat على الجوال",
+      "url": "https://simplex.chat/blog/20220404-simplex-chat-instant-notifications.html"
+    },
+    {
+      "id": "simplex-faq",
+      "title": "SimpleX Chat: الأسئلة الشائعة",
+      "url": "https://simplex.chat/faq/"
+    },
+    {
+      "id": "session-faq",
+      "title": "Session: الأسئلة الشائعة",
+      "url": "https://getsession.org/faq"
+    },
+    {
+      "id": "session-docs",
+      "title": "Session Docs: Session Messenger",
+      "url": "https://docs.getsession.org/"
+    },
+    {
+      "id": "session-response-2025",
+      "title": "Session: رد على ادعاءات حديثة حول بنية الأمان في Session (يناير 2025)",
+      "url": "https://getsession.org/a-response-to-recent-claims-about-sessions-security-architecture"
+    },
+    {
+      "id": "session-v2",
+      "title": "Session: Session Protocol V2، وPFS، وما بعد الكم، ومستقبل المراسلة الخاصة (ديسمبر 2025)",
+      "url": "https://getsession.org/blog/session-protocol-v2"
+    },
+    {
+      "id": "session-v2-update",
+      "title": "Session: Session Protocol v2، مستجدات حول PFS وما بعد الكم والأجهزة المرتبطة (أكتوبر 2026)",
+      "url": "https://getsession.org/session-protocol-v2-update"
+    },
+    {
+      "id": "matrix-im",
+      "title": "Matrix.org: Matrix للمراسلة الفورية",
+      "url": "https://matrix.org/docs/chat_basics/matrix-for-im/"
+    },
+    {
+      "id": "matrix-privacy",
+      "title": "The Matrix.org Foundation: إشعار الخصوصية (الاتحاد بين الخوادم، الغرف المشفّرة، عضوية الغرف)",
+      "url": "https://matrix.org/legal/privacy-notice/"
+    },
+    {
+      "id": "privacyguides-rtc",
+      "title": "Privacy Guides: التواصل في الوقت الفعلي",
+      "url": "https://www.privacyguides.org/en/real-time-communication/"
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "meta": { "status": "translated", "basedOn": "2026-11-29" },
+  "title": "Network（网络）和 Sensors（传感器）权限",
+  "summary": "让应用无法联网或无法读取运动传感器，以及这样做之后应用会看到什么。",
+  "metaDescription": "用 GrapheneOS 的 Network（网络）和 Sensors（传感器）权限让应用断网或无法读取运动传感器，应用会看到什么，以及这些开关做不到什么。",
+  "lede": "读完本指南，你就能让任何应用无法联网或无法使用运动传感器，并且知道这样做之后应用会有什么变化。",
+  "keywords": "防火墙, 联网权限, 禁止联网, 断网, 离线, 移动数据, localhost, 加速度计, 陀螺仪, 指南针, 运动传感器, 权限, Network, Sensors",
+  "sections": [
+    {
+      "id": "what-network-blocks",
+      "h2": "Network 权限会阻止什么",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "在 Android 上，应用需要一项名为 <code>INTERNET</code> 的权限才能使用网络。Android 会在安装应用时直接授予这项权限，不会询问你。GrapheneOS 把这项隐藏的权限变成了一个由你控制的开关，名为 <strong>Network</strong>（网络）。",
+          "src": ["android-internet", "android-permissions", "gos-faq-firewall"]
+        },
+        {
+          "type": "p",
+          "text": "关闭 Network 后，应用无法自己建立连接，也无法让系统替它获取内容，例如通过 Android 的下载服务。只过滤网络流量的防火墙能拦住第一种，却拦不住第二种。",
+          "src": ["gos-faq-firewall"]
+        },
+        {
+          "type": "p",
+          "text": "这个开关覆盖所有网络：移动数据、Wi-Fi，以及手机自己的内部网络（localhost）。阻止 localhost 很重要，否则不同用户资料中的应用可以借助它互相通信。",
+          "src": ["gos-features-network"]
+        },
+        {
+          "type": "p",
+          "text": "每个用户资料都有各自的设置。同一个应用可以在一个用户资料中联网，在另一个用户资料中离线。",
+          "src": ["gos-features-network"]
+        }
+      ]
+    },
+    {
+      "id": "turn-it-off",
+      "h2": "在安装时关闭，或者之后再关闭",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Network 默认是开启的，这样应用就能按开发者预期的方式运行。你可以逐个应用决定。",
+          "src": ["gos-features-network"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "安装应用时，确认界面上会显示 <strong>Network</strong> 开关。如果这个应用永远不该联网，请在确认之前把它关闭。",
+            "对于已经安装的应用，长按它的图标，打开 <strong>应用信息 › 权限</strong>。",
+            "打开 <strong>Network</strong>，把它设为不允许。"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "install-network-toggle",
+          "caption": "安装确认界面，显示 Network 开关"
+        },
+        {
+          "type": "shot",
+          "shot": "network-permission",
+          "caption": "某个应用的权限，显示 Network 和 Sensors"
+        }
+      ]
+    },
+    {
+      "id": "what-the-app-sees",
+      "h2": "应用看到的是：没有网络，而不是出错",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS 不会告诉应用某项权限被收回了，而是报告网络已断开。应用收到的错误，和它在隧道里或飞行模式下收到的一样。",
+          "src": ["gos-features-network"]
+        },
+        {
+          "type": "p",
+          "text": "这是有意为之。应用本来就会处理断网的情况，所以不会崩溃。等待网络连接的后台任务也不会启动，因此应用不会反复重试、消耗电量。",
+          "src": ["gos-features-network", "gos-faq-firewall"]
+        },
+        {
+          "type": "note",
+          "text": "应用可能会显示自己的提示，例如“你已离线”。这是正常的：在应用看来，手机没有网络连接。"
+        }
+      ]
+    },
+    {
+      "id": "sensors",
+      "h2": "Sensors 权限",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "应用使用相机、麦克风、身体传感器或读取你的身体活动之前，Android 已经会先询问你。而其他传感器在标准 Android 中根本没有权限控制：加速度计、陀螺仪、指南针、气压计、温度计等等。GrapheneOS 为它们统一增加了一个开关，名为 <strong>Sensors</strong>（传感器）。",
+          "src": ["gos-features-sensors"]
+        },
+        {
+          "type": "p",
+          "text": "关闭 Sensors 后，应用请求数据时仍会得到回应，但所有数值都是零，也不会收到任何传感器更新。",
+          "src": ["gos-features-sensors"]
+        },
+        {
+          "type": "p",
+          "text": "被阻止的应用尝试读取传感器时，GrapheneOS 会显示一条通知，让你知道这个应用想要传感器数据。如果不想看到这些通知，你可以把它们关掉。",
+          "src": ["gos-features-sensors"]
+        },
+        {
+          "type": "shot",
+          "shot": "sensors-notification",
+          "caption": "被阻止的应用尝试读取传感器时显示的通知"
+        }
+      ]
+    },
+    {
+      "id": "sensors-off-by-default",
+      "h2": "让 Sensors 默认关闭",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "和 Network 一样，为了兼容性，Sensors 默认是开启的。对于你自己安装的应用，你可以更改这个默认值。",
+          "src": ["gos-features-sensors"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "打开 <strong>设置 › 安全和隐私 › 更多安全和隐私设置</strong>。",
+            "更改 Sensors 权限的默认值，让应用在安装后不带这项权限。",
+            "对于之前安装的应用，请在每个应用的 <strong>应用信息 › 权限</strong> 中检查这项设置。"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "有些应用需要传感器才能正常工作：指南针、水平仪，或者靠倾斜手机来操控的游戏。如果其中某个应用无法正常使用，只为这个应用允许 Sensors 即可。"
+        }
+      ]
+    },
+    {
+      "id": "good-candidates",
+      "h2": "通常不需要联网的应用",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "对每个应用问自己一个问题：它有没有替我在网上做什么事？如果没有，就关闭 Network。一些常见的例子："
+        },
+        {
+          "type": "list",
+          "items": [
+            "键盘。它能看到你输入的一切，而打字不需要网络连接。",
+            "只处理手机上文件的图库或照片编辑器。",
+            "计算器、笔记应用、文件管理器或 PDF 阅读器。",
+            "离线地图应用，前提是你已经下载好需要的地图。"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "关闭了 Network 的应用也无法使用任何移动数据。如果你的 eSIM 套餐流量是固定的，这会有帮助。"
+        },
+        {
+          "type": "warn",
+          "text": "请为 GhostBee 应用保持 Network 开启。它需要联网才能显示套餐、完成付款并交付你的 eSIM。"
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "h2": "这些开关做不到什么",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Network 还能阻止应用请求同一用户资料中的其他应用替它联网，前提是那些应用按照 Android 预期的方式检查这项权限。如果两个应用本来就是配合使用的，而其中一个不做检查，它们仍可能互相传递数据，再由有网络权限的那个把数据发出去。如果你对某个应用有这种担心，请把它放在单独的用户资料中。",
+          "src": ["gos-features-network"]
+        },
+        {
+          "type": "p",
+          "text": "这些开关只控制访问权限，仅此而已。它们不会显示应用在允许联网时发送了什么，也不会改变与它通信的服务器能看到的内容。"
+        },
+        {
+          "type": "p",
+          "text": "Network 和 Sensors 与标准 Android 权限并列。相机、麦克风和位置信息在 <strong>应用信息 › 权限</strong> 中仍有各自的开关。",
+          "src": ["android-permissions"]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-features-network",
+      "title": "GrapheneOS 功能介绍：Network 权限开关",
+      "url": "https://grapheneos.org/features#network-permission-toggle"
+    },
+    {
+      "id": "gos-features-sensors",
+      "title": "GrapheneOS 功能介绍：Sensors 权限开关",
+      "url": "https://grapheneos.org/features#sensors-permission-toggle"
+    },
+    {
+      "id": "gos-faq-firewall",
+      "title": "GrapheneOS FAQ：GrapheneOS 是否提供防火墙？",
+      "url": "https://grapheneos.org/faq#firewall"
+    },
+    {
+      "id": "android-internet",
+      "title": "Android Developers：Manifest.permission，INTERNET",
+      "url": "https://developer.android.com/reference/android/Manifest.permission#INTERNET"
+    },
+    {
+      "id": "android-permissions",
+      "title": "Android Developers：Android 中的权限",
+      "url": "https://developer.android.com/guide/topics/permissions/overview"
+    }
+  ]
+}

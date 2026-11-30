@@ -1,0 +1,969 @@
+{
+  "meta": {
+    "title": "Kit d’apps : installez des apps de confiance sur GrapheneOS | GhostBee",
+    "description": "Choisissez des messageries, un VPN, un gestionnaire de mots de passe, la 2FA, des cartes et plus encore, et installez-les sur GrapheneOS depuis leurs sources officielles avec Obtainium ou par USB, avec une vraie vérification des signatures.",
+    "breadcrumb": "Kit d’apps"
+  },
+  "head": {
+    "label": "Après l’installation de GrapheneOS",
+    "h": "Kit d’apps",
+    "lede": "Cochez les apps que vous voulez et installez-les depuis leurs sources officielles. Chacune renvoie vers son développeur et affiche le certificat de signature qu’elle doit avoir.",
+    "start": "Ouvrir l’App Kit",
+    "startLead": "S’ouvre en plein écran. Choisissez des apps, vérifiez-les, puis installez-les avec Obtainium ou par USB.",
+    "noscript": "L’installateur a besoin de JavaScript. Chaque app ci-dessous renvoie vers son site officiel : vous pouvez donc quand même les installer une par une."
+  },
+  "rec": {
+    "h": "Recommandées par GhostBee",
+    "lede": "Notre courte liste de l’essentiel pour un nouveau téléphone sous GrapheneOS.",
+    "badge": "Recommandée",
+    "whyLabel": "Pourquoi nous la recommandons",
+    "selectAll": "Sélectionner toutes les recommandées",
+    "selectedAll": "Toutes les apps recommandées sont sélectionnées.",
+    "howH": "Comment nous choisissons",
+    "how": [
+      "Elle vient de la source officielle du développeur (son site, les versions publiées sur GitHub ou son propre serveur de mises à jour).",
+      "Elle est activement développée et reçoit des mises à jour de sécurité.",
+      "Elle est open source, ou son service a été audité par une société indépendante.",
+      "Elle fonctionne sans Google Play.",
+      "Elle n’a aucun traqueur dans son code, d’après Exodus Privacy, quand un rapport existe."
+    ],
+    "howNote": "Personne ne paie pour figurer sur cette liste. Nous pouvons la modifier quand les apps changent."
+  },
+  "ghostNote": "Ce kit est fait pour GhostBee, elle est donc cochée pour vous. Décochez-la si vous l’installerez plus tard (ghostbee.io/download).",
+  "search": {
+    "h": "Toutes les apps",
+    "label": "Rechercher des apps",
+    "placeholder": "Rechercher : Signal, VPN, cartes…",
+    "clear": "Effacer la recherche",
+    "count_one": "{{count}} app",
+    "count_many": "{{count}} apps",
+    "count_other": "{{count}} apps",
+    "none": "Aucune app ne correspond à « {{q}} ».",
+    "categories": "Catégories",
+    "all": "Toutes",
+    "presets": "Sélections rapides",
+    "presetAdded_one": "{{count}} app ajoutée.",
+    "presetAdded_many": "{{count}} apps ajoutées.",
+    "presetAdded_other": "{{count}} apps ajoutées.",
+    "presetNone": "Tout ce qui figure dans cette sélection est déjà sélectionné."
+  },
+  "presets": {
+    "starter": "Confidentialité de base",
+    "messengers": "Messageries",
+    "vpn": "VPN et réseau",
+    "travel": "Voyage",
+    "everything": "Tout"
+  },
+  "categories": {
+    "travel": "Voyage",
+    "messengers": "Messageries",
+    "vpn": "VPN",
+    "passwords": "Mots de passe",
+    "twofa": "2FA",
+    "email": "E-mail",
+    "browsers": "Navigateurs",
+    "maps": "Cartes",
+    "keyboards": "Claviers",
+    "launchers": "Lanceurs",
+    "stores": "Magasins d’apps",
+    "notes": "Notes",
+    "calendar": "Agenda et tâches",
+    "sync": "Synchronisation et sauvegarde",
+    "wallets": "Portefeuilles",
+    "privacy": "Outils de confidentialité",
+    "files": "Fichiers",
+    "photos": "Photos",
+    "media": "Médias",
+    "other": "Autres",
+    "security": "Sécurité",
+    "weather": "Météo",
+    "music": "Musique",
+    "reading": "Lecture",
+    "utility": "Utilitaires",
+    "office": "Bureautique"
+  },
+  "card": {
+    "select": "Installer {{name}}",
+    "by": "par {{developer}}",
+    "site": "Site officiel",
+    "source": "Code source",
+    "size": "≈ {{size}}",
+    "sizeChecked": "vérifié le {{date}}",
+    "sizeUnknown": "taille inconnue",
+    "sizeSoon": "bientôt disponible",
+    "since": "depuis {{year}}",
+    "license": {
+      "foss": "Open source",
+      "proprietary": "Propriétaire",
+      "source-available": "Code source consultable",
+      "pending": "Code source à publier"
+    },
+    "play": {
+      "no": "Google Play non requis",
+      "optional": "Google Play facultatif",
+      "yes": "Nécessite Google Play"
+    },
+    "cert": "Certificat de signature (SHA-256)",
+    "certMany": "Certificats de signature (SHA-256), tous doivent correspondre",
+    "english": "Anglais",
+    "accrescent": "Sur Accrescent",
+    "unverified": "Pour l’instant, nous seuls avons vérifié cette empreinte. Installez cette app avec Obtainium pour le moment : l’installation USB reste désactivée tant qu’une deuxième source ne l’a pas confirmée.",
+    "exodus": "Rapport Exodus Privacy",
+    "risks": "Bon à savoir"
+  },
+  "bar": {
+    "selected_one": "{{count}} app sélectionnée",
+    "selected_many": "{{count}} apps sélectionnées",
+    "selected_other": "{{count}} apps sélectionnées",
+    "none": "Aucune app sélectionnée",
+    "total": "≈ {{size}} au total",
+    "next": "Suivant",
+    "back": "Retour",
+    "clear": "Effacer"
+  },
+  "steps": {
+    "label": "Étapes de l’App Kit",
+    "choose": "Choisir les apps",
+    "review": "Vérifier",
+    "method": "Méthode",
+    "install": "Installer",
+    "wallpaper": "Fonds d’écran",
+    "finish": "Terminer",
+    "live": "Étape {{n}} sur {{total}} : {{title}}",
+    "exit": "Quitter le plein écran",
+    "close": "Fermer l’App Kit"
+  },
+  "entry": {
+    "h": "GhostBee App Kit",
+    "lead": "Installez les apps de votre choix depuis leurs sources officielles.",
+    "items": [
+      "Choisissez les apps : nos recommandations, la recherche ou les sélections rapides.",
+      "Vérifiez votre choix, la provenance de chaque app et son certificat de signature.",
+      "Installez avec Obtainium (recommandé) ou directement par USB depuis cet ordinateur.",
+      "Terminez : si vous avez utilisé l’USB, désactivez de nouveau le débogage USB."
+    ],
+    "obtainium": "Nous recommandons Obtainium : il installe chaque app depuis son développeur et la tient à jour, et Android vérifie chaque signature sur le téléphone.",
+    "legal": "En utilisant l’installateur, vous acceptez les <a1>Conditions d’utilisation de l’installateur</a1>. Comment nous traitons les données : <a2>Politique de confidentialité de l’installateur</a2> (en bref : rien ne quitte votre navigateur, sauf les téléchargements des apps).",
+    "start": "Démarrer en plein écran",
+    "cancel": "Pas maintenant"
+  },
+  "review": {
+    "h": "Vérifiez vos apps",
+    "lede": "Ces apps seront installées depuis les sources ci-dessous. Comparez les empreintes si vous voulez les vérifier vous-même.",
+    "empty": "Aucune app sélectionnée. Revenez en arrière et choisissez-en au moins une.",
+    "source": "depuis {{host}}",
+    "total": "Total : ≈ {{size}}",
+    "unknown_one": "plus {{count}} app de taille inconnue",
+    "unknown_many": "plus {{count}} apps de taille inconnue",
+    "unknown_other": "plus {{count}} apps de taille inconnue",
+    "remove": "Retirer {{name}}",
+    "big": "Cela fait environ {{size}}. Utilisez le Wi-Fi : avec les données mobiles, cela peut coûter cher."
+  },
+  "method": {
+    "h": "Comment voulez-vous installer ?",
+    "obtainium": {
+      "h": "Obtainium",
+      "badge": "Recommandé",
+      "b": "Sur le téléphone : installez Obtainium, importez notre fichier, et il installe et met à jour chaque app depuis sa source officielle. Android vérifie chaque signature."
+    },
+    "usb": {
+      "h": "Directement par USB",
+      "badge": "Avancé",
+      "b": "Depuis Chrome, Edge ou Brave sur un ordinateur : cette page télécharge chaque APK, vérifie sa signature avec le certificat épinglé et l’installe via le débogage USB.",
+      "unsupported": "Non disponible dans ce navigateur : il faut WebUSB (Chrome, Edge ou Brave sur un ordinateur).",
+      "terms": "J’accepte les <a1>Conditions d’utilisation de l’installateur</a1>.",
+      "termsNeeded": "Cochez d’abord la case pour accepter les Conditions de l’installateur."
+    }
+  },
+  "obtainium": {
+    "h": "Installer avec Obtainium",
+    "s1": {
+      "h": "1. Installez Obtainium",
+      "b": "Sur le téléphone, téléchargez Obtainium depuis ses versions officielles sur GitHub et ouvrez l’APK. Pour un Pixel, prenez le fichier qui se termine par arm64-v8a-release.apk.",
+      "link": "Obtainium sur GitHub",
+      "fp": "Certificat de signature d’Obtainium (SHA-256)",
+      "verify": "Pour le vérifier, installez AppVerifier et partagez-lui l’APK, ou comparez l’empreinte dans Paramètres → Applications → Obtainium → Infos sur l’appli."
+    },
+    "s2": {
+      "h": "2. Obtenez le fichier d’import",
+      "b": "Ce fichier liste vos apps et leurs sources officielles. Créez-le ici, puis ouvrez-le sur le téléphone.",
+      "download": "Télécharger le fichier d’import",
+      "qr": "Scannez avec le téléphone pour y ouvrir cette sélection, puis téléchargez le fichier ou appuyez sur les liens ci-dessous sur le téléphone.",
+      "qrAlt": "QR code qui ouvre cette sélection de l’App Kit sur votre téléphone",
+      "links": "Ou ajoutez les apps une par une (sur le téléphone, avec Obtainium installé) :",
+      "add": "Ajouter {{name}} à Obtainium",
+      "addAll": "Tout ajouter à Obtainium"
+    },
+    "s3": {
+      "h": "3. Importez dans Obtainium",
+      "items": [
+        "Dans Obtainium, ouvrez <strong>Importer/Exporter</strong> et appuyez sur <strong>Import Obtainium</strong>.",
+        "Choisissez le fichier téléchargé (<code>{{file}}</code>).",
+        "Allez dans <strong>Applications</strong>, appuyez sur <strong>Vérifier les mises à jour</strong>, puis installez chaque app. Android vous demande de confirmer chaque installation.",
+        "À la première installation, comparez le certificat de signature de chaque app avec l’empreinte de l’étape Vérifier (AppVerifier l’affiche). Ensuite, Android n’accepte que les mises à jour signées avec la même clé."
+      ]
+    },
+    "honest": "Avec cette méthode, les signatures sont vérifiées sur votre téléphone, par Android et Obtainium. Cette page ne télécharge ni ne vérifie aucune app ; le journal à droite montre seulement ce qu’elle a fait.",
+    "pins": "Chaque app du fichier contient son certificat de signature épinglé. Obtainium 1.6.16 ou plus récent refuse un APK signé avec une autre clé, même à la première installation."
+  },
+  "usb": {
+    "h": "Installer par USB",
+    "warn": "Le débogage USB permet à cet ordinateur d’installer des apps sur le téléphone. Activez-le seulement pour cette installation, et désactivez-le de nouveau à la fin.",
+    "enableH": "Activez le débogage USB",
+    "enable": [
+      "Sur le téléphone, ouvrez <strong>Paramètres → À propos du téléphone</strong> et appuyez sept fois sur <strong>Numéro de build</strong>. Saisissez votre code PIN.",
+      "Allez dans <strong>Paramètres → Système → Options pour les développeurs</strong> et activez <strong>Débogage USB</strong>.",
+      "Branchez le téléphone à cet ordinateur avec un câble USB. Fermez d’abord Android Studio ou tout autre programme adb."
+    ],
+    "ready": "Le débogage USB est activé et le téléphone est branché.",
+    "start": "Connecter et installer",
+    "progressH": "Progression",
+    "status": {
+      "wait": "en attente",
+      "download": "téléchargement {{pct}}",
+      "verify": "vérification de la signature",
+      "install": "installation",
+      "ok": "installée",
+      "fail": "non installée",
+      "skip": "ignorée"
+    },
+    "doneOk": "Terminé. Passez à la dernière étape pour désactiver le débogage USB.",
+    "err": {
+      "unsupported": "Ce navigateur n’a pas WebUSB. Utilisez Chrome, Edge ou Brave sur un ordinateur.",
+      "cancelled": "Aucun téléphone n’a été choisi. Branchez-le, réessayez et choisissez-le dans la liste.",
+      "denied": "Le navigateur n’a pas été autorisé à utiliser l’appareil USB.",
+      "busy": "Un autre programme utilise le téléphone (souvent adb ou Android Studio). Fermez-le ou lancez « adb kill-server », puis réessayez.",
+      "disconnected": "Le téléphone a été déconnecté.",
+      "unauthorized": "Le téléphone n’a pas autorisé le débogage USB. Déverrouillez-le et appuyez sur Autoriser.",
+      "other": "Impossible de se connecter au téléphone.",
+      "busyHint": "Sur un Mac ou un PC avec les outils Android, lancez « adb kill-server »."
+    },
+    "unlocked": "Gardez le téléphone déverrouillé pendant l’installation : GrapheneOS bloque les nouvelles connexions USB quand le téléphone est verrouillé."
+  },
+  "finish": {
+    "h": "Terminer",
+    "usbH": "Désactivez le débogage USB",
+    "usb": [
+      "Sur le téléphone, ouvrez <strong>Paramètres → Système → Options pour les développeurs</strong>.",
+      "Appuyez sur <strong>Révoquer les autorisations de débogage USB</strong> et confirmez.",
+      "Désactivez <strong>Débogage USB</strong> (ou désactivez les Options pour les développeurs tout en haut)."
+    ],
+    "usbConfirm": "J’ai désactivé le débogage USB et révoqué les autorisations.",
+    "tipsH": "Prochaines étapes conseillées",
+    "tips": [
+      "Ouvrez GhostBee pour obtenir votre eSIM de voyage.",
+      "Dans Obtainium, laissez la recherche de mises à jour en arrière-plan activée pour que vos apps restent à jour.",
+      "Si une app demande un accès au réseau inattendu, vous pouvez le couper dans Paramètres → Applications → l’app → Réseau."
+    ],
+    "done": "Fermer l’App Kit",
+    "again": "Installer d’autres apps"
+  },
+  "modal": {
+    "usbH": "Installer par USB ?",
+    "usb_one": "Installer {{count}} app ({{size}}) sur le téléphone branché ? Chaque APK est téléchargé depuis sa source officielle et installé seulement si sa signature correspond.",
+    "usb_many": "Installer {{count}} apps ({{size}}) sur le téléphone branché ? Chaque APK est téléchargé depuis sa source officielle et installé seulement si sa signature correspond.",
+    "usb_other": "Installer {{count}} apps ({{size}}) sur le téléphone branché ? Chaque APK est téléchargé depuis sa source officielle et installé seulement si sa signature correspond.",
+    "confirm": "Installer",
+    "cancel": "Annuler",
+    "exitH": "Arrêter l’installation ?",
+    "exit": "Des apps sont encore en cours d’installation. Si vous partez maintenant, l’app en cours d’installation risque de ne pas se terminer.",
+    "exitStay": "Continuer l’installation",
+    "exitLeave": "Arrêter et quitter",
+    "unload": "Des apps sont encore en cours d’installation."
+  },
+  "term": {
+    "title": "Journal",
+    "show": "Afficher le journal",
+    "copy": "Copier le journal",
+    "copied": "Copié",
+    "empty": "Chaque étape effectuée par cette page est enregistrée ici.",
+    "ready": "App Kit prêt : {{count}} apps dans le catalogue, vérifié le {{date}}",
+    "selected": "sélectionnée : {{name}}",
+    "unselected": "retirée : {{name}}",
+    "selection_one": "sélection : {{count}} app",
+    "selection_many": "sélection : {{count}} apps",
+    "selection_other": "sélection : {{count}} apps",
+    "fullscreen": "plein écran activé",
+    "fullscreenFallback": "plein écran indisponible ici : l’installateur remplit la fenêtre",
+    "method": "méthode : {{method}}",
+    "file": "fichier d’import créé : {{name}}, {{size}}, {{count}} apps",
+    "fileSha": "SHA-256 du fichier d’import : {{hash}}",
+    "qr": "QR code créé : ouvre cette sélection sur le téléphone ({{chars}} caractères)",
+    "phoneChecks": "les signatures sont vérifiées sur le téléphone par Android et Obtainium, pas sur cette page",
+    "download": "fichier d’import enregistré : {{name}}",
+    "connect": "connexion par USB",
+    "authorize": "déverrouillez le téléphone et appuyez sur Autoriser dans « Autoriser le débogage USB ? »",
+    "device": "connecté : {{model}}, Android {{release}} (SDK {{sdk}}, {{abi}})",
+    "connectFail": "échec de la connexion USB : {{reason}}",
+    "noDirect": "{{name}} : pas de téléchargement direct dans cette version, utilisez Obtainium pour cette app",
+    "fetch": "{{app}} : téléchargement depuis {{host}}",
+    "fetchFail": "ÉCHEC DU TÉLÉCHARGEMENT ({{reason}}) : non installée",
+    "tooLarge": "dépasse la limite de 200 Mo",
+    "size": "taille {{size}}",
+    "block": "APK Signing Block trouvé : {{schemes}}",
+    "signature": "signature {{scheme}} valide ({{algorithm}})",
+    "digest": "l’empreinte du contenu {{scheme}} correspond",
+    "cert": "le SHA-256 du certificat {{scheme}} {{fp}} correspond au certificat épinglé",
+    "gotCert": "signé avec {{fp}}",
+    "pass": "TEST PASSED",
+    "mismatch": "SIGNATURE NON CONFORME : non installée",
+    "checkFail": "ÉCHEC DE LA VÉRIFICATION DE SIGNATURE ({{reason}}) : non installée",
+    "install": "installation par USB",
+    "installed": "{{app}} installée",
+    "installFail": "ÉCHEC DE L’INSTALLATION : {{reason}}",
+    "summary": "terminé : {{installed}} installées, {{failed}} en échec, {{skipped}} ignorées",
+    "wakeLock": "écran maintenu allumé pendant l’installation",
+    "closed": "connexion USB fermée",
+    "pin": "certificat épinglé pour {{name}} : {{fp}}",
+    "accrescent_one": "{{count}} app passe par Accrescent (liens sur cette page)",
+    "accrescent_many": "{{count}} apps passent par Accrescent (liens sur cette page)",
+    "accrescent_other": "{{count}} apps passent par Accrescent (liens sur cette page)",
+    "expected": "la taille correspond à la version publiée ({{size}})",
+    "sizeMismatch": "TAILLE NON CONFORME : attendu {{expected}}, reçu {{got}} : non installée",
+    "installedBefore": "déjà sur le téléphone : version {{version}} (Android refuse le retour à une version antérieure)",
+    "unverified": "{{name}} : empreinte pas encore recoupée, donc pas d’installation USB ; utilisez Obtainium pour cette app"
+  },
+  "verifyErr": {
+    "not-zip": "ce n’est pas un APK",
+    "zip64": "fichier ZIP64 non pris en charge",
+    "no-signing-block": "pas de signature v2/v3",
+    "bad-signing-block": "bloc de signature endommagé",
+    "no-v2-v3": "pas de signature v2/v3",
+    "malformed": "données de signature endommagées",
+    "unsupported-algorithm": "algorithme de signature non pris en charge ici",
+    "signature-invalid": "la signature n’est pas valide",
+    "digest-mismatch": "le fichier a été modifié après la signature",
+    "algorithms-mismatch": "données de signature incohérentes",
+    "public-key-mismatch": "le certificat ne correspond pas à la clé",
+    "no-certificate": "aucun certificat",
+    "cert-mismatch": "ce n’est pas le certificat épinglé"
+  },
+  "installErr": {
+    "INSTALL_FAILED_UPDATE_INCOMPATIBLE": "une version signée avec une autre clé est installée ; désinstallez-la d’abord",
+    "INSTALL_FAILED_VERSION_DOWNGRADE": "une version plus récente est déjà installée",
+    "INSTALL_FAILED_INSUFFICIENT_STORAGE": "espace de stockage insuffisant sur le téléphone",
+    "INSTALL_FAILED_USER_RESTRICTED": "le téléphone a bloqué les installations par USB",
+    "INSTALL_FAILED_NO_MATCHING_ABIS": "cette version n’est pas faite pour le processeur du téléphone",
+    "INSTALL_FAILED_OLDER_SDK": "l’app nécessite une version d’Android plus récente",
+    "INSTALL_FAILED_ABORTED": "l’installation a été annulée sur le téléphone",
+    "INSTALL_PARSE_FAILED_NO_CERTIFICATES": "l’APK n’a pas de signature valide",
+    "INSTALL_FAILED_INVALID_APK": "l’APK n’est pas valide",
+    "other": "le téléphone a refusé l’installation"
+  },
+  "notice": "Sources des logos, marques et licences",
+  "trademarks": "Les noms et logos des apps sont des marques de leurs propriétaires et ne sont affichés que pour identifier les apps.",
+  "apps": {
+    "io_ghostbee_app": {
+      "why": "Ghost data pour GrapheneOS : un identifiant et une phrase de récupération au lieu d’un e-mail ou d’un numéro de téléphone. Payez en crypto ou avec du crédit prépayé et ajoutez l’eSIM en quelques gestes. Sans traqueurs, sans Google Play, et l’app installe ses propres mises à jour quand vous touchez Mettre à jour.",
+      "desc": "Des données fantômes : notre app eSIM pour GrapheneOS, sans numéro de téléphone ni e-mail.",
+      "rec": "Notre propre app : l’eSIM Ghost data pour GrapheneOS, avec un identifiant au lieu d’un e-mail."
+    },
+    "dev_imranr_obtainium": {
+      "why": "Installe et met à jour les apps directement là où leurs développeurs les publient, comme les versions sur GitHub ou le site officiel. Pas de compte de magasin, pas d’intermédiaire. Vous ajoutez une app une fois et Obtainium vous signale les nouvelles versions.",
+      "desc": "Installe et met à jour les apps directement depuis les pages de publication de leurs développeurs.",
+      "rec": "Tient à jour chaque app d’ici depuis sa source officielle, sans compte de magasin."
+    },
+    "im_molly_app": {
+      "why": "Un fork renforcé de Signal qui utilise le même réseau Signal : vous gardez donc tous vos contacts. Il ajoute une phrase secrète qui chiffre la base de données locale et peut se verrouiller tout seul en cas d’inactivité. Fonctionne sans Google Play.",
+      "desc": "Fork renforcé de Signal : base de données locale chiffrée, aucun code Google.",
+      "rec": "Le réseau et le chiffrement de Signal, avec une base de données locale chiffrée et un verrouillage automatique."
+    },
+    "org_thoughtcrime_securesms": {
+      "why": "Messages, appels vocaux et vidéo chiffrés de bout en bout, gérés par une association à but non lucratif. Signal publie son propre APK avec mises à jour intégrées : il fonctionne donc sur GrapheneOS sans Google Play.",
+      "desc": "Discussions et appels chiffrés de bout en bout ; le choix par défaut pour la plupart des gens.",
+      "rec": "Un chiffrement solide et bien étudié pour les messages et les appels, et il se met à jour tout seul."
+    },
+    "net_mullvad_mullvadvpn": {
+      "why": "Un VPN que vous pouvez payer en espèces ou en crypto avec un numéro de compte aléatoire : pas d’e-mail, pas de nom. Les apps sont open source et le service a été audité. Utilisez-le avec le VPN permanent d’Android et le blocage des connexions sans VPN.",
+      "desc": "VPN axé sur la vie privée : le compte est un numéro, paiement en espèces ou en crypto.",
+      "rec": "Ni e-mail ni nom requis, open source et audité ; payez en espèces ou en crypto."
+    },
+    "com_x8bit_bitwarden": {
+      "why": "Un gestionnaire de mots de passe et de clés d’accès open source, avec synchronisation chiffrée de bout en bout entre vos appareils. Il est audité chaque année. Cette version n’a pas de bibliothèques Google.",
+      "desc": "Gestionnaire de mots de passe open source et fournisseur de clés d’accès, synchronisé entre vos appareils.",
+      "rec": "Gestionnaire de mots de passe et de clés d’accès open source et audité ; cette version n’a pas de bibliothèques Google."
+    },
+    "com_beemdevelopment_aegis": {
+      "why": "Des codes à deux facteurs (TOTP et HOTP) dans un coffre chiffré qui ne quitte jamais votre téléphone, sauf si vous l’exportez. Il importe depuis la plupart des autres authentificateurs et fait des sauvegardes chiffrées.",
+      "desc": "Codes 2FA hors ligne dans un coffre chiffré.",
+      "rec": "Vos codes 2FA dans un coffre chiffré hors ligne, avec des sauvegardes chiffrées."
+    },
+    "app_organicmaps_web": {
+      "why": "Des cartes hors ligne issues d’OpenStreetMap, avec navigation pas à pas à pied, à vélo et en voiture. Téléchargez un pays avant de partir : tout fonctionne sans aucune donnée mobile. Pas de publicité et pas de pistage.",
+      "desc": "Cartes et navigation hors ligne issues d’OpenStreetMap, sans pistage.",
+      "rec": "Cartes et navigation hors ligne : téléchargez un pays, puis voyagez sans données."
+    },
+    "helium314_keyboard": {
+      "why": "Un clavier sans autorisation d’accès à Internet : ce que vous tapez reste sur le téléphone. Il prend en charge de nombreuses langues, la saisie gestuelle avec une bibliothèque facultative, des thèmes et un historique du presse-papiers.",
+      "desc": "Clavier open source sans accès à Internet.",
+      "rec": "Un clavier sans accès à Internet : ce que vous tapez reste sur le téléphone."
+    },
+    "org_torproject_android": {
+      "why": "Fait passer vos apps par le réseau Tor, pour que les sites et les réseaux ne puissent pas facilement savoir qui vous êtes ni d’où vous vous connectez. Il peut fonctionner comme VPN pour les apps choisies et propose des ponts pour les pays où Tor est bloqué.",
+      "desc": "Fait passer les apps choisies par le réseau Tor.",
+      "rec": "Tor pour vos apps, avec des ponts pour les réseaux qui le bloquent."
+    },
+    "app_accrescent_client": {
+      "why": "Accrescent enregistre la clé de signature de chaque app et la vérifie à chaque installation et mise à jour. GrapheneOS le propose dans son propre App Store : vous l’obtenez donc d’une source en laquelle vous avez déjà confiance.",
+      "desc": "Magasin d’apps privé et axé sur la sécurité, avec des métadonnées signées et sans compte.",
+      "rec": "Un magasin d’apps qui épingle la clé de signature de chaque app et ne demande aucun compte."
+    },
+    "dev_soupslurpr_appverifier": {
+      "why": "Il vous indique en un geste si un APK a été signé par son vrai développeur. Installez-le depuis Accrescent pour que le vérificateur lui-même provienne d’une source dont la clé est enregistrée.",
+      "desc": "Compare le certificat de signature d’une app installée à une liste de référence fiable.",
+      "rec": "Permet de vérifier le certificat de signature de n’importe quelle app avec des empreintes connues."
+    },
+    "chat_simplex_app": {
+      "why": "Vous vous connectez par des liens à usage unique ou des codes QR : il n’y a donc aucun compte qui puisse être relié à vous. Audité par Trail of Bits (2022, 2024, 2026).",
+      "desc": "Messagerie sans aucun identifiant d’utilisateur : pas même un numéro aléatoire.",
+      "rec": "Une messagerie sans numéro de téléphone et sans aucun identifiant utilisateur."
+    },
+    "network_loki_messenger": {
+      "why": "Le compte est un identifiant aléatoire et le trafic passe par le réseau en oignon de Session, qui masque votre adresse IP. Utile si masquer votre adresse IP compte plus pour vous que la confidentialité persistante (forward secrecy).",
+      "desc": "Messagerie sans numéro de téléphone, qui passe par un réseau en oignon."
+    },
+    "io_element_android_x": {
+      "why": "Matrix n’a pas une seule entreprise au milieu : vous choisissez un serveur ou vous gérez le vôtre. Element X est le nouveau client rapide.",
+      "desc": "Client Matrix : salons de discussion fédérés et chiffrés, que vous pouvez héberger vous-même."
+    },
+    "org_briarproject_briar_android": {
+      "why": "Aucun serveur : les messages vont directement d’un téléphone à l’autre, même par Bluetooth pendant une coupure. Adapté aux militants et aux zones de crise.",
+      "desc": "Messagerie pair-à-pair via Tor, Wi-Fi ou Bluetooth ; fonctionne sans Internet."
+    },
+    "ch_threema_app": {
+      "why": "Un achat unique paie le service : il n’y a donc pas de modèle basé sur la publicité ou les données. Votre identifiant est aléatoire ; le téléphone et l’e-mail sont facultatifs.",
+      "desc": "Messagerie suisse payante ; pas besoin de numéro de téléphone ni d’e-mail."
+    },
+    "com_wire": {
+      "why": "Inscription par e-mail (sans numéro de téléphone). Très adapté aux équipes de travail qui veulent le chiffrement de bout en bout et un fournisseur européen ou suisse.",
+      "desc": "Messagerie chiffrée pour les équipes et les particuliers, basée sur le standard MLS."
+    },
+    "chat_delta": {
+      "why": "Discussion chiffrée instantanée sur des serveurs chatmail, sans numéro de téléphone ; fonctionne aussi avec n’importe quelle adresse e-mail. Décentralisé : aucune entreprise unique ne gère le réseau.",
+      "desc": "App de discussion qui utilise en arrière-plan l’e-mail ou des serveurs « chatmail »."
+    },
+    "ch_protonvpn_android": {
+      "why": "Offre gratuite sans limite de données, apps open source et APK direct. Un bon début avant de payer un VPN.",
+      "desc": "VPN suisse avec une offre gratuite et une politique sans journaux auditée."
+    },
+    "net_ivpn_client": {
+      "why": "Modèle proche de Mullvad : identifiant de compte aléatoire, espèces ou crypto acceptées, audits réguliers.",
+      "desc": "VPN axé sur la vie privée, avec des comptes sans e-mail et une app open source."
+    },
+    "com_wireguard_android": {
+      "why": "Petit, rapide, et c’est l’autre app VPN citée par GrapheneOS. Utilisez-le avec tout fournisseur qui donne des configurations WireGuard, ou avec votre propre serveur.",
+      "desc": "Client WireGuard officiel, pour n’importe quel fournisseur ou votre propre serveur."
+    },
+    "com_celzero_bravedns": {
+      "why": "GrapheneOS suggère une app qui fait à la fois le filtrage et le VPN, comme RethinkDNS, si vous voulez bloquer tout en utilisant un VPN. Bloque les domaines de traqueurs connus pour toutes les apps.",
+      "desc": "Blocage des traqueurs par DNS et pare-feu, avec WireGuard intégré."
+    },
+    "org_torproject_torbrowser": {
+      "why": "GrapheneOS estime que l’approche de Tor Browser en matière de vie privée est la seule qui ait un vrai potentiel. Utilisez-le uniquement pour naviguer via Tor ; gardez Vanadium pour tout le reste.",
+      "desc": "Navigation via Tor avec protection contre l’empreinte numérique ; pour masquer votre identité, pas pour un usage quotidien."
+    },
+    "com_brave_browser": {
+      "why": "Le seul autre navigateur que GrapheneOS a dit pouvoir recommander en plus de Vanadium : la sécurité de Chromium, avec un cloisonnement des données des sites et un filtrage plus forts.",
+      "desc": "Navigateur Chromium avec blocage intégré des publicités et des traqueurs."
+    },
+    "proton_android_pass": {
+      "why": "Coffre chiffré de bout en bout, plus des alias e-mail pour garder votre vraie adresse privée. Un bon choix si vous utilisez déjà Proton.",
+      "desc": "Gestionnaire de mots de passe avec des alias e-mail pour masquer votre adresse, et des clés d’accès."
+    },
+    "com_kunzisoft_keepass_libre": {
+      "why": "Pas de cloud ni de compte : votre coffre est un fichier .kdbx local. Synchronisez-le vous-même (par ex. avec Syncthing) si vous le souhaitez.",
+      "desc": "Gestionnaire de mots de passe hors ligne, avec des fichiers KeePass que vous contrôlez."
+    },
+    "io_ente_auth_independent": {
+      "why": "Comme Aegis, mais avec une sauvegarde chiffrée dans le cloud entre vos appareils si vous le souhaitez ; audité par Cure53.",
+      "desc": "Codes 2FA avec synchronisation facultative chiffrée de bout en bout."
+    },
+    "ch_protonmail_android": {
+      "why": "Les e-mails entre utilisateurs Proton sont chiffrés de bout en bout et le compte ne demande pas de numéro de téléphone. APK direct sur GitHub.",
+      "desc": "E-mail chiffré de bout en bout, depuis la Suisse."
+    },
+    "de_tutao_tutanota": {
+      "why": "Chiffre aussi les objets des e-mails, et son app n’a jamais besoin des services Google pour les notifications.",
+      "desc": "E-mail et agenda chiffrés, avec son propre service de notifications push."
+    },
+    "net_thunderbird_android": {
+      "why": "Fonctionne avec n’importe quel fournisseur d’e-mail et n’a aucun pistage. Basée sur le code de K-9 Mail, éprouvé depuis longtemps.",
+      "desc": "App e-mail open source pour tout compte IMAP (successeur de K-9 Mail)."
+    },
+    "eu_faircode_email": {
+      "why": "Bloque les pixels de suivi et montre la destination des liens avant que vous les ouvriez. Très configurable.",
+      "desc": "App e-mail axée sur la vie privée, qui bloque les traqueurs et les images."
+    },
+    "app_comaps": {
+      "why": "Les mêmes cartes hors ligne, gérées comme un projet communautaire à but non lucratif après la scission de gouvernance de 2025. Choisissez l’une des deux.",
+      "desc": "Fork communautaire d’Organic Maps : cartes OSM hors ligne."
+    },
+    "com_kylecorry_trail_sense": {
+      "why": "Utilise uniquement les capteurs du téléphone, sans aucune autorisation d’accès à Internet. Pratique loin de tout réseau.",
+      "desc": "Boîte à outils de randonnée hors ligne : boussole, altimètre, météo, navigation."
+    },
+    "org_breezyweather": {
+      "why": "Vous choisissez la source météo, il n’y a aucun traqueur, et la position peut être saisie à la main : pas besoin de GPS.",
+      "desc": "App météo avec de nombreuses sources de données ouvertes et sans publicité."
+    },
+    "org_futo_inputmethod_latin": {
+      "why": "Tout fonctionne sur le téléphone : ni vos frappes ni votre voix ne quittent l’appareil. De bonnes suggestions et la saisie gestuelle.",
+      "desc": "Clavier hors ligne avec dictée vocale sur l’appareil et saisie gestuelle."
+    },
+    "com_standardnotes": {
+      "why": "Chiffrement de bout en bout audité et conception simple et durable. L’offre gratuite synchronise un nombre illimité de notes.",
+      "desc": "Notes simples chiffrées de bout en bout, pensées pour durer."
+    },
+    "net_cozic_joplin": {
+      "why": "Synchronisation avec Nextcloud, WebDAV, Dropbox ou Joplin Cloud, avec chiffrement de bout en bout facultatif.",
+      "desc": "Notes Markdown et tâches, synchronisées avec le service de votre choix."
+    },
+    "com_streetwriters_notesnook": {
+      "why": "Des notes à la Evernote, avec une synchronisation zero-knowledge et un verrouillage de l’app. Open source sur toutes les plateformes.",
+      "desc": "Prise de notes privée avec synchronisation chiffrée de bout en bout."
+    },
+    "com_github_catfriend1_syncthingfork": {
+      "why": "Pair-à-pair et chiffré pendant le transfert : photos, notes ou fichier KeePass restent sur vos propres appareils.",
+      "desc": "Synchronise des dossiers directement entre vos appareils, sans cloud."
+    },
+    "com_nextcloud_client": {
+      "why": "Vos fichiers sur un serveur que vous contrôlez ou choisissez, avec envoi automatique des photos. La version « generic » sur GitHub n’a pas de services Google.",
+      "desc": "Client pour votre propre serveur de fichiers Nextcloud (ou un serveur hébergé)."
+    },
+    "me_zhanghai_android_files": {
+      "why": "Rapide, simple, et fait ce que l’app Fichiers d’origine ne fait pas : archives, dossiers racine, partages réseau.",
+      "desc": "Gestionnaire de fichiers open source épuré, compatible SFTP/SMB."
+    },
+    "org_localsend_localsend_app": {
+      "why": "Envoie des fichiers aux téléphones et ordinateurs proches, sans Internet ni compte.",
+      "desc": "Partage de fichiers façon AirDrop sur votre Wi-Fi local."
+    },
+    "me_proton_android_drive": {
+      "why": "Une sauvegarde de photos chiffrée que Proton lui-même ne peut pas lire. Offre gratuite incluse.",
+      "desc": "Stockage cloud et sauvegarde de photos chiffrés de bout en bout."
+    },
+    "org_cryptomator": {
+      "why": "Chiffrement côté client pour Dropbox, Google Drive, WebDAV et d’autres : le cloud ne voit que des fichiers brouillés.",
+      "desc": "Chiffre les fichiers avant qu’ils n’arrivent sur un stockage cloud."
+    },
+    "com_cakewallet_cake_wallet": {
+      "why": "Vos clés restent sur le téléphone. La prise en charge de Monero va bien avec un paiement de GhostBee de façon privée.",
+      "desc": "Portefeuille où vous gardez vous-même vos clés, pour Monero, Bitcoin et d’autres."
+    },
+    "org_electrum_electrum": {
+      "why": "Plus de dix ans d’historique, prise en charge des portefeuilles matériels et du multisig, et des versions signées par plusieurs développeurs.",
+      "desc": "Portefeuille de longue date, uniquement pour Bitcoin, où vous gardez vous-même vos clés."
+    },
+    "io_bluewallet_bluewallet": {
+      "why": "Interface conviviale pour Bitcoin, avec les clés gardées sur votre téléphone.",
+      "desc": "Portefeuille Bitcoin simple où vous gardez vos clés, avec mode lecture seule et multisig."
+    },
+    "io_horizontalsystems_bankwallet": {
+      "why": "De nombreuses blockchains dans une seule app non dépositaire, open source sous licence MIT.",
+      "desc": "Portefeuille multi-cryptos où vous gardez vos clés, avec échanges intégrés."
+    },
+    "org_videolan_vlc": {
+      "why": "Gère tous les formats sans codecs à installer, sans publicité ni pistage.",
+      "desc": "Lit presque tous les fichiers vidéo ou audio, hors ligne."
+    },
+    "org_schabi_newpipe": {
+      "why": "Regardez et téléchargez des vidéos sans compte Google ni services Google.",
+      "desc": "Interface YouTube sans compte Google, sans publicité ni pistage."
+    },
+    "org_oxycblt_auxio": {
+      "why": "Lit vos propres fichiers musicaux, avec une bonne gestion des tags et sans accès au réseau.",
+      "desc": "Lecteur de musique local, simple et rapide."
+    },
+    "org_fossify_gallery": {
+      "why": "Fork communautaire de Simple Gallery, créé après sa vente à une société publicitaire en 2023. Hors ligne, sans traqueurs.",
+      "desc": "Galerie et éditeur de photos hors ligne, sans publicité."
+    },
+    "org_fossify_calendar": {
+      "why": "Une app d’agenda sans compte Google ; associez-la à DAVx5 pour synchroniser avec votre propre serveur.",
+      "desc": "Agenda hors ligne qui peut aussi afficher des agendas synchronisés (DAVx5)."
+    },
+    "at_bitfire_davdroid": {
+      "why": "Permet aux Contacts intégrés et à toute app d’agenda de se synchroniser avec Nextcloud, des hébergeurs autres que Proton ou votre propre serveur, sans compte Google.",
+      "desc": "Synchronise contacts et agendas avec des serveurs CalDAV/CardDAV."
+    },
+    "com_trianguloy_urlchecker": {
+      "why": "Supprime utm_ et les traqueurs similaires, et vous montre où mène vraiment un lien raccourci.",
+      "desc": "Affiche et nettoie les liens (retire les paramètres de pistage) avant de les ouvrir."
+    },
+    "com_collabora_libreoffice": {
+      "why": "Ouvre et modifie les documents bureautiques hors ligne, sans compte Microsoft ni Google.",
+      "desc": "Éditeur basé sur LibreOffice pour les fichiers Word, Excel et PowerPoint."
+    },
+    "org_privacyguides_verifiedapps": {
+      "why": "Une deuxième base de signatures, indépendante, en plus d’AppVerifier, avec des milliers d’entrées et l’envoi en un geste des apps inconnues.",
+      "desc": "Vérifie les apps installées avec la base de clés de signature de Privacy Guides."
+    },
+    "chat_fluffy_fluffychat": {
+      "why": "Une app conviviale pour Matrix, un réseau de discussion ouvert où vous pouvez choisir votre serveur. Les discussions peuvent être chiffrées de bout en bout, et l’app propose les messages vocaux, les discussions de groupe et une sauvegarde chiffrée des discussions. L’app est open source et gérée comme un projet à but non lucratif.",
+      "desc": "App de discussion Matrix simple, avec chiffrement de bout en bout."
+    },
+    "com_zaneschepke_wireguardautotunnel": {
+      "why": "Un client WireGuard inspiré de l’app officielle, avec des extras : des règles de tunnel automatique qui activent et désactivent le tunnel pour vous, le tunnel fractionné, un DNS chiffré et son propre blocage des connexions sans VPN (kill switch). Utilisez-le avec n’importe quel fournisseur WireGuard ou votre propre serveur.",
+      "desc": "Client WireGuard et AmneziaWG avec des règles de tunnel automatique."
+    },
+    "org_amnezia_vpn": {
+      "why": "Donnez-lui l’adresse et les identifiants d’un serveur que vous louez, et il y installe un VPN pour vous. Il prend en charge WireGuard, OpenVPN et des protocoles qui rendent le trafic VPN plus difficile à repérer, ce qui aide sur les réseaux qui bloquent les VPN.",
+      "desc": "Installez votre propre serveur VPN, avec des protocoles qui masquent le trafic VPN."
+    },
+    "com_tailscale_ipn": {
+      "why": "Relie votre téléphone, vos ordinateurs et vos serveurs dans un réseau privé basé sur WireGuard, pour accéder à vos appareils de la maison depuis n’importe où. L’app Android est open source. L’offre Personal est gratuite pour un usage non commercial.",
+      "desc": "Réseau WireGuard privé entre vos propres appareils."
+    },
+    "com_windscribe_vpn": {
+      "why": "Un service VPN avec des serveurs dans de nombreux pays et plusieurs protocoles, dont WireGuard. Il existe une offre gratuite avec une limite de données mensuelle, et les offres payantes peuvent être réglées en crypto. L’app Android est open source.",
+      "desc": "VPN avec une offre gratuite et des apps open source."
+    },
+    "de_blinkt_openvpn": {
+      "why": "Importe les profils .ovpn que fournissent de nombreux services VPN, entreprises et routeurs domestiques. Il est open source et ne demande aucun compte. Utilisez-le quand un service propose OpenVPN mais pas d’app à lui.",
+      "desc": "Client OpenVPN open source pour vos profils .ovpn."
+    },
+    "net_nymtech_nymvpn": {
+      "why": "Envoie votre trafic soit par deux relais WireGuard, soit par le mixnet Nym, qui le mélange avec d’autres trafics et du trafic de couverture, pour que le moment des échanges soit plus difficile à relier à vous. Le client est open source. C’est un service payant avec un essai de 7 jours.",
+      "desc": "VPN payant avec un mode mixnet contre l’analyse du trafic."
+    },
+    "com_duckduckgo_mobile_android": {
+      "why": "Un navigateur qui bloque par défaut les traqueurs tiers de Google, Facebook et d’autres, et supprime tous les onglets et les données de navigation en un geste. Sa protection e-mail facultative bloque aussi les traqueurs dans les e-mails. L’app Android est open source.",
+      "desc": "Navigateur avec blocage des traqueurs et effacement des données en un geste."
+    },
+    "host_stjin_anonaddy": {
+      "why": "Donnez à chaque site sa propre adresse e-mail, qui transfère vers votre vraie boîte de réception, et désactivez n’importe laquelle quand le spam commence. L’offre gratuite propose des alias illimités sur votre nom d’utilisateur. C’est l’app officielle, dans la version sans bibliothèques Google.",
+      "desc": "Alias e-mail : une adresse différente pour chaque site web."
+    },
+    "com_stratumauth_app": {
+      "why": "Garde vos codes à deux facteurs (TOTP, HOTP, Steam et d’autres) sur votre téléphone et fonctionne hors ligne. Les sauvegardes sont fortement chiffrées, et vous pouvez importer depuis de nombreuses autres apps d’authentification. Elle est open source ; ceci est la version sans bibliothèques Google.",
+      "desc": "Codes 2FA avec sauvegardes chiffrées (anciennement Authenticator Pro)."
+    },
+    "com_yubico_yubioath": {
+      "why": "Vos secrets à deux facteurs restent sur une clé de sécurité YubiKey, pas sur le téléphone ; l’app lit les codes par NFC ou USB. Elle peut aussi gérer les clés d’accès et les codes PIN de la clé. Elle est open source.",
+      "desc": "Affiche les codes 2FA stockés sur votre YubiKey."
+    },
+    "net_gsantner_markor": {
+      "why": "Notes et listes de tâches sous forme de fichiers texte dans un dossier de votre choix, que vous pouvez synchroniser avec n’importe quelle app. Il fonctionne entièrement hors ligne, sans publicité, et peut chiffrer les fichiers en AES-256.",
+      "desc": "Éditeur de texte hors ligne pour Markdown et todo.txt."
+    },
+    "org_fossify_notes": {
+      "why": "Des notes rapides et des listes de contrôle, avec un widget pour l’écran d’accueil. Elle fonctionne hors ligne et garde tout sur votre téléphone. Fait partie des apps Fossify, le fork communautaire de Simple Mobile Tools.",
+      "desc": "Notes et listes de contrôle simples, hors ligne, sans publicité."
+    },
+    "com_orgzlyrevived": {
+      "why": "Notes et listes de tâches enregistrées dans des fichiers texte Org mode. Vous pouvez les garder dans un dossier du téléphone ou les synchroniser via WebDAV. C’est la suite d’Orgzly, maintenue par la communauté.",
+      "desc": "Outil de plan pour notes et tâches dans des fichiers Org mode."
+    },
+    "io_github_quillpad": {
+      "why": "Notes Markdown, listes de tâches, rappels, étiquettes et carnets dans une seule app simple. Elle n’affiche aucune publicité et n’envoie vos notes nulle part, sauf si vous configurez la synchronisation.",
+      "desc": "Notes Markdown avec tâches, rappels et carnets."
+    },
+    "io_ente_photos_independent": {
+      "why": "Sauvegarde vos photos et vidéos avec un chiffrement de bout en bout : le service ne peut pas les voir. Elle propose des albums, le partage et la recherche sur l’appareil. 10 GB sont gratuits, et le code est open source.",
+      "desc": "Sauvegarde de photos chiffrée de bout en bout, 10 GB gratuits."
+    },
+    "app_alextran_immich": {
+      "why": "Sauvegarde vos photos et vidéos sur un serveur que vous gérez vous-même, avec albums, partage, cartes et recherche par visage. C’est une alternative auto-hébergée à Google Photos : votre bibliothèque reste sur votre matériel.",
+      "desc": "Sauvegarde de photos et vidéos sur votre propre serveur."
+    },
+    "deckers_thibault_aves_libre": {
+      "why": "Une galerie qui permet de passer des albums aux tags puis à une carte, et qui affiche les métadonnées enregistrées dans chaque photo ou vidéo. La version « libre » n’a pas de bibliothèques Google. Elle est aussi sur Accrescent.",
+      "desc": "Galerie et visionneuse de métadonnées pour photos et vidéos."
+    },
+    "org_fossify_filemanager": {
+      "why": "Parcourez, copiez, compressez et partagez vos fichiers, et verrouillez les dossiers cachés avec un code PIN ou une empreinte digitale. Il n’a pas d’autorisation d’accès à Internet : il ne peut donc rien envoyer nulle part.",
+      "desc": "Gestionnaire de fichiers simple sans accès à Internet."
+    },
+    "org_fossify_keyboard": {
+      "why": "Un clavier simple et léger, avec de nombreuses langues et dispositions. Il n’a pas d’autorisation d’accès à Internet : ce que vous tapez reste sur le téléphone.",
+      "desc": "Clavier simple sans autorisation d’accès à Internet."
+    },
+    "com_dessalines_thumbkey": {
+      "why": "Un clavier à neuf grandes touches, avec des glissements pour les lettres moins courantes : vous apprenez où sont les lettres au lieu de compter sur la prédiction de mots. Il est open source et très configurable.",
+      "desc": "Clavier en grille 3×3 pour taper vite avec le pouce."
+    },
+    "de_mm20_launcher2_release": {
+      "why": "Un lanceur d’écran d’accueil conçu autour de la recherche : vous tapez pour trouver ce qu’il vous faut au lieu de faire défiler des pages d’icônes. Il est gratuit et open source.",
+      "desc": "Lanceur d’écran d’accueil centré sur la recherche."
+    },
+    "app_olauncher": {
+      "why": "Un écran d’accueil calme avec une courte liste de vos apps en texte, conçu pour vous aider à passer moins de temps sur le téléphone. Il est léger, sans publicité et open source.",
+      "desc": "Lanceur minimaliste en texte seul, sans publicité."
+    },
+    "is_xyz_mpv": {
+      "why": "Un lecteur vidéo construit sur le moteur mpv, avec décodage matériel, sous-titres stylisés, contrôle par gestes et flux réseau. Sans publicité ni pistage.",
+      "desc": "Lecteur vidéo basé sur mpv, qui lit presque tous les fichiers."
+    },
+    "org_jellyfin_mobile": {
+      "why": "Lit les films, séries et musiques d’un serveur Jellyfin que vous gérez vous-même, sans compte auprès d’une entreprise. C’est la version « libre », sans les bibliothèques Google Chromecast.",
+      "desc": "Regardez des films et écoutez de la musique depuis votre propre serveur multimédia."
+    },
+    "org_fossify_musicplayer": {
+      "why": "Lit les fichiers musicaux de votre téléphone, avec playlists, widget et modification des tags. Il fonctionne hors ligne et n’a pas de publicité.",
+      "desc": "Lecteur de musique hors ligne avec playlists, sans publicité."
+    },
+    "com_nononsenseapps_feeder": {
+      "why": "Suivez des sites d’actualité et des blogs par RSS sans compte auprès d’un service : les flux sont récupérés et stockés sur votre téléphone. Il permet de lire hors ligne et importe des listes OPML.",
+      "desc": "Lecteur RSS qui fonctionne sur votre téléphone, sans compte."
+    },
+    "org_koreader_launcher": {
+      "why": "Lit les EPUB, PDF, DjVu, bandes dessinées et plus, avec un réglage fin des polices, des marges et de la césure. Il fonctionne hors ligne et peut recevoir des livres depuis calibre.",
+      "desc": "Lecteur de livres numériques et de PDF avec de nombreuses options de mise en page."
+    },
+    "org_kiwix_kiwixmobile_standalone": {
+      "why": "Téléchargez Wikipédia, des guides de voyage ou d’autres sites sous forme d’un seul fichier et lisez-les sans aucune connexion Internet. Pratique en avion et dans les endroits où les données mobiles sont mauvaises ou chères.",
+      "desc": "Wikipédia et d’autres sites, hors ligne."
+    },
+    "fr_acinq_phoenix_mainnet": {
+      "why": "Envoyez et recevez des bitcoins via le Lightning Network : les paiements sont rapides et peu coûteux. Vous gardez vous-même vos fonds : une phrase de récupération de 12 mots est créée sur votre téléphone et vous seul la possédez.",
+      "desc": "Portefeuille bitcoin où vous gardez vous-même vos clés, pour les paiements Lightning."
+    },
+    "app_zeusln_zeus": {
+      "why": "Un portefeuille bitcoin et Lightning qui peut aussi se connecter à votre propre nœud LND ou Core Lightning, via Tor si vous le souhaitez. Pas de KYC, et le code est open source (AGPL).",
+      "desc": "Portefeuille bitcoin et Lightning où vous gardez vos clés, et gestionnaire de nœud."
+    },
+    "com_cypherstack_stackwallet": {
+      "why": "Gère de nombreuses cryptos dans une seule app, dont Bitcoin, Monero et Litecoin. Il est non dépositaire : les clés privées et la phrase de récupération (seed) restent sur votre appareil. Il est entièrement open source.",
+      "desc": "Portefeuille multi-cryptos open source ; les clés restent sur votre téléphone."
+    },
+    "org_fossify_contacts": {
+      "why": "Gérez vos contacts, groupes et favoris, et exportez-les en sauvegarde vCard. Elle n’a pas de publicité et garde vos contacts sur le téléphone.",
+      "desc": "App de contacts simple avec groupes, sans publicité."
+    },
+    "at_techbee_jtx": {
+      "why": "Notes, journaux et tâches dans une seule app, enregistrés au format standard iCalendar. Associez-la à DAVx5 pour les synchroniser avec votre propre serveur CalDAV, ou gardez-les uniquement sur le téléphone.",
+      "desc": "Journaux, notes et tâches synchronisés avec CalDAV."
+    },
+    "com_davidtakac_bura": {
+      "why": "Des prévisions météo d’Open-Meteo, présentées en graphiques clairs. Elle n’accède pas à votre position (vous choisissez le lieu), ne demande pas de clé API et consomme peu de données.",
+      "desc": "Météo avec des graphiques clairs ; ne lit jamais votre position."
+    },
+    "com_pranshulgg_weather_master_app": {
+      "why": "Une app météo dans le style de l’app Météo des Pixel, qui peut utiliser plusieurs fournisseurs de prévisions. Elle est open source ; certaines sources demandent votre propre clé API gratuite.",
+      "desc": "App météo avec de nombreuses sources de prévisions."
+    },
+    "de_westnordost_streetcomplete": {
+      "why": "Affiche de petites tâches près de vous, comme « Quel est le nom de cette rue ? », et ajoute vos réponses à OpenStreetMap, la carte utilisée par Organic Maps et CoMaps. Il faut un compte OpenStreetMap pour envoyer vos réponses.",
+      "desc": "Améliorez OpenStreetMap en répondant à des questions simples."
+    },
+    "de_markusfisch_android_binaryeye": {
+      "why": "Scanne et crée des codes QR et des codes-barres, et lit aussi les codes inversés. Il est gratuit, sans publicité et open source.",
+      "desc": "Lecteur de codes-barres et de codes QR, sans publicité."
+    },
+    "me_hackerchick_catima": {
+      "why": "Garde vos cartes de fidélité, d’adhérent et vos billets sur le téléphone, entièrement hors ligne : aucune app d’enseigne n’est nécessaire. Il peut importer des fichiers pkpass et des cartes depuis d’autres apps.",
+      "desc": "Cartes de fidélité et billets, stockés hors ligne."
+    },
+    "ru_tech_imageresizershrinker": {
+      "why": "Recadrez, redimensionnez, convertissez et filtrez vos images, et modifiez ou supprimez les données EXIF, comme la position, avant de partager une photo. C’est la version « foss », sans les bibliothèques Google de la version Play.",
+      "desc": "Modifiez, convertissez et supprimez les métadonnées des images."
+    },
+    "com_ichi2_anki": {
+      "why": "Apprenez des mots ou n’importe quoi d’autre avec des cartes mémoire qui reviennent juste avant que vous ne les oubliiez, utile pour apprendre une langue. Il existe des milliers de paquets prêts à l’emploi, et l’app peut se synchroniser avec AnkiWeb si vous le souhaitez.",
+      "desc": "Cartes mémoire avec répétition espacée."
+    }
+  },
+  "builtins": {
+    "h": "Déjà sur votre téléphone",
+    "lede": "GrapheneOS les inclut. Il n’y a rien à installer."
+  },
+  "accrescent": {
+    "h": "Installer depuis Accrescent",
+    "b": "Ces apps sont sur Accrescent, qui épingle lui-même la clé de signature de chaque app. Installez Accrescent depuis le GrapheneOS App Store, puis appuyez sur chaque lien sur le téléphone. Elles ne sont pas dans le fichier Obtainium, pour que chaque app n’ait qu’un seul outil de mise à jour.",
+    "open": "Ouvrir {{name}} dans Accrescent"
+  },
+  "link": {
+    "cta": "Choisissez vos apps",
+    "lead": "Choisissez des apps de confiance pour votre nouveau téléphone et installez-les depuis leurs sources officielles."
+  },
+  "wallpaper": {
+    "h": "Fonds d’écran (facultatif)",
+    "lede": "Choisissez jusqu’à {{max}} fonds d’écran GhostBee et le principal. En USB, nous les copions sur votre téléphone et ouvrons son écran Définir le fond d’écran. Vous pouvez passer cette étape.",
+    "filterLabel": "Série",
+    "all": "Tous",
+    "count": "Choisis : {{n}} sur {{max}}",
+    "max": "Vous pouvez en choisir jusqu’à {{max}}.",
+    "none": "Choisissez au moins un fond d’écran.",
+    "mainLabel": "Fond principal (s’ouvre sur le téléphone)",
+    "clock": "Afficher l’horloge de l’écran de verrouillage",
+    "skip": "Passer",
+    "usb": {
+      "h": "Sur votre téléphone",
+      "steps": [
+        "Gardez le téléphone déverrouillé et branché.",
+        "Nous copions les fonds dans {{dir}} ({{n}} sur {{total}}).",
+        "Sur le téléphone, l’écran Définir le fond d’écran s’ouvre.",
+        "Choisissez Écran d’accueil, Écran de verrouillage ou les deux.",
+        "Touchez Définir le fond d’écran.",
+        "Revenez ici et touchez C’est fait."
+      ],
+      "go": "Copier sur le téléphone et ouvrir Définir le fond",
+      "again": "Rouvrir Définir le fond",
+      "confirm": "C’est fait",
+      "confirmed": "Terminé : vous avez défini le fond d’écran sur votre téléphone.",
+      "waiting": "On vous attend : touchez Définir le fond d’écran sur votre téléphone.",
+      "pickerNote": "Le téléphone a ouvert son sélecteur de fonds : touchez Mes photos, ouvrez Pictures › GhostBee et choisissez {{file}}.",
+      "failedNote": "Le téléphone n’a pas ouvert l’écran. Suivez les étapes manuelles ci-dessous ; les fichiers sont dans Pictures › GhostBee.",
+      "chooser": "Si le téléphone demande quelle app utiliser, choisissez Fond d’écran et style (ou Fonds d’écran).",
+      "noSession": "La session USB est fermée, rien ne peut être copié. Suivez plutôt les étapes ci-dessous.",
+      "manualH": "Rien ne s’ouvre ? Faites-le à la main",
+      "manual": [
+        "Sur le téléphone, appuyez longuement sur un espace vide de l’écran d’accueil.",
+        "Touchez Fond d’écran et style, puis Plus de fonds d’écran, puis Mes photos.",
+        "Ouvrez Pictures › GhostBee et choisissez {{file}}.",
+        "Touchez Définir le fond d’écran et choisissez Écran d’accueil, Écran de verrouillage ou les deux."
+      ],
+      "illu": {
+        "home": "Accueil",
+        "lock": "Verrouillage",
+        "both": "Les deux",
+        "set": "Définir",
+        "alt": "Notre dessin du téléphone : l’aperçu du fond avec les choix Accueil, Verrouillage, Les deux, et le bouton Définir."
+      }
+    },
+    "live": {
+      "h": "Fond d’écran animé",
+      "lede": "GhostBee {{version}} est sur ce téléphone : vous pouvez aussi utiliser un fond animé.",
+      "styles": {
+        "rain": "Pluie de code",
+        "radar": "Radar",
+        "eye": "Œil",
+        "online": "Online",
+        "glitch": "Glitch",
+        "crt": "Écran CRT",
+        "terminal": "Terminal",
+        "wire": "Fil de fer",
+        "hive": "Alvéoles",
+        "stars": "Étoiles"
+      },
+      "go": "Ouvrir {{style}} sur le téléphone",
+      "steps": [
+        "Sur le téléphone, un aperçu de {{style}} s’ouvre.",
+        "Touchez Définir le fond d’écran.",
+        "Choisissez Écran d’accueil, ou Écran d’accueil et de verrouillage."
+      ],
+      "waiting": "On vous attend : touchez Définir le fond d’écran sur votre téléphone.",
+      "confirm": "C’est fait",
+      "confirmed": "Terminé : {{style}} est votre fond animé.",
+      "manual": "Sur le téléphone : appui long sur l’écran d’accueil → Fond d’écran et style → Plus de fonds d’écran → Fonds animés → {{style}}."
+    },
+    "qr": {
+      "h": "Sur votre téléphone",
+      "steps": [
+        "Scannez le QR ou ouvrez {{url}} sur le téléphone.",
+        "Touchez un fond d’écran, puis Télécharger.",
+        "Ouvrez-le dans Fichiers ou Galerie → ⋮ → Définir comme fond d’écran (ou appui long sur l’écran d’accueil → Fond d’écran et style → Mes photos)."
+      ],
+      "qrAlt": "Code QR : la page des fonds d’écran GhostBee",
+      "here": "Déjà sur le téléphone ? Téléchargez ceux que vous avez choisis :",
+      "manual": [
+        "Appuyez longuement sur un espace vide de l’écran d’accueil.",
+        "Touchez Fond d’écran et style, puis Plus de fonds d’écran, puis Mes photos.",
+        "Choisissez le fichier dans Téléchargements et touchez Définir le fond d’écran."
+      ]
+    },
+    "term": {
+      "start": "fonds d’écran : {{n}} choisis, principal {{main}}",
+      "mkdir": "mkdir {{dir}}",
+      "pushed": "{{file}} copié ({{size}})",
+      "pushFail": "échec de la copie : {{file}} ({{reason}})",
+      "scan": "analyse multimédia {{file}}",
+      "indexed": "dans la photothèque : {{file}}",
+      "notIndexed": "pas encore dans la photothèque : {{file}} (il est dans Pictures/GhostBee)",
+      "open": "ouvrir Définir le fond pour {{file}} sur le téléphone",
+      "opened": "écran Définir le fond lancé sur le téléphone : on vous attend",
+      "picker": "le téléphone n’a pas pu ouvrir le fichier directement : sélecteur de fonds ouvert",
+      "openFail": "impossible d’ouvrir l’écran des fonds ({{reason}}) : faites-le à la main",
+      "confirmed": "fond d’écran défini : vous l’avez confirmé sur le téléphone",
+      "ghostbee": "app GhostBee sur le téléphone : {{version}} (versionCode {{code}})",
+      "noGhostbee": "app GhostBee 0.2.0 ou plus récente introuvable : pas de fonds animés",
+      "live": "ouvrir le fond animé {{style}} sur le téléphone",
+      "liveOpened": "aperçu du fond animé lancé sur le téléphone : on vous attend",
+      "liveConfirmed": "fond animé {{style}} défini : vous l’avez confirmé sur le téléphone",
+      "skipped": "fonds d’écran passés"
+    }
+  },
+  "wizard": {
+    "rail": "Étapes de configuration",
+    "parts": {
+      "os": "GrapheneOS",
+      "setup": "Configurer",
+      "apps": "Apps",
+      "wallpaper": "Fonds d’écran",
+      "finish": "Terminer"
+    },
+    "status": {
+      "done": "terminé",
+      "skipped": "passé",
+      "current": "étape en cours"
+    },
+    "live": "{{part}} : {{title}}",
+    "start": {
+      "label": "Configuration GhostBee",
+      "h": "GrapheneOS est-il déjà sur votre Pixel ?",
+      "lede": "Répondez une fois. L’assistant n’affiche ensuite que les étapes utiles, toutes sur cette page.",
+      "yes": {
+        "h": "Oui, il est sur mon Pixel",
+        "b": "Passez directement à vos apps et fonds d’écran."
+      },
+      "no": {
+        "h": "Non, l’installer",
+        "b": "Installez d’abord GrapheneOS, puis vos apps. Il vous faut un ordinateur et un câble USB."
+      },
+      "unsure": {
+        "h": "Je ne sais pas",
+        "b": "Choisissez cette option. L’installateur vérifie d’abord le téléphone et demande avant d’effacer quoi que ce soit."
+      },
+      "recH": "Vous installez GrapheneOS ?",
+      "recP": "Nous recommandons l’installateur web officiel de GrapheneOS. N’utilisez l’installateur GhostBee (Beta) que si vous le préférez.",
+      "official": "Ouvrir l’installateur officiel",
+      "noOs": "Ce navigateur ne peut pas lancer l’installateur. Vous pouvez quand même installer des apps avec Obtainium sur le téléphone."
+    },
+    "setup": {
+      "label": "Entre les deux parties",
+      "h": "Configurez le téléphone",
+      "lede": "GrapheneOS est installé. Démarrez-le et configurez-le, puis revenez ici pour vos apps.",
+      "items": [
+        {
+          "h": "Démarrez GrapheneOS",
+          "b": "Sur le téléphone, avec « Start » sélectionné, appuyez sur le bouton marche/arrêt. Un avertissement jaune à chaque démarrage est normal : il indique que le téléphone utilise un autre système d’exploitation."
+        },
+        {
+          "h": "Faites la première configuration",
+          "b": "Choisissez votre langue, le Wi-Fi et un code PIN. Sur le dernier écran, laissez l’interrupteur de déverrouillage OEM tel quel, pour que le déverrouillage OEM se désactive."
+        },
+        {
+          "h": "Activez les options pour les développeurs",
+          "b": "Ouvrez <strong>Paramètres → À propos du téléphone</strong> et appuyez sept fois sur <strong>Numéro de build</strong>. Saisissez votre code PIN."
+        },
+        {
+          "h": "Activez le débogage USB",
+          "b": "Ouvrez <strong>Paramètres → Système → Options pour les développeurs</strong> et activez <strong>Débogage USB</strong>."
+        },
+        {
+          "h": "Gardez-le branché",
+          "b": "Laissez le câble branché et le téléphone déverrouillé. Quand le téléphone demande « Autoriser le débogage USB ? », appuyez sur <strong>Autoriser</strong>."
+        }
+      ],
+      "obtainium": "Vous installez les apps avec Obtainium sur le téléphone ? Vous pouvez alors passer les étapes 3 et 4.",
+      "ready": "GrapheneOS a démarré et la première configuration est terminée.",
+      "verify": "Vérifiez vous-même l’installation : comparez l’empreinte de la clé de démarrage vérifié affichée sur le téléphone avec celle de la page officielle, et utilisez l’appli Auditor."
+    },
+    "fs": {
+      "back": "Revenir en plein écran",
+      "chooser": "La fenêtre USB a quitté le plein écran. Touchez l’écran ou appuyez sur une touche pour y revenir.",
+      "user": "Le plein écran est désactivé. L’assistant continue de remplir la fenêtre."
+    },
+    "term": {
+      "answer": {
+        "yes": "réponse : GrapheneOS est sur le téléphone, suite avec les apps",
+        "no": "réponse : installer d’abord GrapheneOS",
+        "unsure": "réponse : pas sûr, l’installateur vérifie d’abord le téléphone"
+      },
+      "fsChooser": "plein écran mis en pause par la fenêtre USB du navigateur",
+      "fsBack": "plein écran réactivé",
+      "fsUser": "plein écran désactivé (vous l’avez quitté) : l’assistant remplit la fenêtre",
+      "phoneReady": "téléphone configuré : suite avec les apps"
+    }
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-30"
+  },
+  "title": "O que o app GhostBee pode e não pode acessar",
+  "summary": "As permissões do app, onde ele se conecta, o que guarda no seu celular e o que nunca toca, com formas de conferir tudo você mesmo.",
+  "lede": "No fim, sabe que permissões a app GhostBee tem, com que servidor fala, o que guarda no telemóvel e como confirmar tudo isto no seu próprio aparelho.",
+  "keywords": "app GhostBee, permissões, INTERNET, REQUEST_INSTALL_PACKAGES, privacidade, manifesto, aapt2, Informações do app, acesso à rede, armazenamento, backup, IMEI, localização, câmera, contatos, notificações",
+  "sections": [
+    {
+      "id": "permissions",
+      "h2": "Permissões: internet e instalar atualizações",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A app GhostBee pede ao Android duas permissões. <code>INTERNET</code> permite-lhe chegar ao nosso servidor; o Android concede-a na instalação sem perguntar, como a qualquer app que se liga à internet. <code>REQUEST_INSTALL_PACKAGES</code> permite-lhe instalar as suas próprias atualizações. A app só a usa quando toca em <strong>Atualizar</strong>, e o Android só o permite depois de o autorizar, em <strong>Definições › Apps › Acesso especial de apps › Instalar apps desconhecidas</strong>.",
+          "src": [
+            "android-permissions",
+            "android-internet",
+            "android-install-packages"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Antes de instalar uma atualização, a app verifica o ficheiro transferido. O tamanho e o SHA-256 têm de corresponder a <code>https://ghostbee.io/download/latest.json</code>, tem de ser o GhostBee, mais recente do que a sua versão e assinado com a nossa chave, cuja impressão digital está incluída na app. Se algo não corresponder, o ficheiro é apagado. Depois, o Android pede-lhe que confirme a instalação. A procura de uma nova versão acontece no máximo uma vez por dia, não envia nada sobre si nem sobre o seu telemóvel, e pode desativá-la em <strong>Definições › Acerca</strong>."
+        },
+        {
+          "type": "p",
+          "text": "Nosso build remove todas as outras permissões, inclusive as que bibliotecas adicionam por conta própria. O app não tem Google Play Services, Firebase, análises, relatórios de falhas, ID de publicidade nem serviço de push."
+        },
+        {
+          "type": "note",
+          "text": "Uma ferramenta que lista as permissões do APK mostra também mais uma entrada, que termina em <code>DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code>. Uma biblioteca de suporte do Android a adiciona. É uma permissão que o app define para si mesmo, no nível de assinatura, então só apps assinados com a nossa chave poderiam usá-la. Ela não dá ao app acesso a nada.",
+          "src": [
+            "android-permissions"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "where-it-connects",
+      "h2": "Onde ele se conecta",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A app fala com um único site, ghostbee.io: a API em <code>https://ghostbee.io/api</code>, e <code>https://ghostbee.io/download/</code> para procurar e transferir atualizações. Só aceita ligações cifradas, e só certificados da lista de confiança do sistema. Uma autoridade de certificação que alguém adicionou à mão ao telemóvel não consegue ler o tráfego da app."
+        },
+        {
+          "type": "p",
+          "text": "Nosso site repassa as solicitações do app à API como solicitações novas, com uma lista curta de cabeçalhos. São o seu login, o formato dos dados, um ID da solicitação e a versão do app. Ele deixa de fora o seu endereço IP, país, user agent, idioma, cookies e todo o resto antes que a solicitação chegue à API. Não guardamos endereços IP."
+        },
+        {
+          "type": "note",
+          "text": "Quem baixa o eSIM não é o app GhostBee. O componente de eSIM do Android busca o eSIM no servidor do fornecedor (o SM-DP+). Veja <a href=\"/guide/how-esim-works\">Como um eSIM chega ao seu telefone</a>."
+        }
+      ]
+    },
+    {
+      "id": "what-it-stores",
+      "h2": "O que ele guarda no celular",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Seu token de sessão e seu apelido, em armazenamento criptografado com uma chave mantida pelo Android Keystore.",
+            "O idioma que você escolheu.",
+            "Se você já conferiu sua frase de recuperação, como sim ou não. Nunca a frase em si."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "O app desativa os backups do Android e a transferência entre aparelhos para todos os seus dados. Assim, o token de sessão não vai parar num backup na nuvem nem em outro celular."
+        },
+        {
+          "type": "p",
+          "text": "Enquanto a frase de recuperação ou um código de ativação está na tela, o app bloqueia capturas e gravação de tela. A prévia dele nos apps recentes fica em branco. Quando você copia um código de ativação, o app o marca como sensível e limpa a área de transferência depois, se o código ainda estiver lá."
+        }
+      ]
+    },
+    {
+      "id": "never-touches",
+      "h2": "O que ele nunca toca",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Contatos, fotos, arquivos, a câmera e o microfone.",
+            "Sua localização.",
+            "O estado do telefone: seu número, chamadas e dados do chip."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "O app não conseguiria ler seu IMEI nem o número de série do celular, mesmo se tentasse. Desde o Android 10, apps comuns não têm acesso a esses identificadores de hardware.",
+          "src": [
+            "gos-faq-identifiers"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "O app não registra links pelos quais outros apps ou sites possam abri-lo."
+        }
+      ]
+    },
+    {
+      "id": "open-esim-settings",
+      "h2": "Abrir as configurações de eSIM: um atalho, não uma permissão",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "O botão “Abrir configurações do chip” pede ao Android que abra a tela de chips nas Configurações. Abrir a tela de outro app não precisa de permissão. Quem adiciona o eSIM continua sendo você, nas Configurações."
+        },
+        {
+          "type": "p",
+          "text": "Antes de mostrar esse botão, o app faz ao Android duas perguntas de sim ou não: se o suporte a eSIM está ativado e se você está no perfil Proprietário (Owner). Nenhuma das respostas precisa de permissão, e o app não lê nada sobre seus chips ou eSIMs."
+        }
+      ]
+    },
+    {
+      "id": "coming-later",
+      "h2": "Mais tarde: notificações locais",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Planejamos notificações como “seu eSIM está pronto” ou “dados quase no fim”. O app consultaria nosso servidor de tempos em tempos, sem nenhum serviço de push. Isso exige mais três permissões, que só vamos adicionar junto com o recurso:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<code>ACCESS_NETWORK_STATE</code>: consultar só quando o celular estiver online.",
+            "<code>RECEIVE_BOOT_COMPLETED</code>: agendar a consulta de novo depois de reiniciar.",
+            "<code>POST_NOTIFICATIONS</code>: mostrar notificações. O Android pergunta a você antes, e o app só pede quando você ativa as notificações."
+          ],
+          "src": [
+            "android-permissions"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Quando uma versão adicioná-las, esta página e a página <a href=\"/guide/download\">Download</a> vão avisar."
+        }
+      ]
+    },
+    {
+      "id": "check-yourself",
+      "h2": "Como conferir tudo isso você mesmo",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "No telefone, mantenha pressionado o ícone do GhostBee e abra <strong>Informações do app › Permissões</strong>. Você vê Rede e Sensores permitidos, e Dispositivos próximos em “Permitido para o app funcionar”. O GhostBee não pede nenhum dos dois últimos: o GrapheneOS mostra a chave Sensores em todos os apps, e o Android 17 dá acesso à rede local, mostrado como Dispositivos próximos, aos apps que usam a internet. O GhostBee não lê sensores nem usa a rede local; você pode desligar Sensores. Instalar atualizações tem a sua própria chave, em <strong>Configurações › Apps › Acesso especial de apps › Instalar apps desconhecidos</strong>, e fica desligada até você a ligar. Mais sobre essas chaves em <a href=\"/guide/network-and-sensors-permissions\">Permissões de Rede e Sensores</a>.",
+            "Num computador, liste as permissões do APK com o <code>aapt2</code>, das Android SDK Build Tools.",
+            "Leia o código-fonte no repositório público, quando ele for publicado no lançamento, e compare com o que esta página diz."
+          ]
+        },
+        {
+          "type": "code",
+          "code": "aapt2 dump permissions ghostbee.apk",
+          "label": "Listar as permissões do APK",
+          "command": true
+        },
+        {
+          "type": "shot",
+          "shot": "ghostbee-app-info-permissions",
+          "caption": "As permissões do GhostBee no GrapheneOS: Rede e Sensores permitidos, Dispositivos próximos adicionado pelo Android"
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "h2": "O que esta página não cobre",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Esta página fala do app. Ela não muda o que os outros veem: a rede móvel continua vendo seu celular e onde ele se conecta, e o fornecedor do eSIM vê o seu uso de dados. Veja as <a href=\"/guide/privacy\">Perguntas sobre privacidade</a>."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "android-permissions",
+      "title": "Android Developers: permissões no Android",
+      "url": "https://developer.android.com/guide/topics/permissions/overview"
+    },
+    {
+      "id": "android-internet",
+      "title": "Android Developers: Manifest.permission, INTERNET",
+      "url": "https://developer.android.com/reference/android/Manifest.permission#INTERNET"
+    },
+    {
+      "id": "android-install-packages",
+      "title": "Android Developers: Manifest.permission, REQUEST_INSTALL_PACKAGES",
+      "url": "https://developer.android.com/reference/android/Manifest.permission#REQUEST_INSTALL_PACKAGES"
+    },
+    {
+      "id": "gos-faq-identifiers",
+      "title": "Perguntas frequentes do GrapheneOS: os apps podem acessar identificadores de hardware?",
+      "url": "https://grapheneos.org/faq#hardware-identifiers"
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Copia de seguridad de un teléfono con GrapheneOS",
+  "summary": "Qué guarda Seedvault, dónde guardar la copia y qué no contiene ninguna copia: las eSIM, la app de GhostBee y tu frase.",
+  "lede": "Al final, tienes una copia de seguridad cifrada en un lugar que controlas, su código guardado a salvo y una lista clara de lo que aún tendrías que configurar a mano.",
+  "keywords": "copia de seguridad, backup, restaurar, Seedvault, copia cifrada, memoria USB, WebDAV, DAVx5, copia en la nube, código de recuperación, teléfono nuevo, transferencia, archivos, allowBackup",
+  "sections": [
+    {
+      "id": "seedvault",
+      "h2": "Seedvault y su futuro",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS incluye Seedvault, una app para copias de seguridad cifradas. Guarda los datos de las apps y también puede guardar tus archivos. Puede funcionar sola una vez al día en segundo plano.",
+          "src": ["gos-features-backups", "seedvault-readme"]
+        },
+        {
+          "type": "p",
+          "text": "Seedvault está integrado en el sistema y no se puede instalar como una app normal. GrapheneOS dice que piensa sustituirlo por un sistema de copias propio y nuevo. Por ahora, es la opción de copia de seguridad que ofrece el sistema.",
+          "src": ["seedvault-readme", "gos-features-backups", "gos-faq-google"]
+        },
+        {
+          "type": "p",
+          "text": "Para encontrarlo, busca <strong>Copia de seguridad</strong> en Ajustes. Activar las copias te pide tu método de bloqueo.",
+          "src": ["gos-releases"]
+        },
+        {
+          "type": "shot",
+          "shot": "seedvault-setup",
+          "caption": "Los ajustes de copia de Seedvault, con la elección del lugar de la copia"
+        }
+      ]
+    },
+    {
+      "id": "usb-drive",
+      "h2": "Copia en una memoria USB",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Una memoria USB es el lugar más sencillo para una copia. Nada sale de tus manos.",
+          "src": ["seedvault-readme"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Desbloquea el teléfono y conecta la memoria. Importa desbloquear primero: con el ajuste predeterminado del puerto USB-C, un teléfono bloqueado no acepta ningún dispositivo USB nuevo.",
+            "En los ajustes de Seedvault, elige la memoria como lugar de la copia.",
+            "Apunta el código de recuperación que te muestra Seedvault (ver abajo).",
+            "Haz una primera copia y guarda la memoria en un sitio distinto de donde tienes el teléfono."
+          ],
+          "src": ["seedvault-readme", "gos-faq-file-transfer"]
+        },
+        {
+          "type": "p",
+          "text": "La copia se guarda en una carpeta llamada <code>.SeedVaultAndroidBackup</code>. Algunos ordenadores la ocultan por el punto del principio.",
+          "src": ["seedvault-faq"]
+        },
+        {
+          "type": "shot",
+          "shot": "seedvault-usb",
+          "caption": "Una memoria USB elegida como lugar de la copia de Seedvault"
+        }
+      ]
+    },
+    {
+      "id": "cloud-storage",
+      "h2": "Copia en almacenamiento en la nube",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Seedvault también puede guardar en cualquier almacenamiento en la nube que tenga una app de proveedor de almacenamiento en el teléfono. Un ejemplo es DAVx⁵, cuyo proveedor WebDAV permite GrapheneOS para las copias de Seedvault. Las versiones recientes de Seedvault tienen además su propia opción WebDAV.",
+          "src": ["gos-features-backups", "gos-releases", "seedvault-readme"]
+        },
+        {
+          "type": "p",
+          "text": "La copia se cifra antes de salir del teléfono.",
+          "src": ["seedvault-readme"]
+        },
+        {
+          "type": "p",
+          "text": "Aun así, el servicio de almacenamiento ve cuándo llegan las copias y qué tamaño tienen."
+        }
+      ]
+    },
+    {
+      "id": "recovery-code",
+      "h2": "El código de recuperación: guárdalo como tu frase",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Seedvault cifra tu copia con una clave hecha a partir de una lista de palabras, su código de recuperación. Usa la lista de palabras BIP39, como muchas carteras de criptomonedas. Sin el código nadie puede restaurar la copia, ni siquiera tú.",
+          "src": ["seedvault-readme"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Escríbelo en papel, o grábalo en metal, y guárdalo lejos del teléfono.",
+            "No lo guardes en la propia copia, ni en una foto ni en una nota en la nube.",
+            "Es una lista distinta de tu frase de recuperación de GhostBee. Etiqueta cada una para no confundirlas nunca."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "not-in-a-backup",
+      "h2": "Lo que no está en una copia",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>Las eSIM.</strong> Un perfil eSIM vive en el chip eSIM del teléfono, no en los datos de las apps, así que ninguna copia de apps lo contiene. En un teléfono nuevo necesitas una eSIM nueva.",
+            "<strong>Las apps que rechazan las copias.</strong> Android deja que una app se niegue a que la copien, y el sistema lo hace cumplir, también para Seedvault. Muchas apps que manejan datos sensibles lo hacen.",
+            "<strong>La app de GhostBee.</strong> Se excluye por completo: sus datos nunca están en una copia ni en una transferencia entre dispositivos.",
+            "<strong>Las apps que no has abierto desde que las instalaste o forzaste su cierre.</strong> Android las salta hasta que vuelvas a usarlas.",
+            "<strong>La mayoría de los datos del navegador Vanadium.</strong> GrapheneOS los deja fuera de las copias por ahora."
+          ],
+          "src": ["android-esim", "android-autobackup", "seedvault-faq", "gos-features-vanadium"]
+        },
+        {
+          "type": "warn",
+          "text": "Restaurar una copia no restaura tu sesión de GhostBee. Vuelve a iniciar sesión con tu alias y tu frase de recuperación, o con una llave de acceso que hayas añadido. Tu frase de recuperación va en papel o metal, nunca en una copia, una nube ni un gestor de contraseñas."
+        }
+      ]
+    },
+    {
+      "id": "restore",
+      "h2": "Restaurar en un teléfono nuevo",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Instala GrapheneOS en el teléfono nuevo.",
+            "Durante la configuración, elige restaurar, y conecta la memoria o el proveedor de almacenamiento con tu copia.",
+            "Introduce el código de recuperación.",
+            "Espera mientras tus apps se instalan de nuevo y se recuperan sus datos.",
+            "Inicia sesión en GhostBee con tu alias y tu frase de recuperación, y añade una eSIM nueva en el perfil Propietario."
+          ],
+          "src": ["seedvault-faq", "gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "Si ya terminaste la configuración, las versiones recientes de Seedvault pueden restaurar desde el menú de su pantalla principal.",
+          "src": ["seedvault-faq"]
+        }
+      ]
+    },
+    {
+      "id": "files",
+      "h2": "Archivos: guarda también tu propia copia",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Para fotos y documentos, guarda además una copia normal que puedas abrir en cualquier sitio sin Seedvault. Conecta una memoria USB al teléfono desbloqueado y copia las carpetas con la app Archivos.",
+          "src": ["gos-faq-file-transfer"]
+        },
+        {
+          "type": "p",
+          "text": "También puedes copiar archivos a un ordenador por USB con la transferencia de archivos (MTP). Eso da al ordenador acceso a todos tus archivos de ese perfil, por eso la FAQ de GrapheneOS prefiere una memoria USB.",
+          "src": ["gos-faq-file-transfer"]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-features-backups",
+      "title": "Funciones de GrapheneOS: copias de seguridad cifradas",
+      "url": "https://grapheneos.org/features#encrypted-backups"
+    },
+    {
+      "id": "gos-faq-google",
+      "title": "GrapheneOS FAQ: ¿GrapheneOS admitirá los servicios de Google?",
+      "url": "https://grapheneos.org/faq#google-services"
+    },
+    {
+      "id": "gos-faq-file-transfer",
+      "title": "GrapheneOS FAQ: ¿cómo paso archivos a otro dispositivo?",
+      "url": "https://grapheneos.org/faq#file-transfer"
+    },
+    {
+      "id": "gos-features-vanadium",
+      "title": "Funciones de GrapheneOS: Vanadium",
+      "url": "https://grapheneos.org/features#vanadium"
+    },
+    {
+      "id": "gos-releases",
+      "title": "Versiones y changelogs de GrapheneOS",
+      "url": "https://grapheneos.org/releases"
+    },
+    {
+      "id": "seedvault-readme",
+      "title": "Seedvault en GitHub: README",
+      "url": "https://github.com/seedvault-app/seedvault"
+    },
+    {
+      "id": "seedvault-faq",
+      "title": "Wiki de Seedvault: FAQ",
+      "url": "https://github.com/seedvault-app/seedvault/wiki/FAQ"
+    },
+    {
+      "id": "android-autobackup",
+      "title": "Android Developers: copia de seguridad de los datos del usuario con Auto Backup",
+      "url": "https://developer.android.com/identity/data/autobackup"
+    },
+    {
+      "id": "android-esim",
+      "title": "Android Open Source Project: implementar eSIM",
+      "url": "https://source.android.com/docs/core/connect/esim-overview"
+    }
+  ]
+}

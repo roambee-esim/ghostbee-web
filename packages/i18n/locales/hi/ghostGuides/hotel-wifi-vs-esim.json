@@ -1,0 +1,288 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "होटल Wi-Fi या आपका eSIM?",
+  "summary": "होटल या कैफ़े का नेटवर्क क्या देख सकता है, GrapheneOS आपका Wi-Fi पता कैसे बदलता है, और कब मोबाइल डेटा बेहतर विकल्प है।",
+  "lede": "अंत तक, आप जानेंगे कि साझा Wi-Fi आपके बारे में क्या जानता है, कौन-सी सेटिंग इसे सीमित करती हैं, और यह आपके eSIM से कैसे अलग है।",
+  "keywords": "होटल Wi-Fi, पब्लिक Wi-Fi, कैफ़े Wi-Fi, captive portal, लॉगिन पेज, MAC address, MAC randomization, Wi-Fi scanning, Bluetooth scanning, connectivity check, HTTPS, VPN, DNS, hotspot",
+  "sections": [
+    {
+      "id": "who-sees",
+      "h2": "नेटवर्क कौन चलाता है, और वह क्या देखता है",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "होटल या कैफ़े का नेटवर्क वही व्यवसाय चलाता है या उसकी रखी हुई कोई कंपनी। किसी भी इंटरनेट प्रदाता की तरह, यह ऑपरेटर कुछ चीज़ें देखता है और कुछ नहीं।",
+          "src": [
+            "gos-dns-visited",
+            "gos-default-dns"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "आपके फ़ोन का Wi-Fi पता (MAC address), जिसे GrapheneOS रैंडम बनाता है।",
+            "आप कब जुड़ते हैं, कितनी देर, और कितना डेटा इस्तेमाल करते हैं।",
+            "वे IP पते जिनसे आप जुड़ते हैं, और ज़्यादातर वेबसाइटों के नाम, एन्क्रिप्टेड DNS के साथ भी।",
+            "आपकी DNS लुकअप, अगर आप नेटवर्क का अपना DNS इस्तेमाल करते हैं, जो डिफ़ॉल्ट है।"
+          ],
+          "src": [
+            "gos-wifi-assoc",
+            "gos-dns-visited",
+            "gos-default-dns"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "वह यह नहीं पढ़ सकता कि आप HTTPS पर या end-to-end एन्क्रिप्टेड ऐप में क्या भेजते हैं।",
+          "src": [
+            "gos-cellular"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "captive-portals",
+      "h2": "लॉगिन पेज और connectivity check",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "कई होटल इंटरनेट देने से पहले एक लॉगिन पेज (captive portal) दिखाते हैं। GrapheneOS इसे connectivity check से पहचानता है: वह एक टेस्ट सर्वर से खाली पेज माँगता है। अगर नेटवर्क उसकी जगह अपना पेज भेजे, तो फ़ोन समझ जाता है कि लॉगिन चाहिए।",
+          "src": [
+            "gos-connections"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "यह जाँच आपके बारे में कोई डेटा नहीं भेजती। इसका सर्वर आप <strong>Settings › Network & internet › Internet connectivity check</strong> में चुनते हैं: GrapheneOS सर्वर (डिफ़ॉल्ट), Google का स्टैंडर्ड सर्वर, या बंद।",
+          "src": [
+            "gos-connections"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "लॉगिन पेज कमरा नंबर, नाम या ईमेल पता माँग सकता है। सिर्फ़ उतना दें जितना आप अपने ठहरने से जोड़ने में सहज हों।"
+        }
+      ]
+    },
+    {
+      "id": "mac-randomization",
+      "h2": "हर कनेक्शन के लिए नया Wi-Fi पता",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "डिफ़ॉल्ट रूप से, GrapheneOS हर बार किसी नेटवर्क से जुड़ने पर नया रैंडम MAC address इस्तेमाल करता है। सामान्य Android इसके बजाय हर नेटवर्क के लिए एक रैंडम पता रखता है।",
+          "src": [
+            "gos-wifi-assoc",
+            "gos-features-wifi"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "दोबारा जुड़ने से पहले, GrapheneOS अपनी नेटवर्क पते की स्थिति भी साफ़ करता है, और डिवाइस का नाम नहीं भेजता। इससे नेटवर्क के लिए यह पहचानना मुश्किल होता है कि वही फ़ोन लौटा है।",
+          "src": [
+            "gos-wifi-assoc",
+            "gos-features-wifi"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "आप इसे हर नेटवर्क के लिए <strong>Settings › Network & internet › Internet › NETWORK › Privacy</strong> में बदल सकते हैं। तीन विकल्प हैं: हर कनेक्शन पर नया रैंडम पता, इस नेटवर्क के लिए एक रैंडम पता, या डिवाइस का असली पता।",
+          "src": [
+            "gos-wifi-assoc"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "wifi-privacy-options",
+          "caption": "किसी Wi-Fi नेटवर्क की Privacy सेटिंग, MAC address के तीन विकल्पों के साथ"
+        },
+        {
+          "type": "note",
+          "text": "अगर होटल का लॉगिन पेज हर बार दोबारा जुड़ने पर फिर लॉगिन माँगे, तो सिर्फ़ उसी नेटवर्क के लिए per-network रैंडम पता चुनें।"
+        }
+      ]
+    },
+    {
+      "id": "scanning",
+      "h2": "Wi-Fi और Bluetooth scanning",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "जब फ़ोन नेटवर्क ढूँढता है, तो वह हमेशा रैंडम पते इस्तेमाल करता है। Pixel का firmware स्कैन के दौरान ऐसी और जानकारियाँ भी छिपाता है जिनसे फ़ोन पहचाना जा सकता है।",
+          "src": [
+            "gos-wifi-scanning"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Android लोकेशन में मदद के लिए Wi-Fi और Bluetooth बंद होने पर भी उन्हें स्कैन कर सकता है। GrapheneOS दोनों को डिफ़ॉल्ट रूप से बंद रखता है। <strong>Settings › Location › Location services › Wi-Fi and Bluetooth scanning</strong> देखें।",
+          "src": [
+            "gos-wifi-scanning"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "scanning-toggles",
+          "caption": "Location services, जिसमें Wi-Fi scanning और Bluetooth scanning बंद हैं"
+        },
+        {
+          "type": "tip",
+          "text": "छिपे हुए नेटवर्क सेव न करें। उन्हें फिर से ढूँढने के लिए फ़ोन को उनके नाम पुकारने पड़ते हैं, आप जहाँ भी हों।",
+          "src": [
+            "gos-wifi-scanning"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "https-vpn-dns",
+      "h2": "साझा Wi-Fi पर HTTPS, VPN और DNS",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>HTTPS</strong> हर साइट की सामग्री बचाता है, पर यह नहीं कि आप कौन-सी साइट खोलते हैं।",
+            "<strong>Private DNS</strong> DNS लुकअप एन्क्रिप्ट करता है। कनेक्शन शुरू होते समय वेबसाइट के नाम फिर भी दिख जाते हैं, इसलिए यह जितना लगता है उससे कम छिपाता है।",
+            "<strong>VPN</strong> आपकी मंज़िलें Wi-Fi ऑपरेटर से छिपाता है। उनकी जगह VPN प्रदाता उन्हें देखता है।"
+          ],
+          "src": [
+            "gos-dns-visited",
+            "gos-vpn"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "अगर आप VPN ऐप इस्तेमाल करते हैं, तो GrapheneOS <strong>Block connections without VPN</strong> चालू करने और साथ में Private DNS न इस्तेमाल करने की सलाह देता है। <a href=\"/guide/vpn-and-private-dns\">VPN और Private DNS</a> में सेटिंग हैं।",
+          "src": [
+            "gos-vpn"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "h2": "कब eSIM बेहतर है",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "कोई भी विकल्प हर तरह से ज़्यादा निजी नहीं है। अलग-अलग पक्ष अलग चीज़ें देखते हैं।"
+        },
+        {
+          "type": "table",
+          "head": [
+            "",
+            "होटल Wi-Fi",
+            "आपका eSIM"
+          ],
+          "rows": [
+            [
+              "डिवाइस का पता",
+              "एक रैंडम MAC address",
+              "आपके फ़ोन का IMEI"
+            ],
+            [
+              "लोकेशन",
+              "कि आप परिसर में हैं",
+              "सेल के आधार पर, आप मोटे तौर पर कहाँ हैं"
+            ],
+            [
+              "आपका नाम",
+              "सिर्फ़ अगर लॉगिन पेज ने माँगा और आपने दिया",
+              "GhostBee से नहीं"
+            ],
+            [
+              "साइटें और ट्रैफ़िक",
+              "Wi-Fi ऑपरेटर",
+              "वह नेटवर्क जहाँ से आपका डेटा बाहर निकलता है"
+            ],
+            [
+              "इस्तेमाल",
+              "Wi-Fi ऑपरेटर",
+              "eSIM सप्लायर"
+            ]
+          ],
+          "src": [
+            "gos-wifi-assoc",
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "जब लॉगिन पेज निजी जानकारी माँगे या Wi-Fi भरोसेमंद न हो, तब eSIM समझदारी है। इससे आपकी ब्राउज़िंग आपके कमरे से अलग भी रहती है। अगर आपका प्लान छोटा है, तो बड़े डाउनलोड, जैसे अपडेट, के लिए Wi-Fi समझदारी है।"
+        }
+      ]
+    },
+    {
+      "id": "hotspot",
+      "h2": "इसकी जगह अपने eSIM का डेटा शेयर करें",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "अगर आपका लैपटॉप होटल नेटवर्क से नहीं जुड़ना चाहिए, तो उसके साथ अपने eSIM का डेटा शेयर करें। <strong>Settings › Network & internet › Hotspot & tethering › Wi-Fi hotspot</strong> खोलें, और पासवर्ड सेट रखें।",
+          "src": [
+            "pixel-hotspot"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "लैपटॉप जो कुछ इस्तेमाल करता है, वह सब आपके प्लान से कटता है। <a href=\"/guide/data-usage-and-hotspot\">डेटा इस्तेमाल और hotspot</a> में विवरण है।"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-wifi-scanning",
+      "title": "GrapheneOS उपयोग गाइड: Wi-Fi privacy, scanning",
+      "url": "https://grapheneos.org/usage#wifi-privacy-scanning"
+    },
+    {
+      "id": "gos-wifi-assoc",
+      "title": "GrapheneOS उपयोग गाइड: Wi-Fi privacy, access point से जुड़े होने पर",
+      "url": "https://grapheneos.org/usage#wifi-privacy-associated"
+    },
+    {
+      "id": "gos-features-wifi",
+      "title": "GrapheneOS फ़ीचर: Wi-Fi privacy",
+      "url": "https://grapheneos.org/features#wifi-privacy"
+    },
+    {
+      "id": "gos-connections",
+      "title": "GrapheneOS FAQ: OS और साथ आने वाले ऐप डिफ़ॉल्ट रूप से कौन-से कनेक्शन बनाते हैं?",
+      "url": "https://grapheneos.org/faq#default-connections"
+    },
+    {
+      "id": "gos-dns-visited",
+      "title": "GrapheneOS FAQ: क्या DNS-over-TLS (Private DNS) छिपाता है कि कौन-सी साइटें खोली गईं?",
+      "url": "https://grapheneos.org/faq#private-dns-visited"
+    },
+    {
+      "id": "gos-default-dns",
+      "title": "GrapheneOS FAQ: डिफ़ॉल्ट रूप से कौन-से DNS सर्वर इस्तेमाल होते हैं?",
+      "url": "https://grapheneos.org/faq#default-dns"
+    },
+    {
+      "id": "gos-vpn",
+      "title": "GrapheneOS FAQ: VPN और Tor का कैसा सपोर्ट है?",
+      "url": "https://grapheneos.org/faq#vpn-support"
+    },
+    {
+      "id": "gos-cellular",
+      "title": "GrapheneOS FAQ: सेलुलर ट्रैकिंग, इंटरसेप्शन और silent SMS",
+      "url": "https://grapheneos.org/faq#cellular-tracking"
+    },
+    {
+      "id": "pixel-hotspot",
+      "title": "Pixel Phone Help: tethering या hotspot से मोबाइल कनेक्शन शेयर करें",
+      "url": "https://support.google.com/pixelphone/answer/2812516?hl=en"
+    },
+    {
+      "id": "ghostbee-home",
+      "title": "GhostBee: हम क्या रखते हैं, और दूसरे फिर भी क्या देखते हैं",
+      "url": "https://ghostbee.io/"
+    }
+  ]
+}

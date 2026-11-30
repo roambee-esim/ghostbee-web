@@ -1,0 +1,42 @@
+---
+/**
+ * A library guide card (hub lists, related guides): title, summary, level chip, reading time, an
+ * "(English)" badge when this locale shows the EN text, and "Updated" when the facts were checked
+ * within 30 days of the build. `data-*` attributes drive the hub's progressive filter script.
+ */
+import { DEFAULT, type GhostLocale, localePath } from '../../lib/i18n';
+import {
+  type EnGuideFile,
+  guideText,
+  type LibraryGuide,
+  minutes,
+  plain,
+  recentlyChecked,
+  ui,
+} from '../../lib/library';
+import { BUILD_DATE } from '../../lib/site';
+
+interface Props {
+  locale: GhostLocale;
+  guide: LibraryGuide;
+  /** Heading level of the title inside the card (hub: 4 under the category h3). */
+  hl?: 3 | 4;
+}
+const { locale, guide: g, hl } = Astro.props;
+const u = ui(locale);
+const en = g.en as EnGuideFile;
+const { text, fallback } = guideText(g, locale);
+const lang = fallback ? DEFAULT : undefined;
+const T = hl ? (`h${hl}` as const) : 'span';
+---
+
+<a class="libcard lock" href={localePath(locale, `/guide/${g.slug}`)} hreflang={fallback ? 'en' : undefined}>
+  <T class="libcard__t" lang={lang}>{plain(text.title)}{fallback && <span class="libcard__en" lang={locale}> ({u('hub.english')})</span>}</T>
+  <span class="libcard__s" lang={lang}>{plain(text.summary)}</span>
+  <span class="libcard__m">
+    <span class="chip chip--level">{u(`levels.${en.meta.level}`)}</span>
+    <span>{u('page.minutes', { count: minutes(g) })}</span>
+    {recentlyChecked(g, new Date(`${BUILD_DATE}T00:00:00Z`)) && <span class="chip chip--verified">{u('hub.updated')}</span>}
+    {en.meta.status === 'draft' && <span class="chip chip--warning">{u('hub.draft')}</span>}
+  </span>
+</a>

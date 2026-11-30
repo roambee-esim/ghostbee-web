@@ -1,0 +1,177 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Antes de voar: uma lista",
+  "summary": "O que fazer em casa, no Wi-Fi, para que seu telefone esteja atualizado e seu eSIM funcione quando você pousar.",
+  "metaDescription": "Lista para a semana antes da viagem: atualize o GrapheneOS, instale o eSIM em casa e deixe desligado, salve mapas offline e ajuste o roaming do seu chip.",
+  "lede": "No fim, seu telefone está atualizado, seu eSIM está instalado mas desligado, e você tem o que precisa para se conectar sozinho ao chegar.",
+  "keywords": "viagem, lista, antes de voar, férias, instalar eSIM antes, roaming, mapas offline, atualização, USB-C, carregador, frase de recuperação, suporte",
+  "sections": [
+    {
+      "id": "a-week-before",
+      "h2": "Uma semana antes: atualize o telefone e confira o plano",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Instale em casa qualquer atualização do sistema pendente, onde uma reinicialização não atrapalha. O GrapheneOS procura atualizações sozinho; você também pode verificar em <strong>Configurações › Sistema › Atualização do sistema</strong>.",
+          "src": [
+            "gos-updates-settings"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "No mesmo menu, <strong>Permitted networks</strong> pode impedir que as atualizações sejam baixadas por dados móveis ou em roaming. Ajuste antes de viajar se seus dados forem limitados.",
+          "src": [
+            "gos-updates-settings"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "No app GhostBee, confira se seu plano cobre todos os países do roteiro, inclusive as escalas em que você quer dados."
+        }
+      ]
+    },
+    {
+      "id": "install-at-home",
+      "h2": "Compre e instale o eSIM em casa, depois deixe-o desligado",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Adicionar um eSIM exige conexão com a internet, então faça isso em casa, no Wi-Fi. Primeiro ative <strong>Configurações › Rede e internet › eSIM support</strong>, se ainda não ativou. Todos os passos estão em <a href=\"/guide/esim\">eSIM no GrapheneOS</a>.",
+          "src": [
+            "gos-usage-esim"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Os dias de um plano de dados contam a partir da ativação: a primeira vez que o eSIM se conecta a uma rede no seu destino. Instalar em casa não faz a contagem começar."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Instale o eSIM com o código de ativação do app GhostBee.",
+            "Abra <strong>Configurações › Rede e internet › Chips</strong>, selecione o novo eSIM e desligue-o.",
+            "Confira se o app mostra o eSIM como instalado."
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Deixe o eSIM desligado até chegar. Se ele estiver ligado e encontrar no caminho uma rede que possa usar, pode ser ativado antes da hora."
+        },
+        {
+          "type": "note",
+          "text": "Para um plano Nonstop, confira antes de instalar como os dias são contados, na tela do plano no app."
+        }
+      ]
+    },
+    {
+      "id": "credit",
+      "h2": "Recarregue crédito se for estender",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Se você talvez precise de mais dados ou mais dias na viagem, recarregue crédito pré-pago antes de sair. Assim você paga com o crédito no app, sem um novo pagamento em cripto na estrada. Veja <a href=\"/guide/credit-and-top-ups\">Crédito pré-pago e recargas</a>."
+        }
+      ]
+    },
+    {
+      "id": "phrase-at-home",
+      "h2": "Frase de recuperação em casa, não na mala",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Sua frase de recuperação fica em papel ou metal, num lugar seguro em casa. Não a carregue com o telefone e não tire foto dela para a viagem. Se perder o telefone, a frase que ficou em casa permite entrar de novo em outro aparelho. Veja <a href=\"/guide/store-your-recovery-phrase\">Guardar sua frase de recuperação</a>."
+        },
+        {
+          "type": "p",
+          "text": "Garanta que você sabe seu apelido sem precisar procurá-lo no telefone."
+        }
+      ]
+    },
+    {
+      "id": "offline",
+      "h2": "Mapas offline, passagens e endereços",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Baixe mapas offline dos lugares para onde você vai, enquanto estiver no Wi-Fi.",
+            "Salve passagens, cartões de embarque e confirmações de reserva como arquivos no telefone.",
+            "Anote o endereço da primeira noite, caso o telefone não se conecte logo."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home-sim",
+      "h2": "Seu chip de casa: roaming desligado, decida sobre as chamadas",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Se você mantiver seu chip de sempre no telefone, desative o <strong>Roaming</strong> dele, para que não use dados em roaming caros. Seus dados passam então pelo eSIM GhostBee, que não tem número de telefone."
+        },
+        {
+          "type": "p",
+          "text": "Decida se o chip de casa continua ligado para chamadas e SMS. Sua operadora pode cobrar chamadas no exterior. Veja <a href=\"/guide/dual-sim\">Dois chips</a> para saber como as duas linhas funcionam juntas."
+        }
+      ]
+    },
+    {
+      "id": "charging",
+      "h2": "Carregador, cabo e a configuração USB-C",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Leve seu próprio carregador e cabo. Com a configuração USB-C padrão do GrapheneOS, <strong>Charging-only when locked</strong>, um telefone bloqueado carrega em qualquer porta, mas bloqueia novas conexões de dados. Você não precisa mudar nada para carregadores públicos.",
+          "src": [
+            "gos-usage-usb"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A configuração fica em <strong>Configurações › Segurança e privacidade › Exploit protection › USB-C port</strong>.",
+          "src": [
+            "gos-usage-usb"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "support",
+      "h2": "Anote como falar com a gente",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Se algo der errado, escreva para <a href=\"mailto:{{supportEmail}}\">{{supportEmail}}</a> e informe o número do pedido. O e-mail funciona em qualquer Wi-Fi. Anote o endereço e o número do pedido em outro lugar além do app GhostBee."
+        },
+        {
+          "type": "warn",
+          "text": "Nunca pedimos sua frase de recuperação. Não a envie para ninguém, nem para nós."
+        },
+        {
+          "type": "p",
+          "text": "Para os primeiros minutos depois do pouso, veja <a href=\"/guide/on-arrival\">Quando você pousar</a>."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-updates-settings",
+      "title": "Guia de uso do GrapheneOS: configurações de atualização",
+      "url": "https://grapheneos.org/usage#updates-settings"
+    },
+    {
+      "id": "gos-usage-esim",
+      "title": "Guia de uso do GrapheneOS: suporte a eSIM",
+      "url": "https://grapheneos.org/usage#esim-support"
+    },
+    {
+      "id": "gos-usage-usb",
+      "title": "Guia de uso do GrapheneOS: USB-C port and pogo pins control",
+      "url": "https://grapheneos.org/usage#usb-c-port-and-pogo-pins-control"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+---
+/**
+ * Screenshot slot in a phone-frame HUD mockup. Until the owner's file exists at
+ * public/shots/<id>.webp (1080 px wide, see SHOTLIST.md) it renders a labelled placeholder.
+ * `kind="photo"`: a photo of the phone (bootloader screens can't be screenshotted).
+ */
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import type { Tr } from '../lib/i18n';
+
+interface Props {
+  tr: Tr;
+  id: string;
+  kind?: 'screen' | 'photo';
+}
+const { tr, id, kind = 'screen' } = Astro.props;
+const { t } = tr;
+const caption = t(`shots.${id}`);
+const file = `/shots/${id}.webp`;
+const real = existsSync(join(process.cwd(), 'public', file));
+const label = kind === 'photo' ? t('ui.photoLabel') : t('ui.shotLabel');
+// Launched site: a slot without its file renders nothing (no "screenshot coming" boxes); the
+// labelled placeholder only shows in dev / preview builds, as a to-do for the shot list.
+const show = real || import.meta.env.PUBLIC_LAUNCH !== 'true';
+---
+
+{show && (
+<figure class="shot" id={`shot-${id}`}>
+  <div class="shot__phone">
+    {real ? (
+      <img src={file} width="1080" height="2400" alt={caption} loading="lazy" decoding="async" />
+    ) : (
+      <div class="shot__screen" role="img" aria-label={`${label}: ${caption}`}>
+        <span class="shot__bar" aria-hidden="true"></span>
+        <span class="shot__tag" aria-hidden="true">{kind === 'photo' ? t('ui.photoPending') : t('ui.shotPending')}</span>
+        <span class="shot__id" aria-hidden="true" dir="ltr">{id}</span>
+      </div>
+    )}
+  </div>
+  <figcaption>{caption}</figcaption>
+</figure>
+)}

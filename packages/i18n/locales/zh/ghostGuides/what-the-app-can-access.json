@@ -1,0 +1,203 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-30"
+  },
+  "title": "GhostBee 应用能访问什么，不能访问什么",
+  "summary": "这个应用的权限、它连接到哪里、它在你手机上保存什么、它从不碰什么，以及你自己核实的方法。",
+  "lede": "读完后，你会知道 GhostBee 应用有哪些权限、与哪个服务器通信、在手机上存储什么，以及如何在自己的设备上确认这一切。",
+  "keywords": "GhostBee 应用, 权限, INTERNET, REQUEST_INSTALL_PACKAGES, 隐私, 清单文件, manifest, aapt2, 应用信息, 网络访问, 存储, 备份, IMEI, 位置, 相机, 通讯录, 通知",
+  "sections": [
+    {
+      "id": "permissions",
+      "h2": "权限：互联网和安装更新",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GhostBee 应用向 Android 申请两项权限。<code>INTERNET</code> 用于连接我们的服务器；和所有联网应用一样，Android 在安装时直接授予，不会询问你。<code>REQUEST_INSTALL_PACKAGES</code> 用于安装应用自己的更新。只有在你点按<strong>更新</strong>时应用才会使用它，而且只有你自己在<strong>设置 › 应用 › 特殊应用权限 › 安装未知应用</strong>中允许后，Android 才会放行。",
+          "src": [
+            "android-permissions",
+            "android-internet",
+            "android-install-packages"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "安装更新前，应用会检查下载的文件。文件大小和 SHA-256 必须与 <code>https://ghostbee.io/download/latest.json</code> 一致，必须是 GhostBee，比你现有的版本新，并用我们的密钥签名，这个密钥的指纹内置在应用中。只要有一项不符，文件就会被删除。之后 Android 会请你确认安装。新版本检查每天最多一次，不会发送任何关于你或你手机的信息，你可以在<strong>设置 › 关于</strong>中关闭它。"
+        },
+        {
+          "type": "p",
+          "text": "我们的构建会去掉其他所有权限，包括第三方库自行添加的权限。应用里没有 Google Play 服务、Firebase、统计分析、崩溃报告、广告 ID 或推送服务。"
+        },
+        {
+          "type": "note",
+          "text": "用工具列出这个 APK 的权限时，还会多出一项，以 <code>DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code> 结尾。它是由一个 Android 支持库添加的。这是应用为自己定义的权限，属于签名级别，所以只有用我们的密钥签名的应用才能使用它。它不给应用任何访问能力。",
+          "src": [
+            "android-permissions"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "where-it-connects",
+      "h2": "它连接到哪里",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "应用只与一个网站通信：ghostbee.io。API 在 <code>https://ghostbee.io/api</code>，检查和下载更新用 <code>https://ghostbee.io/download/</code>。它只接受加密连接，也只接受系统受信任列表中的证书。有人手动添加到手机上的证书颁发机构无法读取应用的流量。"
+        },
+        {
+          "type": "p",
+          "text": "我们的网站把应用的请求作为新请求转发给 API，只带少量请求头。它们是你的登录凭据、数据格式、请求 ID 和应用版本。在请求到达 API 之前，它会去掉你的 IP 地址、国家、用户代理、语言、Cookie 和其他一切。我们不存储 IP 地址。"
+        },
+        {
+          "type": "note",
+          "text": "eSIM 本身不是由 GhostBee 应用下载的。Android 的 eSIM 组件会从供应商的服务器（SM-DP+）获取它。请看<a href=\"/guide/how-esim-works\">eSIM 是怎样装到你手机上的</a>。"
+        }
+      ]
+    },
+    {
+      "id": "what-it-stores",
+      "h2": "它在手机上存储什么",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "你的会话令牌和用户名，保存在加密存储中，密钥由 Android Keystore 保管。",
+            "你选择的语言。",
+            "你是否已核对恢复短语，只记录是或否。从不保存短语本身。"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "应用为它的所有数据关闭了 Android 备份和设备间传输。所以会话令牌不会出现在云备份里，也不会到另一部手机上。"
+        },
+        {
+          "type": "p",
+          "text": "当屏幕上显示恢复短语或激活码时，应用会阻止截屏和录屏。它在最近使用的应用列表中的预览保持空白。当你复制激活码时，应用会把它标记为敏感内容；如果之后剪贴板里还是这个代码，应用会将其清除。"
+        }
+      ]
+    },
+    {
+      "id": "never-touches",
+      "h2": "它从不碰什么",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "通讯录、照片、文件、相机和麦克风。",
+            "你的位置。",
+            "电话状态：你的号码、通话和 SIM 卡信息。"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "即使应用想读取，它也读不到你的 IMEI 或手机序列号。从 Android 10 开始，普通应用无法获取这些硬件标识符。",
+          "src": [
+            "gos-faq-identifiers"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "应用没有注册任何可让其他应用或网站打开它的链接。"
+        }
+      ]
+    },
+    {
+      "id": "open-esim-settings",
+      "h2": "打开 eSIM 设置：一个快捷入口，不是一项权限",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "“打开 SIM 卡设置”按钮会请 Android 打开设置里的 SIM 卡页面。打开另一个应用的页面不需要权限。eSIM 仍然由你自己在设置中添加。"
+        },
+        {
+          "type": "p",
+          "text": "显示这个按钮之前，应用会问 Android 两个是或否的问题：eSIM 支持是否已打开，你是否在机主（Owner）用户资料中。这两个答案都不需要权限，应用也不会读取你的 SIM 卡或 eSIM 的任何信息。"
+        }
+      ]
+    },
+    {
+      "id": "coming-later",
+      "h2": "以后会有：本地通知",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "我们计划提供“你的 eSIM 已就绪”或“流量快用完了”这类通知。应用会不时查询我们的服务器，不使用任何推送服务。这需要另外三项权限，我们只会在推出该功能时一起添加："
+        },
+        {
+          "type": "list",
+          "items": [
+            "<code>ACCESS_NETWORK_STATE</code>：只在手机联网时查询。",
+            "<code>RECEIVE_BOOT_COMPLETED</code>：重启后重新安排查询。",
+            "<code>POST_NOTIFICATIONS</code>：显示通知。Android 会先征求你的同意，而且应用只在你打开通知时才请求。"
+          ],
+          "src": [
+            "android-permissions"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "当某个版本加入这些权限时，本页和<a href=\"/guide/download\">下载</a>页面都会说明。"
+        }
+      ]
+    },
+    {
+      "id": "check-yourself",
+      "h2": "如何自己核实这一切",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "在手机上长按 GhostBee 图标，打开<strong>应用信息 › 权限</strong>。你会看到“网络”和“传感器”已允许，“附近的设备”在“为保持应用正常运行而允许”下。后两项都不是 GhostBee 请求的：GrapheneOS 会为每个应用显示“传感器”开关，Android 17 会为联网的应用加入本地网络访问权限，显示为“附近的设备”。GhostBee 不读取传感器，也不使用本地网络；你可以关闭“传感器”。安装更新有单独的开关，在<strong>设置 › 应用 › 特殊应用权限 › 安装未知应用</strong>里，你打开之前它一直关闭。关于这些开关的更多内容见<a href=\"/guide/network-and-sensors-permissions\">网络和传感器权限</a>。",
+            "在电脑上，用 Android SDK Build Tools 中的 <code>aapt2</code> 列出这个 APK 的权限。",
+            "等源代码在发布时公开后，到公开代码库阅读它，并和本页内容对照。"
+          ]
+        },
+        {
+          "type": "code",
+          "code": "aapt2 dump permissions ghostbee.apk",
+          "label": "列出 APK 的权限",
+          "command": true
+        },
+        {
+          "type": "shot",
+          "shot": "ghostbee-app-info-permissions",
+          "caption": "GhostBee 在 GrapheneOS 上的应用权限：“网络”和“传感器”已允许，“附近的设备”由 Android 加入"
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "h2": "本页不涉及的内容",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "本页讲的是这个应用。它不会改变别人能看到的内容：移动网络仍然能看到你的手机以及它连接到哪里，eSIM 供应商能看到你的流量使用情况。请看<a href=\"/guide/privacy\">隐私问答</a>。"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "android-permissions",
+      "title": "Android Developers：Android 中的权限",
+      "url": "https://developer.android.com/guide/topics/permissions/overview"
+    },
+    {
+      "id": "android-internet",
+      "title": "Android Developers：Manifest.permission，INTERNET",
+      "url": "https://developer.android.com/reference/android/Manifest.permission#INTERNET"
+    },
+    {
+      "id": "android-install-packages",
+      "title": "Android Developers：Manifest.permission，REQUEST_INSTALL_PACKAGES",
+      "url": "https://developer.android.com/reference/android/Manifest.permission#REQUEST_INSTALL_PACKAGES"
+    },
+    {
+      "id": "gos-faq-identifiers",
+      "title": "GrapheneOS 常见问题：应用能访问硬件标识符吗？",
+      "url": "https://grapheneos.org/faq#hardware-identifiers"
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Inicio de sesión, sesiones y dispositivos",
+  "summary": "Iniciar sesión con llave de acceso o frase, la breve comprobación de seguridad, cuánto dura una sesión, cerrar sesiones y qué hacer si pierdes el teléfono.",
+  "lede": "Al terminar, sabrás cómo funciona cada inicio de sesión, cómo cerrar sesiones y qué hacer primero si pierdes el teléfono.",
+  "keywords": "iniciar sesión, entrar, login, sesión, cerrar sesión, salir, dispositivos, prueba de trabajo, comprobación de seguridad, CAPTCHA, inicio de sesión reciente, confirmar que eres tú, teléfono perdido, teléfono robado",
+  "sections": [
+    {
+      "id": "two-ways-in",
+      "h2": "Dos formas de entrar",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>Iniciar sesión con una llave de acceso.</strong> No escribes nada. Tu proveedor de llaves de acceso ofrece la llave de GhostBee y tú la confirmas. Consulta <a href=\"/guide/passkey-providers\">Llaves de acceso en GrapheneOS</a>.",
+            "<strong>Restaurar con la frase de recuperación.</strong> Escribes tu alias y tus 12 palabras. Esto funciona siempre, en cualquier teléfono."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Con la frase, las palabras se quedan en tu teléfono. La app solo envía una prueba de un solo sentido hecha con tu alias y la frase. Si el alias o la frase están mal, la app da una respuesta breve y no dice qué parte falló."
+        }
+      ]
+    },
+    {
+      "id": "security-check",
+      "h2": "La breve comprobación de seguridad",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Antes de crear una cuenta, iniciar sesión con la frase, pagar o recargar saldo, la app muestra <strong>Comprobación de seguridad</strong>. Tu teléfono resuelve un pequeño cálculo y envía la respuesta con la solicitud."
+        },
+        {
+          "type": "p",
+          "text": "Se llama prueba de trabajo. Cada respuesta le cuesta a tu teléfono unos segundos, lo que se acumula muy rápido para quien envía miles de solicitudes falsas. El servidor comprueba la respuesta al instante y no consulta ningún servicio externo.",
+          "src": [
+            "altcha-how"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "La usamos en lugar de un CAPTCHA. No eliges imágenes, no se envía nada sobre ti ni tu dispositivo, y funciona igual en cualquier red. Lo que tarda depende de tu teléfono."
+        },
+        {
+          "type": "p",
+          "text": "Cada respuesta vale una sola vez, para una acción y solo unos minutos. Si sales de la pantalla y vuelves más tarde, la app simplemente resuelve otra."
+        },
+        {
+          "type": "shot",
+          "shot": "app-pow-wait",
+          "caption": "La app GhostBee durante la comprobación de seguridad, con una línea de progreso"
+        }
+      ]
+    },
+    {
+      "id": "sessions",
+      "h2": "Cuánto dura una sesión",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Un inicio de sesión dura 30 días. Después, la app te pide que vuelvas a entrar con una llave de acceso o tu frase."
+        },
+        {
+          "type": "p",
+          "text": "Cada inicio de sesión en un teléfono es una sesión. En <strong>Cuenta › Sesiones</strong> la app muestra cuándo inició sesión este teléfono, con qué método y el día en que termina la sesión."
+        },
+        {
+          "type": "p",
+          "text": "Guardamos las horas exactas de una sesión solo hasta que caduca. Las fechas de la cuenta y de las llaves de acceso se guardan solo con el día."
+        }
+      ]
+    },
+    {
+      "id": "end-sessions",
+      "h2": "Ver y cerrar sesiones",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<strong>Cuenta › Sesiones</strong> también muestra cuántas otras sesiones tienes, por ejemplo en un teléfono antiguo."
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Cerrar sesión en este teléfono</strong> cierra solo esta sesión. Para volver a entrar necesitas tu alias y tu frase, o una llave de acceso.",
+            "<strong>Cerrar sesión en todas partes</strong>, en <strong>Cerrar sesión y eliminar</strong>, cierra todas las sesiones, incluida la de este teléfono."
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-sessions",
+          "caption": "La app GhostBee: Cuenta, Sesiones, con la sesión de este teléfono y el número de otras sesiones"
+        }
+      ]
+    },
+    {
+      "id": "recent-sign-in",
+      "h2": "Acciones que te piden confirmar que eres tú",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Algunas acciones necesitan un inicio de sesión de los últimos 10 minutos. Si el tuyo es más antiguo, la app muestra <strong>Confirma que eres tú</strong> y te pide la frase de recuperación."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Añadir o eliminar una llave de acceso.",
+            "Guardar una dirección de reembolso para un pedido.",
+            "Activar la renovación o la ampliación automática.",
+            "Pedir el reembolso de saldo sin usar.",
+            "Eliminar la cuenta."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Así, quien tenga una sesión antigua no puede añadir su propia llave de acceso, desviar tus reembolsos ni eliminar tu cuenta. Desactivar la renovación o la ampliación automática nunca lo pide."
+        }
+      ]
+    },
+    {
+      "id": "lost-phone",
+      "h2": "Si pierdes el teléfono",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "En otro teléfono, instala GhostBee e inicia sesión con tu alias y tu frase de recuperación.",
+            "Abre <strong>Cuenta</strong> y luego <strong>Cerrar sesión y eliminar › Cerrar sesión en todas partes</strong>. Esto cierra también la sesión del teléfono perdido. Después vuelve a iniciar sesión.",
+            "En <strong>Llaves de acceso</strong>, elimina las llaves que solo estaban en el teléfono perdido.",
+            "Si tu copia en papel de la frase estaba con el teléfono, crea una frase nueva en <strong>Nueva frase de recuperación</strong>."
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Hasta que cierres sesión en todas partes, quien pueda abrir el teléfono perdido podría usar la app. Podría ver tus pedidos y códigos de activación y comprar planes con tu saldo. Sin tu frase no puede hacer las acciones de la lista de arriba."
+        },
+        {
+          "type": "p",
+          "text": "El bloqueo de pantalla es la primera defensa. Consulta <a href=\"/guide/locked-phone-protections\">Proteger el teléfono mientras está bloqueado</a>."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "altcha-how",
+      "title": "Documentación de ALTCHA: cómo funciona ALTCHA",
+      "url": "https://altcha.org/docs/how-it-works/"
+    }
+  ]
+}

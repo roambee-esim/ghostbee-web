@@ -1,0 +1,53 @@
+---
+/**
+ * One guide section from the catalog: `<k>.h` (heading), then whichever of `<k>.p` (paragraphs),
+ * `<k>.list`, `<k>.steps` (numbered), `<k>.after`, `<k>.note`, `<k>.warn` exist. Catalog strings
+ * are our own EN source + reviewed translations and may hold <strong>, <code> and <a>.
+ * The default slot renders after the text (screenshots, code panels); the `lead` slot right after
+ * the paragraphs (e.g. the accepted coins).
+ */
+import type { Tr } from '../lib/i18n';
+import Chip from './Chip.astro';
+
+interface Props {
+  tr: Tr;
+  k: string;
+  chip?: 'optional' | 'verified' | 'warning';
+  listClass?: string;
+}
+const { tr, k, chip, listClass } = Astro.props;
+const { t, list, has } = tr;
+const id = k.split('.').pop();
+const p = list(`${k}.p`);
+const items = list(`${k}.list`);
+const steps = list(`${k}.steps`);
+const after = list(`${k}.after`);
+const heading = has(`${k}.h`);
+---
+
+<section aria-labelledby={heading ? `h-${id}` : undefined} class="sec">
+  {heading && (
+    <h2 id={`h-${id}`}>
+      <span set:html={t(`${k}.h`)} />
+      {chip && <Chip tr={tr} kind={chip} />}
+    </h2>
+  )}
+  {p.map((x) => <p set:html={x} />)}
+  <slot name="lead" />
+  {items.length > 0 && <ul class={listClass}>{items.map((x) => <li set:html={x} />)}</ul>}
+  {steps.length > 0 && <ol class="steps">{steps.map((x) => <li><p set:html={x} /></li>)}</ol>}
+  {after.map((x) => <p set:html={x} />)}
+  {has(`${k}.note`) && (
+    <div class="callout" role="note">
+      <Chip tr={tr} kind="note" />
+      <p set:html={t(`${k}.note`)} />
+    </div>
+  )}
+  {has(`${k}.warn`) && (
+    <div class="callout callout--warn" role="note">
+      <Chip tr={tr} kind="warning" />
+      <p set:html={t(`${k}.warn`)} />
+    </div>
+  )}
+  <slot />
+</section>

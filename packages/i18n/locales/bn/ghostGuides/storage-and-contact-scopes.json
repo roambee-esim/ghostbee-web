@@ -1,0 +1,187 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Storage Scopes আর Contact Scopes",
+  "summary": "অ্যাপকে ভাবতে দিন যে সে আপনার ফাইল বা কনট্যাক্টে ঢুকতে পারে, আর সে ঠিক কী দেখবে তা আপনি ঠিক করুন।",
+  "metaDescription": "GrapheneOS-এর Storage Scopes ও Contact Scopes: যে অ্যাপ ফাইল বা কনট্যাক্ট চায়, তাকে শুধু আপনার বেছে নেওয়া ফাইল আর কনট্যাক্ট দিন, এর বেশি কিছু নয়।",
+  "lede": "শেষে, ফাইল বা কনট্যাক্টের অ্যাক্সেস নিয়ে জেদ করা অ্যাপকে আপনি শুধু আপনার বেছে নেওয়া ফাইল আর কনট্যাক্ট দিতে পারবেন, এর বেশি কিছু নয়।",
+  "keywords": "Storage Scopes, Contact Scopes, files permission, ফাইল পারমিশন, ছবির পারমিশন, মিডিয়া অ্যাক্সেস, all files access, contacts permission, কনট্যাক্ট পারমিশন, অ্যাড্রেস বুক, মেসেঞ্জারের কনট্যাক্ট, শেয়ার্ড স্টোরেজ, ফাইল পিকার, প্রাইভেসি",
+  "sections": [
+    {
+      "id": "how-storage-works",
+      "h2": "Android-এ স্টোরেজ অ্যাক্সেস কীভাবে কাজ করে",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "প্রতিটি অ্যাপের নিজস্ব প্রাইভেট স্টোরেজ আছে। অন্য অ্যাপ সেটা পড়তে পারে না, অ্যাপের এর জন্য কোনো পারমিশন লাগে না, আর অ্যাপ আনইনস্টল করলে এটি মুছে যায়।",
+          "src": ["gos-usage-storage"]
+        },
+        {
+          "type": "p",
+          "text": "আপনার ছবি, ডাউনলোড আর ডকুমেন্ট থাকে শেয়ার্ড স্টোরেজে, যেখানে আপনি অনুমতি দিলে সব অ্যাপ পৌঁছাতে পারে। কোনো পারমিশন ছাড়াও আধুনিক অ্যাপ সেখানে নতুন ফাইল সেভ করতে পারে, আর নিজের বানানো ফাইল বদলাতে বা মুছতে পারে। অন্য অ্যাপের ফাইল দেখতে তার পারমিশন লাগে, যেমন মিডিয়া অ্যাক্সেস বা <strong>All files access</strong>।",
+          "src": ["gos-usage-storage"]
+        },
+        {
+          "type": "p",
+          "text": "সিস্টেমের ফাইল পিকারও আছে। আপনি একটি ফাইল বা ফোল্ডার বেছে নেন, আর অ্যাপ শুধু সেটুকুই পায়, কোনো পারমিশন ছাড়াই।",
+          "src": ["gos-usage-storage"]
+        }
+      ]
+    },
+    {
+      "id": "storage-scopes",
+      "h2": "Storage Scopes: আপনার শর্তে অ্যাক্সেস",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "কিছু অ্যাপ স্টোরেজ পারমিশন না দেওয়া পর্যন্ত কাজ করতে চায় না। <strong>Storage Scopes</strong> দিয়ে GrapheneOS অ্যাপকে জানায় যে তার চাওয়া সব স্টোরেজ পারমিশন আছে। আসলে তার একটিও নেই।",
+          "src": ["gos-usage-storage-scopes", "gos-features-storage-scopes"]
+        },
+        {
+          "type": "p",
+          "text": "অ্যাপ এখনো ফাইল সেভ করতে পারে আর নিজের বানানো ফাইল দেখতে পারে। আপনি যোগ না করলে অন্য অ্যাপের ফাইল সে দেখে না। সিস্টেমের ফাইল পিকার দিয়ে একটি ফাইল বা পুরো ফোল্ডার যোগ করতে পারেন।",
+          "src": ["gos-usage-storage-scopes"]
+        },
+        {
+          "type": "warn",
+          "text": "অ্যাপের কোনো স্টোরেজ পারমিশন না থাকলেই শুধু Storage Scopes চালু করা যায়। আগে দিয়ে থাকলে প্রথমে <strong>App info › Permissions</strong>-এ সেটি ফিরিয়ে নিন।",
+          "src": ["gos-usage-storage-scopes"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "অ্যাপের আইকন চেপে ধরে রাখুন আর <strong>App info › Permissions</strong> খুলুন।",
+            "অ্যাপ যে স্টোরেজ পারমিশন চায় (ছবি, মিডিয়া বা ফাইল) সেটি খুলুন আর <strong>Storage Scopes</strong> বেছে নিন।",
+            "আগে থেকে থাকা ফাইল অ্যাপকে দেখাতে সেগুলো scopes হিসেবে যোগ করুন: একটি ফাইল বেছে নিন, বা ভেতরের সবকিছুর জন্য একটি ফোল্ডার।"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "storage-scopes-toggle",
+          "caption": "একটি অ্যাপের স্টোরেজ পারমিশন স্ক্রিন, Storage Scopes অপশনসহ"
+        },
+        {
+          "type": "p",
+          "text": "পুরোনো স্টোরেজ মডেলের পুরোনো অ্যাপ Storage Scopes-এ নতুন মডেলে চলে যায়। যে অ্যাপ <strong>All files access</strong> চায়, সে লেখায় বেশি স্বাধীনতা পায়, যেমন একেবারে উপরের স্তরে ফোল্ডার বানানো। পড়ার কোনো বাড়তি অধিকার সে পায় না।",
+          "src": ["gos-usage-storage-scopes"]
+        }
+      ]
+    },
+    {
+      "id": "contact-scopes",
+      "h2": "Contact Scopes: ডিফল্টভাবে খালি অ্যাড্রেস বুক",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "সাধারণ Contacts পারমিশন হয় সব, নয় কিছুই না: অ্যাপ ফোনের প্রতিটি কনট্যাক্ট পড়তে আর বদলাতে পারে। অনেক মেসেজিং অ্যাপ এটি ছাড়া চালুই হয় না।",
+          "src": ["gos-usage-contact-scopes"]
+        },
+        {
+          "type": "p",
+          "text": "<strong>Contact Scopes</strong> দিয়ে অ্যাপ ভাবে তার Contacts পারমিশন আছে, কিন্তু সে খালি তালিকা দেখে। তারপর আপনি শুধু সেটুকু যোগ করেন যা তার দেখা উচিত:",
+          "src": ["gos-usage-contact-scopes", "gos-features-contact-scopes"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>একটি নম্বর বা ইমেইল ঠিকানা</strong>: অ্যাপ সেই তথ্য আর কনট্যাক্টের নাম পায়। প্রতিটি নম্বর আর ঠিকানা আলাদাভাবে যোগ হয়।",
+            "<strong>একটি কনট্যাক্ট</strong>: সেই কনট্যাক্টের সব তথ্য, ছবি বাদে।",
+            "<strong>একটি গ্রুপ</strong> (Contacts-এ একটি লেবেল): সেই গ্রুপের সবাই।"
+          ],
+          "src": ["gos-usage-contact-scopes"]
+        },
+        {
+          "type": "p",
+          "text": "কনট্যাক্ট কোন অ্যাকাউন্টে সেভ আছে, অ্যাপ কখনো দেখে না। সেই অ্যাকাউন্টের নাম প্রায়ই আপনার ইমেইল ঠিকানা।",
+          "src": ["gos-usage-contact-scopes"]
+        },
+        {
+          "type": "shot",
+          "shot": "contact-scopes-add",
+          "caption": "একটি অ্যাপের Contact Scopes, নম্বর, কনট্যাক্ট বা গ্রুপ যোগ করার অপশনসহ"
+        }
+      ]
+    },
+    {
+      "id": "no-writing",
+      "h2": "লেখার অ্যাক্সেস বন্ধ",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Contact Scopes চালু থাকলে অ্যাপ আপনার কনট্যাক্ট একেবারেই বদলাতে পারে না। কোনো তথ্য এডিট করতে, কনট্যাক্ট যোগ বা মুছতে পারে না। আপনার অ্যাড্রেস বুক আপনি যেমন রাখেন তেমনই থাকে।",
+          "src": ["gos-usage-contact-scopes"]
+        }
+      ]
+    },
+    {
+      "id": "typical-setups",
+      "h2": "সাধারণ সেটআপ",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>যে মেসেঞ্জার আপনার কনট্যাক্ট চায়</strong>: Contact Scopes চালু করুন আর শুধু তাদের যোগ করুন যাদের সঙ্গে সেখানে কথা বলেন, বা ওই অ্যাপের জন্য বানানো একটি গ্রুপ।",
+            "<strong>একটি ছবি পাঠাতে আপনার ছবি চায় এমন অ্যাপ</strong>: Storage Scopes চালু করুন আর শুধু সেই একটি ফোল্ডার যোগ করুন যেখান থেকে শেয়ার করেন।",
+            "<strong>শুধু ফাইল সেভ করতে হয় এমন অ্যাপ</strong>, যেমন স্ক্যানার বা রেকর্ডার: প্রায়ই কিছু যোগ না করে Storage Scopes-ই যথেষ্ট।"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "এগুলো উদাহরণ, নিয়ম নয়। লক্ষ্য প্রতিবার একই: অ্যাপ চলে, আর শুধু আপনার বেছে নেওয়া জিনিস দেখে।"
+        }
+      ]
+    },
+    {
+      "id": "when-it-complains",
+      "h2": "অ্যাপ তবুও আপত্তি করলে",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>অ্যাপ আগে বানানো ফাইল খুঁজে পায় না।</strong> আনইনস্টল করে আবার ইনস্টল করার পর Storage Scopes-এ থাকা অ্যাপ তার পুরোনো ফাইলের অ্যাক্সেস হারায়। সেগুলো আবার scopes হিসেবে যোগ করুন।",
+            "<strong>অ্যাপে একটি ফাইল নেই।</strong> দেখে নিন আপনি ঠিক সেই ফাইল বা তার ফোল্ডার যোগ করেছেন, পাশেরটা নয়।",
+            "<strong>মেসেঞ্জারে কেউ দেখা যাচ্ছে না।</strong> এটাই Contact Scopes-এর কাজ। যে কনট্যাক্টগুলো অ্যাপের জানা দরকার, সেগুলো যোগ করুন।"
+          ],
+          "src": ["gos-usage-storage-scopes", "gos-usage-contact-scopes"]
+        },
+        {
+          "type": "p",
+          "text": "কোনো অ্যাপের সত্যিই পুরো পারমিশন দরকার হলে scopes বন্ধ করে সেটি দিতে পারেন। বরং ওই অ্যাপের জন্য আলাদা ইউজার প্রোফাইলের কথা ভাবুন: তখন সে শুধু সেই প্রোফাইলের ফাইল আর কনট্যাক্ট দেখবে। দেখুন <a href=\"/guide/profiles-and-private-space\">ইউজার প্রোফাইল ও Private Space</a>।"
+        },
+        {
+          "type": "note",
+          "text": "এই স্ক্রিনগুলোর নাম GrapheneOS-এর বিভিন্ন ভার্সনে বদলেছে। এখানকার কোনো নাম আপনার ফোনের সঙ্গে না মিললে অ্যাপের পারমিশন স্ক্রিনে Scopes শব্দটি খুঁজুন।"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-usage-storage",
+      "title": "GrapheneOS ব্যবহার গাইড: স্টোরেজ অ্যাক্সেস",
+      "url": "https://grapheneos.org/usage#storage-access"
+    },
+    {
+      "id": "gos-usage-storage-scopes",
+      "title": "GrapheneOS ব্যবহার গাইড: Storage Scopes",
+      "url": "https://grapheneos.org/usage#storage-scopes"
+    },
+    {
+      "id": "gos-usage-contact-scopes",
+      "title": "GrapheneOS ব্যবহার গাইড: Contact Scopes",
+      "url": "https://grapheneos.org/usage#contact-scopes"
+    },
+    {
+      "id": "gos-features-storage-scopes",
+      "title": "GrapheneOS ফিচার: Storage Scopes",
+      "url": "https://grapheneos.org/features#storage-scopes"
+    },
+    {
+      "id": "gos-features-contact-scopes",
+      "title": "GrapheneOS ফিচার: Contact Scopes",
+      "url": "https://grapheneos.org/features#contact-scopes"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 280" width="560" height="280" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" fill="#E8E6E1">
+  <title>The four installer steps and what each one changes on the phone</title>
+  <rect width="560" height="280" fill="#0D0F12"/>
+  <path d="M8 24V8h16M536 8h16v16M552 256v16h-16M24 272H8v-16" fill="none" stroke="#3A3F47" stroke-width="1.5"/>
+  <text x="24" y="34" font-size="12" letter-spacing="1.5" fill="#FF4438">WEB INSTALLER · 4 STEPS</text>
+
+  <path d="M96 88h368" fill="none" stroke="#3A3F47" stroke-width="1.5"/>
+  <g stroke-width="2">
+    <circle cx="82" cy="88" r="22" fill="#14171B" stroke="#FF4438"/>
+    <circle cx="214" cy="88" r="22" fill="#14171B" stroke="#A9ADB3"/>
+    <circle cx="346" cy="88" r="22" fill="#14171B" stroke="#A9ADB3"/>
+    <circle cx="478" cy="88" r="22" fill="#14171B" stroke="#FF4438"/>
+  </g>
+  <g font-size="16" font-weight="700" text-anchor="middle">
+    <text x="82" y="94">1</text><text x="214" y="94">2</text><text x="346" y="94">3</text><text x="478" y="94">4</text>
+  </g>
+  <g font-size="14" font-weight="700" text-anchor="middle">
+    <text x="82" y="140">UNLOCK</text><text x="214" y="140">DOWNLOAD</text><text x="346" y="140">FLASH</text><text x="478" y="140">LOCK</text>
+  </g>
+
+  <g fill="#14171B" stroke="#3A3F47" stroke-width="1.5">
+    <rect x="22" y="156" width="120" height="84"/>
+    <rect x="154" y="156" width="120" height="84"/>
+    <rect x="286" y="156" width="120" height="84"/>
+    <rect x="418" y="156" width="120" height="84"/>
+  </g>
+  <g font-size="12" text-anchor="middle">
+    <text x="82" y="186" font-weight="700" fill="#FF4438">erases data</text>
+    <text x="82" y="206" fill="#A9ADB3">accepts a new</text>
+    <text x="82" y="222" fill="#A9ADB3">system</text>
+
+    <text x="214" y="186" font-weight="700">no change</text>
+    <text x="214" y="206" fill="#A9ADB3">images into</text>
+    <text x="214" y="222" fill="#A9ADB3">the browser</text>
+
+    <text x="346" y="186" font-weight="700">new system</text>
+    <text x="346" y="206" fill="#A9ADB3">firmware, then</text>
+    <text x="346" y="222" fill="#A9ADB3">GrapheneOS</text>
+
+    <text x="478" y="186" font-weight="700" fill="#FF4438">erases data</text>
+    <text x="478" y="206" fill="#A9ADB3">verified boot</text>
+    <text x="478" y="222" fill="#A9ADB3">on</text>
+  </g>
+</svg>

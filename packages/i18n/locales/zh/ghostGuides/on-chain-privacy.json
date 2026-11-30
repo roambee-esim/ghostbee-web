@@ -1,0 +1,242 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "加密货币付款有多私密？",
+  "summary": "公开账本、地址重复使用、交易所和被冻结的稳定币：为 eSIM 付的加密货币会透露什么，又透露给谁。",
+  "lede": "读完后，你会知道任何人能看到一笔加密货币付款的哪些信息、什么会把它和你联系起来，以及 GhostBee 保存了什么。",
+  "keywords": "加密货币隐私, 区块链隐私, 公开账本, 区块浏览器, 可追踪, 链上分析, 地址重复使用, 新地址, 交易所, KYC, 交易 ID, 发送地址, 稳定币冻结, 被封禁地址, Tether, Circle, Monero, XMR, Tor",
+  "sections": [
+    {
+      "id": "public-by-design",
+      "h2": "大多数区块链在设计上就是公开的",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "每笔 Bitcoin 交易都是公开的，并被永久保存。任何人都能查一个地址，看到它的余额以及每一笔进出款项。Bitcoin.org 称 Bitcoin 可能是世界上最透明的支付网络。",
+          "src": [
+            "btc-privacy"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "GhostBee 接受的其他网络，即 TRON、TON 和 EVM 网络，也都是公开账本。任何人都能在上面看到付给我们的款项：金额、来源地址和我们的收款地址。",
+          "src": [
+            "ghostbee-home",
+            "privacy-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "账本不显示姓名。但一旦你的某个地址与你的身份关联，账本上的信息仍可能指向你。而且记录是永久的：今天难以发现的关联，日后可能很容易发现。",
+          "src": [
+            "btc-privacy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "what-links-you",
+      "h2": "什么会把付款和你联系起来",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>交易所。</strong>知道你身份的交易所，也知道你提现到哪些地址、从哪些地址付款。",
+            "<strong>重复使用地址。</strong>再次从同一地址付款或向同一地址收款，会让别人把这些付款联系起来。大多数现代钱包会为每笔收款生成新地址。",
+            "<strong>你公开的地址。</strong>发布在网站或社交资料上的地址，会把它的全部历史与该资料联系起来。",
+            "<strong>你对购买的描述。</strong>透露一笔付款的金额和时间，可能就指向了某一笔交易。",
+            "<strong>你的 IP 地址。</strong>点对点网络中的节点可能记录一笔交易来自哪个 IP 地址。"
+          ],
+          "src": [
+            "hmrc-carf",
+            "btc-address-change",
+            "btc-privacy"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "chain-links",
+          "kind": "diagram",
+          "caption": "付款如何被关联：交易所账户、重复使用的地址和公开帖子都指向同一个发送地址"
+        }
+      ]
+    },
+    {
+      "id": "what-ghostbee-sees",
+      "h2": "GhostBee 能看到和保存什么",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "每个订单我们都会保存币种和网络、我们生成的收款地址、金额、交易 ID 及其确认数。我们还会保存付款的来源地址，用于与制裁名单比对和处理退款。",
+          "src": [
+            "privacy-crypto",
+            "ghostbee-pay"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "订单按英国会计要求保存 6 年。我们不保存你的 IP 地址、设备、国家、电子邮件、电话号码或姓名。",
+          "src": [
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "为了确认你是否已付款，我们会向公开的区块链服务查询我们的收款地址。我们不会向它们发送任何关于你的信息。",
+          "src": [
+            "privacy-crypto"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "我们无法隐藏区块链上显示的内容。一个指向你的发送地址，无论我们保存什么，都会继续指向你。"
+        }
+      ]
+    },
+    {
+      "id": "frozen-stablecoins",
+      "h2": "稳定币可能被发行方冻结",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "USDT 和 USDC 由公司发行，分别是 Tether 和 Circle。它们的条款允许它们封禁地址。被封禁地址上的代币无法转出。",
+          "src": [
+            "tether-terms",
+            "circle-terms"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Circle 的条款还规定，发往或来自被封禁地址的 USDC 可能被冻结。所以稳定币在其网络上是公开的，其发行方可以根据看到的情况采取行动。",
+          "src": [
+            "circle-terms"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "monero",
+      "h2": "Monero：设计不同",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Monero（XMR）默认隐藏每笔交易的发送方、接收方和金额。它为此使用三种技术：环签名、保密金额（RingCT）和隐藏的收款地址（隐身地址）。",
+          "src": [
+            "monero-different"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "它自己的常见问题清楚说明这有局限。它保护不了你告诉对方的信息、你交出去的密钥，也保护不了被入侵的手机。你连接的远程节点可以看到你的 IP 地址。",
+          "src": [
+            "monero-magic",
+            "monero-remote-node"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "GhostBee 计划支持 Monero，目前还没有日期。届时，我们在制裁法下的义务保持不变。",
+          "src": [
+            "ghostbee-pay"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "h2": "什么有帮助，以及我们不会给的建议",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "有些习惯能让你的付款更难被相互关联。这些都是常见的建议：",
+          "src": [
+            "btc-privacy",
+            "btc-address-change"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "让你的钱包为每笔收款使用新地址。",
+            "不要公开你的地址或购买细节。",
+            "不同用途使用不同的钱包。"
+          ],
+          "src": [
+            "btc-privacy",
+            "btc-address-change"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "我们不提供关于混币服务或隐藏币的来源的建议。Bitcoin.org 指出，混币是否合法因国家而异，而且需要把资金托付给运营者。",
+          "src": [
+            "btc-privacy"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "GhostBee 不把你的姓名放在账户和订单上，但它不会让一笔付款在区块链上变得私密。"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "btc-privacy",
+      "title": "Bitcoin.org：保护你的隐私",
+      "url": "https://bitcoin.org/en/protect-your-privacy"
+    },
+    {
+      "id": "btc-address-change",
+      "title": "Bitcoin.org 常见问题：为什么我的 Bitcoin 地址会变？",
+      "url": "https://bitcoin.org/en/faq#why-does-my-bitcoin-address-change"
+    },
+    {
+      "id": "hmrc-carf",
+      "title": "GOV.UK（HMRC）：你需要向英国加密资产服务商提供的信息",
+      "url": "https://www.gov.uk/guidance/information-youll-need-to-give-to-uk-cryptoasset-service-providers"
+    },
+    {
+      "id": "tether-terms",
+      "title": "Tether：服务条款",
+      "url": "https://tether.to/en/legal/"
+    },
+    {
+      "id": "circle-terms",
+      "title": "Circle：USDC 条款",
+      "url": "https://www.circle.com/legal/usdc-terms"
+    },
+    {
+      "id": "monero-different",
+      "title": "Monero 常见问题：Monero 的隐私与其他币有何不同？",
+      "url": "https://www.getmonero.org/get-started/faq/#anchor-different"
+    },
+    {
+      "id": "monero-magic",
+      "title": "Monero 常见问题：Monero 是魔法吗？无论我做什么都能保护我的隐私吗？",
+      "url": "https://www.getmonero.org/get-started/faq/#anchor-magic"
+    },
+    {
+      "id": "monero-remote-node",
+      "title": "Monero 常见问题：使用远程节点危险吗？",
+      "url": "https://www.getmonero.org/get-started/faq/#anchor-danger-rnode"
+    },
+    {
+      "id": "ghostbee-home",
+      "title": "GhostBee：我们保存什么，以及别人仍能看到什么",
+      "url": "https://ghostbee.io/"
+    },
+    {
+      "id": "ghostbee-pay",
+      "title": "GhostBee 账户：用加密货币付款",
+      "url": "https://ghostbee.io/guide/account#h-pay"
+    },
+    {
+      "id": "privacy-crypto",
+      "title": "隐私政策：加密货币付款",
+      "url": "https://roambee.io/legal/privacy#crypto-payments"
+    }
+  ]
+}

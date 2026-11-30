@@ -1,0 +1,300 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Les clés d’accès sur GrapheneOS : Bitwarden, Proton Pass, KeePassDX",
+  "summary": "GrapheneOS n’a pas de stockage de clés d’accès intégré. Comment fonctionnent trois apps courantes, où elles gardent votre clé et ce qu’elles contactent.",
+  "lede": "À la fin, vous avez choisi un fournisseur de clés d’accès, l’avez réglé dans Android et ajouté une clé GhostBee, ou vous savez pourquoi elle n’apparaît pas.",
+  "keywords": "clé d’accès, clés d’accès, passkey, WebAuthn, FIDO, fournisseur d’identifiants, Credential Manager, gestionnaire de mots de passe, Bitwarden, Proton Pass, KeePassDX, Digital Asset Links, assetlinks, connexion sans phrase",
+  "sections": [
+    {
+      "id": "what-a-passkey-is",
+      "h2": "Ce qu’est une clé d’accès, et pourquoi la phrase reste",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Une clé d’accès est une paire de clés cryptographiques. GhostBee garde la clé publique. La clé privée reste dans une app de votre côté, appelée fournisseur de clés d’accès, et ne nous parvient jamais.",
+          "src": [
+            "fido-passkeys",
+            "android-cm"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Chaque clé d’accès appartient à un seul site. Une clé GhostBee ne fonctionne que pour <code>ghostbee.io</code> et l’app GhostBee, donc un site imitateur ne peut pas l’utiliser. Certains fournisseurs synchronisent les clés entre vos appareils ; d’autres les gardent sur un seul appareil.",
+          "src": [
+            "fido-passkeys",
+            "bitwarden-passkeys"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "La clé d’accès est facultative. Votre pseudo et votre phrase de récupération continuent de fonctionner : gardez votre copie papier même après en avoir ajouté une."
+        }
+      ]
+    },
+    {
+      "id": "set-a-provider",
+      "h2": "Choisir un fournisseur dans Android",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Android permet aux apps d’utiliser les clés d’accès via un service système appelé Credential Manager. Les clés elles-mêmes sont dans une app fournisseur. GrapheneOS n’inclut pas les apps Google, il n’y a donc aucun fournisseur tant que vous n’en installez pas un. Le service d’identifiants de Google n’est présent que si vous installez Google Play en bac à sable.",
+          "src": [
+            "android-cm",
+            "gos-releases-credential"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Les trois fournisseurs ci-dessous gèrent les clés d’accès à partir d’Android 14. Des exemples, pas des recommandations.",
+          "src": [
+            "bitwarden-passkeys",
+            "proton-passkeys",
+            "keepassdx-wiki"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Installez l’app du fournisseur et configurez-la.",
+            "Ouvrez <strong>Paramètres › Mots de passe, clés d’accès et comptes</strong>.",
+            "Choisissez le fournisseur comme service préféré pour les mots de passe et les clés d’accès."
+          ],
+          "src": [
+            "gos-releases-credential",
+            "keepassdx-wiki"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "passkey-provider-settings",
+          "caption": "Paramètres › Mots de passe, clés d’accès et comptes sur GrapheneOS, avec une app fournisseur choisie"
+        }
+      ]
+    },
+    {
+      "id": "bitwarden",
+      "h2": "Bitwarden",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bitwarden garde les clés d’accès dans votre coffre Bitwarden. Le coffre est chiffré de bout en bout et synchronisé, via votre compte Bitwarden, sur chaque appareil où vous utilisez Bitwarden.",
+          "src": [
+            "bitwarden-passkeys"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Pour le configurer, ouvrez l’app Bitwarden, allez dans <strong>Settings › Autofill › Passkey management</strong>, puis suivez le lien vers les paramètres d’Android. Sur Android, les clés Bitwarden servent de connexion principale, et c’est ainsi que GhostBee les utilise.",
+          "src": [
+            "bitwarden-passkeys"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Quand c’est une app et non un navigateur qui demande une clé d’accès, Bitwarden vérifie que l’app appartient au site. Il demande au service Digital Asset Links de Google si <code>ghostbee.io</code> déclare l’app GhostBee. Cette requête fait partie du fonctionnement de Bitwarden ; l’app GhostBee elle-même ne contacte pas Google.",
+          "src": [
+            "bitwarden-origin",
+            "dal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "proton-pass",
+      "h2": "Proton Pass",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Proton Pass stocke les clés d’accès dans votre coffre Proton Pass, synchronisé via votre compte Proton. Ses clés d’accès nécessitent Android 14 ou une version ultérieure.",
+          "src": [
+            "proton-passkeys"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Faites de Proton Pass votre app par défaut pour les mots de passe et les clés d’accès dans les paramètres d’Android. Ensuite, rien d’autre à configurer. Si Proton Pass n’apparaît pas comme fournisseur, Proton vous invite à contacter son support.",
+          "src": [
+            "proton-passkeys"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "keepassdx",
+      "h2": "KeePassDX",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "KeePassDX garde les clés d’accès dans votre fichier de base de données KeePass sur le téléphone. Il gère les clés d’accès depuis la version 4.2.0, sortie en octobre 2025, et fonctionne entièrement hors ligne. Synchroniser le fichier vers d’autres appareils, c’est à vous de voir.",
+          "src": [
+            "keepassdx-420",
+            "keepassdx-wiki"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Activez-le dans KeePassDX sous <strong>Settings › Form filling › Credential provider service</strong>, puis choisissez-le dans les paramètres d’Android. Les entrées de clés d’accès utilisent les mêmes noms de champs que KeePassXC.",
+          "src": [
+            "keepassdx-wiki"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "KeePassDX n’a pas accès à internet, il ne peut donc pas vérifier quelle app appartient à un site. À la place, il enregistre le nom de paquet et la signature de l’app dans l’entrée de la clé. La première fois, il peut afficher une boîte <strong>Signature missing</strong> avec ces deux valeurs.",
+          "src": [
+            "keepassdx-wiki"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Avant d’appuyer sur OK, vérifiez que le paquet est <code>io.ghostbee.app</code>. La signature doit correspondre au certificat de notre <a href=\"/guide/download\">page de téléchargement</a> ou de l’app, sous <strong>Paramètres › À propos</strong>."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "h2": "Côte à côte",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "",
+            "Bitwarden",
+            "Proton Pass",
+            "KeePassDX"
+          ],
+          "rows": [
+            [
+              "Où la clé est gardée",
+              "Coffre Bitwarden, chiffré de bout en bout",
+              "Coffre Proton Pass",
+              "Votre fichier de base de données KeePass"
+            ],
+            [
+              "Synchronisation entre appareils",
+              "Oui, via votre compte Bitwarden",
+              "Oui, via votre compte Proton",
+              "Seulement si vous copiez ou synchronisez le fichier"
+            ],
+            [
+              "Comment il vérifie l’app",
+              "Interroge le service Digital Asset Links de Google",
+              "Non précisé dans son guide des clés d’accès",
+              "Nom de paquet et signature enregistrés, aucune requête"
+            ],
+            [
+              "Version d’Android",
+              "14 ou ultérieure",
+              "14 ou ultérieure",
+              "14 ou ultérieure"
+            ]
+          ],
+          "src": [
+            "bitwarden-passkeys",
+            "bitwarden-origin",
+            "proton-passkeys",
+            "keepassdx-wiki"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "add-and-remove",
+      "h2": "Ajouter et supprimer une clé d’accès GhostBee",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Ouvrez <strong>Compte</strong> dans l’app GhostBee et touchez <strong>Ajouter une clé d’accès</strong> sous <strong>Clés d’accès</strong>.",
+            "Si votre dernière connexion date de plus de 10 minutes, l’app demande d’abord votre phrase de récupération.",
+            "Votre fournisseur s’ouvre. Confirmez qu’il doit enregistrer la clé.",
+            "L’app affiche « Clé d’accès ajoutée. » et la liste sous <strong>Clés d’accès</strong>."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Vous pouvez avoir jusqu’à 10 clés d’accès. Pour en supprimer une, touchez <strong>Supprimer</strong> à côté. Cela demande aussi une connexion récente. La supprimer dans GhostBee ne l’efface pas chez votre fournisseur : supprimez-la là aussi."
+        },
+        {
+          "type": "note",
+          "text": "Une nouvelle phrase de récupération supprime toutes les clés d’accès. Ajoutez la vôtre à nouveau ensuite."
+        },
+        {
+          "type": "shot",
+          "shot": "app-passkey",
+          "caption": "L’app GhostBee en train d’ajouter une clé d’accès, avec la fenêtre de confirmation du fournisseur"
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "h2": "Quand la clé d’accès n’apparaît pas",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>« Les clés d’accès nécessitent Android 14 ou une version ultérieure. »</strong> Votre version d’Android est trop ancienne pour les fournisseurs tiers. Utilisez votre pseudo et votre phrase.",
+            "<strong>Aucun fournisseur ne s’ouvre.</strong> Vérifiez que le fournisseur est choisi dans <strong>Paramètres › Mots de passe, clés d’accès et comptes</strong> et que vous y êtes connecté.",
+            "<strong>Bitwarden affiche une erreur pour l’app.</strong> Sa vérification a besoin d’une connexion au service Digital Asset Links de Google. Réessayez avec une connexion qui fonctionne.",
+            "<strong>KeePassDX affiche « Wrong signature ».</strong> La signature enregistrée ne correspond pas à l’app. Vérifiez que votre app GhostBee vient de notre page de téléchargement.",
+            "<strong>« Aucune clé d’accès GhostBee trouvée. »</strong> La clé est peut-être chez un autre fournisseur, ou elle a été supprimée. Connectez-vous avec votre pseudo et votre phrase, puis ajoutez-en une nouvelle."
+          ],
+          "src": [
+            "bitwarden-origin",
+            "keepassdx-wiki"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "fido-passkeys",
+      "title": "FIDO Alliance : clés d’accès",
+      "url": "https://fidoalliance.org/passkeys/"
+    },
+    {
+      "id": "android-cm",
+      "title": "Android Developers : connecter l’utilisateur avec Credential Manager",
+      "url": "https://developer.android.com/identity/sign-in/credential-manager"
+    },
+    {
+      "id": "gos-releases-credential",
+      "title": "Versions de GrapheneOS : 2025020300 (réglage du service d’identifiants, Google Play en bac à sable)",
+      "url": "https://grapheneos.org/releases#2025020300"
+    },
+    {
+      "id": "bitwarden-passkeys",
+      "title": "Centre d’aide Bitwarden : remplissage automatique des clés d’accès",
+      "url": "https://bitwarden.com/help/storing-passkeys/"
+    },
+    {
+      "id": "bitwarden-origin",
+      "title": "Code source de Bitwarden Android : OriginManagerImpl.kt, vérification Digital Asset Links",
+      "url": "https://github.com/bitwarden/android/blob/2461e3bc9b0f77778ff963bb011d83e59aff8f31/app/src/main/kotlin/com/x8bit/bitwarden/data/credentials/manager/OriginManagerImpl.kt#L37-L63"
+    },
+    {
+      "id": "dal",
+      "title": "Google Developers : Digital Asset Links, premiers pas",
+      "url": "https://developers.google.com/digital-asset-links/v1/getting-started"
+    },
+    {
+      "id": "proton-passkeys",
+      "title": "Assistance Proton Pass : utiliser les clés d’accès",
+      "url": "https://proton.me/support/pass-use-passkeys"
+    },
+    {
+      "id": "keepassdx-420",
+      "title": "Notes de version de KeePassDX 4.2.0",
+      "url": "https://github.com/Kunzisoft/KeePassDX/releases/tag/4.2.0"
+    },
+    {
+      "id": "keepassdx-wiki",
+      "title": "Wiki KeePassDX : clés d’accès",
+      "url": "https://github.com/Kunzisoft/KeePassDX/wiki/Passkeys"
+    }
+  ]
+}

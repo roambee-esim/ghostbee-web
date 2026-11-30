@@ -1,0 +1,410 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "নম্বর না দিয়ে মেসেজ আর কল",
+  "summary": "Signal ইউজারনেম, Molly, SimpleX, Session আর Matrix: সাইন-আপে প্রতিটির কী লাগে, অন্যরা কীভাবে আপনার কাছে পৌঁছায়, আর মোবাইল ডেটায় কল।",
+  "lede": "শেষে আপনি জানবেন পাঁচটি মেসেঞ্জার সাইন-আপে কী চায় আর অন্যদের কী দেখায়, যাতে শুধু ডেটার eSIM-এর জন্য একটি বেছে নিতে পারেন।",
+  "keywords": "মেসেঞ্জার, চ্যাট, Signal, ইউজারনেম, ফোন নম্বরের প্রাইভেসি, Molly, Molly-FOSS, UnifiedPush, SimpleX, Session, Account ID, Matrix, Element, homeserver, ভয়েস কল, ভিডিও কল, ফোন নম্বর ছাড়া, শুধু ডেটা",
+  "sections": [
+    {
+      "id": "data-only",
+      "h2": "শুধু ডেটার eSIM কেন সাইন-আপের ধরন বদলে দেয়",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GhostBee eSIM শুধু ডেটার জন্য। এর নিজের কোনো ফোন নম্বর নেই, তাই অনেক অ্যাপ সাইন-আপের সময় যে SMS কোড পাঠায়, তা এতে আসে না।",
+          "src": [
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "কিছু মেসেঞ্জারের একবার নম্বর লাগে, রেজিস্ট্রেশনের সময়। কিছুর কোনো নম্বরই লাগে না। কোনো পরিষেবা নম্বর চাইতেই থাকলে সেটা তার নিয়ম; ন্যায্য উত্তর হলো এমন পরিষেবা বেছে নেওয়া যা নম্বর চায় না।"
+        },
+        {
+          "type": "note",
+          "text": "নিচের অ্যাপগুলো উদাহরণ, সুপারিশ নয়। প্রতিটি অ্যাপ নিজে যা লিখে রেখেছে আমরা তা-ই বর্ণনা করি; আমরা র‍্যাঙ্ক করি না। এই পেজের ওপরে দেওয়া তারিখে তথ্যগুলো যাচাই করা হয়েছে।"
+        }
+      ]
+    },
+    {
+      "id": "signal",
+      "h2": "Signal: একবার নম্বর, তারপর ইউজারনেম সেটা লুকায়",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "পরে ইউজারনেম ব্যবহার করলেও Signal-এ রেজিস্টার করতে এখনও ফোন নম্বর লাগে। আপনি অন্য কোথাও রাখা একটি নম্বর দিয়ে রেজিস্টার করতে পারেন, যেমন আপনার দেশের SIM।",
+          "src": [
+            "signal-usernames-deeper",
+            "privacyguides-rtc"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Signal ইউজারনেম দিয়ে আপনার নম্বর শেয়ার না করেই চ্যাট শুরু করা যায়। এটি আপনার প্রোফাইলের নাম নয়, আর যাদের সঙ্গে আপনি চ্যাট করেন তারা এটি দেখে না। এর শেষে অন্তত 2টি অঙ্ক থাকতে হয়, আর আপনি এটি বদলাতে পারেন।",
+          "src": [
+            "signal-usernames",
+            "signal-usernames-deeper"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "<strong>Signal › Settings › Privacy › Phone Number</strong> খুলুন।",
+            "<strong>Who can see my number</strong> সেট করুন <strong>Nobody</strong>-তে। এটাই ডিফল্ট: আপনার নম্বর আগে থেকে কারও কন্টাক্টে থাকলে শুধু সে-ই তা দেখে।",
+            "তাদের কাছ থেকেও লুকাতে, <strong>Who can find me by my number</strong> সেট করুন <strong>Nobody</strong>-তে। তখন অন্যরা শুধু আপনার হুবহু ইউজারনেম, তার QR কোড বা তার লিংক দিয়ে আপনার কাছে পৌঁছাতে পারবে।"
+          ],
+          "src": [
+            "signal-usernames",
+            "signal-usernames-deeper"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "signal-username-settings",
+          "caption": "Signal-এর Phone Number প্রাইভেসি সেটিংস, দুটি বিকল্পই Nobody-তে সেট"
+        },
+        {
+          "type": "warn",
+          "text": "যে নম্বর দিয়ে রেজিস্টার করেছেন তা রেখে দিন, আর Signal-এর অ্যাকাউন্ট সেটিংসে <strong>Registration Lock</strong> চালু করুন। Signal নম্বরের মালিকানা ধরে রাখার পরামর্শ দেয়। এই লক ওই নম্বরের যেকোনো নতুন রেজিস্ট্রেশনে আপনার Signal PIN চায়।",
+          "src": [
+            "signal-protect",
+            "signal-pin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "molly",
+      "h2": "Molly: আরও শক্ত করা Signal অ্যাপ, একই নেটওয়ার্ক",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Molly হলো Android-এর জন্য Signal অ্যাপের আরও শক্ত করা (hardened) সংস্করণ, যা একটি আলাদা প্রকল্প বানায়। এটি Signal-এর সার্ভার ব্যবহার করে, তাই আপনি একই Signal কন্টাক্টদের সঙ্গে কথা বলেন। রেজিস্টার করতে এরও ফোন নম্বর লাগে, অথবা আপনি এটিকে বিদ্যমান Signal অ্যাকাউন্টের দ্বিতীয় ডিভাইস হিসেবে লিংক করতে পারেন।",
+          "src": [
+            "molly-github"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "এটি পাসফ্রেজ দিয়ে নিজের ডেটাবেস এনক্রিপ্ট করতে পারে, আপনার ঠিক করা শর্তে নিজে লক হতে পারে, আর মেমরি থেকে সংবেদনশীল ডেটা মুছতে পারে।",
+            "এর 2টি সংস্করণ আছে। <strong>Molly</strong>-তে FCM পুশের মতো Google কম্পোনেন্ট থাকে। <strong>Molly-FOSS</strong> সেগুলো বাদ দেয়, আর সরাসরি কানেকশন বা UnifiedPush দিয়ে মেসেজ পায়।",
+            "Molly-তে UnifiedPush-এর জন্য একটি MollySocket সার্ভার লাগে: আপনার নিজের, বা একটি পাবলিক সার্ভার।"
+          ],
+          "src": [
+            "molly-github"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "একই নম্বর Signal আর Molly-তে আলাদাভাবে রেজিস্টার করলে শুধু সবচেয়ে নতুন রেজিস্ট্রেশনটি চালু থাকে। দুটোই চাইলে Molly-কে ডিভাইস হিসেবে লিংক করুন।",
+          "src": [
+            "molly-github"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "simplex",
+      "h2": "SimpleX: অ্যাকাউন্টের কোনো শনাক্তকারীই নেই",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "SimpleX কোনো ধরনের ইউজার ID দেয় না: ফোন নম্বর নয়, ইউজারনেম নয়, এমনকি কোনো র‍্যান্ডম সংখ্যাও নয়। আপনার প্রোফাইল আপনার ডিভাইসে থাকে আর শুধু আপনার কন্টাক্টদের সঙ্গে শেয়ার হয়।",
+          "src": [
+            "simplex-readme",
+            "simplex-guide"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "খোঁজার মতো কিছু নেই বলে, আপনি লিংক শেয়ার না করা পর্যন্ত কেউ আপনার সঙ্গে যোগাযোগ করতে পারে না। একবারের লিংক (বা তার QR কোড) শুধু একজনের জন্য কাজ করে। একটি ঐচ্ছিক স্থায়ী ঠিকানা অনেকের সঙ্গে শেয়ার করা যায়, আর পরে সেটা মুছলেও তার মাধ্যমে হওয়া কন্টাক্টরা থেকে যায়।",
+          "src": [
+            "simplex-connections"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "SimpleX বলে, লিংকে শুধু পাবলিক কী থাকে, তাই যেকোনো চ্যানেলে এগুলো শেয়ার করা যায়। তবু কেউ পথে লিংক বদলে দিলে সে আড়ি পাততে পারে। এই ঝুঁকি আপনার কাছে গুরুত্বপূর্ণ হলে, কন্টাক্টের সঙ্গে সিকিউরিটি কোড মিলিয়ে নিন।",
+          "src": [
+            "simplex-connections",
+            "simplex-faq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Android-এ SimpleX নিজের ব্যাকগ্রাউন্ড সার্ভিস দিয়ে মেসেজ পেতে পারে, Google পুশ ছাড়াই। এটা কাজ করাতে, অ্যাপ জিজ্ঞেস করলে তার জন্য ব্যাটারি অপটিমাইজেশন বন্ধ করুন।",
+          "src": [
+            "simplex-notifications",
+            "simplex-settings"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "session",
+      "h2": "Session: Account ID আর অনিয়ন রাউটিং",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Session-এ অ্যাকাউন্ট খুলতে ফোন নম্বর বা ইমেইল লাগে না। আপনার অ্যাকাউন্ট একটি Account ID, অর্থাৎ একটি লম্বা র‍্যান্ডম স্ট্রিং। নতুন ডিভাইসে শব্দ দিয়ে তৈরি একটি রিকভারি পাসওয়ার্ড দিয়ে আপনি এটি ফিরিয়ে আনেন।",
+          "src": [
+            "session-faq",
+            "session-docs"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Session অনিয়ন রাউটিং দিয়ে নোডের একটি নেটওয়ার্কের মধ্য দিয়ে মেসেজ পাঠায়। কোনো একক নোড একসঙ্গে জানে না কে মেসেজ পাঠিয়েছে আর সেটা কোথায় যাচ্ছে। Account ID-র কোনো পাবলিক ডিরেক্টরি নেই; নিজের ID আপনি নিজেই শেয়ার করেন।",
+          "src": [
+            "session-faq",
+            "session-response-2025"
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "প্রোটোকল নিয়ে বিতর্ক"
+        },
+        {
+          "type": "p",
+          "text": "Session একসময় Signal Protocol ব্যবহার করত, পরে তা বাদ দেয়। তখন থেকে এর মেসেজে ফরোয়ার্ড সিক্রেসি (forward secrecy) নেই: একটি দীর্ঘমেয়াদি কী সেগুলো সুরক্ষিত রাখে, তাই কী চুরি হলে পুরোনো মেসেজও ফাঁস হতে পারে।",
+          "src": [
+            "session-v2"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "জানুয়ারি 2025-এ Session তার ডিজাইন নিয়ে প্রকাশিত সমালোচনার জবাব দেয়। ডিসেম্বর 2025-এ এটি Protocol V2 ঘোষণা করে, ফরোয়ার্ড সিক্রেসি ফিরিয়ে আনতে আর পোস্ট-কোয়ান্টাম এনক্রিপশন যোগ করতে। অক্টোবর 2026-এ এটি জানায়, একজনের সঙ্গে একজনের চ্যাটের অংশটি এর কোর লাইব্রেরিতে তৈরি হয়ে গেছে, কিন্তু অ্যাপে এখনও চালু হয়নি।",
+          "src": [
+            "session-response-2025",
+            "session-v2",
+            "session-v2-update"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "matrix",
+      "h2": "Matrix আর Element: এটা সার্ভারের ওপর নির্ভর করে",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Matrix হলো অনেক প্রোভাইডারের চালানো সার্ভারের একটি খোলা নেটওয়ার্ক, আর Element এর একটি অ্যাপ। আপনার Matrix ID দেখতে এমন: <code>@name:provider</code>। প্রোভাইডার আপনি বেছে নেন, অথবা নিজের সার্ভার চালান।",
+          "src": [
+            "matrix-im"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "সাইন-আপে কী লাগবে তা প্রোভাইডারের ওপর নির্ভর করে। যেমন matrix.org সার্ভার একটি ইমেইল ঠিকানা চায়, যা আপনি নিশ্চিত করেন। সাইন-আপের আগে আপনার প্রোভাইডারের নিয়ম পড়ুন।",
+          "src": [
+            "matrix-im"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "একটি রুমের মেসেজ তার সব সদস্যের সার্ভারে কপি হয়। এনক্রিপ্টেড রুমে সার্ভারগুলো এমন মেসেজ রাখে যা তারা পড়তে পারে না, কারণ কী আপনার ডিভাইসেই থাকে। রুম কারা সদস্য তা-ও রেকর্ড করে। matrix.org বলে, আপনার অ্যাকাউন্টের ডেটা মুছে ফেলার পরও আপনার ইউজারনেম সেই রুমগুলোর সঙ্গে যুক্ত থাকে যেখানে আপনি অংশ নিয়েছিলেন।",
+          "src": [
+            "matrix-privacy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calls",
+      "h2": "মোবাইল ডেটায় ভয়েস আর ভিডিও কল",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "এই অ্যাপগুলোর কল ইন্টারনেট দিয়ে যায়, ফোন নেটওয়ার্ক দিয়ে নয়। তাই এগুলো শুধু ডেটার eSIM-এ কাজ করে, আর মিনিটের বদলে আপনার ডেটা খরচ করে।",
+          "src": [
+            "signal-calls",
+            "simplex-faq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Signal আর SimpleX দুটোই ভয়েস আর ভিডিও কল দেয়। SimpleX জানায়, Android-এ এর কল সিস্টেমের WebView-এ চলে।",
+          "src": [
+            "signal-calls",
+            "simplex-faq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "এই কলগুলো জরুরি কলের বিকল্প নয়। দেখুন <a href=\"/guide/keep-your-number\">নিজের নম্বর রাখা, আর জরুরি কল</a>।"
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "h2": "পাশাপাশি তুলনা",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "অ্যাপ",
+            "সাইন-আপে কী লাগে",
+            "অন্যরা কীভাবে পৌঁছায়",
+            "নোট"
+          ],
+          "rows": [
+            [
+              "Signal",
+              "একটি ফোন নম্বর",
+              "নম্বর, বা আপনার শেয়ার করা ইউজারনেম",
+              "দুটি প্রাইভেসি সেটিংস Nobody-তে থাকলে নম্বর লুকানো যায়"
+            ],
+            [
+              "Molly",
+              "একটি ফোন নম্বর, বা একটি Signal অ্যাকাউন্টে লিংক করা",
+              "Signal-এর মতোই",
+              "Molly-FOSS, Google কম্পোনেন্ট ছাড়া কাজ করে"
+            ],
+            [
+              "SimpleX",
+              "কিছু না",
+              "একবারের লিংক বা আপনার শেয়ার করা ঠিকানা",
+              "কোনো ধরনের ইউজার শনাক্তকারী নেই"
+            ],
+            [
+              "Session",
+              "কিছু না",
+              "আপনার Account ID",
+              "অনিয়ন রাউটিং; Protocol V2-তে ফরোয়ার্ড সিক্রেসির পরিকল্পনা"
+            ],
+            [
+              "Matrix",
+              "প্রোভাইডারের ওপর নির্ভর করে",
+              "<code>@name:provider</code>",
+              "সার্ভার রুমের সদস্যপদ রেখে দেয়"
+            ]
+          ],
+          "src": [
+            "signal-usernames-deeper",
+            "molly-github",
+            "simplex-readme",
+            "session-faq",
+            "session-v2-update",
+            "matrix-im",
+            "matrix-privacy"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "কোনো মেসেঞ্জারই সবকিছু লুকায় না: প্রতিটিই আপনার ডেটা কানেকশন দিয়ে তার সার্ভারে যুক্ত হয়। আপনাকে কী গোপন রাখতে হবে, আর কার কাছ থেকে, সেই অনুযায়ী বেছে নিন।"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghostbee-home",
+      "title": "GhostBee: GhostBee কী (শুধু ডেটা, ফোন নম্বর নেই)",
+      "url": "https://ghostbee.io/"
+    },
+    {
+      "id": "signal-usernames",
+      "title": "Signal Support: ফোন নম্বরের প্রাইভেসি আর ইউজারনেম",
+      "url": "https://support.signal.org/hc/en-us/articles/6712070553754-Phone-Number-Privacy-and-Usernames"
+    },
+    {
+      "id": "signal-usernames-deeper",
+      "title": "Signal Support: ফোন নম্বরের প্রাইভেসি আর ইউজারনেম, বিস্তারিত",
+      "url": "https://support.signal.org/hc/en-us/articles/6829998083994-Phone-Number-Privacy-and-Usernames-Deeper-Dive"
+    },
+    {
+      "id": "signal-protect",
+      "title": "Signal Support: Signal-এ কীভাবে নিজেকে সুরক্ষিত রাখবেন",
+      "url": "https://support.signal.org/hc/en-us/articles/9932632052378-How-to-protect-yourself-on-Signal"
+    },
+    {
+      "id": "signal-pin",
+      "title": "Signal Support: Signal PIN (রেজিস্ট্রেশন লক)",
+      "url": "https://support.signal.org/hc/en-us/articles/360007059792-Signal-PIN"
+    },
+    {
+      "id": "signal-calls",
+      "title": "Signal Support: ভয়েস বা ভিডিও কল",
+      "url": "https://support.signal.org/hc/en-us/articles/360007060492-Voice-or-Video-Calling"
+    },
+    {
+      "id": "molly-github",
+      "title": "Android-এর জন্য Molly (সোর্স কোড আর README)",
+      "url": "https://github.com/mollyim/mollyim-android"
+    },
+    {
+      "id": "simplex-readme",
+      "title": "SimpleX Chat: README, প্রাইভেসি আর নিরাপত্তার বিস্তারিত",
+      "url": "https://git.simplex.chat/simplex-chat/simplex-chat"
+    },
+    {
+      "id": "simplex-guide",
+      "title": "SimpleX Chat ইউজার গাইড: দ্রুত শুরু",
+      "url": "https://simplex.chat/docs/guide/readme.html"
+    },
+    {
+      "id": "simplex-connections",
+      "title": "SimpleX Chat ইউজার গাইড: কানেকশন তৈরি করা",
+      "url": "https://simplex.chat/docs/guide/making-connections.html"
+    },
+    {
+      "id": "simplex-settings",
+      "title": "SimpleX Chat ইউজার গাইড: অ্যাপ সেটিংস (নোটিফিকেশন)",
+      "url": "https://simplex.chat/docs/guide/app-settings.html"
+    },
+    {
+      "id": "simplex-notifications",
+      "title": "SimpleX ব্লগ: SimpleX Chat মোবাইল অ্যাপের জন্য তাৎক্ষণিক নোটিফিকেশন",
+      "url": "https://simplex.chat/blog/20220404-simplex-chat-instant-notifications.html"
+    },
+    {
+      "id": "simplex-faq",
+      "title": "SimpleX Chat: সাধারণ প্রশ্ন",
+      "url": "https://simplex.chat/faq/"
+    },
+    {
+      "id": "session-faq",
+      "title": "Session: সাধারণ প্রশ্ন",
+      "url": "https://getsession.org/faq"
+    },
+    {
+      "id": "session-docs",
+      "title": "Session Docs: Session Messenger",
+      "url": "https://docs.getsession.org/"
+    },
+    {
+      "id": "session-response-2025",
+      "title": "Session: Session-এর নিরাপত্তা কাঠামো নিয়ে সাম্প্রতিক দাবির জবাব (জানুয়ারি 2025)",
+      "url": "https://getsession.org/a-response-to-recent-claims-about-sessions-security-architecture"
+    },
+    {
+      "id": "session-v2",
+      "title": "Session: Session Protocol V2, PFS, পোস্ট-কোয়ান্টাম আর প্রাইভেট মেসেজিংয়ের ভবিষ্যৎ (ডিসেম্বর 2025)",
+      "url": "https://getsession.org/blog/session-protocol-v2"
+    },
+    {
+      "id": "session-v2-update",
+      "title": "Session: Session Protocol v2, PFS, পোস্ট-কোয়ান্টাম আর লিংক করা ডিভাইস নিয়ে আপডেট (অক্টোবর 2026)",
+      "url": "https://getsession.org/session-protocol-v2-update"
+    },
+    {
+      "id": "matrix-im",
+      "title": "Matrix.org: ইনস্ট্যান্ট মেসেজিংয়ের জন্য Matrix",
+      "url": "https://matrix.org/docs/chat_basics/matrix-for-im/"
+    },
+    {
+      "id": "matrix-privacy",
+      "title": "The Matrix.org Foundation: প্রাইভেসি নোটিশ (ফেডারেশন, এনক্রিপ্টেড রুম, রুমের সদস্যপদ)",
+      "url": "https://matrix.org/legal/privacy-notice/"
+    },
+    {
+      "id": "privacyguides-rtc",
+      "title": "Privacy Guides: রিয়েল-টাইম যোগাযোগ",
+      "url": "https://www.privacyguides.org/en/real-time-communication/"
+    }
+  ]
+}

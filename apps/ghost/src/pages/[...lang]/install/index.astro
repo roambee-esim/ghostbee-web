@@ -1,0 +1,98 @@
+---
+/**
+ * /install (and /<locale>/install): the GhostBee setup wizard (src/components/appkit/
+ * AppKit.astro). It asks whether GrapheneOS is already on the phone; if not, it runs the GhostBee
+ * Pixel installer, an unofficial open-source WebUSB installer for the official GrapheneOS
+ * releases (engine: packages/ghostbee-installer), behind its gate dialog (recommends the official
+ * installer; terms + privacy must be accepted); then the App Kit (apps, wallpapers, finish), in
+ * one fullscreen session. /apps is the same wizard entered at the apps part. Only these two pages
+ * may connect to another origin (releases.grapheneos.org; src/worker/installer-headers.ts). The
+ * visualizer stays at /install/visual.
+ */
+import AppKit from '../../../components/appkit/AppKit.astro';
+import { OFFICIAL_INSTALLER } from '../../../components/installer/links';
+import BrowserSupport from '../../../components/support/BrowserSupport.astro';
+import '../../../components/installer/installer.css';
+import Base from '../../../layouts/Base.astro';
+import { type GhostLocale, localeParams, tr as makeTr } from '../../../lib/i18n';
+
+export const getStaticPaths = () => localeParams();
+const { locale } = Astro.props as { locale: GhostLocale };
+const tr = makeTr(locale);
+const { t, list, href } = tr;
+const K = 'installer';
+const PATH = '/install';
+---
+
+<Base
+  locale={locale}
+  path={PATH}
+  title={t(`${K}.meta.title`)}
+  description={t(`${K}.meta.description`)}
+  nav="guide"
+  seo={{
+    kind: 'page',
+    crumbs: [
+      { name: t('nav.guide'), path: '/guide' },
+      { name: t('guide.install.nav'), path: '/guide/install' },
+      { name: t(`${K}.name`), path: PATH },
+    ],
+  }}
+>
+  <div class="wrap">
+    <nav class="crumbs" aria-label={t('ui.breadcrumb')}>
+      <ol>
+        <li><a href={href('/')}>{t('site.name')}</a></li>
+        <li><a href={href('/guide')}>{t('nav.guide')}</a></li>
+        <li><a href={href('/guide/install')}>{t('guide.install.nav')}</a></li>
+        <li><span aria-current="page">{t(`${K}.name`)}</span></li>
+      </ol>
+    </nav>
+    <header class="page-head ins-head">
+      <p class="label">{t(`${K}.hero.kicker`)}</p>
+      <h1>{t(`${K}.hero.h`)}</h1>
+      <p class="lede">{t(`${K}.hero.lede`)}</p>
+      <p class="ins-beta" role="note"><span class="chip chip--soon">{t(`${K}.beta.badge`)}</span> <span>{t(`${K}.beta.note`)}</span></p>
+      <p class="ins-head__unoff" role="note">{t(`${K}.hero.unofficial`)}</p>
+      <div class="ins-head__rec hud">
+        <p>{t(`${K}.hero.recommend`)}</p>
+        <div class="ins-act">
+          <a class="btn btn--eye" href={OFFICIAL_INSTALLER} target="_blank" rel="noopener noreferrer">
+            {t(`${K}.hero.official`)}<span aria-hidden="true"> ↗</span><span class="sr-only"> ({t(`${K}.gate.newTab`)})</span>
+          </a>
+          <button type="button" class="btn" data-ak-begin disabled>{t(`${K}.hero.wizard`)}</button>
+          <a class="btn btn--ghost" href={href('/guide/install')}>{t(`${K}.hero.guide`)}</a>
+        </div>
+        <p class="ins-small">{t(`${K}.hero.wizardNote`)}</p>
+        <noscript><p class="ins-small">{t(`${K}.hero.noscript`)}</p></noscript>
+      </div>
+      <BrowserSupport tr={tr} kind="installer" path={PATH} />
+    </header>
+
+    <div class="ins-info">
+      <section class="sec" aria-labelledby="ins-needs">
+        <h2 id="ins-needs">{t(`${K}.needs.h`)}</h2>
+        <ul>{list(`${K}.needs.list`).map((x) => <li>{x}</li>)}</ul>
+      </section>
+      <section class="sec" aria-labelledby="ins-checks">
+        <h2 id="ins-checks">{t(`${K}.checks.h`)}</h2>
+        <ul>{list(`${K}.checks.list`).map((x) => <li set:html={x} />)}</ul>
+        <div class="callout" role="note"><p>{t(`${K}.checks.note`)}</p></div>
+      </section>
+      <section class="sec" aria-labelledby="ins-open">
+        <h2 id="ins-open">{t(`${K}.open.h`)}</h2>
+        <p>{t(`${K}.open.p`)}</p>
+        <p>
+          <a href="/installer/LICENSE.txt">{t(`${K}.open.licenses`)}</a> ·
+          <a href={href('/legal/installer-terms')}>{t(`${K}.gate.terms`)}</a> ·
+          <a href={href('/legal/installer-privacy')}>{t(`${K}.gate.privacy`)}</a>
+        </p>
+      </section>
+    </div>
+  </div>
+
+  {/* The App Kit has its own Markdown page (/apps.md); /install.md is the installer only. */}
+  <div class="wrap ak-wrap" data-md="skip">
+    <AppKit tr={tr} page="install" />
+  </div>
+</Base>

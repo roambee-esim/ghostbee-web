@@ -1,0 +1,161 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "选择用户名",
+  "summary": "GhostBee 用户名的规则，以及几个让它不会指向你本人的简单习惯。",
+  "metaTitle": "选择一个不会指向你本人的 GhostBee 用户名",
+  "metaDescription": "GhostBee 用户名的规则、应避免的写法，以及如何随机生成一个，让你的用户名不会指向你的真名或其他账户。",
+  "lede": "读完后，你会有一个符合规则、又不会让人联想到你的名字或其他账户的用户名。",
+  "keywords": "用户名, 账号名, 登录名, 账户名, 昵称, 网名, 已保留, 已被占用, 修改用户名, 随机用户名",
+  "sections": [
+    {
+      "id": "the-rules",
+      "h2": "规则",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "用户名就是你的登录名。GhostBee 不要邮箱、电话号码或姓名，所以用户名加上恢复短语就是整个账户。"
+        },
+        {
+          "type": "list",
+          "items": [
+            "长度为 3 到 24 个字符。",
+            "只能用小写字母 a–z、数字 0–9、下划线（_）和连字符（-）。",
+            "不能有空格、带音标的字母或其他文字。",
+            "大写字母按小写处理：<code>Night_Owl</code> 和 <code>night_owl</code> 是同一个用户名。"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "你输入时，应用会检查规则并告诉你哪里要改。"
+        },
+        {
+          "type": "shot",
+          "shot": "app-handle",
+          "caption": "GhostBee 应用：选择用户名，规则显示在输入框下方"
+        }
+      ]
+    },
+    {
+      "id": "what-unlinkable-means",
+      "h2": "“不会指向你”是什么意思",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "其他用户永远看不到你的用户名。我们给员工用的付款页面也不显示用户名。但用户名和你的订单一起保存在我们的服务器上。请把它当成一个有一天可能出现在不该出现的地方的名字。"
+        },
+        {
+          "type": "p",
+          "text": "好的用户名不会透露任何信息。就算有人在泄露的数据里、截图里或从你背后看到它，也无法通过搜索找到你。"
+        },
+        {
+          "type": "p",
+          "text": "这和隐私指南对任何账户的建议一样：想分开的身份就要分开。在别处用过的用户名，是把两个账户联系起来最容易的方式之一。",
+          "src": [
+            "eff-separate"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "GrapheneOS 在手机上也是同样的思路：如果你想要彼此无关的身份，它建议使用不同的用户资料。",
+          "src": [
+            "gos-identifiers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "patterns-to-avoid",
+      "h2": "要避免的写法",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "你的名字、姓名缩写或朋友叫你的昵称。",
+            "你生活中的数字：出生年份、生日、门牌号或电话号码中的数字。",
+            "你在别处用过的用户名：论坛、游戏、社交媒体，或邮箱地址中 @ 前面的部分。",
+            "在上面这些基础上稍作改动，比如在末尾加 <code>_gb</code> 或一个数字。",
+            "你的职业、城市、球队或汽车。",
+            "恢复短语里的任何一个词。恢复短语是秘密，用户名不是。"
+          ],
+          "src": [
+            "eff-separate"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "不确定以前用没用过某个名字？加上引号搜索一下。如果它出现在与你有关的内容旁边，就换一个。"
+        }
+      ]
+    },
+    {
+      "id": "generate-one",
+      "h2": "随机生成一个",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "自己想出来的名字往往带着你的影子。交给随机更好。"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "打开一个单词生成器，例如密码管理器里的密码短语生成器。这些只是例子，不是推荐。",
+            "随机取两三个单词，用 <code>_</code> 或 <code>-</code> 连起来，例如 <code>copper_lantern_okra</code>。",
+            "如果用户名已被占用，就加几个随机数字，不要加你熟悉的数字。",
+            "把用户名写在记录恢复短语的同一张纸上。登录时两者都需要。"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "上面只是一个例子。不要使用你在本页看到的用户名。"
+        }
+      ]
+    },
+    {
+      "id": "reserved-and-taken",
+      "h2": "已保留和已被占用的用户名",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "有些用户名任何人都不能用，这样就没有账户能冒充员工或系统。例如 <code>admin</code>、<code>support</code>、<code>ghostbee</code> 和 <code>grapheneos</code>。这时应用会显示“这个用户名已被保留”。"
+        },
+        {
+          "type": "p",
+          "text": "如果别人已经用了这个用户名，应用会显示“这个用户名不可用，请换一个。”你尝试其他用户名时，恢复短语保持不变。"
+        }
+      ]
+    },
+    {
+      "id": "change-later",
+      "h2": "以后能改吗？",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "不能。目前用户名无法修改。注册时请花一分钟想好。"
+        },
+        {
+          "type": "p",
+          "text": "要换用别的用户名，就得新建一个账户。余额、订单和通行密钥不会转到新账户。账户删除后，它的用户名会重新空出来，别人可能会选用。"
+        },
+        {
+          "type": "p",
+          "text": "删除账户的方法见<a href=\"/guide/delete-your-account\">删除你的 GhostBee 账户</a>。"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "eff-separate",
+      "title": "EFF Surveillance Self-Defense：在社交网络上保护自己，让不同的身份保持分开",
+      "url": "https://ssd.eff.org/module/protecting-yourself-social-networks#keep-separate-profiles-separate"
+    },
+    {
+      "id": "gos-identifiers",
+      "title": "GrapheneOS 常见问题：非硬件标识符呢？",
+      "url": "https://grapheneos.org/faq#non-hardware-identifiers"
+    }
+  ]
+}

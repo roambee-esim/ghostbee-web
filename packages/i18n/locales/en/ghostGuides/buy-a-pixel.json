@@ -1,0 +1,260 @@
+{
+  "meta": {
+    "status": "published",
+    "level": "basic",
+    "factsChecked": "2026-11-29",
+    "related": ["pixel", "before-you-start", "web-installer-explained", "preinstalled-and-back-to-stock"]
+  },
+  "title": "Buying a Pixel for GrapheneOS without surprises",
+  "summary": "New, used or refurbished: how to check that a Pixel can take GrapheneOS before you pay for it.",
+  "metaDescription": "New, used or refurbished: check that a Pixel can take GrapheneOS before you pay. Carrier locks, OEM unlocking, IMEI checks and how long updates last.",
+  "lede": "By the end, you can check in minutes whether a Pixel can take GrapheneOS, whether it was reported stolen, and how long it gets updates.",
+  "keywords": "buy Pixel, used Pixel, second-hand, refurbished, carrier locked, OEM unlocking, greyed out, SKU, model number, IMEI, stolen phone, block list, Factory Reset Protection, FRP, end of support",
+  "sections": [
+    {
+      "id": "which-model",
+      "h2": "Which model, in one minute",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The <a href=\"/guide/pixel\">Choose a Pixel step</a> lists the supported models and explains why a Pixel 8 or newer is the better buy. This guide is about the next question: whether the phone in front of you can actually take GrapheneOS."
+        },
+        {
+          "type": "p",
+          "text": "The GrapheneOS FAQ recommends the Pixel 8 and later. These models get at least 7 years of support from launch, and they have hardware memory tagging, which GrapheneOS uses against exploits.",
+          "src": ["gos-faq-recommended"]
+        }
+      ]
+    },
+    {
+      "id": "shop-or-carrier",
+      "h2": "New from a shop or from a carrier",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The hardware is the same either way. The difference is a setting: a phone sold by a mobile carrier can come with bootloader unlocking blocked, and then you can't install GrapheneOS.",
+          "src": ["gos-faq-recommended", "gos-web-prereq"]
+        },
+        {
+          "type": "p",
+          "text": "GrapheneOS says this mainly happens with phones sold by some carriers in the US, and is not common elsewhere. The safe choice is a phone sold unlocked, by the manufacturer or a shop, not as part of a carrier contract.",
+          "src": ["gos-faq-recommended"]
+        },
+        {
+          "type": "note",
+          "text": "\"SIM-unlocked\" and \"bootloader-unlockable\" are two different things. A phone can accept any SIM card and still refuse OEM unlocking. Ask about OEM unlocking, not about the SIM."
+        }
+      ]
+    },
+    {
+      "id": "carrier-locked",
+      "h2": "Carrier-locked phones and OEM unlocking",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "On a carrier phone, the factory writes a carrier ID onto the phone. The stock operating system reads it and turns off bootloader unlocking. A carrier may be able to remove this lock remotely, but GrapheneOS warns that support staff often don't know how.",
+          "src": ["gos-web-prereq"]
+        },
+        {
+          "type": "p",
+          "text": "On models that can be sold carrier-locked, the stock system needs an internet connection before you can turn on OEM unlocking. It uses the connection to check whether the phone was sold locked. So connect the phone to Wi-Fi before you test the switch.",
+          "src": ["gos-web-oem"]
+        },
+        {
+          "type": "p",
+          "text": "The Pixel 6a is a special case. Its factory software can't turn on OEM unlocking. Update it over the air to the June 2022 release or later, then factory reset it, and the switch works.",
+          "src": ["gos-web-oem"]
+        },
+        {
+          "type": "shot",
+          "shot": "oem-unlocking-greyed",
+          "caption": "Developer options on a stock Pixel where OEM unlocking is greyed out and can't be switched on"
+        }
+      ]
+    },
+    {
+      "id": "five-minute-test",
+      "h2": "Checking a used phone in person: the 5-minute test",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Do this with the seller, on the phone itself, before you pay. You need Wi-Fi, for example a hotspot from your own phone."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Ask the seller to remove their Google account and their screen lock, then factory reset the phone in front of you. A phone still tied to someone else's account can stay blocked after a reset (see the next steps).",
+            "Go through the first setup screens and connect to Wi-Fi. Skip adding a Google account.",
+            "Open <strong>Settings › About phone</strong> and tap <strong>Build number</strong> several times, until the phone says that developer options are on.",
+            "Open <strong>Settings › System › Developer options</strong> and check that <strong>OEM unlocking</strong> can be switched on. If it is greyed out with Wi-Fi connected, don't buy the phone for GrapheneOS.",
+            "Note the IMEI and the model number from <strong>Settings › About phone</strong> for the checks below."
+          ],
+          "src": ["gos-web-oem", "google-frp"]
+        },
+        {
+          "type": "shot",
+          "shot": "dev-oem-unlocking",
+          "caption": "Developer options, with OEM unlocking switched on"
+        },
+        {
+          "type": "p",
+          "text": "Factory Reset Protection is the reason for the first step. On stock Android, a phone reset without the owner's consent asks for the screen lock or a Google account that was on it before. If you can't give either, you can't use the phone at all.",
+          "src": ["google-frp"]
+        },
+        {
+          "type": "tip",
+          "text": "Once GrapheneOS is installed, this stops mattering: GrapheneOS has no Factory Reset Protection. The check protects you before the install, while the phone still runs the stock system.",
+          "src": ["gos-faq-frp"]
+        }
+      ]
+    },
+    {
+      "id": "model-and-sku",
+      "h2": "The model and SKU check",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Each Pixel model comes in several variants for different regions, each with its own model number. Google's tech specs page lists them, with the mobile bands each one supports.",
+          "src": ["google-specs"]
+        },
+        {
+          "type": "p",
+          "text": "On the stock system, the model number is in <strong>Settings › About phone</strong>. After the install, GrapheneOS shows it in <strong>Settings › About phone › Model › Hardware SKU</strong>.",
+          "src": ["gos-usage-carrier"]
+        },
+        {
+          "type": "p",
+          "text": "Why it matters: some carriers limit features such as VoLTE on Pixels imported from another region, because they only allow the IMEI ranges of variants sold locally. If you need calls over a local carrier, a variant sold in your region is the safer choice. For GhostBee data alone, this check is less important.",
+          "src": ["gos-usage-carrier"]
+        },
+        {
+          "type": "shot",
+          "shot": "about-model-sku",
+          "caption": "Settings › About phone › Model on GrapheneOS, with the Hardware SKU line (serial number hidden)"
+        }
+      ]
+    },
+    {
+      "id": "stolen-phones",
+      "h2": "Stolen phones and IMEI checks",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The IMEI is the number that identifies the phone on mobile networks. A Pixel shows it in <strong>Settings › About phone</strong>, and it is also printed on the box and on the SIM tray. Phones with both a SIM slot and eSIM have 2 IMEI numbers.",
+          "src": ["google-imei"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Check that the IMEI in Settings matches the one on the box and the tray. A mismatch is a reason to walk away.",
+            "Mobile operators share the IMEIs of phones reported lost or stolen through the GSMA Device Registry. A stolen phone can then be blocked in other countries too.",
+            "The GSMA also runs Device Check, a service that looks an IMEI up in that block list. Your mobile operator may be able to check it for you as well."
+          ],
+          "src": ["google-imei", "gsma-imei-db"]
+        },
+        {
+          "type": "warn",
+          "text": "Use only checks run by the GSMA or by a mobile operator. Sites that ask you to pay or install something to \"check an IMEI\" are not the block list."
+        }
+      ]
+    },
+    {
+      "id": "refurbished-and-marketplaces",
+      "h2": "Refurbished, \"pre-installed\" and marketplace sellers",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A refurbished phone from a shop is fine, as long as it passes the same test: OEM unlocking can be switched on, and the IMEI matches. Ask for the test before you pay, or buy where you can return the phone."
+        },
+        {
+          "type": "p",
+          "text": "Some sellers offer Pixels with GrapheneOS already installed. The GrapheneOS licence allows that, but the project doesn't endorse any of these sellers. Its official advice is to buy a supported phone and install GrapheneOS yourself.",
+          "src": ["gos-faq-preinstalled"]
+        },
+        {
+          "type": "p",
+          "text": "If you buy one anyway, <a href=\"/guide/preinstalled-and-back-to-stock\">check and reset it first</a>: compare the boot key hash, factory reset it from recovery, then set up Auditor.",
+          "src": ["gos-faq-preinstalled"]
+        }
+      ]
+    },
+    {
+      "id": "end-of-support",
+      "h2": "End of support: what you are really buying",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS can only ship full security updates while the manufacturer still releases them. After that, it may offer extended releases for a while, but these can't include every fix and are meant as a last resort.",
+          "src": ["gos-faq-lifetime"]
+        },
+        {
+          "type": "p",
+          "text": "So a used phone's real price depends on its support end date. For example, the Pixel 8 and 8 Pro are supported until October 2030. The Pixel 7 and 7 Pro end in October 2027, and the Pixel 6a in July 2027. For the Pixel 6 and 6 Pro, the manufacturer's minimum support ended in October 2026.",
+          "src": ["gos-faq-lifetime"]
+        },
+        {
+          "type": "p",
+          "text": "Check the date for your model in the official table on the day you buy. The table changes when new models arrive.",
+          "src": ["gos-faq-lifetime"]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-faq-recommended",
+      "title": "GrapheneOS FAQ: Which devices are recommended?",
+      "url": "https://grapheneos.org/faq#recommended-devices"
+    },
+    {
+      "id": "gos-web-prereq",
+      "title": "GrapheneOS web installer: Prerequisites",
+      "url": "https://grapheneos.org/install/web#prerequisites"
+    },
+    {
+      "id": "gos-web-oem",
+      "title": "GrapheneOS web installer: Enabling OEM unlocking",
+      "url": "https://grapheneos.org/install/web#enabling-oem-unlocking"
+    },
+    {
+      "id": "gos-faq-frp",
+      "title": "GrapheneOS FAQ: Does GrapheneOS provide Factory Reset Protection?",
+      "url": "https://grapheneos.org/faq#anti-theft"
+    },
+    {
+      "id": "google-frp",
+      "title": "Pixel Phone Help: Help prevent others from using your device without permission",
+      "url": "https://support.google.com/pixelphone/answer/6172890"
+    },
+    {
+      "id": "google-specs",
+      "title": "Pixel Phone Help: Pixel phone hardware tech specs",
+      "url": "https://support.google.com/pixelphone/answer/7158570"
+    },
+    {
+      "id": "gos-usage-carrier",
+      "title": "GrapheneOS usage guide: Carrier functionality",
+      "url": "https://grapheneos.org/usage#carrier-functionality"
+    },
+    {
+      "id": "google-imei",
+      "title": "Pixel Phone Help: Find your IMEI and other Pixel phone ID numbers",
+      "url": "https://support.google.com/pixelphone/answer/10402530"
+    },
+    {
+      "id": "gsma-imei-db",
+      "title": "GSMA: IMEI Database, Device Registry and Device Check",
+      "url": "https://www.gsma.com/get-involved/working-groups/terminal-steering-group/imei-database/"
+    },
+    {
+      "id": "gos-faq-preinstalled",
+      "title": "GrapheneOS FAQ: Can I buy a device with GrapheneOS preinstalled?",
+      "url": "https://grapheneos.org/faq#preinstalled-devices"
+    },
+    {
+      "id": "gos-faq-lifetime",
+      "title": "GrapheneOS FAQ: How long can GrapheneOS support my device?",
+      "url": "https://grapheneos.org/faq#device-lifetime"
+    }
+  ]
+}

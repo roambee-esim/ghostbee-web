@@ -1,0 +1,257 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "交易所还是自己的钱包？",
+  "summary": "从交易所账户付款和从你自己掌控的钱包付款有什么不同：谁持有密钥、谁保留记录，以及退款能退到哪里。",
+  "lede": "读完后，你会知道每种情况下由谁持有你的币、每一方会知道什么，以及该给我们哪个退款地址。",
+  "keywords": "交易所, 托管, 非托管, 自托管, 自己的钱包, 钱包应用, 热钱包, 冷钱包, 私钥, 助记词, 恢复短语, KYC, 身份, 税务申报, CARF, 退款地址, 提现",
+  "sections": [
+    {
+      "id": "custody",
+      "h2": "一句话讲清托管",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "谁持有私钥，谁就控制这些币。在交易所，由交易所替你持有（托管）。在你自己的钱包里，由你自己持有（自托管）。",
+          "src": [
+            "btc-self-custody",
+            "btc-keys"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "custody-diagram",
+          "kind": "diagram",
+          "caption": "通往同一个 GhostBee 地址的两条路：从替你持有密钥的交易所，和从由你持有密钥的钱包"
+        }
+      ]
+    },
+    {
+      "id": "from-an-exchange",
+      "h2": "从交易所付款",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "从交易所付款往往最简单：币已经在那里，交易所的应用负责发送。但网络仍要你自己选，地址仍要你自己核对。"
+        },
+        {
+          "type": "p",
+          "text": "交易所知道你是谁，并记录这笔提现：地址、金额和时间。以英国为例，你必须向使用的每一个加密货币服务提供全名、出生日期、住址和税号。这些服务会向 HMRC 报告，相关规则包括一项在各国之间共享数据的国际协议。",
+          "src": [
+            "hmrc-carf"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "币放在交易所时，你就依赖这家公司。交易所可能被黑客攻击、倒闭或冻结提现。英国监管机构 FCA 警告说，加密货币出了问题时没有任何保障。",
+          "src": [
+            "btc-online",
+            "fca-crypto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "own-wallet",
+      "h2": "从你自己的钱包付款",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "在你自己的钱包里，你和你的币之间没有任何公司：没有交易所能弄丢它们或卡住提现。反过来，出错也由你自己承担。已确认的交易无法撤销，也没人能替你找回丢失的密钥。",
+          "src": [
+            "btc-self-custody",
+            "btc-wrong-address"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "自托管不会改变稳定币的规则。Tether 和 Circle 可以封禁一个地址，使该地址上的代币（USDT 或 USDC）无法转出，无论密钥在谁手里。",
+          "src": [
+            "tether-terms",
+            "circle-terms"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "手机上的钱包应用是“热”钱包：它的密钥存放在联网的设备上。只在里面放少量日常花销，就像口袋里的现金。",
+          "src": [
+            "btc-hot-cold",
+            "btc-everyday"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wallet-apps",
+      "h2": "在 GrapheneOS 上选择钱包应用",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "我们不推荐任何钱包应用。不论哪一款，都可以问这些问题："
+        },
+        {
+          "type": "list",
+          "items": [
+            "它是否支持你要用来付款的币种<em>和</em>网络？",
+            "用于 TON 付款时：它能否在转账中添加备注（memo）？",
+            "在你确认之前，它会显示网络手续费吗？",
+            "你是否从开发者自己的发布渠道获取它，并能验证它是正版？",
+            "它能否用你手写下来的恢复短语备份钱包？"
+          ],
+          "src": [
+            "ton-deposits",
+            "btc-fee",
+            "btc-backup"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seed-phrases",
+      "h2": "钱包的短语不是你的 GhostBee 短语",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "大多数钱包在创建时会给你一个恢复短语（助记词）。任何拿到它的人都能取走该钱包里的币。",
+          "src": [
+            "btc-recovery-phrase"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "你的 GhostBee 恢复短语是另一回事。它用于登录你的 GhostBee 账户，不存放任何币。绝不要拿其中一个代替另一个。"
+        },
+        {
+          "type": "warn",
+          "text": "把每个短语写在纸上或刻在金属上，离线保存。不要把它存成照片、存进云服务或密码管理器。任何正当的人，包括 GhostBee 客服，都不会向你索要它。",
+          "src": [
+            "btc-backup",
+            "btc-recovery-phrase"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refund-addresses",
+      "h2": "退款地址与交易所",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "订单的退款会退到你在应用中填写的地址，以你付款时所用的同一币种和同一网络支付。这个地址不必是你付款时的地址。",
+          "src": [
+            "ghostbee-pay",
+            "refund-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "如果你填写交易所的充值地址，请确认该交易所在这个网络上接收这种币。交易所的充值地址可能失效，充值到旧地址可能会丢失。",
+          "src": [
+            "kraken-recovery"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "未用余额只会退回到充值来源的地址。如果你从交易所充值，那通常是交易所的地址，交易所可能不会把币记入你的账户。为保留这个选项，请从你自己掌控的钱包充值。",
+          "src": [
+            "ghostbee-credit"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "btc-self-custody",
+      "title": "Bitcoin.org 常见问题：什么是自托管？",
+      "url": "https://bitcoin.org/en/faq#what-is-self-custody"
+    },
+    {
+      "id": "btc-keys",
+      "title": "Bitcoin.org 常见问题：为什么人们说“not your keys, not your coins”？",
+      "url": "https://bitcoin.org/en/faq#not-your-keys-not-your-coins"
+    },
+    {
+      "id": "btc-hot-cold",
+      "title": "Bitcoin.org 常见问题：热钱包和冷钱包",
+      "url": "https://bitcoin.org/en/faq#hot-wallet-vs-cold-wallet"
+    },
+    {
+      "id": "btc-wrong-address",
+      "title": "Bitcoin.org 常见问题：如果我把比特币发到错误的地址会怎样？",
+      "url": "https://bitcoin.org/en/faq#what-happens-if-i-send-bitcoins-to-the-wrong-address"
+    },
+    {
+      "id": "btc-recovery-phrase",
+      "title": "Bitcoin.org 常见问题：什么是恢复短语（助记词）？",
+      "url": "https://bitcoin.org/en/faq#what-is-a-recovery-phrase"
+    },
+    {
+      "id": "btc-backup",
+      "title": "Bitcoin.org 常见问题：如何备份我的钱包？",
+      "url": "https://bitcoin.org/en/faq#how-do-i-back-up-my-wallet"
+    },
+    {
+      "id": "btc-fee",
+      "title": "Bitcoin.org 常见问题：交易手续费是多少？",
+      "url": "https://bitcoin.org/en/faq#how-much-will-the-transaction-fee-be"
+    },
+    {
+      "id": "btc-online",
+      "title": "Bitcoin.org：保护你的钱包，谨慎使用在线服务",
+      "url": "https://bitcoin.org/en/secure-your-wallet#online"
+    },
+    {
+      "id": "btc-everyday",
+      "title": "Bitcoin.org：保护你的钱包，日常只放小额",
+      "url": "https://bitcoin.org/en/secure-your-wallet#everyday"
+    },
+    {
+      "id": "hmrc-carf",
+      "title": "GOV.UK（HMRC）：你需要向英国加密资产服务商提供的信息",
+      "url": "https://www.gov.uk/guidance/information-youll-need-to-give-to-uk-cryptoasset-service-providers"
+    },
+    {
+      "id": "fca-crypto",
+      "title": "FCA InvestSmart：加密货币基础",
+      "url": "https://www.fca.org.uk/investsmart/crypto-basics"
+    },
+    {
+      "id": "ton-deposits",
+      "title": "TON 文档：Gram 付款处理",
+      "url": "https://docs.ton.org/applications/payments/gram"
+    },
+    {
+      "id": "kraken-recovery",
+      "title": "Kraken 支持：加密资产充值找回",
+      "url": "https://support.kraken.com/articles/crypto-assets-deposit-recovery"
+    },
+    {
+      "id": "ghostbee-pay",
+      "title": "GhostBee 账户：用加密货币付款",
+      "url": "https://ghostbee.io/guide/account#h-pay"
+    },
+    {
+      "id": "ghostbee-credit",
+      "title": "GhostBee 账户：预付余额",
+      "url": "https://ghostbee.io/guide/account#h-credit"
+    },
+    {
+      "id": "refund-crypto",
+      "title": "退款政策：加密货币付款",
+      "url": "https://roambee.io/legal/refund#crypto-refunds"
+    },
+    {
+      "id": "tether-terms",
+      "title": "Tether：服务条款",
+      "url": "https://tether.to/en/legal/"
+    },
+    {
+      "id": "circle-terms",
+      "title": "Circle：USDC 条款",
+      "url": "https://www.circle.com/legal/usdc-terms"
+    }
+  ]
+}

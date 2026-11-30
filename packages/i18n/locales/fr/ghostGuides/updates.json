@@ -1,0 +1,210 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Des mises à jour sans y penser",
+  "summary": "Comment GrapheneOS se met à jour seul, les quelques réglages utiles, et pourquoi le redémarrage compte.",
+  "metaDescription": "Comment GrapheneOS se met à jour seul, ce que le serveur de mises à jour apprend, les réglages utiles, les mises à jour à l’étranger et le rôle du redémarrage.",
+  "lede": "À la fin, vous savez ce que le programme de mise à jour fait seul, vous l’avez réglé pour votre connexion et votre batterie, et vous savez quand redémarrer.",
+  "keywords": "mise à jour du système, OTA, mise à jour de sécurité, updater, Release channel, Stable, Beta, Permitted networks, itinérance, roaming, Unmetered, redémarrage automatique, redémarrer, App Store, Vanadium, changelog, notes de version",
+  "sections": [
+    {
+      "id": "how-it-works",
+      "h2": "Comment fonctionnent les mises à jour",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS cherche une nouvelle version environ toutes les 6 heures quand le téléphone a une connexion. Quand il en trouve une, il la télécharge et l’installe en arrière-plan. Un téléchargement interrompu reprend plus tard là où il s’était arrêté.",
+          "src": ["gos-usage-updates"]
+        },
+        {
+          "type": "p",
+          "text": "La nouvelle version s’installe sur une deuxième copie du système, pas sur celle que vous utilisez. Seul un redémarrage vous y fait passer. Si la nouvelle version ne démarre pas, le téléphone revient à la précédente, et le programme de mise à jour réessaie.",
+          "src": ["gos-usage-updates"]
+        },
+        {
+          "type": "p",
+          "text": "Quand une mise à jour est prête, une notification vous demande de redémarrer. Utilisez son bouton, ou redémarrez le téléphone comme d’habitude. Le programme de mise à jour fonctionne aussi quand le téléphone est verrouillé, même avant le premier déverrouillage après un redémarrage.",
+          "src": ["gos-usage-updates"]
+        },
+        {
+          "type": "p",
+          "text": "La plupart du temps, le téléphone ne télécharge que les changements entre votre version et la nouvelle (une mise à jour delta). Cela marche le mieux si vous redémarrez peu après chaque mise à jour.",
+          "src": ["gos-usage-updates"]
+        }
+      ]
+    },
+    {
+      "id": "what-the-server-learns",
+      "h2": "Ce que le serveur de mise à jour apprend",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Pour trouver votre mise à jour, le téléphone demande un fichier nommé d’après le modèle de l’appareil, votre canal de publication et votre version actuelle. Rien d’autre n’est envoyé avec la demande. Le serveur voit aussi l’adresse IP d’où vient la demande, comme tout serveur.",
+          "src": ["gos-faq-connections", "gos-usage-updates"]
+        },
+        {
+          "type": "p",
+          "text": "Les mises à jour sont signées, et le téléphone vérifie la signature avant d’installer quoi que ce soit. Il refuse aussi les versions plus anciennes. Vous n’avez donc pas à faire confiance au serveur pour le contenu de la mise à jour.",
+          "src": ["gos-usage-updates", "gos-faq-connections"]
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "h2": "Les réglages à regarder",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ouvrez <strong>Paramètres › Système › Mise à jour du système</strong>. Les valeurs par défaut conviennent à la plupart des gens. Voici les options :",
+          "src": ["gos-usage-updates-settings"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Check for updates</strong> : demande une vérification tout de suite. Elle attend quand même que les autres conditions ci-dessous soient remplies.",
+            "<strong>Release channel</strong> : Stable est le canal par défaut. Beta s’adresse à ceux qui veulent aider à tester, et suit en général Stable de près.",
+            "<strong>Permitted networks</strong> : les connexions que le programme de mise à jour peut utiliser. Voir plus bas.",
+            "<strong>Require battery above warning level</strong> : les mises à jour attendent tant que la batterie est faible.",
+            "<strong>Require device to be charging</strong> : les mises à jour ne se font que pendant la charge.",
+            "<strong>Automatic reboot</strong> : laisse le téléphone redémarrer seul après une mise à jour. L’option reste désactivée tant que vous ne l’activez pas."
+          ],
+          "src": ["gos-usage-updates-settings"]
+        },
+        {
+          "type": "shot",
+          "shot": "system-update",
+          "caption": "Paramètres › Système › Mise à jour du système, avec le canal de publication et l’état de la mise à jour"
+        }
+      ]
+    },
+    {
+      "id": "automatic-reboot",
+      "h2": "Redémarrage automatique",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Une mise à jour installée n’a aucun effet tant que le téléphone n’a pas redémarré. Avec <strong>Automatic reboot</strong>, le téléphone redémarre seul après une mise à jour, une fois resté longtemps inutilisé. Un téléphone que vous touchez rarement reste ainsi à jour sans votre aide.",
+          "src": ["gos-usage-updates-settings"]
+        },
+        {
+          "type": "p",
+          "text": "Si un redémarrage imprévu risque de tomber au mauvais moment, laissez l’option désactivée et redémarrez quand la notification vous le demande."
+        },
+        {
+          "type": "note",
+          "text": "C’est une autre fonction que le minuteur de redémarrage automatique d’un téléphone verrouillé. Voir <a href=\"/guide/locked-phone-protections\">Protéger le téléphone quand il est verrouillé</a>."
+        }
+      ]
+    },
+    {
+      "id": "abroad",
+      "h2": "Mettre à jour à l’étranger",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<strong>Permitted networks</strong> propose trois choix. <strong>Any</strong> est la valeur par défaut et utilise toutes les connexions. <strong>Non-roaming</strong> suspend les mises à jour quand la connexion mobile est marquée en itinérance. <strong>Unmetered</strong> les suspend sur les données mobiles et sur les réseaux Wi-Fi marqués comme limités.",
+          "src": ["gos-usage-updates-settings"]
+        },
+        {
+          "type": "p",
+          "text": "Une eSIM GhostBee a besoin de l’itinérance des données. Avec <strong>Non-roaming</strong> ou <strong>Unmetered</strong>, le programme de mise à jour attend donc le Wi-Fi. Cela économise les données de votre forfait. Mais vous pouvez rester des jours sans mise à jour si vous n’utilisez jamais le Wi-Fi.",
+          "src": ["gos-usage-updates-settings"]
+        },
+        {
+          "type": "p",
+          "text": "La taille des mises à jour varie : il n’y a pas de chiffre fixe à prévoir. Si votre forfait est petit, choisissez <strong>Unmetered</strong> et connectez-vous de temps en temps à un Wi-Fi de confiance."
+        },
+        {
+          "type": "shot",
+          "shot": "update-permitted-networks",
+          "caption": "Le choix Permitted networks : Any, Non-roaming ou Unmetered"
+        }
+      ]
+    },
+    {
+      "id": "keep-it-on",
+      "h2": "Gardez le programme de mise à jour actif",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "L’application System Updater peut être désactivée, mais la documentation de GrapheneOS le déconseille fortement. Des correctifs de sécurité sortent parfois hors du rythme mensuel habituel, et un téléphone sans programme de mise à jour les manque. Si c’est la consommation de données qui vous gêne, changez plutôt <strong>Permitted networks</strong>.",
+          "src": ["gos-usage-updates-disabling", "gos-faq-connections"]
+        }
+      ]
+    },
+    {
+      "id": "app-updates",
+      "h2": "Mises à jour des applis : App Store et Vanadium",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS a son propre client de dépôt d’applications, appelé <strong>App Store</strong>. Il met à jour certaines applis fournies avec le système, et les autres applis du dépôt GrapheneOS. Ces mises à jour peuvent arriver entre deux mises à jour du système.",
+          "src": ["gos-features-app-store", "gos-faq-connections"]
+        },
+        {
+          "type": "p",
+          "text": "Vanadium, le navigateur intégré, en fait partie. Il fournit aussi la WebView que les autres applis utilisent pour afficher des pages web : une mise à jour de Vanadium compte donc même si vous utilisez un autre navigateur. De nouvelles versions de Vanadium sont déjà sorties via l’App Store entre deux versions du système.",
+          "src": ["gos-features-vanadium", "gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "Les applis installées ailleurs se mettent à jour là où vous les avez prises, par exemple dans une autre boutique d’applis."
+        }
+      ]
+    },
+    {
+      "id": "release-notes",
+      "h2": "Ce qui a changé : les notes de version",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chaque version a son changelog sur la page officielle des versions. L’appli intégrée Info affiche les mêmes notes sur le téléphone : elle les télécharge depuis le site de GrapheneOS quand vous l’ouvrez.",
+          "src": ["gos-releases", "gos-faq-connections"]
+        },
+        {
+          "type": "tip",
+          "text": "Les notes de version signalent les nouveaux réglages et les menus modifiés. Un coup d’œil après une mise à jour vous dit si quelque chose a bougé sur votre téléphone."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-usage-updates",
+      "title": "Guide d’utilisation de GrapheneOS : mises à jour",
+      "url": "https://grapheneos.org/usage#updates"
+    },
+    {
+      "id": "gos-usage-updates-settings",
+      "title": "Guide d’utilisation de GrapheneOS : mises à jour, réglages",
+      "url": "https://grapheneos.org/usage#updates-settings"
+    },
+    {
+      "id": "gos-usage-updates-disabling",
+      "title": "Guide d’utilisation de GrapheneOS : mises à jour, désactivation",
+      "url": "https://grapheneos.org/usage#updates-disabling"
+    },
+    {
+      "id": "gos-faq-connections",
+      "title": "GrapheneOS FAQ : quelles connexions le système et les applis fournies établissent-ils par défaut ?",
+      "url": "https://grapheneos.org/faq#default-connections"
+    },
+    {
+      "id": "gos-features-app-store",
+      "title": "Fonctionnalités de GrapheneOS : le dépôt d’applications GrapheneOS",
+      "url": "https://grapheneos.org/features#grapheneos-app-repository"
+    },
+    {
+      "id": "gos-features-vanadium",
+      "title": "Fonctionnalités de GrapheneOS : Vanadium",
+      "url": "https://grapheneos.org/features#vanadium"
+    },
+    {
+      "id": "gos-releases",
+      "title": "Versions de GrapheneOS et changelogs",
+      "url": "https://grapheneos.org/releases"
+    }
+  ]
+}

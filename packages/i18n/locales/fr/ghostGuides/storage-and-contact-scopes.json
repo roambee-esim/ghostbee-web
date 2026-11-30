@@ -1,0 +1,187 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Storage Scopes et Contact Scopes",
+  "summary": "Laissez une appli croire qu’elle accède à vos fichiers ou contacts, pendant que vous décidez exactement de ce qu’elle voit.",
+  "metaDescription": "Storage Scopes et Contact Scopes de GrapheneOS : donnez à une app qui exige vos fichiers ou contacts seulement ceux que vous choisissez, rien de plus.",
+  "lede": "À la fin, vous pouvez donner à une appli qui exige l’accès aux fichiers ou aux contacts seulement les fichiers et contacts que vous choisissez, et rien de plus.",
+  "keywords": "Storage Scopes, Contact Scopes, autorisation fichiers, autorisation photos, accès aux médias, accès à tous les fichiers, autorisation contacts, carnet d’adresses, contacts messagerie, stockage partagé, sélecteur de fichiers, confidentialité",
+  "sections": [
+    {
+      "id": "how-storage-works",
+      "h2": "Comment fonctionne l’accès au stockage sur Android",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chaque appli a son propre stockage privé. Les autres applis ne peuvent pas le lire, l’appli n’a besoin d’aucune autorisation pour l’utiliser, et il est effacé quand vous la désinstallez.",
+          "src": ["gos-usage-storage"]
+        },
+        {
+          "type": "p",
+          "text": "Vos photos, téléchargements et documents sont dans le stockage partagé, que toutes les applis peuvent atteindre si vous le permettez. Même sans autorisation, une appli moderne peut y enregistrer de nouveaux fichiers et modifier ou supprimer ceux qu’elle a créés. Pour voir les fichiers des autres applis, il lui faut une autorisation, comme l’accès aux médias ou <strong>All files access</strong>.",
+          "src": ["gos-usage-storage"]
+        },
+        {
+          "type": "p",
+          "text": "Il y a aussi le sélecteur de fichiers du système. Vous choisissez un fichier ou un dossier, et l’appli n’obtient que cela, sans aucune autorisation.",
+          "src": ["gos-usage-storage"]
+        }
+      ]
+    },
+    {
+      "id": "storage-scopes",
+      "h2": "Storage Scopes : un accès à vos conditions",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Certaines applis refusent de fonctionner tant que vous n’accordez pas d’autorisation de stockage. Avec <strong>Storage Scopes</strong>, GrapheneOS dit à l’appli qu’elle a toutes les autorisations de stockage demandées. En réalité, elle n’en a aucune.",
+          "src": ["gos-usage-storage-scopes", "gos-features-storage-scopes"]
+        },
+        {
+          "type": "p",
+          "text": "L’appli peut toujours enregistrer des fichiers et voir ceux qu’elle a créés. Elle ne voit pas les fichiers des autres applis, sauf si vous les ajoutez. Vous pouvez ajouter un seul fichier ou un dossier entier, via le sélecteur de fichiers du système.",
+          "src": ["gos-usage-storage-scopes"]
+        },
+        {
+          "type": "warn",
+          "text": "Vous ne pouvez activer Storage Scopes que si l’appli n’a aucune autorisation de stockage. Si vous en avez accordé une, retirez-la d’abord dans <strong>Infos sur l’appli › Autorisations</strong>.",
+          "src": ["gos-usage-storage-scopes"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Appuyez longuement sur l’icône de l’appli et ouvrez <strong>Infos sur l’appli › Autorisations</strong>.",
+            "Ouvrez l’autorisation de stockage demandée par l’appli (photos, médias ou fichiers) et choisissez <strong>Storage Scopes</strong>.",
+            "Pour que l’appli voie des fichiers existants, ajoutez-les comme scopes : choisissez un fichier, ou un dossier pour tout son contenu."
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "storage-scopes-toggle",
+          "caption": "L’écran d’autorisation de stockage d’une appli, avec l’option Storage Scopes"
+        },
+        {
+          "type": "p",
+          "text": "Les applis anciennes qui utilisent l’ancien modèle de stockage passent au modèle moderne sous Storage Scopes. Une appli qui demande <strong>All files access</strong> peut écrire plus librement, par exemple un dossier à la racine. Elle n’obtient aucun droit de lecture en plus.",
+          "src": ["gos-usage-storage-scopes"]
+        }
+      ]
+    },
+    {
+      "id": "contact-scopes",
+      "h2": "Contact Scopes : un carnet d’adresses vide par défaut",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "L’autorisation Contacts normale, c’est tout ou rien : l’appli peut lire et modifier chaque contact du téléphone. Beaucoup de messageries ne démarrent pas sans elle.",
+          "src": ["gos-usage-contact-scopes"]
+        },
+        {
+          "type": "p",
+          "text": "Avec <strong>Contact Scopes</strong>, l’appli croit avoir l’autorisation Contacts, mais elle voit une liste vide. Vous ajoutez ensuite seulement ce qu’elle doit voir :",
+          "src": ["gos-usage-contact-scopes", "gos-features-contact-scopes"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Un numéro ou une adresse e-mail</strong> : l’appli obtient cette donnée et le nom du contact. Chaque numéro et chaque adresse s’ajoute séparément.",
+            "<strong>Un contact</strong> : toutes les données de ce contact, sauf la photo.",
+            "<strong>Un groupe</strong> (un libellé dans Contacts) : toutes les personnes de ce groupe."
+          ],
+          "src": ["gos-usage-contact-scopes"]
+        },
+        {
+          "type": "p",
+          "text": "L’appli ne voit jamais dans quel compte un contact est enregistré. Ce nom de compte est souvent votre adresse e-mail.",
+          "src": ["gos-usage-contact-scopes"]
+        },
+        {
+          "type": "shot",
+          "shot": "contact-scopes-add",
+          "caption": "Contact Scopes pour une appli, avec les options pour ajouter un numéro, un contact ou un groupe"
+        }
+      ]
+    },
+    {
+      "id": "no-writing",
+      "h2": "L’écriture est bloquée",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Avec Contact Scopes, l’appli ne peut pas du tout modifier vos contacts. Elle ne peut ni changer une donnée, ni ajouter, ni supprimer un contact. Votre carnet d’adresses reste tel que vous le tenez.",
+          "src": ["gos-usage-contact-scopes"]
+        }
+      ]
+    },
+    {
+      "id": "typical-setups",
+      "h2": "Réglages types",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>Une messagerie qui veut vos contacts</strong> : activez Contact Scopes et ajoutez seulement les personnes avec qui vous y parlez, ou un groupe créé pour cette appli.",
+            "<strong>Une appli qui veut vos photos pour envoyer une image</strong> : activez Storage Scopes et ajoutez le seul dossier depuis lequel vous partagez.",
+            "<strong>Une appli qui doit seulement enregistrer des fichiers</strong>, comme un scanner ou un enregistreur : Storage Scopes sans rien ajouter suffit souvent."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ce sont des exemples, pas des règles. Le but est toujours le même : l’appli fonctionne, et elle ne voit que ce que vous avez choisi."
+        }
+      ]
+    },
+    {
+      "id": "when-it-complains",
+      "h2": "Quand une appli se plaint encore",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>L’appli ne trouve plus des fichiers qu’elle a créés.</strong> Après une désinstallation puis une réinstallation, une appli sous Storage Scopes perd l’accès à ses anciens fichiers. Ajoutez-les de nouveau comme scopes.",
+            "<strong>Un fichier manque dans l’appli.</strong> Vérifiez que vous avez ajouté ce fichier ou son dossier, et pas un dossier voisin.",
+            "<strong>Personne n’apparaît dans la messagerie.</strong> C’est Contact Scopes qui fonctionne. Ajoutez les contacts que l’appli doit connaître."
+          ],
+          "src": ["gos-usage-storage-scopes", "gos-usage-contact-scopes"]
+        },
+        {
+          "type": "p",
+          "text": "Si une appli a vraiment besoin de l’autorisation complète, vous pouvez désactiver les scopes et l’accorder. Pensez plutôt à un profil utilisateur séparé pour cette appli : elle ne verra alors que les fichiers et contacts de ce profil. Voir <a href=\"/guide/profiles-and-private-space\">Profils utilisateur et espace privé</a>."
+        },
+        {
+          "type": "note",
+          "text": "Les libellés de ces écrans ont changé d’une version de GrapheneOS à l’autre. Si un nom ici ne correspond pas à votre téléphone, cherchez le mot Scopes dans les écrans d’autorisations de l’appli."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-usage-storage",
+      "title": "Guide d’utilisation de GrapheneOS : accès au stockage",
+      "url": "https://grapheneos.org/usage#storage-access"
+    },
+    {
+      "id": "gos-usage-storage-scopes",
+      "title": "Guide d’utilisation de GrapheneOS : Storage Scopes",
+      "url": "https://grapheneos.org/usage#storage-scopes"
+    },
+    {
+      "id": "gos-usage-contact-scopes",
+      "title": "Guide d’utilisation de GrapheneOS : Contact Scopes",
+      "url": "https://grapheneos.org/usage#contact-scopes"
+    },
+    {
+      "id": "gos-features-storage-scopes",
+      "title": "Fonctionnalités de GrapheneOS : Storage Scopes",
+      "url": "https://grapheneos.org/features#storage-scopes"
+    },
+    {
+      "id": "gos-features-contact-scopes",
+      "title": "Fonctionnalités de GrapheneOS : Contact Scopes",
+      "url": "https://grapheneos.org/features#contact-scopes"
+    }
+  ]
+}

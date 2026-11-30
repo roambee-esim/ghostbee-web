@@ -1,0 +1,240 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Consommation de données, économiseur de données et partage de connexion",
+  "summary": "Voyez quelles apps utilisent votre forfait, stoppez le gaspillage en arrière-plan et partagez les données avec un ordinateur via un point d’accès.",
+  "lede": "À la fin, vous voyez où vont vos données, vous limitez ce que les apps consomment en arrière-plan, et vous partagez les données de votre eSIM avec un autre appareil.",
+  "keywords": "consommation de données, données mobiles, consommation des applis, avertissement, limite de données, économiseur de données, données en arrière-plan, données sans restriction, point d’accès, partage de connexion, ordinateur portable, mises à jour en données mobiles, Nonstop",
+  "sections": [
+    {
+      "id": "see-usage",
+      "h2": "Où voir votre consommation",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Ouvrez <strong>Paramètres › Réseau et Internet › SIM</strong>. Le total de la période est en haut.",
+            "Touchez <strong>Consommation des données des applis</strong> pour un graphique et une liste des apps.",
+            "Utilisez la flèche à côté des dates pour choisir une autre période."
+          ],
+          "src": [
+            "pixel-usage"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "data-usage-sim",
+          "caption": "Consommation des données des applis pour l’eSIM, avec la période et la liste des apps"
+        },
+        {
+          "type": "note",
+          "text": "Le téléphone compte lui-même les données, et les réseaux peuvent compter autrement. Le chiffre qui met fin à votre forfait est celui du fournisseur. L’app GhostBee vous prévient quand les données d’un forfait sont épuisées.",
+          "src": [
+            "pixel-usage"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "warning-limit",
+      "h2": "Avertissements et limites",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Android peut vous avertir au niveau que vous choisissez, et couper les données mobiles à une limite.",
+          "src": [
+            "pixel-usage"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Ouvrez <strong>Paramètres › Réseau et Internet › SIM › Avertissement et limite de données</strong>.",
+            "Activez <strong>Définir un avertissement</strong> et saisissez une quantité. Vous recevez une notification quand vous l’atteignez.",
+            "Pour un arrêt net, activez <strong>Définir une limite de données</strong> et saisissez une quantité. Les données mobiles se coupent quand vous l’atteignez."
+          ],
+          "src": [
+            "pixel-usage"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Réglez la limite un peu en dessous de la taille de votre forfait, car le compte du téléphone et celui du fournisseur peuvent différer."
+        }
+      ]
+    },
+    {
+      "id": "data-saver",
+      "h2": "Économiseur de données et données en arrière-plan",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "L’économiseur de données empêche la plupart des apps d’utiliser les données mobiles en arrière-plan. Elles n’ont des données en arrière-plan qu’en Wi-Fi. L’app que vous utilisez peut toujours utiliser les données mobiles.",
+          "src": [
+            "pixel-datasaver"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Ouvrez <strong>Paramètres › Réseau et Internet › Économiseur de données</strong> et activez-le.",
+            "Dans <strong>Données sans restriction</strong>, autorisez les quelques apps qui doivent fonctionner en arrière-plan, comme une messagerie."
+          ],
+          "src": [
+            "pixel-datasaver"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "network-permission",
+      "h2": "L’autorisation Network pour économiser des données",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "L’autorisation Network de GrapheneOS coupe une app de tous les réseaux, données mobiles comprises. Pour les apps qui n’ont jamais besoin d’internet, c’est le moyen le plus simple de les empêcher d’utiliser votre forfait.",
+          "src": [
+            "gos-network"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "<a href=\"/guide/network-and-sensors-permissions\">Autorisations Network et Sensors</a> montre comment la désactiver à l’installation ou plus tard."
+        }
+      ]
+    },
+    {
+      "id": "updates-on-data",
+      "h2": "Mises à jour en données mobiles",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Les mises à jour de GrapheneOS peuvent être volumineuses. Le réglage <strong>Permitted networks</strong> de l’outil de mise à jour, dans <strong>Paramètres › Système › Mise à jour du système</strong>, décide où elles se téléchargent.",
+          "src": [
+            "gos-updates"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Any</strong> (par défaut) : n’importe quelle connexion, y compris votre eSIM.",
+            "<strong>Non-roaming</strong> : pas quand la connexion mobile est marquée en itinérance. Une eSIM GhostBee est en itinérance, les mises à jour attendent donc le Wi-Fi.",
+            "<strong>Unmetered</strong> : pas de données mobiles, et pas de réseaux Wi-Fi marqués comme limités."
+          ],
+          "src": [
+            "gos-updates"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Ne laissez pas les mises à jour en pause longtemps. Si vous les bloquez en données mobiles, connectez-vous régulièrement au Wi-Fi pour recevoir les mises à jour de sécurité."
+        }
+      ]
+    },
+    {
+      "id": "hotspot",
+      "h2": "Partager les données avec un point d’accès",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Un point d’accès permet à un ordinateur ou une tablette d’utiliser les données de votre eSIM en Wi-Fi. Jusqu’à 10 appareils peuvent s’y connecter.",
+          "src": [
+            "pixel-hotspot"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Désactivez d’abord l’économiseur de données. Un point d’accès Wi-Fi ne fonctionne pas tant qu’il est activé.",
+            "Ouvrez <strong>Paramètres › Réseau et Internet › Point d’accès et partage de connexion › Point d’accès Wi-Fi</strong>.",
+            "Choisissez un nom et un long mot de passe. Laissez <strong>Sécurité</strong> activée : ne choisissez jamais <strong>Aucune</strong>.",
+            "Laissez <strong>Désactiver automatiquement le point d’accès</strong> activé. Le point d’accès s’arrête alors quand rien n’est connecté.",
+            "Activez le point d’accès, puis connectez-y l’autre appareil."
+          ],
+          "src": [
+            "pixel-hotspot"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "hotspot-settings",
+          "caption": "Réglages du point d’accès Wi-Fi, avec la sécurité activée et l’arrêt automatique"
+        },
+        {
+          "type": "note",
+          "text": "Un ordinateur consomme souvent bien plus qu’un téléphone, par exemple pour ses propres mises à jour. Surveillez votre consommation tant qu’il est connecté."
+        }
+      ]
+    },
+    {
+      "id": "tethering-allowed",
+      "h2": "Votre forfait autorise-t-il le partage de connexion ?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Certains réseaux limitent le partage de connexion ou le facturent en plus. GrapheneOS retire les réglages opérateur qui soumettraient le partage à l’accord de l’opérateur, mais les conditions du forfait s’appliquent toujours.",
+          "src": [
+            "pixel-hotspot",
+            "gos-carrier-support"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Vérifiez les détails du forfait dans l’app GhostBee avant de compter sur un point d’accès. Les forfaits Nonstop sont pour un usage personnel : pas de revente, pas de serveurs et pas de point d’accès permanent."
+        }
+      ]
+    },
+    {
+      "id": "nonstop",
+      "h2": "Forfaits Nonstop et quota quotidien",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Un forfait Nonstop vous donne un quota quotidien à pleine vitesse. Ensuite, les données continuent à vitesse réduite jusqu’à la fin de la journée, et le quota repart le lendemain."
+        },
+        {
+          "type": "p",
+          "text": "L’app affiche le quota et la vitesse exacts de chaque forfait. L’avertissement d’Android compte par période, pas par jour : il ne suit donc pas le quota quotidien à votre place."
+        },
+        {
+          "type": "p",
+          "text": "<a href=\"/guide/nonstop-and-auto-renew\">Forfaits Nonstop, prolongation et renouvellement automatiques</a> explique comment un forfait Nonstop peut se prolonger avec votre crédit."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "pixel-usage",
+      "title": "Aide Pixel : réduire et gérer la consommation de données mobiles",
+      "url": "https://support.google.com/pixelphone/answer/2819524?hl=en"
+    },
+    {
+      "id": "pixel-datasaver",
+      "title": "Aide Pixel : consommer moins de données mobiles avec l’économiseur de données",
+      "url": "https://support.google.com/pixelphone/answer/7055392?hl=en"
+    },
+    {
+      "id": "pixel-hotspot",
+      "title": "Aide Pixel : partager une connexion mobile via un point d’accès",
+      "url": "https://support.google.com/pixelphone/answer/2812516?hl=en"
+    },
+    {
+      "id": "gos-network",
+      "title": "Fonctions de GrapheneOS : autorisation Network",
+      "url": "https://grapheneos.org/features#network-permission-toggle"
+    },
+    {
+      "id": "gos-updates",
+      "title": "Guide d’utilisation de GrapheneOS : mises à jour, réglages",
+      "url": "https://grapheneos.org/usage#updates-settings"
+    },
+    {
+      "id": "gos-carrier-support",
+      "title": "Fonctions de GrapheneOS : large prise en charge des opérateurs sans accès intrusif",
+      "url": "https://grapheneos.org/features#broad-carrier-support"
+    }
+  ]
+}

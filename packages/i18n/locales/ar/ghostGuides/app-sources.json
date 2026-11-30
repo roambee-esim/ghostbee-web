@@ -1,0 +1,268 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "من أين تحصل على التطبيقات في GrapheneOS",
+  "summary": "App Store في GrapheneOS ومتجر Play وAccrescent وObtainium وF-Droid وIzzyOnDroid وملفات APK المباشرة: من يوقّع كل تطبيق، وبمن تثق.",
+  "lede": "في النهاية، تستطيع أن تقول عن أي مصدر للتطبيقات من يبنيها ويوقّعها، وبمن يجب أن تثق، وما الذي يتحقق منه Android عنك في كل تحديث.",
+  "keywords": "متجر تطبيقات, متجر Play, Accrescent, Obtainium, F-Droid, IzzyOnDroid, APK, تثبيت يدوي, مفتاح التوقيع, تحديثات, مستودع, مفتوح المصدر",
+  "sections": [
+    {
+      "id": "who-signs",
+      "h2": "السؤال المهم: من يوقّع التطبيق",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "يُوقَّع كل تطبيق Android بمفتاح قبل أن يمكن تثبيته. عندما يصل تحديث، يقارن Android شهادة توقيعه بشهادة التطبيق المثبّت، ولا يسمح بالتحديث إلا إذا تطابقتا.",
+          "src": [
+            "android-app-signing"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "لذا اسأل عن كل مصدر: من يبني الملف، ومن يحمل مفتاح التوقيع، ومن يستطيع استبدال التطبيق بآخر. يحصل كل مصدر أدناه على النقاط الثلاث نفسها: ما هو، ومن يوقّع، وبمن تثق. إنها تصف؛ ولا ترتّب."
+        },
+        {
+          "type": "note",
+          "text": "التطبيقات والمتاجر المذكورة هنا أمثلة، وليست توصيات."
+        }
+      ]
+    },
+    {
+      "id": "grapheneos-app-store",
+      "h2": "App Store في GrapheneOS",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>ما هو:</strong> عميل متجر التطبيقات الذي يأتي مع GrapheneOS، لمستودع المشروع نفسه.",
+            "<strong>ما يقدّمه:</strong> تطبيقات GrapheneOS الخاصة ونسخة مرآة من Google Play لميزة Google Play المعزول.",
+            "<strong>بمن تثق:</strong> بمشروع GrapheneOS، الذي تثق به أصلًا في نظام التشغيل."
+          ],
+          "src": [
+            "gos-features-repo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "play-store",
+      "h2": "متجر Google Play (عبر Play المعزول)",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>ما هو:</strong> متجر Google، مثبّتًا كتطبيق عادي معزول. تحتاج إلى حساب Google لتثبيت التطبيقات منه.",
+            "<strong>من يوقّع:</strong> للتطبيقات المنشأة منذ أغسطس 2021، تحتفظ Google بمفتاح توقيع التطبيق وتوقّع ملفات APK التي تسلّمها (Play App Signing). يوقّع المطوّر الملف المرفوع فقط.",
+            "<strong>بمن تثق:</strong> بالمطوّر وبـGoogle. يطلب متجر Play موافقتك عليه مصدرًا للتطبيقات وعند كل تثبيت."
+          ],
+          "src": [
+            "android-app-signing",
+            "gos-usage-installation",
+            "gos-features-play"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "راجع <a href=\"/guide/sandboxed-google-play\">Google Play في بيئة معزولة</a> لمعرفة أين تثبّته وما الذي يصل إليه."
+        }
+      ]
+    },
+    {
+      "id": "accrescent",
+      "h2": "Accrescent",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>ما هو:</strong> متجر تطبيقات مستقل يركّز على الأمان والخصوصية، لنظام Android 10 وما بعده، دون حساب. يصف نفسه بأنه برنامج في مرحلة ألفا.",
+            "<strong>من يوقّع:</strong> يحتفظ المطوّرون بمفاتيح توقيعهم. يوقّع Accrescent بيانات المتجر الوصفية ويقول إنه يتحقق من المفتاح حتى في التثبيت الأول.",
+            "<strong>بمن تثق:</strong> بالمطوّر وبتوقيع Accrescent للبيانات الوصفية."
+          ],
+          "src": [
+            "accrescent-home"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "لا يقبل Accrescent حاليًا طلبات انضمام جديدة من المطوّرين. وGhostBee ليس عليه.",
+          "src": [
+            "accrescent-new-app"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "obtainium",
+      "h2": "Obtainium (مباشرة من إصدارات المطوّر)",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>ما هو:</strong> تطبيق يثبّت ملفات APK ويحدّثها من المكان الذي ينشرها فيه المطوّر. قد يكون ذلك صفحة إصدارات على GitHub أو GitLab أو Forgejo أو SourceHut، أو مستودعًا، أو صفحة ويب فيها رابط إلى APK.",
+            "<strong>من يوقّع:</strong> المطوّر. لا يبني Obtainium شيئًا ولا يوقّعه.",
+            "<strong>بمن تثق:</strong> بالمطوّر وبصفحة الإصدارات التي أضفتها. تُقرأ بعض المصادر باستخراج البيانات من صفحات الويب، وقد يتعطل ذلك عندما يتغيّر الموقع."
+          ],
+          "src": [
+            "obtainium"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "في التثبيت الأول، ليس لدى Android ما يقارن به المفتاح. افحص شهادة التوقيع بنفسك قبل التثبيت، مثلًا باستخدام AppVerifier. راجع <a href=\"/guide/verify-an-apk\">فحص ملف APK</a>.",
+          "src": [
+            "android-app-signing",
+            "appverifier"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fdroid-izzyondroid",
+      "h2": "F-Droid وIzzyOnDroid",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "F-Droid"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>ما هو:</strong> مستودع لتطبيقات حرة ومفتوحة المصدر، يُستخدم عبر عميل F-Droid أو عميل متوافق آخر.",
+            "<strong>من يبني ويوقّع:</strong> يبني F-Droid التطبيقات من الشيفرة المصدرية. وافتراضيًا يوقّع كل تطبيق بمفتاح يحتفظ به لذلك التطبيق، على جهاز غير متصل بالشبكة. عندما يكون بناء تطبيق قابلًا لإعادة الإنتاج، يمكن لـF-Droid أن يوزّع بدلًا من ذلك ملف APK الذي وقّعه المطوّر.",
+            "<strong>بمن تثق:</strong> بعملية البناء والتوقيع في F-Droid، أو بالمطوّر للتطبيقات الموزّعة بتوقيعه، إضافةً إلى مفتاح توقيع المستودع."
+          ],
+          "src": [
+            "fdroid-security",
+            "fdroid-rb"
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "IzzyOnDroid"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>ما هو:</strong> مستودع يعمل مع عملاء F-Droid ويقدّم ملفات APK الخاصة بالمطوّرين أنفسهم، مأخوذة في الغالب من صفحات إصداراتهم.",
+            "<strong>من يوقّع:</strong> المطوّر. يسجّل IzzyOnDroid مفتاح التوقيع عند إضافة التطبيق، ويستبعد أي تحديث موقّع بمفتاح آخر.",
+            "<strong>بمن تثق:</strong> بالمطوّر وبفحوص IzzyOnDroid، ومنها فحص المكتبات وأدوات التتبع. تحمل بعض التطبيقات شارة البناء القابل لإعادة الإنتاج."
+          ],
+          "src": [
+            "izzy-info"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "لا يستطيع تطبيق من مصدر أن يحدّث ببساطة تطبيقًا من مصدر آخر إذا كانا موقّعين بمفتاحين مختلفين. اختر لكل تطبيق مصدرًا واحدًا والتزم به.",
+          "src": [
+            "android-app-signing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "direct-apks",
+      "h2": "ملفات APK المباشرة (مثل GhostBee)",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>ما هو:</strong> ملف APK تنزّله من موقع المطوّر نفسه.",
+            "<strong>من يوقّع:</strong> المطوّر.",
+            "<strong>بمن تثق:</strong> بالمطوّر وبالموقع. تفحص الملف والشهادة بنفسك، وتبحث عن التحديثات بنفسك، إلا إذا أضفت الصفحة إلى Obtainium."
+          ],
+          "src": [
+            "android-app-signing"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "يُنشر GhostBee بهذه الطريقة: ملف APK موقّع منا، مع بصمة SHA-256 له وبصمة الشهادة على صفحة <a href=\"/guide/download\">التنزيل</a>."
+        }
+      ]
+    },
+    {
+      "id": "updates-and-keys",
+      "h2": "التحديثات ومفاتيح التوقيع: ما يتحقق منه Android عنك",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "بعد التثبيت الأول، يحميك Android في كل تحديث: لا يستطيع ملف APK موقّع بمفتاح مختلف أن يحلّ محل التطبيق. والمطوّر الذي يفقد مفتاحه لا يستطيع نشر تحديثات للتطبيق نفسه أبدًا.",
+          "src": [
+            "android-app-signing"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "التثبيت الأول هو اللحظة الحاسمة. افحص الشهادة حينها.",
+            "لا يستطيع Android أن يخبرك هل المطوّر أمين. المفتاح المتطابق يثبت أن التحديث جاء من حامل المفتاح نفسه كما من قبل، لا أكثر.",
+            "إذا أردت نقل تطبيق مثبّت إلى مصدر يوقّعه بمفتاح آخر، فعليك إلغاء تثبيته أولًا."
+          ],
+          "src": [
+            "android-app-signing"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "android-app-signing",
+      "title": "Android Developers: Sign your app",
+      "url": "https://developer.android.com/studio/publish/app-signing"
+    },
+    {
+      "id": "gos-features-repo",
+      "title": "ميزات GrapheneOS: مستودع تطبيقات GrapheneOS",
+      "url": "https://grapheneos.org/features#grapheneos-app-repository"
+    },
+    {
+      "id": "gos-features-play",
+      "title": "ميزات GrapheneOS: Sandboxed Google Play",
+      "url": "https://grapheneos.org/features#sandboxed-google-play"
+    },
+    {
+      "id": "gos-usage-installation",
+      "title": "دليل استخدام GrapheneOS: Sandboxed Google Play، التثبيت",
+      "url": "https://grapheneos.org/usage#sandboxed-google-play-installation"
+    },
+    {
+      "id": "accrescent-home",
+      "title": "Accrescent",
+      "url": "https://accrescent.app/"
+    },
+    {
+      "id": "accrescent-new-app",
+      "title": "وثائق Accrescent: نشر تطبيق جديد",
+      "url": "https://accrescent.app/docs/guide/getting-started/new-app/"
+    },
+    {
+      "id": "obtainium",
+      "title": "Obtainium على GitHub",
+      "url": "https://github.com/ImranR98/Obtainium"
+    },
+    {
+      "id": "appverifier",
+      "title": "AppVerifier على GitHub",
+      "url": "https://github.com/soupslurpr/AppVerifier"
+    },
+    {
+      "id": "fdroid-security",
+      "title": "وثائق F-Droid: Security Model",
+      "url": "https://f-droid.org/en/docs/Security_Model/"
+    },
+    {
+      "id": "fdroid-rb",
+      "title": "وثائق F-Droid: Reproducible Builds",
+      "url": "https://f-droid.org/en/docs/Reproducible_Builds/"
+    },
+    {
+      "id": "izzy-info",
+      "title": "IzzyOnDroid: معلومات عن هذا المستودع",
+      "url": "https://apt.izzysoft.de/fdroid/index/info"
+    }
+  ]
+}

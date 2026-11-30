@@ -1,0 +1,257 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "منصة تداول أم محفظتك الخاصة؟",
+  "summary": "ما الذي يتغير حين تدفع من حساب على منصة تداول أو من محفظة تتحكم فيها: من يحمل المفاتيح، ومن يحتفظ بالسجلات، وإلى أين يمكن أن يذهب الاسترداد.",
+  "lede": "في النهاية ستعرف من يحمل عملاتك في كل حالة، وما الذي يعرفه كل طرف، وأي عنوان استرداد تعطينا.",
+  "keywords": "منصة تداول, حفظ لدى طرف ثالث, حفظ ذاتي, محفظتك الخاصة, تطبيق محفظة, محفظة ساخنة, محفظة باردة, مفاتيح خاصة, عبارة البذرة, عبارة الاسترداد, KYC, الهوية, الإبلاغ الضريبي, CARF, عنوان الاسترداد, سحب",
+  "sections": [
+    {
+      "id": "custody",
+      "h2": "الحفظ في جملة واحدة",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "من يحمل المفاتيح الخاصة يتحكم في العملات. في منصة التداول تحملها المنصة نيابة عنك (الحفظ لدى طرف ثالث). وفي محفظتك الخاصة تحملها أنت (الحفظ الذاتي).",
+          "src": [
+            "btc-self-custody",
+            "btc-keys"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "custody-diagram",
+          "kind": "diagram",
+          "caption": "طريقان إلى عنوان GhostBee نفسه: من منصة تحمل المفاتيح نيابة عنك، ومن محفظة تحمل أنت مفاتيحها"
+        }
+      ]
+    },
+    {
+      "id": "from-an-exchange",
+      "h2": "الدفع من منصة تداول",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "الدفع من منصة تداول غالبًا هو الأسهل: عملاتك موجودة هناك، وتطبيقها يتولى الإرسال. ومع ذلك تختار الشبكة وتتحقق من العنوان بنفسك."
+        },
+        {
+          "type": "p",
+          "text": "تعرف المنصة من أنت وتسجّل عملية السحب: العنوان والمبلغ والوقت. ففي المملكة المتحدة مثلًا يجب أن تعطي كل خدمة عملات مشفرة تستخدمها اسمك الكامل وتاريخ ميلادك وعنوانك ورقمك الضريبي. وتقدّم هذه الخدمات تقارير إلى HMRC، وفق قواعد تشمل اتفاقًا دوليًا لتبادل البيانات بين الدول.",
+          "src": [
+            "hmrc-carf"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "ما دامت العملات على منصة، فأنت تعتمد على تلك الشركة. قد تتعرض المنصات للاختراق أو تفلس أو تجمّد عمليات السحب. وتحذر الجهة الرقابية البريطانية FCA من أنه لا توجد حماية في العملات المشفرة إذا حدث خطأ.",
+          "src": [
+            "btc-online",
+            "fca-crypto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "own-wallet",
+      "h2": "الدفع من محفظتك الخاصة",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "في محفظتك الخاصة لا تقف أي شركة بينك وبين عملاتك: لا يمكن لأي منصة أن تضيّعها أو تؤخر السحب. في المقابل، الأخطاء مسؤوليتك. المعاملة المؤكدة لا يمكن التراجع عنها، ولا أحد يستطيع استعادة مفتاح ضائع نيابة عنك.",
+          "src": [
+            "btc-self-custody",
+            "btc-wrong-address"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "الحفظ الذاتي لا يغيّر قواعد العملة المستقرة. تستطيع Tether وCircle حظر عنوان، فلا يمكن نقل رموزهما الموجودة فيه (USDT أو USDC)، أيًا كان من يحمل المفاتيح.",
+          "src": [
+            "tether-terms",
+            "circle-terms"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "تطبيق المحفظة على الهاتف محفظة «ساخنة»: مفاتيحها على جهاز متصل بالإنترنت. احتفظ فيها بمبالغ صغيرة للإنفاق فقط، مثل النقود في الجيب.",
+          "src": [
+            "btc-hot-cold",
+            "btc-everyday"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wallet-apps",
+      "h2": "اختيار تطبيق محفظة على GrapheneOS",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "لا نوصي بأي تطبيق محفظة. هذه أسئلة يمكنك طرحها عن أي منها:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "هل يدعم العملة <em>والشبكة</em> اللتين ستدفع بهما؟",
+            "لمدفوعات TON: هل يستطيع إضافة تعليق (memo) إلى التحويل؟",
+            "هل يعرض رسوم الشبكة قبل أن تؤكد؟",
+            "هل تحصل عليه من قناة الإصدار الخاصة بالمطوّر نفسه، وهل يمكنك التحقق من أنه أصلي؟",
+            "هل يتيح نسخ المحفظة احتياطيًا بعبارة استرداد تكتبها؟"
+          ],
+          "src": [
+            "ton-deposits",
+            "btc-fee",
+            "btc-backup"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seed-phrases",
+      "h2": "عبارة محفظتك ليست عبارة GhostBee",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "تعطيك معظم المحافظ عبارة استرداد (عبارة البذرة) عند إنشائها. ومن يملكها يستطيع أخذ العملات من تلك المحفظة.",
+          "src": [
+            "btc-recovery-phrase"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "عبارة الاسترداد في GhostBee شيء مختلف. هي لتسجيل الدخول إلى حساب GhostBee ولا تحتوي على أي عملات. لا تستخدم إحداهما مكان الأخرى أبدًا."
+        },
+        {
+          "type": "warn",
+          "text": "اكتب كل عبارة على ورق أو انقشها على معدن، واحفظها دون اتصال بالإنترنت. لا تخزّنها كصورة أو في خدمة سحابية أو في مدير كلمات مرور. لن يطلبها منك أي طرف جاد، بما في ذلك دعم GhostBee.",
+          "src": [
+            "btc-backup",
+            "btc-recovery-phrase"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refund-addresses",
+      "h2": "عناوين الاسترداد ومنصات التداول",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "يذهب استرداد الطلب إلى عنوان تعطيه في التطبيق. ويُدفع بالعملة نفسها وعلى الشبكة نفسها التي دفعت بها. ولا يلزم أن يكون العنوان الذي دفعت منه.",
+          "src": [
+            "ghostbee-pay",
+            "refund-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "إذا أعطيت عنوان إيداع لمنصة تداول، فتحقق من أن المنصة تقبل تلك العملة على تلك الشبكة. قد تنتهي صلاحية عناوين الإيداع في المنصات، وقد يضيع الإيداع إلى عنوان قديم.",
+          "src": [
+            "kraken-recovery"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "لا يُسترد الرصيد غير المستخدم إلا إلى العنوان الذي جاء منه الشحن. إذا شحنت من منصة تداول، فهذا عادة عنوان للمنصة، وقد لا تضيف العملات إلى حسابك. لتُبقي هذا الخيار متاحًا، اشحن من محفظة تتحكم فيها.",
+          "src": [
+            "ghostbee-credit"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "btc-self-custody",
+      "title": "الأسئلة الشائعة في Bitcoin.org: ما الحفظ الذاتي؟",
+      "url": "https://bitcoin.org/en/faq#what-is-self-custody"
+    },
+    {
+      "id": "btc-keys",
+      "title": "الأسئلة الشائعة في Bitcoin.org: لماذا يقال «not your keys, not your coins»؟",
+      "url": "https://bitcoin.org/en/faq#not-your-keys-not-your-coins"
+    },
+    {
+      "id": "btc-hot-cold",
+      "title": "الأسئلة الشائعة في Bitcoin.org: المحفظة الساخنة والمحفظة الباردة",
+      "url": "https://bitcoin.org/en/faq#hot-wallet-vs-cold-wallet"
+    },
+    {
+      "id": "btc-wrong-address",
+      "title": "الأسئلة الشائعة في Bitcoin.org: ماذا يحدث إذا أرسلت بيتكوين إلى عنوان خاطئ؟",
+      "url": "https://bitcoin.org/en/faq#what-happens-if-i-send-bitcoins-to-the-wrong-address"
+    },
+    {
+      "id": "btc-recovery-phrase",
+      "title": "الأسئلة الشائعة في Bitcoin.org: ما عبارة الاسترداد (عبارة البذرة)؟",
+      "url": "https://bitcoin.org/en/faq#what-is-a-recovery-phrase"
+    },
+    {
+      "id": "btc-backup",
+      "title": "الأسئلة الشائعة في Bitcoin.org: كيف أنسخ محفظتي احتياطيًا؟",
+      "url": "https://bitcoin.org/en/faq#how-do-i-back-up-my-wallet"
+    },
+    {
+      "id": "btc-fee",
+      "title": "الأسئلة الشائعة في Bitcoin.org: كم ستكون رسوم المعاملة؟",
+      "url": "https://bitcoin.org/en/faq#how-much-will-the-transaction-fee-be"
+    },
+    {
+      "id": "btc-online",
+      "title": "Bitcoin.org: حماية محفظتك، الحذر من الخدمات عبر الإنترنت",
+      "url": "https://bitcoin.org/en/secure-your-wallet#online"
+    },
+    {
+      "id": "btc-everyday",
+      "title": "Bitcoin.org: حماية محفظتك، مبالغ صغيرة للاستخدام اليومي",
+      "url": "https://bitcoin.org/en/secure-your-wallet#everyday"
+    },
+    {
+      "id": "hmrc-carf",
+      "title": "GOV.UK (HMRC): المعلومات التي يجب تقديمها لمزودي خدمات الأصول المشفرة في المملكة المتحدة",
+      "url": "https://www.gov.uk/guidance/information-youll-need-to-give-to-uk-cryptoasset-service-providers"
+    },
+    {
+      "id": "fca-crypto",
+      "title": "FCA InvestSmart: أساسيات العملات المشفرة",
+      "url": "https://www.fca.org.uk/investsmart/crypto-basics"
+    },
+    {
+      "id": "ton-deposits",
+      "title": "توثيق TON: معالجة مدفوعات Gram",
+      "url": "https://docs.ton.org/applications/payments/gram"
+    },
+    {
+      "id": "kraken-recovery",
+      "title": "دعم Kraken: استرداد إيداعات الأصول المشفرة",
+      "url": "https://support.kraken.com/articles/crypto-assets-deposit-recovery"
+    },
+    {
+      "id": "ghostbee-pay",
+      "title": "حساب GhostBee: الدفع بالعملات المشفرة",
+      "url": "https://ghostbee.io/guide/account#h-pay"
+    },
+    {
+      "id": "ghostbee-credit",
+      "title": "حساب GhostBee: الرصيد المسبق الدفع",
+      "url": "https://ghostbee.io/guide/account#h-credit"
+    },
+    {
+      "id": "refund-crypto",
+      "title": "سياسة الاسترداد: الدفعات بالعملات المشفرة",
+      "url": "https://roambee.io/legal/refund#crypto-refunds"
+    },
+    {
+      "id": "tether-terms",
+      "title": "Tether: شروط الخدمة",
+      "url": "https://tether.to/en/legal/"
+    },
+    {
+      "id": "circle-terms",
+      "title": "Circle: شروط USDC",
+      "url": "https://www.circle.com/legal/usdc-terms"
+    }
+  ]
+}

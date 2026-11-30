@@ -1,0 +1,217 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Deine Wiederherstellungsphrase aufbewahren",
+  "summary": "Papier oder Metall, zwei Orte, keine Fotos: So bleiben deine 12 Wörter jahrelang lesbar, und so prüfst du, dass du sie richtig aufgeschrieben hast.",
+  "lede": "Am Ende ist deine Wiederherstellungsphrase aufgeschrieben, an zwei sicheren Orten verwahrt und einmal geprüft.",
+  "keywords": "Wiederherstellungsphrase, Seed-Phrase, 12 Wörter, Mnemonic, BIP39, Backup, Sicherung, Papier, Metallplatte, Stahl, Phrase verloren, neue Phrase, Phrase ersetzen, Phrase prüfen",
+  "sections": [
+    {
+      "id": "what-it-is",
+      "h2": "Was die Phrase ist",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Deine Wiederherstellungsphrase besteht aus 12 englischen Wörtern. Die App erzeugt sie beim Erstellen des Kontos auf deinem Telefon und zeigt sie einmal. Zusammen mit deinem Handle meldet sie dich auf jedem Telefon an."
+        },
+        {
+          "type": "p",
+          "text": "Die Wörter stammen aus BIP39, einem offenen Standard mit einer festen Liste von 2048 Wörtern. Jedes Wort steht für 11 Bit, 12 Wörter enthalten also 128 Bit Zufall plus eine 4-Bit-Prüfsumme. Wegen der Prüfsumme fällt eine Phrase mit falschem Wort meist durch die Prüfung.",
+          "src": [
+            "bip39"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Die englische Liste ist so gewählt, dass die ersten vier Buchstaben eines Wortes reichen, um es von allen anderen zu unterscheiden.",
+          "src": [
+            "bip39",
+            "bip39-english"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-phrase",
+          "caption": "Die GhostBee App zeigt einmalig eine Demo-Wiederherstellungsphrase, Screenshots sind gesperrt"
+        }
+      ]
+    },
+    {
+      "id": "why-we-cant-recover",
+      "h2": "Warum wir sie nicht wiederherstellen können",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Die Phrase verlässt dein Telefon nie. Die App sendet nur einen Einweg-Nachweis aus deinem Handle und der Phrase, und unser Server speichert einen Hash dieses Nachweises mit geheimem Schlüssel. Nichts davon lässt sich in deine Wörter zurückverwandeln."
+        },
+        {
+          "type": "p",
+          "text": "Es gibt keine E-Mail und keine Telefonnummer, mit der sich das Konto zurücksetzen ließe. Verlierst du die Phrase und hast keinen Passkey, kann dich niemand wieder hineinlassen, auch wir nicht. Guthaben im Konto geht dann mit verloren."
+        }
+      ]
+    },
+    {
+      "id": "paper",
+      "h2": "Papier: so schreiben, dass es lesbar bleibt",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Nimm normales, festes Papier und einen Stift, der nicht verschmiert.",
+            "Schreib die Wörter in Druckbuchstaben, nummeriert von 1 bis 12, in der Reihenfolge der App.",
+            "Schreib deinen Handle auf dasselbe Blatt. Zum Anmelden brauchst du beides.",
+            "Vergleiche jedes Wort Buchstabe für Buchstabe mit dem Bildschirm, bevor du auf <strong>Ich habe sie aufgeschrieben</strong> tippst.",
+            "Mach auf dieselbe Weise eine zweite Abschrift von Hand."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Der Phrase-Bildschirm sperrt Screenshots und hat absichtlich keine Kopieren-Taste. Deine Kopien gibt es nur auf Papier."
+        }
+      ]
+    },
+    {
+      "id": "metal",
+      "h2": "Metall: gegen Feuer und Wasser",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Papier brennt, verblasst und wird nass. Buchstaben, die in eine Stahlplatte gestanzt oder graviert sind, halten viel länger. Platten und Kapseln dafür verkaufen mehrere Hersteller; wir empfehlen keinen."
+        },
+        {
+          "type": "p",
+          "text": "Weil die ersten vier Buchstaben jedes Wort eindeutig machen, haben manche Platten nur Platz für vier Buchstaben pro Wort. Beim Anmelden tippst du die vollen Wörter, und die App schlägt sie aus der Liste vor.",
+          "src": [
+            "bip39",
+            "bip39-english"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Vergleiche die Metallkopie danach mit deiner Papierkopie. Ein Fehler beim Stanzen fällt leicht nicht auf."
+        },
+        {
+          "type": "shot",
+          "shot": "phrase-on-metal",
+          "kind": "photo",
+          "caption": "Eine Stahlplatte mit eingestanzter Beispielphrase, markiert mit EXAMPLE, keine echte Phrase"
+        }
+      ]
+    },
+    {
+      "id": "where-to-keep",
+      "h2": "Wo du sie aufbewahrst und warum du sie nicht teilst",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Bewahre zwei vollständige Kopien an zwei Orten auf, über die du bestimmst, zum Beispiel zu Hause und bei einer Person, der du vertraust.",
+            "Wähle zu Hause einen Platz, an dem sie nicht weggeworfen wird, und nicht neben dem Telefon.",
+            "Überleg dir gut, ob du eine Kopie auf Reisen mitnimmst. Ohne sie funktionieren eine angemeldete App oder ein Passkey weiter, aber Aktionen, die nach der Phrase fragen, müssen bis zu Hause warten."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Teile die 12 Wörter nicht in Teile auf. Wer eine Hälfte findet, muss viel weniger Wörter erraten. Und verlierst du eine Hälfte, ist die Phrase weg. Zwei vollständige Kopien sind einfacher und sicherer.",
+          "src": [
+            "bip39"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "never",
+      "h2": "So niemals aufbewahren",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Als Foto oder Screenshot.",
+            "In einer Cloud-Notiz, einem Cloud-Speicher oder einem Dokument auf deinem Computer.",
+            "In einem Passwort-Manager. Liegt dort auch dein Passkey, würde ein einziger Einbruch beide Wege in dein Konto verraten.",
+            "In einer E-Mail, einer Chat-Nachricht oder einer Nachricht an dich selbst.",
+            "Auf einer anderen Website oder in einer anderen App als GhostBee."
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Wir fragen nie nach deiner Wiederherstellungsphrase. Wer danach fragt, ist nicht von uns, egal was er sagt."
+        }
+      ]
+    },
+    {
+      "id": "test-it",
+      "h2": "Teste sie",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Teste deine Papierkopie, solange du noch angemeldet bist. Ist ein Wort falsch, kannst du es dann noch korrigieren."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Öffne in der App <strong>Konto</strong> und tippe auf <strong>Wiederherstellungsphrase prüfen</strong>.",
+            "Tippe die 12 Wörter von deinem Papier ein. Nichts wird gespeichert; die Prüfung meldet dich mit der Phrase neu an.",
+            "Sagt die App, dass die Phrase richtig ist, bist du fertig.",
+            "Passt sie nicht, such auf dem Papier nach einem falsch geschriebenen oder vertauschten Wort. Findest du den Fehler nicht, erstelle eine neue Phrase (siehe unten)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Der echte Test ist die Anmeldung auf einem zweiten Telefon oder nach einer Neuinstallation der App. Nimm dafür deinen Handle und die Papierkopie."
+        }
+      ]
+    },
+    {
+      "id": "family",
+      "h2": "Wenn jemand anderes sie brauchen könnte",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Wer in dein Konto muss, zum Beispiel jemand aus der Familie, braucht deinen Handle und die Phrase. Wer beides hat, kann das Konto samt Guthaben nutzen."
+        },
+        {
+          "type": "p",
+          "text": "Eine Möglichkeit ist ein verschlossener Umschlag bei deinen wichtigen Unterlagen. Leg Handle, Phrase und eine kurze Notiz hinein: was GhostBee ist und wo es die App gibt. Sag der Person, wo der Umschlag liegt, nicht was drin ist."
+        }
+      ]
+    },
+    {
+      "id": "rotate",
+      "h2": "Die Phrase ersetzen",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Erstelle eine neue Phrase, wenn jemand deine gesehen haben könnte oder eine Kopie verloren ist."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Öffne <strong>Konto</strong> und tippe unter <strong>Neue Wiederherstellungsphrase</strong> auf <strong>Neue Phrase erstellen</strong>.",
+            "Gib deine aktuelle Phrase ein.",
+            "Schreib die neuen Wörter wie oben auf Papier und prüfe sie.",
+            "Vernichte alle Kopien der alten Phrase."
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Eine neue Phrase meldet alle anderen Sitzungen ab und entfernt alle deine Passkeys. Füge danach wieder einen Passkey hinzu, wenn du einen nutzt."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "bip39",
+      "title": "BIP39: Mnemonischer Code zur Erzeugung deterministischer Schlüssel",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki"
+    },
+    {
+      "id": "bip39-english",
+      "title": "BIP39: englische Wortliste",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0039/english.txt"
+    }
+  ]
+}

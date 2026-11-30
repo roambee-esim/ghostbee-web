@@ -1,0 +1,210 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Actualizaciones sin pensar en ellas",
+  "summary": "Cómo se actualiza GrapheneOS solo, los pocos ajustes que vale la pena cambiar y por qué importa reiniciar.",
+  "metaDescription": "Cómo se actualiza GrapheneOS solo, qué sabe el servidor de actualizaciones, los pocos ajustes que conviene cambiar, actualizar en el extranjero y por qué reiniciar.",
+  "lede": "Al final, sabes qué hace el actualizador por su cuenta, lo has ajustado a tu conexión y tu batería, y sabes cuándo reiniciar.",
+  "keywords": "actualización del sistema, OTA, actualización de seguridad, actualizador, Release channel, Stable, Beta, Permitted networks, roaming, itinerancia, Unmetered, reinicio automático, reiniciar, App Store, Vanadium, changelog, notas de la versión",
+  "sections": [
+    {
+      "id": "how-it-works",
+      "h2": "Cómo funcionan las actualizaciones",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS busca una versión nueva más o menos cada 6 horas mientras el teléfono tiene conexión. Cuando hay una, la descarga y la instala en segundo plano. Si la descarga se interrumpe, sigue más tarde desde donde se quedó.",
+          "src": ["gos-usage-updates"]
+        },
+        {
+          "type": "p",
+          "text": "La versión nueva se instala en una segunda copia del sistema, no en la que estás usando. Solo un reinicio te pasa a ella. Si la versión nueva no arranca, el teléfono vuelve a la anterior y el actualizador lo intenta de nuevo.",
+          "src": ["gos-usage-updates"]
+        },
+        {
+          "type": "p",
+          "text": "Cuando una actualización está lista, una notificación te pide reiniciar. Usa su botón o reinicia el teléfono como siempre. El actualizador también funciona con el teléfono bloqueado, incluso antes de desbloquearlo por primera vez tras un reinicio.",
+          "src": ["gos-usage-updates"]
+        },
+        {
+          "type": "p",
+          "text": "Casi siempre, el teléfono descarga solo los cambios entre tu versión y la nueva (una actualización delta). Funciona mejor si reinicias poco después de cada actualización.",
+          "src": ["gos-usage-updates"]
+        }
+      ]
+    },
+    {
+      "id": "what-the-server-learns",
+      "h2": "Lo que sabe el servidor de actualizaciones",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Para encontrar tu actualización, el teléfono pide un archivo con el nombre del modelo del dispositivo, tu canal de versiones y tu versión actual. No se envía nada más con la petición. El servidor también ve la dirección IP desde la que llega la petición, como cualquier servidor.",
+          "src": ["gos-faq-connections", "gos-usage-updates"]
+        },
+        {
+          "type": "p",
+          "text": "Las actualizaciones están firmadas y el teléfono comprueba la firma antes de instalar nada. También rechaza versiones más antiguas. Así que no tienes que confiar en el servidor para el contenido de la actualización.",
+          "src": ["gos-usage-updates", "gos-faq-connections"]
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "h2": "Los ajustes que vale la pena mirar",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Abre <strong>Ajustes › Sistema › Actualización del sistema</strong>. Los valores predeterminados sirven a la mayoría. Estas son las opciones:",
+          "src": ["gos-usage-updates-settings"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Check for updates</strong>: pide una comprobación ahora. Aun así, espera a que se cumplan las demás condiciones de abajo.",
+            "<strong>Release channel</strong>: Stable es el canal predeterminado. Beta es para quien quiere ayudar a probar, y suele seguir de cerca a Stable.",
+            "<strong>Permitted networks</strong>: qué conexiones puede usar el actualizador. Más sobre esto abajo.",
+            "<strong>Require battery above warning level</strong>: las actualizaciones esperan mientras la batería está baja.",
+            "<strong>Require device to be charging</strong>: las actualizaciones solo se hacen mientras el teléfono carga.",
+            "<strong>Automatic reboot</strong>: deja que el teléfono se reinicie solo después de una actualización. Está desactivado hasta que lo actives."
+          ],
+          "src": ["gos-usage-updates-settings"]
+        },
+        {
+          "type": "shot",
+          "shot": "system-update",
+          "caption": "Ajustes › Sistema › Actualización del sistema, con el canal de versiones y el estado de la actualización"
+        }
+      ]
+    },
+    {
+      "id": "automatic-reboot",
+      "h2": "Reinicio automático",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Una actualización instalada no hace nada hasta que el teléfono se reinicia. Con <strong>Automatic reboot</strong> activado, el teléfono se reinicia solo después de una actualización, cuando lleva mucho tiempo sin usarse. Así, un teléfono que casi no tocas se mantiene al día sin tu ayuda.",
+          "src": ["gos-usage-updates-settings"]
+        },
+        {
+          "type": "p",
+          "text": "Si un reinicio que no planeaste podría llegar en mal momento, deja la opción desactivada y reinicia cuando te lo pida la notificación."
+        },
+        {
+          "type": "note",
+          "text": "Es una función distinta del temporizador de reinicio automático de un teléfono bloqueado. Consulta <a href=\"/guide/locked-phone-protections\">Proteger el teléfono mientras está bloqueado</a>."
+        }
+      ]
+    },
+    {
+      "id": "abroad",
+      "h2": "Actualizar en el extranjero",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<strong>Permitted networks</strong> tiene tres opciones. <strong>Any</strong> es la predeterminada y usa cualquier conexión. <strong>Non-roaming</strong> pausa las actualizaciones mientras la conexión móvil está marcada como roaming. <strong>Unmetered</strong> las pausa con datos móviles y en redes Wi-Fi marcadas como de uso medido.",
+          "src": ["gos-usage-updates-settings"]
+        },
+        {
+          "type": "p",
+          "text": "Una eSIM de GhostBee necesita el roaming de datos activado, así que con <strong>Non-roaming</strong> o <strong>Unmetered</strong> el actualizador espera al Wi-Fi. Eso ahorra los datos de tu plan. También significa que puedes pasar días sin actualizar si nunca usas Wi-Fi.",
+          "src": ["gos-usage-updates-settings"]
+        },
+        {
+          "type": "p",
+          "text": "El tamaño de las actualizaciones varía, así que no hay una cifra fija con la que contar. Si tu plan es pequeño, elige <strong>Unmetered</strong> y conéctate de vez en cuando a una red Wi-Fi de confianza."
+        },
+        {
+          "type": "shot",
+          "shot": "update-permitted-networks",
+          "caption": "La opción Permitted networks: Any, Non-roaming o Unmetered"
+        }
+      ]
+    },
+    {
+      "id": "keep-it-on",
+      "h2": "Mantén el actualizador activado",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "La app System Updater se puede desactivar, pero la documentación de GrapheneOS lo desaconseja con firmeza. A veces salen correcciones de seguridad fuera del ritmo mensual habitual, y un teléfono sin actualizador se las pierde. Si lo que te preocupa es el consumo de datos, cambia <strong>Permitted networks</strong>.",
+          "src": ["gos-usage-updates-disabling", "gos-faq-connections"]
+        }
+      ]
+    },
+    {
+      "id": "app-updates",
+      "h2": "Actualizaciones de apps: App Store y Vanadium",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS tiene su propio cliente de repositorio de apps, llamado <strong>App Store</strong>. Actualiza algunas apps que vienen con el sistema y las demás apps del repositorio de GrapheneOS. Estas actualizaciones pueden llegar entre dos actualizaciones del sistema.",
+          "src": ["gos-features-app-store", "gos-faq-connections"]
+        },
+        {
+          "type": "p",
+          "text": "Vanadium, el navegador integrado, es una de ellas. También proporciona el WebView que otras apps usan para mostrar páginas web, así que una actualización de Vanadium importa aunque uses otro navegador. Ya han salido versiones nuevas de Vanadium por el App Store entre dos versiones del sistema.",
+          "src": ["gos-features-vanadium", "gos-releases"]
+        },
+        {
+          "type": "p",
+          "text": "Las apps que instalaste desde otro sitio se actualizan desde donde las conseguiste, por ejemplo otra tienda de apps."
+        }
+      ]
+    },
+    {
+      "id": "release-notes",
+      "h2": "Qué ha cambiado: notas de la versión",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cada versión tiene su changelog en la página oficial de versiones. La app integrada Info muestra las mismas notas en el teléfono: las descarga del sitio web de GrapheneOS cuando la abres.",
+          "src": ["gos-releases", "gos-faq-connections"]
+        },
+        {
+          "type": "tip",
+          "text": "Las notas de la versión mencionan ajustes nuevos y menús cambiados. Un vistazo rápido después de actualizar te dice si algo se movió en tu teléfono."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-usage-updates",
+      "title": "Guía de uso de GrapheneOS: actualizaciones",
+      "url": "https://grapheneos.org/usage#updates"
+    },
+    {
+      "id": "gos-usage-updates-settings",
+      "title": "Guía de uso de GrapheneOS: actualizaciones, ajustes",
+      "url": "https://grapheneos.org/usage#updates-settings"
+    },
+    {
+      "id": "gos-usage-updates-disabling",
+      "title": "Guía de uso de GrapheneOS: actualizaciones, desactivarlas",
+      "url": "https://grapheneos.org/usage#updates-disabling"
+    },
+    {
+      "id": "gos-faq-connections",
+      "title": "GrapheneOS FAQ: ¿qué conexiones hacen por defecto el sistema y las apps incluidas?",
+      "url": "https://grapheneos.org/faq#default-connections"
+    },
+    {
+      "id": "gos-features-app-store",
+      "title": "Funciones de GrapheneOS: el repositorio de apps de GrapheneOS",
+      "url": "https://grapheneos.org/features#grapheneos-app-repository"
+    },
+    {
+      "id": "gos-features-vanadium",
+      "title": "Funciones de GrapheneOS: Vanadium",
+      "url": "https://grapheneos.org/features#vanadium"
+    },
+    {
+      "id": "gos-releases",
+      "title": "Versiones y changelogs de GrapheneOS",
+      "url": "https://grapheneos.org/releases"
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Planos Nonstop, extensão e renovação automáticas",
+  "summary": "Dados diários Nonstop e as duas opções opcionais que pagam com crédito, nunca em cripto: como funcionam, seus limites e como pará-las.",
+  "lede": "No final, você sabe como um plano Nonstop funciona e consegue ligar e desligar a extensão ou a renovação automática sem surpresas.",
+  "keywords": "Nonstop, plano diário, dados diários, uso justo, velocidade reduzida, limitação, extensão automática, renovação automática, renovar, estender, adicionar dias, automático, crédito, pausa",
+  "sections": [
+    {
+      "id": "nonstop",
+      "h2": "Nonstop em um parágrafo",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Um plano Nonstop dá a você, para cada dia do plano, uma franquia diária de dados em velocidade máxima. Depois que você a usa, os dados continuam funcionando pelo resto do dia em velocidade reduzida. O dia seguinte do plano começa de novo com a franquia cheia.",
+          "src": [
+            "terms-nonstop"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "O app mostra, antes do pagamento, a franquia diária e a velocidade reduzida de cada destino. Essa velocidade é um máximo, não uma promessa: depende da rede e de onde você está.",
+          "src": [
+            "terms-nonstop"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "O Nonstop é para uso pessoal em um telefone. Compartilhar por hotspot com seus próprios aparelhos tudo bem. Revender dados, rodar servidores ou usá-lo como hotspot permanente, não.",
+          "src": [
+            "terms-nonstop"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "days",
+      "h2": "Escolher o número de dias",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ao comprar um plano Nonstop, você escolhe uma das durações oferecidas para aquele destino. O app mostra o preço total e o preço por dia de cada duração."
+        },
+        {
+          "type": "p",
+          "text": "O app não tem botão para adicionar dias à mão. Se quiser mais dias depois, ative a extensão automática antes de o plano acabar, ou compre um novo plano Nonstop."
+        },
+        {
+          "type": "shot",
+          "shot": "app-nonstop-days",
+          "caption": "O app GhostBee: escolha do número de dias de um plano Nonstop, com o preço por dia"
+        }
+      ]
+    },
+    {
+      "id": "auto-extend",
+      "h2": "Extensão automática para Nonstop",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A extensão automática adiciona dias a um eSIM Nonstop com seu crédito antes de o plano acabar. Ela fica <strong>desligada</strong> até você ligá-la, eSIM por eSIM."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Abra <strong>Meus eSIMs</strong> e escolha o eSIM Nonstop.",
+            "Em <strong>Estender automaticamente com crédito</strong>, escolha os <strong>Dias por extensão</strong>. O app mostra o preço.",
+            "Ligue a chave. Se o seu último login foi há mais de 10 minutos, o app pede sua frase primeiro."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Cerca de 6 horas antes de o plano acabar, o GhostBee adiciona os dias escolhidos ao mesmo eSIM. Ele paga o preço Nonstop do dia com seu crédito. Isso só acontece enquanto o eSIM está em uso, e uma extensão por vez."
+        },
+        {
+          "type": "note",
+          "text": "Alguns eSIMs não conseguem receber mais dias da rede. O app avisa, e você compra um novo plano Nonstop quando o atual acabar."
+        },
+        {
+          "type": "shot",
+          "shot": "app-auto-extend-toggle",
+          "caption": "O app GhostBee: a chave de extensão automática num eSIM Nonstop, desligada, como vem por padrão"
+        }
+      ]
+    },
+    {
+      "id": "auto-renew",
+      "h2": "Renovação automática para planos de dados",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A renovação automática compra o mesmo plano de dados de novo com seu crédito. Ela também fica <strong>desligada</strong> até você ligá-la, eSIM por eSIM. Você escolhe quando ela renova:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Quando os dados acabarem</strong>: assim que os dados do plano forem usados.",
+            "<strong>Antes de expirar</strong>: pouco antes de o último dia do plano terminar.",
+            "<strong>O que vier primeiro</strong>: no primeiro dos dois momentos."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A renovação é o mesmo plano pelo preço do dia. Onde a rede permite, os dados e os dias são adicionados ao eSIM que você já tem. Caso contrário, a renovação vem como um novo eSIM, e o app mostra “Novo eSIM para instalar”."
+        },
+        {
+          "type": "p",
+          "text": "Ligar a renovação automática também precisa de um login feito nos últimos 10 minutos."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "h2": "Limites que protegem seu crédito",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Uma renovação para cada vez que um plano se esgota ou termina. Uma segunda verificação do mesmo momento não compra de novo.",
+            "No máximo 3 renovações automáticas por eSIM em 30 dias. Depois disso, a renovação automática pausa até você ligá-la de novo.",
+            "A extensão automática adiciona uma extensão por vez a um eSIM.",
+            "Nada é cobrado em cripto. As duas opções usam só o seu crédito."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "short-credit",
+      "h2": "Quando o crédito não basta",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Se seu crédito não cobrir a próxima renovação ou extensão, nada é comprado. A opção aparece como pausada, com o motivo."
+        },
+        {
+          "type": "p",
+          "text": "Recarregue, e ela volta sozinha assim que a recarga for creditada. Não é preciso ligá-la de novo."
+        },
+        {
+          "type": "p",
+          "text": "Se o plano ou a duração não forem mais vendidos, a opção também pausa. Aí você escolhe um novo plano ou duração e liga de novo."
+        }
+      ]
+    },
+    {
+      "id": "turn-off",
+      "h2": "Desligar",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Abra o eSIM em <strong>Meus eSIMs</strong> e desligue a chave. Isso funciona a qualquer momento e nunca pede sua frase. O que já foi comprado continua no eSIM."
+        },
+        {
+          "type": "p",
+          "text": "Quando você exclui sua conta, essas configurações são excluídas junto, e nada é renovado depois."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "terms-nonstop",
+      "title": "Termos de Uso da Roambee: planos diários Nonstop",
+      "url": "https://roambee.io/legal/terms#nonstop-daily-plans"
+    }
+  ]
+}

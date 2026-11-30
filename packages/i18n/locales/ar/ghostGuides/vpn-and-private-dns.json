@@ -1,0 +1,321 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "VPN وVPN الدائم وDNS الخاص",
+  "summary": "متى تفيد شبكة VPN على بيانات الجوّال، وكيف تضبطها حتى لا يتسرّب شيء من حولها، ولماذا لا تجمعها مع DNS الخاص.",
+  "lede": "في النهاية تعرف من يرى حركة بياناتك مع VPN ومن دونها، وتكون قد ضبطت VPN لمنع التسرّب، وتعرف ما يخفيه DNS الخاص وما لا يخفيه.",
+  "keywords": "VPN, VPN الدائم, حظر الاتصالات بدون VPN, kill switch, تسرّب, WireGuard, Mullvad, Tor, DNS الخاص, DNS over TLS, DoT, DNS, SNI, فحص الاتصال, بوابة مقيدة, صفحة تسجيل الدخول, الملفات الشخصية",
+  "sections": [
+    {
+      "id": "what-a-vpn-changes",
+      "h2": "ما الذي تغيّره VPN على شريحة GhostBee eSIM",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "من دون VPN، ترى شبكات الجوّال التي تنقل بياناتك الخوادمَ التي تتصل بها. يخفي HTTPS ما ترسله وتستقبله، لكنه لا يخفي وجهته. تعامل الأسئلة الشائعة لـ GrapheneOS شبكات الجوّال على أنها غير موثوقة.",
+          "src": [
+            "gos-faq-cellular",
+            "gos-faq-private-dns-visited"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "مع VPN، ترى الشبكات اتصالًا مشفّرًا واحدًا بخادم VPN، ولا شيء عن المواقع التي خلفه. صار مزوّد VPN يرى ما كانت الشبكات تراه من قبل. أنت تنقل هذه الثقة، ولا تلغيها.",
+          "src": [
+            "ghostbee-privacy"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "لا تخفي VPN هاتفك عن شبكة الجوّال. ليتصل الهاتف أصلًا، يعرّف نفسه للشبكة، وتعرف الشبكة تقريبًا أين يوجد. وحده وضع الطيران يوقف ذلك.",
+          "src": [
+            "gos-faq-cellular"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "built-in-or-app",
+      "h2": "VPN مدمجة أو تطبيق VPN",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "يدعم Android شبكات VPN من نوع IKEv2/IPSec مباشرة في <strong>الإعدادات › الشبكة والإنترنت › VPN</strong>. أما معظم خدمات VPN فتقدّم تطبيقًا خاصًا بها.",
+          "src": [
+            "gos-faq-vpn"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "تقول الأسئلة الشائعة لـ GrapheneOS: «التطبيقان الوحيدان اللذان يمكننا التوصية بهما هما تطبيق WireGuard الرسمي وتطبيق Mullvad الرسمي». وهي تفضّل هذين التطبيقين أيضًا على دعم IPSec المدمج. هذه توصيتهم. ليس لدى GhostBee شريك VPN، ولا تقدّم اختيارًا خاصًا بها.",
+          "src": [
+            "gos-faq-vpn"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Tor أداة مختلفة يطوّرها Tor Project. يقدّم Tor Browser لنظام Android، وتطبيقًا لنظام Android يعمل مثل VPN وما زال في المرحلة التجريبية.",
+          "src": [
+            "tor-download"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "always-on",
+      "h2": "الوضع الدائم و«حظر الاتصالات بدون VPN»",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<strong>شبكة VPN قيد التشغيل دائمًا</strong> تشغّل VPN عند تشغيل الهاتف وتبقيها تعمل، وتعيد الاتصال عند الحاجة. <strong>حظر الاتصالات بدون VPN</strong> يوقف كل حركة البيانات ما دامت VPN متوقفة، فلا يخرج شيء من حولها.",
+          "src": [
+            "android-vpn",
+            "gos-faq-vpn"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "اضبط VPN أولًا، في تطبيقها أو في <strong>الإعدادات › الشبكة والإنترنت › VPN</strong>.",
+            "في <strong>الإعدادات › الشبكة والإنترنت › VPN</strong>، انقر رمز الإعدادات بجانب VPN الخاصة بك.",
+            "فعّل <strong>شبكة VPN قيد التشغيل دائمًا</strong>.",
+            "مع تطبيق VPN، فعّل أيضًا <strong>حظر الاتصالات بدون VPN</strong>."
+          ],
+          "src": [
+            "gos-faq-vpn",
+            "android-vpn"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "بالنسبة إلى تطبيقات VPN، تقول الأسئلة الشائعة لـ GrapheneOS إن مفتاح الحظر ضروري لمنع التسرّب عندما لا تعمل VPN التطبيق. أثناء اتصال VPN لا يكون في الهاتف إنترنت، ويُنبّهك Android إلى ذلك.",
+          "src": [
+            "gos-faq-vpn",
+            "android-vpn"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "vpn-always-on",
+          "caption": "إعدادات VPN مع تفعيل «شبكة VPN قيد التشغيل دائمًا» و«حظر الاتصالات بدون VPN»"
+        }
+      ]
+    },
+    {
+      "id": "leak-fixes",
+      "h2": "إصلاحات GrapheneOS للتسرّب",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "حتى مع تفعيل مفتاح الحظر، يبقى في Android القياسي بعض الثغرات. يسدّ GrapheneOS عددًا منها:",
+          "src": [
+            "gos-features-vpn-leaks"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "طلبات DNS كان يمكن أن تتسرّب إلى خوادم DNS الخاصة بالشبكة أثناء إعادة تشغيل تطبيق VPN.",
+            "حزم البث المتعدد (multicast)، التي كان يمكن للتطبيقات إرسالها من حول VPN.",
+            "استدعاء نظام كان يسمح لعملية باختيار واجهة شبكة وتخطّي VPN."
+          ],
+          "src": [
+            "gos-features-vpn-leaks"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "يقول GrapheneOS إن هذا العمل لم يكتمل وإنه ما زال يجد مشكلات أقل خطورة. اعتبر VPN حماية قوية، لا حماية كاملة.",
+          "src": [
+            "gos-features-vpn-leaks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-dns",
+      "h2": "DNS الخاص: ما يخفيه وما لا يخفيه",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "افتراضيًا، يستخدم الهاتف خوادم DNS الخاصة بالشبكة التي أنت عليها. وبحسب الأسئلة الشائعة لـ GrapheneOS، هذه أيضًا أفضل طريقة لتبدو مثل الجميع.",
+          "src": [
+            "gos-faq-dns"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "<strong>نظام أسماء النطاقات الخاص</strong> (DNS الخاص) في <strong>الإعدادات › الشبكة والإنترنت › نظام أسماء النطاقات الخاص</strong> يرسل كل طلب DNS إلى خادم تحدّده أنت، مشفّرًا بـ DNS-over-TLS. تُدخل اسم مضيف لا عنوان IP، لأن الهاتف يطابق شهادة الخادم مع هذا الاسم.",
+          "src": [
+            "gos-faq-custom-dns",
+            "gos-faq-private-dns-ip"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "يخفي طلباتك عن الشبكة، لكنه لا يخفي المواقع التي تزورها. فالشبكة ما زالت ترى عنوان IP لكل خادم. كما ترسل الاتصالات المشفّرة اليوم اسم الموقع بنص واضح في البداية (SNI). ولا يحمي DNS الخاص اتصالاتك الأخرى أيضًا.",
+          "src": [
+            "gos-faq-private-dns-visited",
+            "gos-faq-private-dns-other"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "لا تستخدم DNS الخاص مع VPN. تنصح الأسئلة الشائعة لـ GrapheneOS بعدم ذلك. DNS الخاص إعداد واحد للهاتف كله، بينما لكل ملف شخصي VPN خاصة به. مع VPN، استخدم DNS الخاص بـ VPN نفسها.",
+          "src": [
+            "gos-faq-vpn",
+            "gos-faq-custom-dns"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "private-dns",
+          "caption": "إعداد DNS الخاص مع حقل اسم المضيف"
+        }
+      ]
+    },
+    {
+      "id": "connectivity-checks",
+      "h2": "فحوص الاتصال: GrapheneOS أو القياسي أو الإيقاف",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "يفحص الهاتف كل اتصال، وVPN التي فوقه، بأن يطلب من خادم ردًّا فارغًا. بهذا يلاحظ انقطاع الاتصال أو صفحة تسجيل الدخول إلى Wi-Fi. لا تُرسَل أي بيانات عنك مع الفحص.",
+          "src": [
+            "gos-faq-connections"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "في <strong>الإعدادات › الشبكة والإنترنت › Internet connectivity check</strong> يمكنك أن تختار:",
+          "src": [
+            "gos-faq-connections"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>GrapheneOS server</strong>: الخيار الافتراضي.",
+            "<strong>Standard (Google) server</strong>: الفحص نفسه الذي تجريه مليارات هواتف Android الأخرى، فتختلط بها.",
+            "<strong>Off</strong>: لا فحوص. عندها لا يستطيع الهاتف التعامل بنفسه مع صفحات تسجيل الدخول إلى Wi-Fi، ولا الانتقال بعيدًا عن شبكة لا إنترنت فيها."
+          ],
+          "src": [
+            "gos-faq-connections"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "عند تفعيل DNS الخاص، يرسل الهاتف أيضًا طلب DNS-over-TLS تجريبيًا. يحدث ذلك حتى عند ضبط الفحوص على Off، ولا يوقفه إلا إيقاف DNS الخاص.",
+          "src": [
+            "gos-faq-connections"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "connectivity-check",
+          "caption": "إعداد Internet connectivity check مع خياراته الثلاثة"
+        }
+      ]
+    },
+    {
+      "id": "per-profile",
+      "h2": "VPN لكل ملف شخصي",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "لكل ملف مستخدم، وللمساحة الخاصة، ولملف العمل إعدادات VPN خاصة بها. يمكنك استخدام VPN في ملفك الرئيسي، وأخرى في ملف ثانٍ، ولا شيء في ملف ثالث. ويمنع GrapheneOS أيضًا التطبيقات في ملف من إرسال حزم عبر VPN ملف آخر.",
+          "src": [
+            "gos-features-vpn-leaks"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "اضبط VPN، مع الوضع الدائم ومفتاح الحظر، في كل ملف تريدها فيه. راجع <a href=\"/guide/profiles-and-private-space\">ملفات المستخدمين والمساحة الخاصة</a>."
+        }
+      ]
+    },
+    {
+      "id": "choosing-a-provider",
+      "h2": "اختيار مزوّد: ما الذي تتحقق منه",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "هل يعمل تطبيقه مع الوضع الدائم في Android ومفتاح الحظر؟",
+            "ماذا يقول إنه يسجّل، وهل تحقّق أحد من هذا الادعاء؟",
+            "كيف يمكنك الدفع، وما البيانات التي يطلبها عند التسجيل؟",
+            "أي DNS يستخدم التطبيق أثناء الاتصال؟"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "هذه الأسئلة نقطة بداية، لا تصنيف. لا تغيّر أي VPN ما تراه شبكة الجوّال عن هاتفك نفسه، ولا تحمي أي VPN تطبيقًا سمحت له بمشاركة بياناتك."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-faq-vpn",
+      "title": "الأسئلة الشائعة لـ GrapheneOS: ما دعم VPN وTor المتاح؟",
+      "url": "https://grapheneos.org/faq#vpn-support"
+    },
+    {
+      "id": "gos-faq-dns",
+      "title": "الأسئلة الشائعة لـ GrapheneOS: ما خوادم DNS المستخدمة افتراضيًا؟",
+      "url": "https://grapheneos.org/faq#default-dns"
+    },
+    {
+      "id": "gos-faq-custom-dns",
+      "title": "الأسئلة الشائعة لـ GrapheneOS: كيف أستخدم خادم DNS مخصّصًا؟",
+      "url": "https://grapheneos.org/faq#custom-dns"
+    },
+    {
+      "id": "gos-faq-private-dns-ip",
+      "title": "الأسئلة الشائعة لـ GrapheneOS: لماذا لا يقبل DNS الخاص عناوين IP؟",
+      "url": "https://grapheneos.org/faq#private-dns-ip"
+    },
+    {
+      "id": "gos-faq-private-dns-other",
+      "title": "الأسئلة الشائعة لـ GrapheneOS: هل يحمي DNS-over-TLS (DNS الخاص) الاتصالات الأخرى؟",
+      "url": "https://grapheneos.org/faq#private-dns-other"
+    },
+    {
+      "id": "gos-faq-private-dns-visited",
+      "title": "الأسئلة الشائعة لـ GrapheneOS: هل يخفي DNS-over-TLS (DNS الخاص) المواقع التي تتم زيارتها؟",
+      "url": "https://grapheneos.org/faq#private-dns-visited"
+    },
+    {
+      "id": "gos-faq-connections",
+      "title": "الأسئلة الشائعة لـ GrapheneOS: ما الاتصالات التي يجريها النظام والتطبيقات المضمّنة افتراضيًا؟",
+      "url": "https://grapheneos.org/faq#default-connections"
+    },
+    {
+      "id": "gos-faq-cellular",
+      "title": "الأسئلة الشائعة لـ GrapheneOS: التتبع عبر الشبكة الخلوية والاعتراض والرسائل الصامتة",
+      "url": "https://grapheneos.org/faq#cellular-tracking"
+    },
+    {
+      "id": "gos-features-vpn-leaks",
+      "title": "ميزات GrapheneOS: حظر محسّن لتسرّب VPN",
+      "url": "https://grapheneos.org/features#improved-vpn-leak-blocking"
+    },
+    {
+      "id": "android-vpn",
+      "title": "Android Developers: VPN، شبكة VPN قيد التشغيل دائمًا",
+      "url": "https://developer.android.com/develop/connectivity/vpn#always-on"
+    },
+    {
+      "id": "tor-download",
+      "title": "Tor Project: التنزيل",
+      "url": "https://www.torproject.org/download/"
+    },
+    {
+      "id": "ghostbee-privacy",
+      "title": "دليل GhostBee: الخصوصية",
+      "url": "https://ghostbee.io/guide/privacy"
+    }
+  ]
+}

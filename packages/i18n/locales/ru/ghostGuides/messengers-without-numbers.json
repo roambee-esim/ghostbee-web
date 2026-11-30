@@ -1,0 +1,410 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Сообщения и звонки без номера телефона",
+  "summary": "Имена пользователей Signal, Molly, SimpleX, Session и Matrix: что нужно каждому при регистрации, как вас находят другие и звонки через мобильный интернет.",
+  "lede": "В конце вы будете знать, что пять мессенджеров требуют при регистрации и что показывают другим, и сможете выбрать один для eSIM только для интернета.",
+  "keywords": "мессенджер, чат, Signal, имя пользователя, приватность номера телефона, Molly, Molly-FOSS, UnifiedPush, SimpleX, Session, Account ID, Matrix, Element, homeserver, голосовой звонок, видеозвонок, без номера телефона, только интернет",
+  "sections": [
+    {
+      "id": "data-only",
+      "h2": "Почему eSIM только для интернета меняет регистрацию",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "eSIM GhostBee работает только для интернета. У неё нет своего номера телефона, поэтому она не может получать SMS-коды, которые многие приложения присылают при регистрации.",
+          "src": [
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Некоторым мессенджерам номер нужен один раз, при регистрации. Другим номер не нужен совсем. Если сервис требует номер, это его правило; честный ответ — выбрать сервис, которому номер не нужен."
+        },
+        {
+          "type": "note",
+          "text": "Приложения ниже — примеры, а не рекомендации. Мы описываем то, что документирует каждое из них, и не составляем рейтинг. Факты проверены на дату, указанную вверху страницы."
+        }
+      ]
+    },
+    {
+      "id": "signal",
+      "h2": "Signal: номер один раз, потом его скрывают имена пользователей",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Signal по-прежнему требует номер телефона для регистрации, даже если потом вы пользуетесь именем пользователя. Можно зарегистрироваться с номером, который у вас есть в другом месте, например с домашней SIM.",
+          "src": [
+            "signal-usernames-deeper",
+            "privacyguides-rtc"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Имя пользователя Signal позволяет начать чат, не сообщая свой номер. Это не имя профиля, и собеседники его не видят. В конце нужно не меньше 2 цифр, и имя можно изменить.",
+          "src": [
+            "signal-usernames",
+            "signal-usernames-deeper"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Откройте <strong>Signal › Settings › Privacy › Phone Number</strong>.",
+            "Установите для <strong>Who can see my number</strong> значение <strong>Nobody</strong>. Так и задано по умолчанию: люди видят ваш номер, только если он уже есть в их контактах.",
+            "Чтобы скрыть номер и от этих людей, установите для <strong>Who can find me by my number</strong> значение <strong>Nobody</strong>. Тогда другие смогут связаться с вами только по точному имени пользователя, его QR-коду или ссылке."
+          ],
+          "src": [
+            "signal-usernames",
+            "signal-usernames-deeper"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "signal-username-settings",
+          "caption": "Настройки приватности номера телефона в Signal, оба параметра установлены на Nobody"
+        },
+        {
+          "type": "warn",
+          "text": "Сохраните номер, с которым вы зарегистрировались, и включите <strong>Registration Lock</strong> в настройках аккаунта Signal. Signal советует не терять владение номером. Блокировка требует ваш PIN-код Signal при любой новой регистрации этого номера.",
+          "src": [
+            "signal-protect",
+            "signal-pin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "molly",
+      "h2": "Molly: усиленное приложение Signal, та же сеть",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Molly — это усиленная версия приложения Signal для Android от отдельного проекта. Molly использует серверы Signal, поэтому вы общаетесь с теми же контактами Signal. Для регистрации ему тоже нужен номер телефона, или его можно привязать как второе устройство к существующему аккаунту Signal.",
+          "src": [
+            "molly-github"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Molly умеет шифровать свою базу данных парольной фразой, блокироваться при заданных вами условиях и стирать чувствительные данные из памяти.",
+            "Есть 2 версии. <strong>Molly</strong> включает компоненты Google, например push через FCM. <strong>Molly-FOSS</strong> обходится без них и получает сообщения через прямое соединение или UnifiedPush.",
+            "Для UnifiedPush в Molly нужен сервер MollySocket: ваш собственный или публичный."
+          ],
+          "src": [
+            "molly-github"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Если зарегистрировать один и тот же номер отдельно в Signal и в Molly, активной останется только последняя регистрация. Если нужны оба, привяжите Molly как устройство.",
+          "src": [
+            "molly-github"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "simplex",
+      "h2": "SimpleX: никакого идентификатора аккаунта",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "SimpleX не присваивает никакого ID пользователя: ни номера телефона, ни имени пользователя, ни даже случайного числа. Ваш профиль хранится на вашем устройстве, и его видят только ваши контакты.",
+          "src": [
+            "simplex-readme",
+            "simplex-guide"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Искать нечего, поэтому никто не может связаться с вами, пока вы не поделитесь ссылкой. Одноразовая ссылка (или её QR-код) подходит только для одного человека. Постоянный адрес необязателен; им можно делиться широко и позже удалить, не теряя контакты, которые пришли через него.",
+          "src": [
+            "simplex-connections"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "По словам SimpleX, ссылки содержат только открытые ключи, поэтому ими можно делиться по любому каналу. Тот, кто подменит ссылку по пути, всё же сможет подслушивать. Если этот риск для вас важен, сравните код безопасности с вашим контактом.",
+          "src": [
+            "simplex-connections",
+            "simplex-faq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "На Android SimpleX может получать сообщения через собственную фоновую службу, без push от Google. Чтобы это работало, отключите оптимизацию батареи для приложения, когда оно попросит.",
+          "src": [
+            "simplex-notifications",
+            "simplex-settings"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "session",
+      "h2": "Session: Account ID и луковая маршрутизация",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Session не нужен ни номер телефона, ни email, чтобы создать аккаунт. Ваш аккаунт — это Account ID, длинная случайная строка. На новом устройстве его восстанавливают с помощью пароля восстановления из слов.",
+          "src": [
+            "session-faq",
+            "session-docs"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Session отправляет сообщения через сеть узлов с луковой маршрутизацией. Ни один узел не знает одновременно, кто отправил сообщение и куда оно идёт. Публичного каталога Account ID нет; свой ID вы сообщаете сами.",
+          "src": [
+            "session-faq",
+            "session-response-2025"
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Спор о протоколе"
+        },
+        {
+          "type": "p",
+          "text": "Раньше Session использовал Signal Protocol, а потом отказался от него. С тех пор у его сообщений нет прямой секретности (forward secrecy): их защищает один долговременный ключ, поэтому украденный ключ может раскрыть и старые сообщения.",
+          "src": [
+            "session-v2"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "В январе 2025 года Session ответил на опубликованную критику своей архитектуры. В декабре 2025 года он объявил Protocol V2, чтобы вернуть forward secrecy и добавить постквантовое шифрование. В октябре 2026 года Session сообщил, что часть для личных чатов реализована в его основной библиотеке, но в приложениях ещё не работает.",
+          "src": [
+            "session-response-2025",
+            "session-v2",
+            "session-v2-update"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "matrix",
+      "h2": "Matrix и Element: всё зависит от сервера",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Matrix — это открытая сеть серверов, которые держат многие провайдеры, а Element — одно из её приложений. Ваш Matrix ID выглядит так: <code>@name:provider</code>. Вы выбираете провайдера или запускаете свой сервер.",
+          "src": [
+            "matrix-im"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Что нужно для регистрации, зависит от провайдера. Например, сервер matrix.org просит адрес email, который вы подтверждаете. Прочитайте правила своего провайдера до регистрации.",
+          "src": [
+            "matrix-im"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Сообщения в комнате копируются на серверы всех её участников. В зашифрованных комнатах серверы хранят сообщения, которые не могут прочитать, потому что ключи остаются на ваших устройствах. Комнаты также хранят список участников. По словам matrix.org, ваше имя пользователя остаётся связанным с комнатами, в которых вы участвовали, даже после удаления данных аккаунта.",
+          "src": [
+            "matrix-privacy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calls",
+      "h2": "Голосовые и видеозвонки через мобильный интернет",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Звонки в этих приложениях идут через интернет, а не через телефонную сеть. Поэтому они работают на eSIM только для интернета и расходуют трафик вместо минут.",
+          "src": [
+            "signal-calls",
+            "simplex-faq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Signal и SimpleX поддерживают голосовые и видеозвонки. SimpleX отмечает, что на Android его звонки работают в системном WebView.",
+          "src": [
+            "signal-calls",
+            "simplex-faq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Эти звонки не заменяют экстренные вызовы. См. <a href=\"/guide/keep-your-number\">как сохранить номер и экстренные вызовы</a>."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "h2": "Сравнение",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Приложение",
+            "Что нужно при регистрации",
+            "Как вас находят",
+            "Примечания"
+          ],
+          "rows": [
+            [
+              "Signal",
+              "Номер телефона",
+              "Номер или имя пользователя, которым вы делитесь",
+              "Номер можно скрыть, если оба параметра приватности установлены на Nobody"
+            ],
+            [
+              "Molly",
+              "Номер телефона или привязка к аккаунту Signal",
+              "Как в Signal",
+              "Molly-FOSS работает без компонентов Google"
+            ],
+            [
+              "SimpleX",
+              "Ничего",
+              "Одноразовая ссылка или адрес, которым вы делитесь",
+              "Никакого идентификатора пользователя"
+            ],
+            [
+              "Session",
+              "Ничего",
+              "Ваш Account ID",
+              "Луковая маршрутизация; forward secrecy запланирована в Protocol V2"
+            ],
+            [
+              "Matrix",
+              "Зависит от провайдера",
+              "<code>@name:provider</code>",
+              "Серверы хранят список участников комнат"
+            ]
+          ],
+          "src": [
+            "signal-usernames-deeper",
+            "molly-github",
+            "simplex-readme",
+            "session-faq",
+            "session-v2-update",
+            "matrix-im",
+            "matrix-privacy"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ни один мессенджер не скрывает всё: каждый по-прежнему подключается к своим серверам через ваш мобильный интернет. Выбирайте по тому, что вам нужно сохранить в тайне и от кого."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghostbee-home",
+      "title": "GhostBee: что такое GhostBee (только интернет, без номера телефона)",
+      "url": "https://ghostbee.io/"
+    },
+    {
+      "id": "signal-usernames",
+      "title": "Поддержка Signal: приватность номера телефона и имена пользователей",
+      "url": "https://support.signal.org/hc/en-us/articles/6712070553754-Phone-Number-Privacy-and-Usernames"
+    },
+    {
+      "id": "signal-usernames-deeper",
+      "title": "Поддержка Signal: приватность номера телефона и имена пользователей, подробно",
+      "url": "https://support.signal.org/hc/en-us/articles/6829998083994-Phone-Number-Privacy-and-Usernames-Deeper-Dive"
+    },
+    {
+      "id": "signal-protect",
+      "title": "Поддержка Signal: как защитить себя в Signal",
+      "url": "https://support.signal.org/hc/en-us/articles/9932632052378-How-to-protect-yourself-on-Signal"
+    },
+    {
+      "id": "signal-pin",
+      "title": "Поддержка Signal: PIN-код Signal (блокировка регистрации)",
+      "url": "https://support.signal.org/hc/en-us/articles/360007059792-Signal-PIN"
+    },
+    {
+      "id": "signal-calls",
+      "title": "Поддержка Signal: голосовые и видеозвонки",
+      "url": "https://support.signal.org/hc/en-us/articles/360007060492-Voice-or-Video-Calling"
+    },
+    {
+      "id": "molly-github",
+      "title": "Molly для Android (исходный код и README)",
+      "url": "https://github.com/mollyim/mollyim-android"
+    },
+    {
+      "id": "simplex-readme",
+      "title": "SimpleX Chat: README, подробности о приватности и безопасности",
+      "url": "https://git.simplex.chat/simplex-chat/simplex-chat"
+    },
+    {
+      "id": "simplex-guide",
+      "title": "Руководство SimpleX Chat: быстрый старт",
+      "url": "https://simplex.chat/docs/guide/readme.html"
+    },
+    {
+      "id": "simplex-connections",
+      "title": "Руководство SimpleX Chat: как устанавливать соединения",
+      "url": "https://simplex.chat/docs/guide/making-connections.html"
+    },
+    {
+      "id": "simplex-settings",
+      "title": "Руководство SimpleX Chat: настройки приложения (уведомления)",
+      "url": "https://simplex.chat/docs/guide/app-settings.html"
+    },
+    {
+      "id": "simplex-notifications",
+      "title": "Блог SimpleX: мгновенные уведомления в мобильных приложениях SimpleX Chat",
+      "url": "https://simplex.chat/blog/20220404-simplex-chat-instant-notifications.html"
+    },
+    {
+      "id": "simplex-faq",
+      "title": "SimpleX Chat: частые вопросы",
+      "url": "https://simplex.chat/faq/"
+    },
+    {
+      "id": "session-faq",
+      "title": "Session: частые вопросы",
+      "url": "https://getsession.org/faq"
+    },
+    {
+      "id": "session-docs",
+      "title": "Session Docs: Session Messenger",
+      "url": "https://docs.getsession.org/"
+    },
+    {
+      "id": "session-response-2025",
+      "title": "Session: ответ на недавние заявления об архитектуре безопасности Session (январь 2025)",
+      "url": "https://getsession.org/a-response-to-recent-claims-about-sessions-security-architecture"
+    },
+    {
+      "id": "session-v2",
+      "title": "Session: Session Protocol V2, PFS, постквантовое шифрование и будущее приватной переписки (декабрь 2025)",
+      "url": "https://getsession.org/blog/session-protocol-v2"
+    },
+    {
+      "id": "session-v2-update",
+      "title": "Session: Session Protocol v2, новости о PFS, постквантовом шифровании и связанных устройствах (октябрь 2026)",
+      "url": "https://getsession.org/session-protocol-v2-update"
+    },
+    {
+      "id": "matrix-im",
+      "title": "Matrix.org: Matrix для обмена мгновенными сообщениями",
+      "url": "https://matrix.org/docs/chat_basics/matrix-for-im/"
+    },
+    {
+      "id": "matrix-privacy",
+      "title": "The Matrix.org Foundation: уведомление о конфиденциальности (федерация, зашифрованные комнаты, участники комнат)",
+      "url": "https://matrix.org/legal/privacy-notice/"
+    },
+    {
+      "id": "privacyguides-rtc",
+      "title": "Privacy Guides: общение в реальном времени",
+      "url": "https://www.privacyguides.org/en/real-time-communication/"
+    }
+  ]
+}

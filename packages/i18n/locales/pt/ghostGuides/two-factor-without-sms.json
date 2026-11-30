@@ -1,0 +1,223 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Verificação em duas etapas sem SMS",
+  "summary": "Apps autenticadores, chaves de acesso e chaves de segurança físicas funcionam num celular só de dados. Códigos por SMS não, e eles já são a opção mais fraca.",
+  "lede": "No fim, sua segunda etapa de login vai usar um app autenticador, uma chave de acesso ou uma chave de segurança em vez de SMS, com códigos de backup no papel.",
+  "keywords": "verificação em duas etapas, 2FA, MFA, autenticação multifator, código SMS, código de uso único, OTP, TOTP, app autenticador, chave de acesso, passkey, chave de segurança, FIDO, WebAuthn, NFC, códigos de backup, códigos de recuperação, phishing, SIM swap, celular novo",
+  "sections": [
+    {
+      "id": "why-not-sms",
+      "h2": "Por que os códigos por SMS já são a opção mais fraca",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Um eSIM da GhostBee é só de dados e não tem número de telefone, então não recebe códigos por SMS. Isso faz menos falta do que parece.",
+          "src": [
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "O NIST, o órgão de normas dos EUA, trata códigos enviados por SMS ou ligação como um autenticador <em>restrito</em>: o único nas diretrizes atuais. Ele pede que os serviços verifiquem antes sinais de alerta, como uma troca de chip ou um número levado para outra operadora. Também pede que ofereçam outras opções.",
+          "src": [
+            "nist-63b"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Mesmo assim, qualquer segunda etapa é melhor do que nenhuma. A CISA, a agência de cibersegurança dos EUA, diz isso com todas as letras. Então troque o SMS por algo mais forte, em vez de só desativá-lo.",
+          "src": [
+            "cisa-mfa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "authenticator-apps",
+      "h2": "Apps autenticadores (TOTP) no GrapheneOS",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Um app autenticador mostra um código curto que muda a cada 30 segundos. O app e o serviço compartilham um segredo na configuração, geralmente lendo um QR code. Depois disso, o app não precisa de rede nem de número de telefone. O método se chama TOTP (senha de uso único baseada em tempo).",
+          "src": [
+            "rfc-6238"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Instale um app autenticador de uma fonte em que você confia. Existem muitos de código aberto; qualquer app com suporte a TOTP funciona.",
+            "Nas configurações de segurança do serviço, escolha a opção de app autenticador. Ele mostra um QR code.",
+            "Leia o código com o app e digite o código que o app mostra para confirmar.",
+            "Guarde os códigos de backup que o serviço oferece (veja abaixo) e depois remova o SMS como opção de login, se o serviço deixar."
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Um app autenticador funciona com a permissão Network desativada, porque os códigos vêm do relógio. Veja <a href=\"/guide/network-and-sensors-permissions\">As permissões Network e Sensors</a>.",
+          "src": [
+            "rfc-6238"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Códigos digitados ainda podem ser roubados por phishing: uma página de login falsa pode pedir um e usá-lo na hora. O NIST diz que códigos de uso único digitados não resistem a phishing.",
+          "src": [
+            "nist-63b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "passkeys",
+      "h2": "Chaves de acesso",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Uma chave de acesso substitui a senha por um par de chaves. Você aprova cada login com o bloqueio de tela: digital, PIN ou padrão. A FIDO Alliance, que escreve o padrão, descreve as chaves de acesso como resistentes a phishing.",
+          "src": [
+            "fido-passkeys"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Um gerenciador de senhas pode sincronizar uma chave de acesso entre seus dispositivos, ou ela pode ficar presa a um só dispositivo. Quais apps guardam chaves de acesso no GrapheneOS está em <a href=\"/guide/passkey-providers\">Chaves de acesso no GrapheneOS</a>.",
+          "src": [
+            "fido-passkeys"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Sua conta GhostBee nunca usa SMS. Ela é um apelido e uma frase de recuperação, e a chave de acesso é opcional.",
+          "src": [
+            "ghostbee-account"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security-keys",
+      "h2": "Chaves de segurança físicas por NFC ou USB-C",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Uma chave de segurança física é um pequeno dispositivo que guarda chaves de acesso ou chaves de login no próprio chip. A FIDO Alliance chama as chaves de acesso presas a uma chave de segurança de seu nível mais alto de garantia.",
+          "src": [
+            "fido-passkeys"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "As chaves se conectam por USB ou NFC. No Pixel, isso significa a porta USB-C ou encostar a chave na traseira do celular, conforme a chave.",
+          "src": [
+            "fido-passkeys"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Cadastre 2 chaves em cada conta importante e guarde a segunda em casa. Se você perder uma, a outra ainda dá acesso."
+        }
+      ]
+    },
+    {
+      "id": "backup-codes",
+      "h2": "Códigos de backup: imprima",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Muitos serviços dão uma lista de códigos de backup de uso único quando você ativa a verificação em duas etapas. Eles servem para o dia em que você perder o celular ou a chave.",
+          "src": [
+            "nist-63b"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Imprima ou copie à mão e guarde o papel num lugar seguro em casa.",
+            "Risque cada código depois de usar. Cada um funciona uma vez só.",
+            "Não guarde os códigos só no celular que eles protegem."
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Códigos de backup são digitados como os outros, então um site falso também pode roubá-los. Digite-os só no site verdadeiro.",
+          "src": [
+            "nist-63b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sms-only-services",
+      "h2": "Serviços que exigem SMS",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Alguns bancos e serviços ainda só aceitam códigos por SMS. É a regra deles, e você não consegue mudá-la pelo celular. Você pode manter um número para eles sem levá-lo no seu celular com GrapheneOS."
+        },
+        {
+          "type": "p",
+          "text": "<a href=\"/guide/keep-your-number\">Manter seu número</a> mostra as opções: seu chip de sempre no mesmo celular, ou o número num segundo aparelho em casa."
+        }
+      ]
+    },
+    {
+      "id": "new-phone",
+      "h2": "Levar a verificação em duas etapas para um celular novo",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Antes de apagar o celular antigo, faça uma lista das contas que usam seu app autenticador.",
+            "Configure o autenticador no celular novo. Use a exportação e importação do próprio app, ou entre em cada conta e configure o autenticador de novo.",
+            "Teste um código do celular novo em cada conta antes de remover qualquer coisa do antigo.",
+            "Adicione as chaves de acesso do celular novo ou suas chaves de segurança onde precisar, e confira se os códigos de backup ainda estão à mão."
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Não apague o celular antigo até todas as contas funcionarem no novo. Sem os códigos antigos, você precisaria dos códigos de backup ou do processo de recuperação do serviço."
+        },
+        {
+          "type": "p",
+          "text": "Vindo de um iPhone ou de um Android original? <a href=\"/guide/move-to-grapheneos\">Mudar para o GrapheneOS</a> cobre o resto da mudança."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghostbee-home",
+      "title": "GhostBee: o que é a GhostBee (só dados, sem número de telefone)",
+      "url": "https://ghostbee.io/"
+    },
+    {
+      "id": "ghostbee-account",
+      "title": "Guia da GhostBee: sua conta (apelido, frase de recuperação, chave de acesso opcional)",
+      "url": "https://ghostbee.io/guide/account"
+    },
+    {
+      "id": "nist-63b",
+      "title": "NIST SP 800-63B-4, Digital Identity Guidelines: autenticação e gestão de autenticadores (§3.1.2, §3.1.3.3, §3.2.9)",
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+    },
+    {
+      "id": "cisa-mfa",
+      "title": "CISA: More than a Password (autenticação multifator)",
+      "url": "https://www.cisa.gov/mfa"
+    },
+    {
+      "id": "rfc-6238",
+      "title": "IETF RFC 6238: TOTP, algoritmo de senha de uso único baseada em tempo",
+      "url": "https://www.rfc-editor.org/rfc/rfc6238"
+    },
+    {
+      "id": "fido-passkeys",
+      "title": "FIDO Alliance: chaves de acesso (passkeys)",
+      "url": "https://fidoalliance.org/passkeys/"
+    }
+  ]
+}

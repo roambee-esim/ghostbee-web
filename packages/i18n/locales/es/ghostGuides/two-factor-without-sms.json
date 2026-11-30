@@ -1,0 +1,223 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Verificación en dos pasos sin SMS",
+  "summary": "Las apps de autenticación, las llaves de acceso y las llaves de seguridad físicas funcionan en un móvil solo de datos. Los códigos SMS no, y además son la opción más débil.",
+  "lede": "Al final, tu segundo paso de inicio de sesión usará una app de autenticación, una llave de acceso o una llave de seguridad en lugar de SMS, con códigos de respaldo en papel.",
+  "keywords": "verificación en dos pasos, 2FA, MFA, autenticación multifactor, código SMS, código de un solo uso, OTP, TOTP, app de autenticación, llave de acceso, passkey, llave de seguridad, FIDO, WebAuthn, NFC, códigos de respaldo, códigos de recuperación, phishing, SIM swap, móvil nuevo",
+  "sections": [
+    {
+      "id": "why-not-sms",
+      "h2": "Por qué los códigos SMS son la opción más débil de todos modos",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Una eSIM de GhostBee es solo de datos y no tiene número de teléfono, así que no puede recibir códigos SMS. Se pierde menos de lo que parece.",
+          "src": [
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "El NIST, el organismo de normas de EE. UU., considera los códigos enviados por SMS o llamada un autenticador <em>restringido</em>: el único en sus directrices actuales. Pide a los servicios que antes revisen señales de alerta, como un cambio de SIM o un número llevado a otro operador. También les pide que ofrezcan otras opciones.",
+          "src": [
+            "nist-63b"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Aun así, cualquier segundo paso es mejor que ninguno. La CISA, la agencia de ciberseguridad de EE. UU., lo dice claramente. Así que cambia el SMS por algo más fuerte; no te limites a quitarlo.",
+          "src": [
+            "cisa-mfa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "authenticator-apps",
+      "h2": "Apps de autenticación (TOTP) en GrapheneOS",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Una app de autenticación muestra un código corto que cambia cada 30 segundos. La app y el servicio comparten un secreto al configurarla, normalmente escaneando un código QR. Después, la app no necesita red ni número de teléfono. El método se llama TOTP (contraseña de un solo uso basada en el tiempo).",
+          "src": [
+            "rfc-6238"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Instala una app de autenticación desde una fuente de confianza. Hay muchas de código abierto; sirve cualquier app compatible con TOTP.",
+            "En los ajustes de seguridad del servicio, elige la opción de app de autenticación. Muestra un código QR.",
+            "Escanea el código con la app y escribe el código que muestra la app para confirmar.",
+            "Guarda los códigos de respaldo que ofrece el servicio (más abajo) y luego quita el SMS como forma de inicio de sesión si el servicio lo permite."
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Una app de autenticación funciona con el permiso Network desactivado, porque los códigos salen del reloj. Consulta <a href=\"/guide/network-and-sensors-permissions\">Los permisos Network y Sensors</a>.",
+          "src": [
+            "rfc-6238"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Los códigos que escribes aún pueden robarse con phishing: una página de inicio de sesión falsa puede pedir uno y usarlo al momento. El NIST dice que los códigos de un solo uso que se escriben no resisten el phishing.",
+          "src": [
+            "nist-63b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "passkeys",
+      "h2": "Llaves de acceso",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Una llave de acceso sustituye la contraseña por un par de claves. Apruebas cada inicio de sesión con tu bloqueo de pantalla: huella, PIN o patrón. La FIDO Alliance, que redacta el estándar, describe las llaves de acceso como resistentes al phishing.",
+          "src": [
+            "fido-passkeys"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Un gestor de contraseñas puede sincronizar una llave de acceso entre tus dispositivos, o puede quedar ligada a un solo dispositivo. Qué apps pueden guardar llaves de acceso en GrapheneOS se explica en <a href=\"/guide/passkey-providers\">Llaves de acceso en GrapheneOS</a>.",
+          "src": [
+            "fido-passkeys"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Tu cuenta de GhostBee nunca usa SMS. Es un alias y una frase de recuperación, y la llave de acceso es opcional.",
+          "src": [
+            "ghostbee-account"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security-keys",
+      "h2": "Llaves de seguridad físicas por NFC o USB-C",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Una llave de seguridad física es un pequeño dispositivo que guarda llaves de acceso o claves de inicio de sesión en su propio chip. La FIDO Alliance considera las llaves de acceso ligadas a una llave de seguridad su nivel de garantía más alto.",
+          "src": [
+            "fido-passkeys"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Las llaves se conectan por USB o NFC. Con un Pixel, eso significa el puerto USB-C o acercar la llave a la parte trasera del móvil, según la llave.",
+          "src": [
+            "fido-passkeys"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Registra 2 llaves en cada cuenta importante y guarda la segunda en casa. Si pierdes una, la otra te sigue dejando entrar."
+        }
+      ]
+    },
+    {
+      "id": "backup-codes",
+      "h2": "Códigos de respaldo: imprímelos",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Muchos servicios te dan una lista de códigos de respaldo de un solo uso al activar la verificación en dos pasos. Sirven para el día en que pierdas el móvil o la llave.",
+          "src": [
+            "nist-63b"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Imprímelos o cópialos a mano y guarda el papel en un lugar seguro de casa.",
+            "Tacha cada código cuando lo uses. Cada uno funciona una sola vez.",
+            "No los guardes solo en el móvil que protegen."
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Los códigos de respaldo se escriben como los demás, así que una web falsa también puede robarlos. Introdúcelos solo en la web real.",
+          "src": [
+            "nist-63b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sms-only-services",
+      "h2": "Servicios que exigen SMS",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Algunos bancos y servicios aún solo aceptan códigos SMS. Es su norma y no puedes cambiarla desde tu móvil. Puedes conservar un número para ellos sin llevarlo en tu móvil con GrapheneOS."
+        },
+        {
+          "type": "p",
+          "text": "<a href=\"/guide/keep-your-number\">Conservar tu número</a> explica las opciones: tu SIM de siempre en el mismo móvil, o el número en un segundo dispositivo en casa."
+        }
+      ]
+    },
+    {
+      "id": "new-phone",
+      "h2": "Pasar la verificación en dos pasos a un móvil nuevo",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Antes de borrar el móvil antiguo, haz una lista de las cuentas que usan tu app de autenticación.",
+            "Configura la app de autenticación en el móvil nuevo. Usa la exportación e importación de la propia app, o inicia sesión en cada cuenta y vuelve a configurarla.",
+            "Prueba un código desde el móvil nuevo en cada cuenta antes de quitar nada del antiguo.",
+            "Añade las llaves de acceso del móvil nuevo o tus llaves de seguridad donde las necesites, y comprueba que tienes a mano los códigos de respaldo."
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "No borres el móvil antiguo hasta que todas las cuentas funcionen desde el nuevo. Sin los códigos antiguos, necesitarías los códigos de respaldo o el proceso de recuperación del servicio."
+        },
+        {
+          "type": "p",
+          "text": "¿Vienes de un iPhone o de Android original? <a href=\"/guide/move-to-grapheneos\">Pasarse a GrapheneOS</a> cubre el resto del cambio."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghostbee-home",
+      "title": "GhostBee: qué es GhostBee (solo datos, sin número de teléfono)",
+      "url": "https://ghostbee.io/"
+    },
+    {
+      "id": "ghostbee-account",
+      "title": "Guía de GhostBee: tu cuenta (alias, frase de recuperación, llave de acceso opcional)",
+      "url": "https://ghostbee.io/guide/account"
+    },
+    {
+      "id": "nist-63b",
+      "title": "NIST SP 800-63B-4, Digital Identity Guidelines: autenticación y gestión de autenticadores (§3.1.2, §3.1.3.3, §3.2.9)",
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+    },
+    {
+      "id": "cisa-mfa",
+      "title": "CISA: More than a Password (autenticación multifactor)",
+      "url": "https://www.cisa.gov/mfa"
+    },
+    {
+      "id": "rfc-6238",
+      "title": "IETF RFC 6238: TOTP, algoritmo de contraseña de un solo uso basada en el tiempo",
+      "url": "https://www.rfc-editor.org/rfc/rfc6238"
+    },
+    {
+      "id": "fido-passkeys",
+      "title": "FIDO Alliance: llaves de acceso (passkeys)",
+      "url": "https://fidoalliance.org/passkeys/"
+    }
+  ]
+}

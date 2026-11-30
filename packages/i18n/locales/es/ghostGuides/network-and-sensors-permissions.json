@@ -1,0 +1,208 @@
+{
+  "meta": { "status": "translated", "basedOn": "2026-11-29" },
+  "title": "Los permisos Network y Sensors",
+  "summary": "Corta el acceso de una app a internet o a los sensores de movimiento, y qué ve la app cuando lo haces.",
+  "metaDescription": "Usa los permisos Network y Sensors de GrapheneOS para cortar a una app internet o los sensores de movimiento, qué ve la app y qué no hacen estos interruptores.",
+  "lede": "Al final, podrás mantener cualquier app sin internet o lejos de los sensores de movimiento, y sabrás qué cambia para la app cuando lo haces.",
+  "keywords": "cortafuegos, firewall, acceso a internet, bloquear internet, sin conexión, offline, datos móviles, localhost, acelerómetro, giroscopio, brújula, sensores de movimiento, permiso",
+  "sections": [
+    {
+      "id": "what-network-blocks",
+      "h2": "Qué bloquea el permiso Network",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "En Android, una app necesita un permiso llamado <code>INTERNET</code> para usar la red. Android lo concede al instalar la app, sin preguntarte. GrapheneOS convierte este permiso oculto en un interruptor que controlas tú, llamado <strong>Network</strong>.",
+          "src": ["android-internet", "android-permissions", "gos-faq-firewall"]
+        },
+        {
+          "type": "p",
+          "text": "Con Network desactivado, la app no puede abrir conexiones por sí misma. Tampoco puede pedir al sistema que descargue cosas por ella, por ejemplo a través del servicio de descargas de Android. Un cortafuegos que solo filtra el tráfico de red detendría lo primero, no lo segundo.",
+          "src": ["gos-faq-firewall"]
+        },
+        {
+          "type": "p",
+          "text": "El interruptor cubre todas las redes: datos móviles, Wi-Fi y la red interna del propio teléfono (localhost). Bloquear localhost importa, porque si no, las apps de distintos perfiles de usuario podrían usarlo para comunicarse entre sí.",
+          "src": ["gos-features-network"]
+        },
+        {
+          "type": "p",
+          "text": "Cada perfil de usuario tiene su propio ajuste. La misma app puede estar conectada en un perfil y sin conexión en otro.",
+          "src": ["gos-features-network"]
+        }
+      ]
+    },
+    {
+      "id": "turn-it-off",
+      "h2": "Desactivarlo al instalar, o más tarde",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Network está activado por defecto, para que las apps funcionen como esperan sus desarrolladores. Tú decides app por app.",
+          "src": ["gos-features-network"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Al instalar una app, la pantalla de confirmación muestra un interruptor <strong>Network</strong>. Desactívalo antes de confirmar si la app nunca debe conectarse.",
+            "Para una app que ya tienes, mantén pulsado su icono y abre <strong>Información de la aplicación › Permisos</strong>.",
+            "Abre <strong>Network</strong> y ponlo en no permitido."
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "install-network-toggle",
+          "caption": "La confirmación de instalación, con el interruptor Network"
+        },
+        {
+          "type": "shot",
+          "shot": "network-permission",
+          "caption": "Los permisos de una app, con Network y Sensors"
+        }
+      ]
+    },
+    {
+      "id": "what-the-app-sees",
+      "h2": "Qué ve la app: sin red, no un error",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS no le dice a la app que se le ha quitado un permiso. Le indica que la red no está disponible. La app recibe los mismos errores que en un túnel o en modo avión.",
+          "src": ["gos-features-network"]
+        },
+        {
+          "type": "p",
+          "text": "Es a propósito. Las apps están hechas para soportar una pérdida de conexión, así que no se cierran de golpe. Las tareas en segundo plano que esperan una conexión tampoco se inician, así que la app no sigue reintentando y gastando batería.",
+          "src": ["gos-features-network", "gos-faq-firewall"]
+        },
+        {
+          "type": "note",
+          "text": "La app puede mostrar su propio mensaje, como “Sin conexión”. Es lo esperado: desde el lado de la app, el teléfono no tiene conexión."
+        }
+      ]
+    },
+    {
+      "id": "sensors",
+      "h2": "El permiso Sensors",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Android ya pregunta antes de que una app pueda usar la cámara, el micrófono, los sensores corporales o tu actividad física. Otros sensores no tienen ningún permiso en Android estándar: el acelerómetro, el giroscopio, la brújula, el barómetro, el termómetro y otros parecidos. GrapheneOS añade un solo interruptor para todos ellos, llamado <strong>Sensors</strong>.",
+          "src": ["gos-features-sensors"]
+        },
+        {
+          "type": "p",
+          "text": "Con Sensors desactivado, la app sigue recibiendo una respuesta cuando pregunta, pero todos los valores son cero y no llega ninguna actualización de los sensores.",
+          "src": ["gos-features-sensors"]
+        },
+        {
+          "type": "p",
+          "text": "Cuando una app bloqueada intenta leer un sensor, GrapheneOS muestra una notificación, para que veas que la app quería datos de los sensores. Puedes desactivar estas notificaciones si no las quieres.",
+          "src": ["gos-features-sensors"]
+        },
+        {
+          "type": "shot",
+          "shot": "sensors-notification",
+          "caption": "La notificación cuando una app bloqueada intenta leer un sensor"
+        }
+      ]
+    },
+    {
+      "id": "sensors-off-by-default",
+      "h2": "Desactivar Sensors por defecto",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Igual que Network, Sensors está activado por defecto, por compatibilidad. Puedes cambiar el valor por defecto para las apps que instales tú.",
+          "src": ["gos-features-sensors"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Abre <strong>Ajustes › Seguridad y privacidad › Más seguridad y privacidad</strong>.",
+            "Cambia el valor por defecto del permiso Sensors, para que las apps empiecen sin él.",
+            "Para las apps que instalaste antes, revisa el ajuste en <strong>Información de la aplicación › Permisos</strong> de cada app."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Algunas apps necesitan los sensores para hacer su trabajo: una brújula, un nivel de burbuja o un juego que manejas inclinando el teléfono. Si una de ellas deja de funcionar, permite Sensors solo para esa app."
+        }
+      ]
+    },
+    {
+      "id": "good-candidates",
+      "h2": "Apps que a menudo no necesitan internet",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hazte una pregunta por cada app: ¿hace algo por mí en línea? Si no, desactiva Network. Algunos ejemplos habituales:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Un teclado. Ve todo lo que escribes, y escribir funciona sin conexión.",
+            "Una galería o un editor de fotos que solo trabaja con archivos del teléfono.",
+            "Una calculadora, una app de notas, un gestor de archivos o un lector de PDF.",
+            "Una app de mapas sin conexión, después de descargar los mapas que necesitas."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Una app con Network desactivado tampoco puede usar datos móviles. Eso ayuda cuando tu plan de eSIM tiene una cantidad fija de datos."
+        },
+        {
+          "type": "warn",
+          "text": "Deja Network activado para la app de GhostBee. Necesita internet para mostrar los planes, cobrar los pagos y entregar tu eSIM."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "h2": "Lo que estos interruptores no hacen",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Network también impide que una app pida a otras apps del mismo perfil que se conecten por ella, siempre que esas apps comprueben el permiso como espera Android. Dos apps hechas para trabajar juntas, donde una no lo comprueba, aún podrían pasarse datos, y la que tiene acceso a la red podría enviarlos fuera. Si eso te preocupa con una app concreta, ponla en un perfil de usuario aparte.",
+          "src": ["gos-features-network"]
+        },
+        {
+          "type": "p",
+          "text": "Los interruptores controlan el acceso, nada más. No muestran lo que una app envía mientras puede conectarse, y no cambian lo que pueden ver los servidores con los que habla."
+        },
+        {
+          "type": "p",
+          "text": "Network y Sensors están junto a los permisos estándar de Android. La cámara, el micrófono y la ubicación mantienen sus propios interruptores en <strong>Información de la aplicación › Permisos</strong>.",
+          "src": ["android-permissions"]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-features-network",
+      "title": "Funciones de GrapheneOS: interruptor del permiso Network",
+      "url": "https://grapheneos.org/features#network-permission-toggle"
+    },
+    {
+      "id": "gos-features-sensors",
+      "title": "Funciones de GrapheneOS: interruptor del permiso Sensors",
+      "url": "https://grapheneos.org/features#sensors-permission-toggle"
+    },
+    {
+      "id": "gos-faq-firewall",
+      "title": "GrapheneOS FAQ: ¿GrapheneOS ofrece un cortafuegos?",
+      "url": "https://grapheneos.org/faq#firewall"
+    },
+    {
+      "id": "android-internet",
+      "title": "Android Developers: Manifest.permission, INTERNET",
+      "url": "https://developer.android.com/reference/android/Manifest.permission#INTERNET"
+    },
+    {
+      "id": "android-permissions",
+      "title": "Android Developers: permisos en Android",
+      "url": "https://developer.android.com/guide/topics/permissions/overview"
+    }
+  ]
+}

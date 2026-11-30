@@ -1,0 +1,131 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Wenn du landest",
+  "summary": "Schalte die eSIM ein, gib ihr Daten-Roaming und mobile Daten, und was du prüfst, wenn sie in den ersten zehn Minuten keine Verbindung bekommt.",
+  "metaTitle": "Wenn du landest: eSIM einschalten und online gehen",
+  "lede": "Am Ende läuft dein Datenverkehr über deine GhostBee-eSIM, oder du hast die drei Prüfungen gemacht, die die meisten Probleme lösen, und weißt, was du uns schicken sollst.",
+  "keywords": "Ankunft, gelandet, Flughafen, eSIM funktioniert nicht, kein Netz, Daten-Roaming, mobile Daten, Flugmodus, Flughafen-WLAN, öffentliches Laden, USB",
+  "sections": [
+    {
+      "id": "turn-it-on",
+      "h2": "eSIM einschalten und Daten-Roaming dafür aktivieren",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Öffne <strong>Einstellungen › Netzwerk & Internet › SIMs</strong>.",
+            "Wähle die GhostBee-eSIM und schalte sie ein. Sie zeigt vielleicht den Namen des Netzes, nicht GhostBee.",
+            "Schalte <strong>Roaming</strong> für diese eSIM ein. GhostBee-eSIMs brauchen eingeschaltetes Daten-Roaming."
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "sims-data-roaming",
+          "caption": "Die Einstellungen der eSIM mit eingeschaltetem Roaming"
+        }
+      ]
+    },
+    {
+      "id": "mobile-data",
+      "h2": "Für mobile Daten auswählen",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Wenn auch deine SIM von zu Hause im Telefon steckt, wähle in <strong>SIMs</strong> die GhostBee-eSIM für <strong>Mobile Daten</strong>. Behalte die SIM von zu Hause für Anrufe und SMS, mit ausgeschaltetem Roaming."
+        },
+        {
+          "type": "p",
+          "text": "Nach ein bis zwei Minuten sollte die Statusleiste ein Mobilfunknetz und ein Datensymbol wie 4G oder 5G zeigen. Die GhostBee-App zeigt die eSIM als aktiv, sobald der Anbieter ihre erste Verbindung meldet. Diese Meldung kann später kommen als die Verbindung selbst."
+        }
+      ]
+    },
+    {
+      "id": "no-signal",
+      "h2": "Noch kein Netz? Flugmodus ein und aus, dann warten",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Direkt nach der Landung sucht das Telefon vielleicht noch ein Netz. Gib ihm eine Minute."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Schalte den Flugmodus ein, warte ein paar Sekunden und schalte ihn wieder aus.",
+            "Warte eine Minute, wenn möglich nicht direkt an der Flugzeugtür oder tief im Terminal.",
+            "Wenn es immer noch kein Netz gibt, starte das Telefon neu."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "airport-wifi",
+      "h2": "Flughafen-WLAN: gut für eine schnelle Lösung, dann zurückwechseln",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Flughafen-WLAN hilft, wenn du diese Seite lesen, die GhostBee-App öffnen oder uns schreiben musst. Sobald die eSIM läuft, kannst du das WLAN wieder ausschalten."
+        },
+        {
+          "type": "p",
+          "text": "Öffentliches WLAN betreibt jemand, den du nicht kennst. Seiten mit HTTPS bleiben verschlüsselt, aber das Netz sieht, mit welchen Servern du dich verbindest. Die Abwägungen findest du in <a href=\"/guide/hotel-wifi-vs-esim\">Hotel-WLAN oder deine eSIM?</a>."
+        }
+      ]
+    },
+    {
+      "id": "public-charging",
+      "h2": "Öffentliche Ladestationen",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Die Standard-Einstellung für USB-C in GrapheneOS ist <strong>Charging-only when locked</strong>. Solange das Telefon gesperrt ist, lädt es, blockiert aber neue USB-Datenverbindungen. Lass das Telefon gesperrt, während es an einem öffentlichen Anschluss lädt, dann lädt es nur.",
+          "src": [
+            "gos-usage-usb"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Du kannst die Einstellung in <strong>Einstellungen › Sicherheit & Datenschutz › Exploit protection › USB-C port</strong> strenger machen, zum Beispiel nur Laden, auch wenn das Telefon entsperrt ist.",
+          "src": [
+            "gos-usage-usb"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "still-stuck",
+      "h2": "Immer noch keine Verbindung: drei Prüfungen, bevor du uns schreibst",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "<strong>Ist die eSIM eingeschaltet?</strong> In <strong>SIMs</strong> sollte die GhostBee-eSIM eingeschaltet sein.",
+            "<strong>Ist sie die SIM für mobile Daten?</strong> Wenn du zwei SIMs hast, muss die eSIM für mobile Daten ausgewählt sein.",
+            "<strong>Ist Roaming für sie eingeschaltet?</strong> Ohne Daten-Roaming kann sich eine GhostBee-eSIM nicht verbinden."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Schalte nach den drei Prüfungen den Flugmodus noch einmal ein und aus. Wenn du immer noch keine Daten hast, schreib über WLAN an <a href=\"mailto:{{supportEmail}}\">{{supportEmail}}</a>. Nenne deine Bestellnummer und was die Statusleiste anzeigt."
+        },
+        {
+          "type": "warn",
+          "text": "Wir fragen nie nach deiner Wiederherstellungsphrase. Schreib sie nicht in eine E-Mail."
+        },
+        {
+          "type": "p",
+          "text": "Weitere Ursachen und Lösungen findest du unter <a href=\"/guide/esim-troubleshooting\">eSIM-Fehlerbehebung</a>."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-usage-usb",
+      "title": "GrapheneOS-Bedienungsanleitung: USB-C port and pogo pins control",
+      "url": "https://grapheneos.org/usage#usb-c-port-and-pogo-pins-control"
+    }
+  ]
+}

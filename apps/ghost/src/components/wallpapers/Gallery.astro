@@ -1,0 +1,156 @@
+---
+/**
+ * ghostbee.io/wallpapers: the GhostBee wallpapers (176 in 17 series, scripts/wallpapers/generate.mjs).
+ *
+ * Without JS: every series is a section with its thumbnails; a thumbnail opens the full image and
+ * the Phone / Tablet links below it download the files; the series nav jumps to a section.
+ * With JS (gallery.ts): the series nav filters the grid, a thumbnail opens a <dialog> viewer with a
+ * phone-frame preview, a lock-screen clock overlay toggle, downloads and previous / next.
+ * Same origin only, no cookies, no storage. Thumbnails: AVIF, lazy.
+ */
+import type { Tr } from '../../lib/i18n';
+import { clientItem, FAMILIES, fileSize, PHONE, url, WALLPAPERS, ZIP_BYTES } from './data';
+import './wallpapers.css';
+
+interface Props {
+  tr: Tr;
+}
+const { tr } = Astro.props;
+const { t, list, href, intl } = tr;
+const K = 'wallpapers';
+const nf = new Intl.NumberFormat(intl);
+const tablets = WALLPAPERS.filter((w) => w.tablet).length;
+const alt = (w: (typeof WALLPAPERS)[number]) =>
+  [
+    `${t(`${K}.families.${w.family}.alt`)} (${t(`${K}.variant`, { n: nf.format(w.n) })})`,
+    w.palette === 'online' ? t(`${K}.online`) : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+const strings = {
+  count: t(`${K}.viewer.count`, { n: '{{n}}', total: '{{total}}' }),
+  series: t(`${K}.viewer.series`, { name: '{{name}}' }),
+  phoneMeta: t(`${K}.viewer.phoneMeta`, { size: '{{size}}' }),
+  tabletMeta: t(`${K}.viewer.tabletMeta`, { size: '{{size}}' }),
+  shown: t(`${K}.filter.shown`, { n: '{{n}}' }),
+  names: Object.fromEntries(FAMILIES.map((f) => [f, t(`${K}.families.${f}.name`)])),
+};
+const items = WALLPAPERS.map((w) => ({ ...clientItem(w), alt: alt(w) }));
+---
+
+<div class="wp" data-wp data-intl={intl} data-strings={JSON.stringify(strings)} data-items={JSON.stringify(items)}>
+  <header class="page-head wp-head">
+    <p class="label">{t(`${K}.kicker`)}</p>
+    <h1>{t(`${K}.h1`)}</h1>
+    <p class="lede">{t(`${K}.lede`)}</p>
+    <ul class="wp-stats">
+      <li>{t(`${K}.stats.count`, { n: nf.format(WALLPAPERS.length) })}</li>
+      <li>{t(`${K}.stats.families`, { n: nf.format(FAMILIES.length) })}</li>
+      <li dir="auto">{t(`${K}.stats.phone`)}</li>
+      <li dir="auto">{t(`${K}.stats.tablet`, { n: nf.format(tablets) })}</li>
+    </ul>
+  </header>
+
+  <nav class="wp-filter" aria-label={t(`${K}.filter.label`)} data-wp-filter>
+    <ul>
+      <li><a href="#wp-all" data-wp-f="" aria-current="true">{t(`${K}.filter.all`)}</a></li>
+      {FAMILIES.map((f) => (
+        <li><a href={`#wp-${f}`} data-wp-f={f}>{t(`${K}.families.${f}.name`)}</a></li>
+      ))}
+    </ul>
+    <p class="wp-filter__n" data-wp-shown aria-live="polite" hidden></p>
+  </nav>
+
+  <div id="wp-all" class="wp-all">
+    {FAMILIES.map((f) => (
+      <section class="wp-fam" id={`wp-${f}`} data-wp-fam={f} aria-labelledby={`wp-${f}-h`}>
+        <div class="wp-fam__head">
+          <h2 id={`wp-${f}-h`}>{t(`${K}.families.${f}.name`)}</h2>
+          <p>{t(`${K}.families.${f}.desc`)}</p>
+          <a class="wp-zip" href={url.zip(f)} download={url.zipName(f)} type="application/zip">
+            <span aria-hidden="true">↓</span> {t(`${K}.zip`, { size: fileSize(ZIP_BYTES[f] ?? 0, intl) })}
+          </a>
+        </div>
+        <ul class="wp-grid">
+          {WALLPAPERS.filter((w) => w.family === f).map((w) => (
+            <li class="wp-item">
+              <a class="wp-card" href={url.phone(w.id)} data-wp-open={w.id} aria-label={t(`${K}.card.open`, { id: w.id })}>
+                <img src={url.thumb(w.id)} width="360" height="780" loading="lazy" decoding="async" alt={alt(w)} />
+                <span class="wp-card__id" dir="ltr" translate="no" aria-hidden="true">{w.id}</span>
+                {w.palette === 'online' && <span class="wp-card__chip" aria-hidden="true">{t(`${K}.card.onlineChip`)}</span>}
+              </a>
+              <p class="wp-item__dl">
+                <a href={url.phone(w.id)} download={`${w.id}.webp`} type="image/webp">{t(`${K}.card.phone`)}<span class="sr-only"> {w.id}</span></a>
+                {w.tablet && <a href={url.tablet(w.id)} download={`${w.id}-tablet.webp`} type="image/webp">{t(`${K}.card.tablet`)}<span class="sr-only"> {w.id}</span></a>}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+
+  <div class="wp-info">
+    <section class="hud wp-how" id="how" aria-labelledby="wp-how-h">
+      <h2 id="wp-how-h">{t(`${K}.how.h`)}</h2>
+      <p>{t(`${K}.how.intro`)}</p>
+      <ol class="wp-steps">{list<string>(`${K}.how.steps`).map((s) => <li>{s}</li>)}</ol>
+      <h3>{t(`${K}.how.altH`)}</h3>
+      <p>{t(`${K}.how.alt`)} <a href={href('/apps')}>App Kit</a></p>
+      <p class="wp-note">{t(`${K}.how.note`)}</p>
+    </section>
+    <section class="hud hud--eye wp-live" aria-labelledby="wp-live-h">
+      <p class="label">{t(`${K}.live.h`)}</p>
+      <h2 id="wp-live-h" class="sr-only">{t(`${K}.live.h`)}</h2>
+      <p>{t(`${K}.live.p`)}</p>
+      <p class="wp-note">{t(`${K}.license`)}</p>
+    </section>
+  </div>
+
+  <dialog class="wp-view" data-wp-view aria-labelledby="wp-view-h">
+    <div class="wp-view__in">
+      <div class="wp-view__stage">
+        <div class="wp-phone" data-wp-phone>
+          <img data-wp-img src={url.thumb(WALLPAPERS[0]!.id)} width={PHONE.W} height={PHONE.H} alt="" decoding="async" />
+          <div class="wp-phone__ui" aria-hidden="true">
+            <span class="wp-phone__cam"></span>
+            <span class="wp-phone__date" data-wp-date></span>
+            <span class="wp-phone__time" data-wp-time dir="ltr"></span>
+            <span class="wp-phone__nav"></span>
+          </div>
+        </div>
+      </div>
+      <div class="wp-view__side">
+        <form method="dialog" class="wp-view__x">
+          <button type="submit" class="wp-x" aria-label={t(`${K}.viewer.close`)}>✕</button>
+        </form>
+        <p class="label" data-wp-count></p>
+        <h2 id="wp-view-h" class="wp-view__h" dir="ltr" translate="no" data-wp-title></h2>
+        <p class="wp-view__series" data-wp-series></p>
+        <p class="wp-check">
+          <input type="checkbox" id="wp-clock" data-wp-clock checked />
+          <label for="wp-clock">{t(`${K}.viewer.clock`)}</label>
+        </p>
+        <div class="wp-view__dl">
+          <a class="btn btn--eye" data-wp-dl="phone" href="#" download>
+            <span>{t(`${K}.viewer.phone`)}</span>
+            <small data-wp-meta="phone" dir="auto"></small>
+          </a>
+          <a class="btn" data-wp-dl="tablet" href="#" download>
+            <span>{t(`${K}.viewer.tablet`)}</span>
+            <small data-wp-meta="tablet" dir="auto"></small>
+          </a>
+          <p class="wp-note" data-wp-notablet>{t(`${K}.viewer.noTablet`)}</p>
+        </div>
+        <p><a class="wp-zip" data-wp-zip href="#" download type="application/zip"></a></p>
+        <p class="wp-note">{t(`${K}.viewer.preview`)}</p>
+        <p class="wp-view__nav">
+          <button type="button" class="btn btn--sm" data-wp-prev><span aria-hidden="true" class="wp-arrow">←</span> {t(`${K}.viewer.prev`)}</button>
+          <button type="button" class="btn btn--sm" data-wp-next>{t(`${K}.viewer.next`)} <span aria-hidden="true" class="wp-arrow">→</span></button>
+        </p>
+      </div>
+    </div>
+  </dialog>
+</div>
+
+<script src="./gallery.ts"></script>

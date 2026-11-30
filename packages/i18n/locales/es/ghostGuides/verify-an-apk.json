@@ -1,0 +1,245 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Comprobar un APK antes de instalarlo",
+  "summary": "El hash del archivo y el certificado de firma, cómo comprobar los dos con apksigner o AppVerifier, y por qué la primera instalación es la que importa.",
+  "lede": "Al final, sabes comprobar que un APK es el archivo que publicó su editor y que está firmado con su clave, en un ordenador o en el teléfono.",
+  "keywords": "APK, verificar, suma de comprobación, SHA-256, hash, sha256sum, shasum, certutil, apksigner, certificado de firma, huella, AppVerifier, Obtainium, instalación manual",
+  "sections": [
+    {
+      "id": "two-checks",
+      "h2": "Las dos comprobaciones: hash del archivo y certificado de firma",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Los editores suelen dar dos valores para un APK. Responden a preguntas distintas."
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>El hash SHA-256 del archivo.</strong> Una huella corta del archivo entero. Si cambia un byte, cambia el hash. Si coincide, tienes exactamente el archivo que publicó el editor.",
+            "<strong>La huella SHA-256 del certificado de firma.</strong> Una huella de la clave que firmó la app. Es la misma en cada versión, así que una coincidencia te dice quién la firmó."
+          ],
+          "src": [
+            "android-app-signing"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Un hash que coincide prueba que tienes el archivo que publicó el editor. No prueba que la app sea buena. Eso depende del editor."
+        }
+      ]
+    },
+    {
+      "id": "first-install",
+      "h2": "Por qué la primera instalación es la que importa",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cuando instalas una actualización, Android compara el certificado de firma del nuevo APK con el de la app instalada. Si no coinciden, Android rechaza la actualización.",
+          "src": [
+            "android-app-signing"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "En la primera instalación no hay nada con qué comparar. Android acepta cualquier clave que traiga el APK. Así que comprueba el certificado una vez, antes de la primera instalación. A partir de ahí, Android lo comprueba por ti en cada actualización."
+        },
+        {
+          "type": "warn",
+          "text": "Las herramientas que instalan apps desde páginas de versiones, como Obtainium, también parten de lo que les da la página. Comprueba el certificado en la primera instalación también ahí.",
+          "src": [
+            "obtainium"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-a-computer",
+      "h2": "En un ordenador: el hash y luego el certificado",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Abre una terminal en la carpeta del APK. Cambia <code>app.apk</code> por el nombre del archivo. Cada comando muestra el hash SHA-256 del archivo.",
+          "src": [
+            "ms-certutil"
+          ]
+        },
+        {
+          "type": "code",
+          "code": "sha256sum app.apk",
+          "label": "Linux",
+          "command": true
+        },
+        {
+          "type": "code",
+          "code": "shasum -a 256 app.apk",
+          "label": "macOS",
+          "command": true
+        },
+        {
+          "type": "code",
+          "code": "certutil -hashfile app.apk SHA256",
+          "label": "Windows",
+          "command": true
+        },
+        {
+          "type": "p",
+          "text": "Compara el resultado con el valor del editor, los 64 caracteres. Da igual si están en mayúsculas o minúsculas."
+        },
+        {
+          "type": "p",
+          "text": "Para el certificado, usa <code>apksigner</code>. Viene con las Android SDK Build Tools.",
+          "src": [
+            "apksigner"
+          ]
+        },
+        {
+          "type": "code",
+          "code": "apksigner verify --print-certs app.apk",
+          "label": "Linux, macOS, Windows",
+          "command": true
+        },
+        {
+          "type": "code",
+          "code": "V3.0 Signer: certificate DN: CN=…\nV3.0 Signer: certificate SHA-256 digest: 0123…cdef\nV3.0 Signer: certificate SHA-1 digest: …\nV3.0 Signer: certificate MD5 digest: …",
+          "label": "Ejemplo de salida (abreviada, valores no reales)"
+        },
+        {
+          "type": "p",
+          "text": "Compara la línea <strong>SHA-256 digest</strong> con la huella del certificado del editor. apksigner la muestra en minúsculas y sin dos puntos; los editores suelen escribirla en mayúsculas y con dos puntos. Los caracteres son los mismos. Según la versión de apksigner, la línea empieza por el esquema de firma (como <code>V3.0 Signer</code>) o por <code>Signer #1</code>."
+        },
+        {
+          "type": "p",
+          "text": "Si la firma está rota, apksigner muestra un error en lugar del certificado. No instales ese archivo.",
+          "src": [
+            "apksigner"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-the-phone",
+      "h2": "En el teléfono: AppVerifier",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "AppVerifier muestra el nombre de paquete de una app y el hash de su certificado de firma. Los compara con los valores que pegas, o con su propia lista. Es un ejemplo, no una recomendación.",
+          "src": [
+            "appverifier"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Copia el nombre de paquete y la huella del certificado que da el editor.",
+            "En AppVerifier, abre la app que quieres comprobar y pega los valores.",
+            "Sigue solo si AppVerifier muestra una coincidencia."
+          ],
+          "src": [
+            "appverifier"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "appverifier-match",
+          "caption": "AppVerifier mostrando un nombre de paquete y un certificado que coinciden"
+        },
+        {
+          "type": "warn",
+          "text": "La documentación de AppVerifier dice que no se use AppVerifier para comprobarse a sí mismo. Comprueba AppVerifier con apksigner en un ordenador, o consíguelo de una fuente en la que ya confíes.",
+          "src": [
+            "appverifier"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "where-to-compare",
+      "h2": "Con qué comparar, y por qué dos sitios son mejor que uno",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Toma los valores esperados del editor, no de la página que ofrecía la descarga, si no son la misma. Buenos sitios son la web del propio editor, su repositorio de código y sus notas de versión."
+        },
+        {
+          "type": "p",
+          "text": "Si dos sitios del editor muestran la misma huella, alguien tendría que cambiar los dos para engañarte. Es más difícil que cambiar uno."
+        }
+      ]
+    },
+    {
+      "id": "ghostbee",
+      "h2": "Ejemplo práctico: el APK de GhostBee",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "Abre la página <a href=\"/guide/download\">Descarga</a>. Muestra el SHA-256 del APK y la huella SHA-256 de nuestro certificado de firma, tomados de la versión publicada al generar el sitio.",
+            "Descarga el APK y ejecuta el comando de hash de tu ordenador. Compara el resultado con el SHA-256 del APK de la página.",
+            "Ejecuta <code>apksigner verify --print-certs</code> con el archivo y compara el SHA-256 digest con la huella del certificado de la página.",
+            "En el teléfono, puedes comprobar el nombre de paquete <code>io.ghostbee.app</code> y la misma huella en AppVerifier.",
+            "Instala. Las actualizaciones posteriores deben estar firmadas con la misma clave, o Android las rechaza."
+          ],
+          "src": [
+            "apksigner",
+            "android-app-signing"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "No escribimos los valores en esta guía, así no pueden quedarse desfasados aquí. La pantalla Acerca de de la app también muestra la huella, pero eso no es una comprobación: una app modificada podría mostrar cualquier valor."
+        }
+      ]
+    },
+    {
+      "id": "red-flags",
+      "h2": "Señales de alarma",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "El hash no coincide. Vuelve a descargar desde la web del editor. Si sigue sin coincidir, no instales.",
+            "El certificado no coincide con la huella del editor, aunque el hash coincida con un valor de la página de descarga.",
+            "apksigner da un error, o el archivo no está firmado.",
+            "Una actualización falla por un conflicto de firma. Android rechaza una clave distinta de la que instalaste. No desinstales la app para forzarla.",
+            "La página de descarga no muestra ningún valor, y el editor no los publica en otro sitio."
+          ],
+          "src": [
+            "apksigner",
+            "android-app-signing"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "android-app-signing",
+      "title": "Android Developers: Sign your app (consideraciones sobre la firma)",
+      "url": "https://developer.android.com/studio/publish/app-signing"
+    },
+    {
+      "id": "apksigner",
+      "title": "Android Developers: apksigner",
+      "url": "https://developer.android.com/tools/apksigner"
+    },
+    {
+      "id": "ms-certutil",
+      "title": "Microsoft Learn: certutil",
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/certutil"
+    },
+    {
+      "id": "appverifier",
+      "title": "AppVerifier en GitHub",
+      "url": "https://github.com/soupslurpr/AppVerifier"
+    },
+    {
+      "id": "obtainium",
+      "title": "Obtainium en GitHub",
+      "url": "https://github.com/ImranR98/Obtainium"
+    }
+  ]
+}

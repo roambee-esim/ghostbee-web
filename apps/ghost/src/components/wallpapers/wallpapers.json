@@ -1,0 +1,3019 @@
+{
+  "generated": "scripts/wallpapers/generate.mjs",
+  "sizes": {
+    "phone": {
+      "W": 1440,
+      "H": 3120
+    },
+    "tablet": {
+      "W": 2560,
+      "H": 1600
+    }
+  },
+  "total": 86191590,
+  "zips": {
+    "rain": 1957115,
+    "hud": 1403865,
+    "hex": 3607615,
+    "radar": 1372293,
+    "topo": 3754687,
+    "circuit": 1445723,
+    "glitch": 3378751,
+    "glitch-rgb": 1995263,
+    "glitch-scan": 2406039,
+    "stars": 1068019,
+    "bokeh": 1093485,
+    "mono": 1092001,
+    "terminal": 3208977,
+    "wire": 3275833,
+    "eye": 2298259,
+    "honeycomb": 4191327,
+    "noise": 5009075
+  },
+  "items": [
+    {
+      "id": "gb-rain-01",
+      "family": "rain",
+      "n": 1,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "2b09b3ace09c89bb",
+        "tablet": "f5d055d91ad4fc2d"
+      },
+      "bytes": {
+        "phone": 124828,
+        "tablet": 170642
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-rain-02",
+      "family": "rain",
+      "n": 2,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "cbfddcb21bbe3776"
+      },
+      "bytes": {
+        "phone": 146624
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-rain-03",
+      "family": "rain",
+      "n": 3,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "34b9d2b4f02696f2",
+        "tablet": "6469151acf2b40fd"
+      },
+      "bytes": {
+        "phone": 101350,
+        "tablet": 118992
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-rain-04",
+      "family": "rain",
+      "n": 4,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "157f949b6dfde989"
+      },
+      "bytes": {
+        "phone": 147776
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-rain-05",
+      "family": "rain",
+      "n": 5,
+      "palette": "white",
+      "tablet": false,
+      "svgHash": {
+        "phone": "157236e24b60ab06"
+      },
+      "bytes": {
+        "phone": 118486
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-rain-06",
+      "family": "rain",
+      "n": 6,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "9f12c1a7dd71498e"
+      },
+      "bytes": {
+        "phone": 166498
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-rain-07",
+      "family": "rain",
+      "n": 7,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "438ea1e99b201929",
+        "tablet": "35fad3fa3de8d789"
+      },
+      "bytes": {
+        "phone": 191258,
+        "tablet": 178744
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-rain-08",
+      "family": "rain",
+      "n": 8,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "720124ea9fa60199"
+      },
+      "bytes": {
+        "phone": 135450
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-rain-09",
+      "family": "rain",
+      "n": 9,
+      "palette": "online",
+      "tablet": false,
+      "svgHash": {
+        "phone": "80e73d1325190a58"
+      },
+      "bytes": {
+        "phone": 139594
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-rain-10",
+      "family": "rain",
+      "n": 10,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "1899405cc08072bd"
+      },
+      "bytes": {
+        "phone": 214758
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-hud-01",
+      "family": "hud",
+      "n": 1,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "068d05eb80759a43",
+        "tablet": "61f66a74434adf9c"
+      },
+      "bytes": {
+        "phone": 107846,
+        "tablet": 95498
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-hud-02",
+      "family": "hud",
+      "n": 2,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "61f4c0ee8cbda269"
+      },
+      "bytes": {
+        "phone": 116044
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-hud-03",
+      "family": "hud",
+      "n": 3,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "3e9eba56c4c8d4ad",
+        "tablet": "f91a1f6f6ab688b1"
+      },
+      "bytes": {
+        "phone": 102310,
+        "tablet": 96980
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-hud-04",
+      "family": "hud",
+      "n": 4,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "ad491855502e06cc"
+      },
+      "bytes": {
+        "phone": 125684
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-hud-05",
+      "family": "hud",
+      "n": 5,
+      "palette": "white",
+      "tablet": false,
+      "svgHash": {
+        "phone": "a0908ff17a1e606a"
+      },
+      "bytes": {
+        "phone": 90712
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-hud-06",
+      "family": "hud",
+      "n": 6,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "b25cf41d17211ea2"
+      },
+      "bytes": {
+        "phone": 119780
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-hud-07",
+      "family": "hud",
+      "n": 7,
+      "palette": "online",
+      "tablet": true,
+      "svgHash": {
+        "phone": "16ba9679509dcb9d",
+        "tablet": "a24ef2ea3bdd2b9a"
+      },
+      "bytes": {
+        "phone": 110906,
+        "tablet": 101598
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-hud-08",
+      "family": "hud",
+      "n": 8,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "323e2706a29171c1"
+      },
+      "bytes": {
+        "phone": 118282
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-hud-09",
+      "family": "hud",
+      "n": 9,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "b1d07c48cb3b34cb"
+      },
+      "bytes": {
+        "phone": 87372
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-hud-10",
+      "family": "hud",
+      "n": 10,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "9b7c545a9bf944e4"
+      },
+      "bytes": {
+        "phone": 128764
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-hex-01",
+      "family": "hex",
+      "n": 1,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "101916cab1f43b1c",
+        "tablet": "b1bd8e5eec222891"
+      },
+      "bytes": {
+        "phone": 257994,
+        "tablet": 275824
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-hex-02",
+      "family": "hex",
+      "n": 2,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "bc5b7d56ecc366b8"
+      },
+      "bytes": {
+        "phone": 332580
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-hex-03",
+      "family": "hex",
+      "n": 3,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "719c474d109fe6e4"
+      },
+      "bytes": {
+        "phone": 181714
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-hex-04",
+      "family": "hex",
+      "n": 4,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "0df1432571027234",
+        "tablet": "7b4fe3284395453e"
+      },
+      "bytes": {
+        "phone": 187138,
+        "tablet": 357962
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-hex-05",
+      "family": "hex",
+      "n": 5,
+      "palette": "white",
+      "tablet": false,
+      "svgHash": {
+        "phone": "57ac08b8fa574ac4"
+      },
+      "bytes": {
+        "phone": 243950
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-hex-06",
+      "family": "hex",
+      "n": 6,
+      "palette": "online",
+      "tablet": false,
+      "svgHash": {
+        "phone": "951a7ff6f816b0f2"
+      },
+      "bytes": {
+        "phone": 375182
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-hex-07",
+      "family": "hex",
+      "n": 7,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "029d674ff8b259b8"
+      },
+      "bytes": {
+        "phone": 122060
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-hex-08",
+      "family": "hex",
+      "n": 8,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "2d5e2a72dbd3cfb8",
+        "tablet": "cd32765292a972ba"
+      },
+      "bytes": {
+        "phone": 338448,
+        "tablet": 466936
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-hex-09",
+      "family": "hex",
+      "n": 9,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "eb00c345f8aa4239"
+      },
+      "bytes": {
+        "phone": 124182
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-hex-10",
+      "family": "hex",
+      "n": 10,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "cf31219c33f68ba2"
+      },
+      "bytes": {
+        "phone": 341556
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-radar-01",
+      "family": "radar",
+      "n": 1,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "5e8434950d1f1f3b",
+        "tablet": "e5bcae96a266e09a"
+      },
+      "bytes": {
+        "phone": 111192,
+        "tablet": 93066
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-radar-02",
+      "family": "radar",
+      "n": 2,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "e36dc941b2fbbbfa"
+      },
+      "bytes": {
+        "phone": 123568
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-radar-03",
+      "family": "radar",
+      "n": 3,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "124bbe0f1f51fda8",
+        "tablet": "18305803e7517240"
+      },
+      "bytes": {
+        "phone": 120934,
+        "tablet": 99278
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-radar-04",
+      "family": "radar",
+      "n": 4,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "91fe3f99df36e218"
+      },
+      "bytes": {
+        "phone": 114584
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-radar-05",
+      "family": "radar",
+      "n": 5,
+      "palette": "white",
+      "tablet": false,
+      "svgHash": {
+        "phone": "d89be5457af1ad8b"
+      },
+      "bytes": {
+        "phone": 83080
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-radar-06",
+      "family": "radar",
+      "n": 6,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "3adb47ba49fbf738"
+      },
+      "bytes": {
+        "phone": 113546
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-radar-07",
+      "family": "radar",
+      "n": 7,
+      "palette": "online",
+      "tablet": true,
+      "svgHash": {
+        "phone": "3d27453267f5b13c",
+        "tablet": "1e3e3853797b9764"
+      },
+      "bytes": {
+        "phone": 103680,
+        "tablet": 88522
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-radar-08",
+      "family": "radar",
+      "n": 8,
+      "palette": "online",
+      "tablet": false,
+      "svgHash": {
+        "phone": "bb55170917c01b8a"
+      },
+      "bytes": {
+        "phone": 100118
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-radar-09",
+      "family": "radar",
+      "n": 9,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "15a7c6c91d1bdfa1"
+      },
+      "bytes": {
+        "phone": 76822
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-radar-10",
+      "family": "radar",
+      "n": 10,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "b0b770489b209b56"
+      },
+      "bytes": {
+        "phone": 141762
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-topo-01",
+      "family": "topo",
+      "n": 1,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "feaeb23babeb5044",
+        "tablet": "4c432f9aaac59325"
+      },
+      "bytes": {
+        "phone": 406618,
+        "tablet": 294674
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-topo-02",
+      "family": "topo",
+      "n": 2,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "c5e022e2ac3c09c3"
+      },
+      "bytes": {
+        "phone": 535340
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-topo-03",
+      "family": "topo",
+      "n": 3,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "b757c021188f9aad",
+        "tablet": "6f66b719546b5557"
+      },
+      "bytes": {
+        "phone": 177540,
+        "tablet": 154624
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-topo-04",
+      "family": "topo",
+      "n": 4,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "ff3eb6425ef988dc"
+      },
+      "bytes": {
+        "phone": 188798
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-topo-05",
+      "family": "topo",
+      "n": 5,
+      "palette": "online",
+      "tablet": false,
+      "svgHash": {
+        "phone": "37d12a212f49350b"
+      },
+      "bytes": {
+        "phone": 317944
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-topo-06",
+      "family": "topo",
+      "n": 6,
+      "palette": "white",
+      "tablet": false,
+      "svgHash": {
+        "phone": "98bd5edf29b8bf91"
+      },
+      "bytes": {
+        "phone": 345958
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-topo-07",
+      "family": "topo",
+      "n": 7,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "7d05318528ca5336",
+        "tablet": "3ff36c6b70301f78"
+      },
+      "bytes": {
+        "phone": 229490,
+        "tablet": 214880
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-topo-08",
+      "family": "topo",
+      "n": 8,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "f8e7e28ae3d557b5"
+      },
+      "bytes": {
+        "phone": 363552
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-topo-09",
+      "family": "topo",
+      "n": 9,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "d425526251c6eab6"
+      },
+      "bytes": {
+        "phone": 301990
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-topo-10",
+      "family": "topo",
+      "n": 10,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "aeafed3e22133082"
+      },
+      "bytes": {
+        "phone": 221164
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-circuit-01",
+      "family": "circuit",
+      "n": 1,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "7157e3dc2848d6ec",
+        "tablet": "7d8a3f731105884e"
+      },
+      "bytes": {
+        "phone": 107640,
+        "tablet": 98144
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-circuit-02",
+      "family": "circuit",
+      "n": 2,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "49986754d99a32ea"
+      },
+      "bytes": {
+        "phone": 129994
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-circuit-03",
+      "family": "circuit",
+      "n": 3,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "fd8f4c1b4a3ffa68",
+        "tablet": "f682b10982f7b67a"
+      },
+      "bytes": {
+        "phone": 103222,
+        "tablet": 108136
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-circuit-04",
+      "family": "circuit",
+      "n": 4,
+      "palette": "online",
+      "tablet": false,
+      "svgHash": {
+        "phone": "1e6dd71081ca41f2"
+      },
+      "bytes": {
+        "phone": 112076
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-circuit-05",
+      "family": "circuit",
+      "n": 5,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "f36b912fa5457d6f"
+      },
+      "bytes": {
+        "phone": 117116
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-circuit-06",
+      "family": "circuit",
+      "n": 6,
+      "palette": "white",
+      "tablet": false,
+      "svgHash": {
+        "phone": "7bce18bf02243887"
+      },
+      "bytes": {
+        "phone": 89940
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-circuit-07",
+      "family": "circuit",
+      "n": 7,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "63c0fdff6d93ec25",
+        "tablet": "c92ff3be304476f7"
+      },
+      "bytes": {
+        "phone": 141190,
+        "tablet": 139856
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-circuit-08",
+      "family": "circuit",
+      "n": 8,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "61735e123d665297"
+      },
+      "bytes": {
+        "phone": 93544
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-circuit-09",
+      "family": "circuit",
+      "n": 9,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "c2d40ad01e07aafb"
+      },
+      "bytes": {
+        "phone": 90792
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-circuit-10",
+      "family": "circuit",
+      "n": 10,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "a09894e30d0623ee"
+      },
+      "bytes": {
+        "phone": 111880
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-glitch-01",
+      "family": "glitch",
+      "n": 1,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "5848466c46bbdab5",
+        "tablet": "1078d2d7fa77c122"
+      },
+      "bytes": {
+        "phone": 128396,
+        "tablet": 119336
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-glitch-02",
+      "family": "glitch",
+      "n": 2,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "ee66a515b4a2129a",
+        "tablet": "0a0002abac646972"
+      },
+      "bytes": {
+        "phone": 221262,
+        "tablet": 175072
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-glitch-03",
+      "family": "glitch",
+      "n": 3,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "e3073b12ea11eb31"
+      },
+      "bytes": {
+        "phone": 111100
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-glitch-04",
+      "family": "glitch",
+      "n": 4,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "48fb128fe8c77ea7"
+      },
+      "bytes": {
+        "phone": 200456
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-glitch-05",
+      "family": "glitch",
+      "n": 5,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "8c033804995d098b",
+        "tablet": "98e696f081d73680"
+      },
+      "bytes": {
+        "phone": 143450,
+        "tablet": 140436
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-glitch-06",
+      "family": "glitch",
+      "n": 6,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "8ea9a4daf6c5e314",
+        "tablet": "9f7462ff44c1407e"
+      },
+      "bytes": {
+        "phone": 180534,
+        "tablet": 143416
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-glitch-07",
+      "family": "glitch",
+      "n": 7,
+      "palette": "white",
+      "tablet": false,
+      "svgHash": {
+        "phone": "a60a6ba7ea3b3e61"
+      },
+      "bytes": {
+        "phone": 188802
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-glitch-08",
+      "family": "glitch",
+      "n": 8,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "d745332a1f338c19"
+      },
+      "bytes": {
+        "phone": 89104
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-glitch-09",
+      "family": "glitch",
+      "n": 9,
+      "palette": "online",
+      "tablet": false,
+      "svgHash": {
+        "phone": "df04193485cf8d70"
+      },
+      "bytes": {
+        "phone": 111100
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-glitch-10",
+      "family": "glitch",
+      "n": 10,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "5f0dc989277a6cb5",
+        "tablet": "7cc92d96f4651f3d"
+      },
+      "bytes": {
+        "phone": 127568,
+        "tablet": 125112
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-glitch-11",
+      "family": "glitch",
+      "n": 11,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "7bcc287c2ddbc7d7",
+        "tablet": "6ac6f6ffc1019032"
+      },
+      "bytes": {
+        "phone": 128778,
+        "tablet": 120022
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-glitch-12",
+      "family": "glitch",
+      "n": 12,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "1734d05dcc0f929c"
+      },
+      "bytes": {
+        "phone": 100670
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-glitch-13",
+      "family": "glitch",
+      "n": 13,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "52a96bd6adbb2804",
+        "tablet": "b2a33dce8d95a0c4"
+      },
+      "bytes": {
+        "phone": 119710,
+        "tablet": 104444
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-glitch-14",
+      "family": "glitch",
+      "n": 14,
+      "palette": "online",
+      "tablet": false,
+      "svgHash": {
+        "phone": "b86f766cd9e28ac9"
+      },
+      "bytes": {
+        "phone": 113104
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-glitch-15",
+      "family": "glitch",
+      "n": 15,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "859e998b955da4a8"
+      },
+      "bytes": {
+        "phone": 137972
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-glitch-16",
+      "family": "glitch",
+      "n": 16,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "eb6cf0d630c35f97",
+        "tablet": "f9e57d0082dcf109"
+      },
+      "bytes": {
+        "phone": 194066,
+        "tablet": 151252
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-glitch-rgb-01",
+      "family": "glitch-rgb",
+      "n": 1,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "46adf61f6deed9ae",
+        "tablet": "0e3ce30ae6bd4125"
+      },
+      "bytes": {
+        "phone": 160534,
+        "tablet": 148098
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-glitch-rgb-02",
+      "family": "glitch-rgb",
+      "n": 2,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "318bc8873fb2e993",
+        "tablet": "80064f717b69369a"
+      },
+      "bytes": {
+        "phone": 169848,
+        "tablet": 138148
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-glitch-rgb-03",
+      "family": "glitch-rgb",
+      "n": 3,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "37ae54cf654c365c"
+      },
+      "bytes": {
+        "phone": 128200
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-glitch-rgb-04",
+      "family": "glitch-rgb",
+      "n": 4,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "f68352d376360a70"
+      },
+      "bytes": {
+        "phone": 85178
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-glitch-rgb-05",
+      "family": "glitch-rgb",
+      "n": 5,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "cd7ff149f350fdc9"
+      },
+      "bytes": {
+        "phone": 148308
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-glitch-rgb-06",
+      "family": "glitch-rgb",
+      "n": 6,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "13d06bb786c991d7",
+        "tablet": "178fd1bf454885e0"
+      },
+      "bytes": {
+        "phone": 207102,
+        "tablet": 181024
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-glitch-rgb-07",
+      "family": "glitch-rgb",
+      "n": 7,
+      "palette": "white",
+      "tablet": false,
+      "svgHash": {
+        "phone": "b8fed475e093e4cb"
+      },
+      "bytes": {
+        "phone": 140506
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-glitch-rgb-08",
+      "family": "glitch-rgb",
+      "n": 8,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "7a3fbbff9c9e6c1d"
+      },
+      "bytes": {
+        "phone": 208546
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-glitch-rgb-09",
+      "family": "glitch-rgb",
+      "n": 9,
+      "palette": "online",
+      "tablet": false,
+      "svgHash": {
+        "phone": "eb314b99200a1a12"
+      },
+      "bytes": {
+        "phone": 127650
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-glitch-rgb-10",
+      "family": "glitch-rgb",
+      "n": 10,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "3087776c1b4c3da9"
+      },
+      "bytes": {
+        "phone": 149850
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-glitch-scan-01",
+      "family": "glitch-scan",
+      "n": 1,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "089986f0f31eff0f",
+        "tablet": "31b5dc95db06f2b9"
+      },
+      "bytes": {
+        "phone": 152150,
+        "tablet": 157850
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-glitch-scan-02",
+      "family": "glitch-scan",
+      "n": 2,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "c5e18b7e769ac497"
+      },
+      "bytes": {
+        "phone": 104478
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-glitch-scan-03",
+      "family": "glitch-scan",
+      "n": 3,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "50c3127c9461d57a",
+        "tablet": "069b6c8221fa8510"
+      },
+      "bytes": {
+        "phone": 273644,
+        "tablet": 274380
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-glitch-scan-04",
+      "family": "glitch-scan",
+      "n": 4,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "af108d7ab3142cea"
+      },
+      "bytes": {
+        "phone": 138704
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-glitch-scan-05",
+      "family": "glitch-scan",
+      "n": 5,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "c1bcd42d8931e5b7"
+      },
+      "bytes": {
+        "phone": 206072
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-glitch-scan-06",
+      "family": "glitch-scan",
+      "n": 6,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "8ddb1fd517cf3310"
+      },
+      "bytes": {
+        "phone": 204898
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-glitch-scan-07",
+      "family": "glitch-scan",
+      "n": 7,
+      "palette": "white",
+      "tablet": false,
+      "svgHash": {
+        "phone": "930e68b279744ed6"
+      },
+      "bytes": {
+        "phone": 154270
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-glitch-scan-08",
+      "family": "glitch-scan",
+      "n": 8,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "5626c95c9145c92a"
+      },
+      "bytes": {
+        "phone": 276866
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-glitch-scan-09",
+      "family": "glitch-scan",
+      "n": 9,
+      "palette": "online",
+      "tablet": false,
+      "svgHash": {
+        "phone": "391c0574fbe2ff4f"
+      },
+      "bytes": {
+        "phone": 96196
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-glitch-scan-10",
+      "family": "glitch-scan",
+      "n": 10,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "afa6cd243fd4f8bc",
+        "tablet": "a22acbb23d1b218a"
+      },
+      "bytes": {
+        "phone": 188014,
+        "tablet": 176220
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-stars-01",
+      "family": "stars",
+      "n": 1,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "c4bcac49ceb6bedf",
+        "tablet": "07439ca6176cbec4"
+      },
+      "bytes": {
+        "phone": 86592,
+        "tablet": 88512
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-stars-02",
+      "family": "stars",
+      "n": 2,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "e54f753bad072838"
+      },
+      "bytes": {
+        "phone": 88504
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-stars-03",
+      "family": "stars",
+      "n": 3,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "d4b0084b8820da7e",
+        "tablet": "e743072afdc49b47"
+      },
+      "bytes": {
+        "phone": 83212,
+        "tablet": 79674
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-stars-04",
+      "family": "stars",
+      "n": 4,
+      "palette": "white",
+      "tablet": false,
+      "svgHash": {
+        "phone": "40aeb8857a1e73ed"
+      },
+      "bytes": {
+        "phone": 73996
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-stars-05",
+      "family": "stars",
+      "n": 5,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "3ff6144996b9f11e"
+      },
+      "bytes": {
+        "phone": 88976
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-stars-06",
+      "family": "stars",
+      "n": 6,
+      "palette": "online",
+      "tablet": false,
+      "svgHash": {
+        "phone": "228e3e07f172184d"
+      },
+      "bytes": {
+        "phone": 79634
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-stars-07",
+      "family": "stars",
+      "n": 7,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "c1710371dd28ffb8",
+        "tablet": "16979ac243281c39"
+      },
+      "bytes": {
+        "phone": 73038,
+        "tablet": 77234
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-stars-08",
+      "family": "stars",
+      "n": 8,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "267625f7cf687362"
+      },
+      "bytes": {
+        "phone": 84196
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-stars-09",
+      "family": "stars",
+      "n": 9,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "e47960d5905e6ae7"
+      },
+      "bytes": {
+        "phone": 76028
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-stars-10",
+      "family": "stars",
+      "n": 10,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "1fd69a85489d5912"
+      },
+      "bytes": {
+        "phone": 86282
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-bokeh-01",
+      "family": "bokeh",
+      "n": 1,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "fbcd54a2d391ea31",
+        "tablet": "9e1876f0aebba2de"
+      },
+      "bytes": {
+        "phone": 80862,
+        "tablet": 71382
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-bokeh-02",
+      "family": "bokeh",
+      "n": 2,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "c108c5f9e8ef3774",
+        "tablet": "eeb922e115dd67d7"
+      },
+      "bytes": {
+        "phone": 75338,
+        "tablet": 84098
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-bokeh-03",
+      "family": "bokeh",
+      "n": 3,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "31098d4059ed726b"
+      },
+      "bytes": {
+        "phone": 72508
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-bokeh-04",
+      "family": "bokeh",
+      "n": 4,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "74134ec46c842dbf"
+      },
+      "bytes": {
+        "phone": 86470
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-bokeh-05",
+      "family": "bokeh",
+      "n": 5,
+      "palette": "white",
+      "tablet": false,
+      "svgHash": {
+        "phone": "70a460f9136a35b3"
+      },
+      "bytes": {
+        "phone": 83542
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-bokeh-06",
+      "family": "bokeh",
+      "n": 6,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "87ba42dc6ed3186a",
+        "tablet": "e94f50039f29a127"
+      },
+      "bytes": {
+        "phone": 91122,
+        "tablet": 91252
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-bokeh-07",
+      "family": "bokeh",
+      "n": 7,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "9e025271718f4306"
+      },
+      "bytes": {
+        "phone": 82212
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-bokeh-08",
+      "family": "bokeh",
+      "n": 8,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "733c108db4e95f60"
+      },
+      "bytes": {
+        "phone": 94304
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-bokeh-09",
+      "family": "bokeh",
+      "n": 9,
+      "palette": "online",
+      "tablet": false,
+      "svgHash": {
+        "phone": "1711c36ffc129313"
+      },
+      "bytes": {
+        "phone": 87806
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-bokeh-10",
+      "family": "bokeh",
+      "n": 10,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "5419a57b4f330a03"
+      },
+      "bytes": {
+        "phone": 90448
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-mono-01",
+      "family": "mono",
+      "n": 1,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "3aacaca895633563",
+        "tablet": "c4278d537e55ddcf"
+      },
+      "bytes": {
+        "phone": 83390,
+        "tablet": 76150
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-mono-02",
+      "family": "mono",
+      "n": 2,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "8cc955a6b7b20ffa"
+      },
+      "bytes": {
+        "phone": 45520
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-mono-03",
+      "family": "mono",
+      "n": 3,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "ae7af3d4276ede15"
+      },
+      "bytes": {
+        "phone": 102576
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-mono-04",
+      "family": "mono",
+      "n": 4,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "074c792df8c41035",
+        "tablet": "ec0bbcdca68ee46a"
+      },
+      "bytes": {
+        "phone": 83768,
+        "tablet": 71556
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-mono-05",
+      "family": "mono",
+      "n": 5,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "8af35ec170c3dceb"
+      },
+      "bytes": {
+        "phone": 76644
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-mono-06",
+      "family": "mono",
+      "n": 6,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "ab219bc4901a9559",
+        "tablet": "80e39c2b5fa89834"
+      },
+      "bytes": {
+        "phone": 193060,
+        "tablet": 137028
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-mono-07",
+      "family": "mono",
+      "n": 7,
+      "palette": "white",
+      "tablet": false,
+      "svgHash": {
+        "phone": "03f7fb51575e8a04"
+      },
+      "bytes": {
+        "phone": 54400
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-mono-08",
+      "family": "mono",
+      "n": 8,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "12324ff8f5289f68"
+      },
+      "bytes": {
+        "phone": 50062
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-mono-09",
+      "family": "mono",
+      "n": 9,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "a4b8f5fc841402d2"
+      },
+      "bytes": {
+        "phone": 61042
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-mono-10",
+      "family": "mono",
+      "n": 10,
+      "palette": "online",
+      "tablet": false,
+      "svgHash": {
+        "phone": "748837feb65c2d51"
+      },
+      "bytes": {
+        "phone": 54690
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-terminal-01",
+      "family": "terminal",
+      "n": 1,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "1e77ae7ed34940f2",
+        "tablet": "ae2879d97633c981"
+      },
+      "bytes": {
+        "phone": 201232,
+        "tablet": 121260
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-terminal-02",
+      "family": "terminal",
+      "n": 2,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "f9e020b9eb0ed5ad"
+      },
+      "bytes": {
+        "phone": 329812
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-terminal-03",
+      "family": "terminal",
+      "n": 3,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "7f8753be9b9b0617"
+      },
+      "bytes": {
+        "phone": 222030
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-terminal-04",
+      "family": "terminal",
+      "n": 4,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "1c8f5235be84d9c2"
+      },
+      "bytes": {
+        "phone": 176018
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-terminal-05",
+      "family": "terminal",
+      "n": 5,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "26c0e5c9b6e637a0"
+      },
+      "bytes": {
+        "phone": 61336
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-terminal-06",
+      "family": "terminal",
+      "n": 6,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "e6efc7a803844f37",
+        "tablet": "dccd5b8bc4ec57cf"
+      },
+      "bytes": {
+        "phone": 408122,
+        "tablet": 290904
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-terminal-07",
+      "family": "terminal",
+      "n": 7,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "71cb00a4f55478c1"
+      },
+      "bytes": {
+        "phone": 544576
+      },
+      "quality": {
+        "phone": 90
+      }
+    },
+    {
+      "id": "gb-terminal-08",
+      "family": "terminal",
+      "n": 8,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "3d140f68f906b6ef"
+      },
+      "bytes": {
+        "phone": 205058
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-terminal-09",
+      "family": "terminal",
+      "n": 9,
+      "palette": "online",
+      "tablet": false,
+      "svgHash": {
+        "phone": "7b7d4b070e34272c"
+      },
+      "bytes": {
+        "phone": 173898
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-terminal-10",
+      "family": "terminal",
+      "n": 10,
+      "palette": "white",
+      "tablet": true,
+      "svgHash": {
+        "phone": "59b0de9bbe3a3bdc",
+        "tablet": "f93663ed209e4727"
+      },
+      "bytes": {
+        "phone": 301046,
+        "tablet": 171466
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-wire-01",
+      "family": "wire",
+      "n": 1,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "6755964d46b56504",
+        "tablet": "a9709a4968c763ca"
+      },
+      "bytes": {
+        "phone": 311668,
+        "tablet": 310894
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-wire-02",
+      "family": "wire",
+      "n": 2,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "b451fec0f8116f0c"
+      },
+      "bytes": {
+        "phone": 238898
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-wire-03",
+      "family": "wire",
+      "n": 3,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "0b5064be914d33af"
+      },
+      "bytes": {
+        "phone": 188542
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-wire-04",
+      "family": "wire",
+      "n": 4,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "cf4ae9a19f686d2b",
+        "tablet": "0e67c537be70fb71"
+      },
+      "bytes": {
+        "phone": 241472,
+        "tablet": 184574
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-wire-05",
+      "family": "wire",
+      "n": 5,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "8dfaf7a4513f0e26"
+      },
+      "bytes": {
+        "phone": 253178
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-wire-06",
+      "family": "wire",
+      "n": 6,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "8addd6f61bf872cd"
+      },
+      "bytes": {
+        "phone": 314604
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-wire-07",
+      "family": "wire",
+      "n": 7,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "77e158e9eac717fd"
+      },
+      "bytes": {
+        "phone": 159400
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-wire-08",
+      "family": "wire",
+      "n": 8,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "cd371628e6ed945b"
+      },
+      "bytes": {
+        "phone": 297586
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-wire-09",
+      "family": "wire",
+      "n": 9,
+      "palette": "online",
+      "tablet": false,
+      "svgHash": {
+        "phone": "be396b169a491a51"
+      },
+      "bytes": {
+        "phone": 267846
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-wire-10",
+      "family": "wire",
+      "n": 10,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "2fba06d14ff9cc4b",
+        "tablet": "379c0fc9df64f5c3"
+      },
+      "bytes": {
+        "phone": 251282,
+        "tablet": 253774
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-eye-01",
+      "family": "eye",
+      "n": 1,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "51d78bb7021fc471",
+        "tablet": "8b95dd61e84c27a1"
+      },
+      "bytes": {
+        "phone": 299080,
+        "tablet": 215422
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-eye-02",
+      "family": "eye",
+      "n": 2,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "85604226ca4e224f"
+      },
+      "bytes": {
+        "phone": 157006
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-eye-03",
+      "family": "eye",
+      "n": 3,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "9a9949b86dbb2119",
+        "tablet": "f590473b345a943b"
+      },
+      "bytes": {
+        "phone": 108440,
+        "tablet": 89710
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-eye-04",
+      "family": "eye",
+      "n": 4,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "16446ff3670dbbb3"
+      },
+      "bytes": {
+        "phone": 92902
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-eye-05",
+      "family": "eye",
+      "n": 5,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "07acfb7b0ecc60eb"
+      },
+      "bytes": {
+        "phone": 84820
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-eye-06",
+      "family": "eye",
+      "n": 6,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "ac6418f5a5ae36b7"
+      },
+      "bytes": {
+        "phone": 241120
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-eye-07",
+      "family": "eye",
+      "n": 7,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "6fb2dfd526052dd2",
+        "tablet": "4a8372d46051e73f"
+      },
+      "bytes": {
+        "phone": 225566,
+        "tablet": 170026
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-eye-08",
+      "family": "eye",
+      "n": 8,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "0e18bc216e8c132c"
+      },
+      "bytes": {
+        "phone": 157200
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-eye-09",
+      "family": "eye",
+      "n": 9,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "71174a43985af0c5"
+      },
+      "bytes": {
+        "phone": 105130
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-eye-10",
+      "family": "eye",
+      "n": 10,
+      "palette": "online",
+      "tablet": false,
+      "svgHash": {
+        "phone": "c974e0ffd5e859cf"
+      },
+      "bytes": {
+        "phone": 349748
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-honeycomb-01",
+      "family": "honeycomb",
+      "n": 1,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "42cd6077acc64b24",
+        "tablet": "f0615cf1465ec02b"
+      },
+      "bytes": {
+        "phone": 312902,
+        "tablet": 278084
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-honeycomb-02",
+      "family": "honeycomb",
+      "n": 2,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "57f1f61c269f77d6"
+      },
+      "bytes": {
+        "phone": 490354
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-honeycomb-03",
+      "family": "honeycomb",
+      "n": 3,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "b9f80fcdbf195b2c",
+        "tablet": "64271154a6e8a9c2"
+      },
+      "bytes": {
+        "phone": 240238,
+        "tablet": 125908
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-honeycomb-04",
+      "family": "honeycomb",
+      "n": 4,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "594a4e2850f85bc9"
+      },
+      "bytes": {
+        "phone": 368890
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-honeycomb-05",
+      "family": "honeycomb",
+      "n": 5,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "bb247b1b1761e269"
+      },
+      "bytes": {
+        "phone": 391970
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-honeycomb-06",
+      "family": "honeycomb",
+      "n": 6,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "b1e4a0f2a9be8677",
+        "tablet": "1f431213ee7af388"
+      },
+      "bytes": {
+        "phone": 517854,
+        "tablet": 410578
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-honeycomb-07",
+      "family": "honeycomb",
+      "n": 7,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "83bbf9939b88819f"
+      },
+      "bytes": {
+        "phone": 192980
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-honeycomb-08",
+      "family": "honeycomb",
+      "n": 8,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "c5740c4217b03f53"
+      },
+      "bytes": {
+        "phone": 116686
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-honeycomb-09",
+      "family": "honeycomb",
+      "n": 9,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "cf38a2b146e38657"
+      },
+      "bytes": {
+        "phone": 364830
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-honeycomb-10",
+      "family": "honeycomb",
+      "n": 10,
+      "palette": "online",
+      "tablet": false,
+      "svgHash": {
+        "phone": "d504c3630b614cfc"
+      },
+      "bytes": {
+        "phone": 377808
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-noise-01",
+      "family": "noise",
+      "n": 1,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "d0c20864df805ac0",
+        "tablet": "aa0626a685074bcb"
+      },
+      "bytes": {
+        "phone": 506584,
+        "tablet": 518400
+      },
+      "quality": {
+        "phone": 90,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-noise-02",
+      "family": "noise",
+      "n": 2,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "1f321acb394b73a6",
+        "tablet": "e3973b560f881780"
+      },
+      "bytes": {
+        "phone": 244054,
+        "tablet": 176922
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    },
+    {
+      "id": "gb-noise-03",
+      "family": "noise",
+      "n": 3,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "091a7a96fe8ad6fb"
+      },
+      "bytes": {
+        "phone": 649936
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-noise-04",
+      "family": "noise",
+      "n": 4,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "60c82d8614f8c536"
+      },
+      "bytes": {
+        "phone": 318904
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-noise-05",
+      "family": "noise",
+      "n": 5,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "3db385d1599e86a4"
+      },
+      "bytes": {
+        "phone": 519260
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-noise-06",
+      "family": "noise",
+      "n": 6,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "5b6764f0da8c4535"
+      },
+      "bytes": {
+        "phone": 216072
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-noise-07",
+      "family": "noise",
+      "n": 7,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "447e5573f0bbc07e"
+      },
+      "bytes": {
+        "phone": 660108
+      },
+      "quality": {
+        "phone": 90
+      }
+    },
+    {
+      "id": "gb-noise-08",
+      "family": "noise",
+      "n": 8,
+      "palette": "red",
+      "tablet": false,
+      "svgHash": {
+        "phone": "55c9535e10e39b12"
+      },
+      "bytes": {
+        "phone": 292466
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-noise-09",
+      "family": "noise",
+      "n": 9,
+      "palette": "online",
+      "tablet": false,
+      "svgHash": {
+        "phone": "3b20dd3cbbd599b7"
+      },
+      "bytes": {
+        "phone": 432730
+      },
+      "quality": {
+        "phone": 94
+      }
+    },
+    {
+      "id": "gb-noise-10",
+      "family": "noise",
+      "n": 10,
+      "palette": "red",
+      "tablet": true,
+      "svgHash": {
+        "phone": "c6af6ef06759665a",
+        "tablet": "a223407363fcff95"
+      },
+      "bytes": {
+        "phone": 275902,
+        "tablet": 195596
+      },
+      "quality": {
+        "phone": 94,
+        "tablet": 94
+      }
+    }
+  ]
+}

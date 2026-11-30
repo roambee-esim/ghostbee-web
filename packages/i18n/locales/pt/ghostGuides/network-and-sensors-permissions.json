@@ -1,0 +1,208 @@
+{
+  "meta": { "status": "translated", "basedOn": "2026-11-29" },
+  "title": "As permissões Network e Sensors",
+  "summary": "Corte o acesso de um app à internet ou aos sensores de movimento, e veja o que o app percebe quando você faz isso.",
+  "metaDescription": "Use as permissões Network e Sensors do GrapheneOS para cortar a internet ou os sensores de movimento de um app, o que o app vê e o que elas não fazem.",
+  "lede": "No final, você vai conseguir deixar qualquer app sem internet ou longe dos sensores de movimento, e vai saber o que muda para o app quando você faz isso.",
+  "keywords": "firewall, acesso à internet, bloquear internet, offline, sem conexão, dados móveis, localhost, acelerômetro, giroscópio, bússola, sensores de movimento, permissão",
+  "sections": [
+    {
+      "id": "what-network-blocks",
+      "h2": "O que a permissão Network bloqueia",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "No Android, um app precisa de uma permissão chamada <code>INTERNET</code> para usar a rede. O Android concede essa permissão quando o app é instalado, sem perguntar a você. O GrapheneOS transforma essa permissão oculta em uma chave que você controla, chamada <strong>Network</strong>.",
+          "src": ["android-internet", "android-permissions", "gos-faq-firewall"]
+        },
+        {
+          "type": "p",
+          "text": "Com Network desativada, o app não consegue abrir conexões sozinho. Ele também não consegue pedir ao sistema para buscar coisas por ele, por exemplo pelo serviço de downloads do Android. Um firewall que só filtra o tráfego de rede bloquearia o primeiro caso, não o segundo.",
+          "src": ["gos-faq-firewall"]
+        },
+        {
+          "type": "p",
+          "text": "A chave cobre todas as redes: dados móveis, Wi-Fi e a rede interna do próprio telefone (localhost). Bloquear o localhost é importante, porque, sem isso, apps em perfis de usuário diferentes poderiam usá-lo para conversar entre si.",
+          "src": ["gos-features-network"]
+        },
+        {
+          "type": "p",
+          "text": "Cada perfil de usuário tem sua própria configuração. O mesmo app pode estar on-line em um perfil e off-line em outro.",
+          "src": ["gos-features-network"]
+        }
+      ]
+    },
+    {
+      "id": "turn-it-off",
+      "h2": "Desativar na instalação, ou depois",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Network vem ativada por padrão, para que os apps funcionem como os desenvolvedores esperam. Você decide app por app.",
+          "src": ["gos-features-network"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Ao instalar um app, a tela de confirmação mostra uma chave <strong>Network</strong>. Desative-a antes de confirmar se o app nunca deve ficar on-line.",
+            "Para um app que você já tem, toque e mantenha pressionado o ícone dele e abra <strong>Informações do app › Permissões</strong>.",
+            "Abra <strong>Network</strong> e marque como não permitida."
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "install-network-toggle",
+          "caption": "A confirmação da instalação, com a chave Network"
+        },
+        {
+          "type": "shot",
+          "shot": "network-permission",
+          "caption": "As permissões de um app, com Network e Sensors"
+        }
+      ]
+    },
+    {
+      "id": "what-the-app-sees",
+      "h2": "O que o app vê: sem rede, não um erro",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "O GrapheneOS não avisa o app de que uma permissão foi retirada. Ele informa que a rede está fora do ar. O app recebe os mesmos erros que receberia em um túnel ou no modo avião.",
+          "src": ["gos-features-network"]
+        },
+        {
+          "type": "p",
+          "text": "Isso é de propósito. Os apps são feitos para lidar com a perda de conexão, então não travam. As tarefas em segundo plano que esperam uma conexão também não começam, então o app não fica tentando de novo e gastando a bateria.",
+          "src": ["gos-features-network", "gos-faq-firewall"]
+        },
+        {
+          "type": "note",
+          "text": "O app pode mostrar a própria mensagem, como “Você está off-line”. Isso é esperado: do ponto de vista do app, o telefone está sem conexão."
+        }
+      ]
+    },
+    {
+      "id": "sensors",
+      "h2": "A permissão Sensors",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "O Android já pergunta antes que um app possa usar a câmera, o microfone, os sensores corporais ou sua atividade física. Outros sensores não têm nenhuma permissão no Android padrão: o acelerômetro, o giroscópio, a bússola, o barômetro, o termômetro e outros parecidos. O GrapheneOS adiciona uma única chave para todos eles, chamada <strong>Sensors</strong>.",
+          "src": ["gos-features-sensors"]
+        },
+        {
+          "type": "p",
+          "text": "Com Sensors desativada, o app ainda recebe uma resposta quando pergunta, mas todos os valores são zero, e nenhuma atualização dos sensores chega.",
+          "src": ["gos-features-sensors"]
+        },
+        {
+          "type": "p",
+          "text": "Quando um app bloqueado tenta ler um sensor, o GrapheneOS mostra uma notificação, para você ver que o app queria dados dos sensores. Você pode desativar essas notificações se não quiser recebê-las.",
+          "src": ["gos-features-sensors"]
+        },
+        {
+          "type": "shot",
+          "shot": "sensors-notification",
+          "caption": "A notificação quando um app bloqueado tenta ler um sensor"
+        }
+      ]
+    },
+    {
+      "id": "sensors-off-by-default",
+      "h2": "Deixar Sensors desativada por padrão",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Assim como Network, Sensors vem ativada por padrão, por compatibilidade. Você pode mudar o padrão para os apps que você mesmo instala.",
+          "src": ["gos-features-sensors"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Abra <strong>Configurações › Segurança e privacidade › Mais segurança e privacidade</strong>.",
+            "Mude o padrão da permissão Sensors, para que os apps comecem sem ela.",
+            "Para apps que você instalou antes, confira a configuração em <strong>Informações do app › Permissões</strong> de cada app."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Alguns apps precisam dos sensores para fazer o seu trabalho: uma bússola, um nível de bolha ou um jogo que você controla inclinando o telefone. Se um deles parar de funcionar, permita Sensors só para esse app."
+        }
+      ]
+    },
+    {
+      "id": "good-candidates",
+      "h2": "Apps que muitas vezes não precisam de internet",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Faça uma pergunta para cada app: ele faz algo on-line para mim? Se não, desative Network. Alguns exemplos comuns:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Um teclado. Ele vê tudo o que você digita, e digitar funciona sem conexão.",
+            "Uma galeria ou um editor de fotos que só trabalha com arquivos do telefone.",
+            "Uma calculadora, um app de notas, um gerenciador de arquivos ou um leitor de PDF.",
+            "Um app de mapas off-line, depois que você baixar os mapas de que precisa."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Um app com Network desativada também não consegue usar dados móveis. Isso ajuda quando seu plano de eSIM tem uma quantidade fixa de dados."
+        },
+        {
+          "type": "warn",
+          "text": "Deixe Network ativada para o app GhostBee. Ele precisa de internet para mostrar os planos, receber pagamentos e entregar seu eSIM."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "h2": "O que essas chaves não fazem",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Network também impede que um app peça a outros apps do mesmo perfil para se conectarem por ele, desde que esses apps verifiquem a permissão do jeito que o Android espera. Dois apps feitos para trabalhar juntos, em que um não faz a verificação, ainda poderiam trocar dados entre si, e o que tem acesso à rede poderia enviá-los para fora. Se isso preocupa você em um app específico, deixe-o em um perfil de usuário separado.",
+          "src": ["gos-features-network"]
+        },
+        {
+          "type": "p",
+          "text": "As chaves controlam o acesso, nada mais. Elas não mostram o que um app envia enquanto pode ficar on-line, e não mudam o que os servidores com que ele conversa podem ver."
+        },
+        {
+          "type": "p",
+          "text": "Network e Sensors ficam ao lado das permissões padrão do Android. Câmera, microfone e localização mantêm as próprias chaves em <strong>Informações do app › Permissões</strong>.",
+          "src": ["android-permissions"]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-features-network",
+      "title": "Recursos do GrapheneOS: chave da permissão Network",
+      "url": "https://grapheneos.org/features#network-permission-toggle"
+    },
+    {
+      "id": "gos-features-sensors",
+      "title": "Recursos do GrapheneOS: chave da permissão Sensors",
+      "url": "https://grapheneos.org/features#sensors-permission-toggle"
+    },
+    {
+      "id": "gos-faq-firewall",
+      "title": "GrapheneOS FAQ: o GrapheneOS oferece um firewall?",
+      "url": "https://grapheneos.org/faq#firewall"
+    },
+    {
+      "id": "android-internet",
+      "title": "Android Developers: Manifest.permission, INTERNET",
+      "url": "https://developer.android.com/reference/android/Manifest.permission#INTERNET"
+    },
+    {
+      "id": "android-permissions",
+      "title": "Android Developers: permissões no Android",
+      "url": "https://developer.android.com/guide/topics/permissions/overview"
+    }
+  ]
+}

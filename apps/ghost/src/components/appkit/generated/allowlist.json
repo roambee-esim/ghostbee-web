@@ -1,0 +1,332 @@
+{
+  "redirectHosts": [
+    "objects.githubusercontent.com",
+    "release-assets.githubusercontent.com"
+  ],
+  "apps": {
+    "com.kylecorry.trail_sense": {
+      "url": "https://github.com/kylecorry31/Trail-Sense/releases/download/8.3.0/Trail-Sense-8.3.0-release.apk",
+      "maxBytes": 209715200
+    },
+    "app.accrescent.client": {
+      "url": "https://github.com/accrescent/accrescent/releases/download/0.29.1/accrescent-0.29.1.apk",
+      "maxBytes": 209715200
+    },
+    "dev.imranr.obtainium": {
+      "url": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.5/app-arm64-v8a-release.apk",
+      "maxBytes": 209715200
+    },
+    "dev.soupslurpr.appverifier": {
+      "url": "https://github.com/soupslurpr/AppVerifier/releases/download/13/AppVerifier-13.apk",
+      "maxBytes": 209715200
+    },
+    "org.privacyguides.verifiedapps": {
+      "url": "https://github.com/privacyguides/verified-apps-android/releases/download/26.11.3/VerifiedApps-26.11.3.apk",
+      "maxBytes": 209715200
+    },
+    "org.briarproject.briar.android": {
+      "url": "https://briarproject.org/apk/briar.apk",
+      "maxBytes": 209715200
+    },
+    "chat.delta": {
+      "url": "https://github.com/deltachat/deltachat-android/releases/download/v2.69.0/deltachat-gplay-release-2.69.0.apk",
+      "maxBytes": 209715200
+    },
+    "io.element.android.x": {
+      "url": "https://github.com/element-hq/element-x-android/releases/download/v26.11.1/app-fdroid-arm64-v8a-release-signed.apk",
+      "maxBytes": 209715200
+    },
+    "chat.fluffy.fluffychat": {
+      "url": "https://github.com/krille-chan/fluffychat/releases/download/v2.11.6/fluffychat.apk",
+      "maxBytes": 209715200
+    },
+    "im.molly.app": {
+      "url": "https://github.com/mollyim/mollyim-android/releases/download/v8.34.2-1/Molly-v8.34.2-1.apk",
+      "maxBytes": 209715200
+    },
+    "org.thoughtcrime.securesms": {
+      "url": "https://updates.signal.org/android/Signal-Android-website-prod-universal-release-8.37.3.apk",
+      "maxBytes": 209715200
+    },
+    "chat.simplex.app": {
+      "url": "https://github.com/simplex-chat/simplex-chat/releases/download/v7.1.5/simplex-aarch64.apk",
+      "maxBytes": 209715200
+    },
+    "net.ivpn.client": {
+      "url": "https://github.com/ivpn/android-app/releases/download/v2.13.1/IVPNv2.13.1site.apk",
+      "maxBytes": 209715200
+    },
+    "net.mullvad.mullvadvpn": {
+      "url": "https://cdn.mullvad.net/app/android/releases/2026.12/MullvadVPN-2026.12.apk",
+      "maxBytes": 209715200
+    },
+    "net.nymtech.nymvpn": {
+      "url": "https://github.com/nymtech/nym-vpn-client/releases/download/nym-vpn-v2026.16.0/nym-vpn-fdroid-2026.16.0-release.apk",
+      "maxBytes": 209715200
+    },
+    "ch.protonvpn.android": {
+      "url": "https://protonvpn.com/download/ProtonVPN.apk",
+      "maxBytes": 209715200
+    },
+    "com.tailscale.ipn": {
+      "url": "https://github.com/tailscale/tailscale-android/releases/download/1.104.7-tfb3b9b296-g226f029a3/tailscale-android-universal-1.104.7.apk",
+      "maxBytes": 209715200
+    },
+    "com.zaneschepke.wireguardautotunnel": {
+      "url": "https://github.com/wgtunnel/android/releases/download/5.9.1/wgtunnel-standalone-v5.9.1-arm64.apk",
+      "maxBytes": 209715200
+    },
+    "com.windscribe.vpn": {
+      "url": "https://github.com/Windscribe/Android-App/releases/download/v4.4/mobile-v4.4.apk",
+      "maxBytes": 209715200
+    },
+    "com.wireguard.android": {
+      "url": "https://download.wireguard.com/android-client/com.wireguard.android-1.0.20260315.apk",
+      "maxBytes": 209715200
+    },
+    "org.torproject.android": {
+      "url": "https://github.com/guardianproject/orbot-android/releases/download/17.9.9-RC-1-tor-0.4.9.17.1/Orbot-17.9.9-RC-1-tor-0.4.9.17.1-fullperm-play-arm64-v8a-release.apk",
+      "maxBytes": 209715200
+    },
+    "com.celzero.bravedns": {
+      "url": "https://github.com/celzero/rethink-app/releases/download/v0.5.8/rethink-70-arm64-v8a.apk",
+      "maxBytes": 209715200
+    },
+    "com.trianguloy.urlchecker": {
+      "url": "https://github.com/TrianguloY/URLCheck/releases/download/v3.5/URLCheck-3.5.apk",
+      "maxBytes": 209715200
+    },
+    "com.duckduckgo.mobile.android": {
+      "url": "https://github.com/duckduckgo/Android/releases/download/5.306.0/duckduckgo-5.306.0-play-release.apk",
+      "maxBytes": 209715200
+    },
+    "org.torproject.torbrowser": {
+      "url": "https://dist.torproject.org/torbrowser/16.0.3/tor-browser-android-aarch64-16.0.3.apk",
+      "maxBytes": 209715200
+    },
+    "com.x8bit.bitwarden": {
+      "url": "https://github.com/bitwarden/android/releases/download/v2026.11.1-bwpm/com.x8bit.bitwarden-fdroid.apk",
+      "maxBytes": 209715200
+    },
+    "com.kunzisoft.keepass.libre": {
+      "url": "https://github.com/Kunzisoft/KeePassDX/releases/download/4.5.9/KeePassDX-4.5.9-libre.apk",
+      "maxBytes": 209715200
+    },
+    "proton.android.pass": {
+      "url": "https://proton.me/download/PassAndroid/ProtonPass-Android.apk",
+      "maxBytes": 209715200
+    },
+    "com.beemdevelopment.aegis": {
+      "url": "https://github.com/beemdevelopment/Aegis/releases/download/v3.4.3/aegis-v3.4.3.apk",
+      "maxBytes": 209715200
+    },
+    "io.ente.auth.independent": {
+      "url": "https://github.com/ente/ente/releases/download/auth-v4.4.27/ente-auth-v4.4.27.apk",
+      "maxBytes": 209715200
+    },
+    "com.stratumauth.app": {
+      "url": "https://github.com/stratumauth/app/releases/download/v1.7.0/com.stratumauth.app.fdroid.apk",
+      "maxBytes": 209715200
+    },
+    "com.yubico.yubioath": {
+      "url": "https://github.com/Yubico/yubioath-flutter/releases/download/7.5.0/yubico-authenticator-7.5.0-android.apk",
+      "maxBytes": 209715200
+    },
+    "host.stjin.anonaddy": {
+      "url": "https://github.com/anonaddy/addy-android/releases/download/v6.6.3/app-gplayless-release.apk",
+      "maxBytes": 209715200
+    },
+    "eu.faircode.email": {
+      "url": "https://github.com/M66B/FairEmail/releases/download/1.2342/FairEmail-v1.2342a-github-release.apk",
+      "maxBytes": 209715200
+    },
+    "ch.protonmail.android": {
+      "url": "https://github.com/ProtonMail/android-mail/releases/download/7.12.4%2819338%29/ProtonMail-7.12.4_19338.apk",
+      "maxBytes": 209715200
+    },
+    "net.thunderbird.android": {
+      "url": "https://github.com/thunderbird/thunderbird-android/releases/download/THUNDERBIRD_25_0/thunderbird-25.0.apk",
+      "maxBytes": 209715200
+    },
+    "de.tutao.tutanota": {
+      "url": "https://github.com/tutao/tutanota/releases/download/tutanota-android-release-373.261126.0/tutanota-app-tutao-release-373.261126.0.apk",
+      "maxBytes": 209715200
+    },
+    "app.comaps": {
+      "url": "https://codeberg.org/comaps/comaps/releases/download/v2026.11.07-16/CoMaps-26110716-main-release.apk",
+      "maxBytes": 209715200
+    },
+    "app.organicmaps.web": {
+      "url": "https://github.com/organicmaps/organicmaps/releases/download/2026.11.11-39-android/OrganicMaps-26111139-web-release.apk",
+      "maxBytes": 209715200
+    },
+    "de.westnordost.streetcomplete": {
+      "url": "https://github.com/streetcomplete/StreetComplete/releases/download/v64.1/StreetComplete-v64.1.apk",
+      "maxBytes": 209715200
+    },
+    "org.breezyweather": {
+      "url": "https://github.com/breezy-weather/breezy-weather/releases/download/v6.2.2/breezy-weather-arm64-v8a-v6.2.2_standard.apk",
+      "maxBytes": 209715200
+    },
+    "com.davidtakac.bura": {
+      "url": "https://github.com/davidtakac/bura/releases/download/1.9.3/bura-1.9.3.apk",
+      "maxBytes": 209715200
+    },
+    "com.pranshulgg.weather_master_app": {
+      "url": "https://github.com/PranshulGG/WeatherMaster/releases/download/v3.11.0/WeatherMaster.v3.11.0.apk",
+      "maxBytes": 209715200
+    },
+    "org.fossify.keyboard": {
+      "url": "https://github.com/FossifyOrg/Keyboard/releases/download/1.9.1/keyboard-14-foss-release.apk",
+      "maxBytes": 209715200
+    },
+    "org.futo.inputmethod.latin": {
+      "url": "https://github.com/futo-org/android-keyboard/releases/download/0.1.30/keyboard-0.1.30.apk",
+      "maxBytes": 209715200
+    },
+    "helium314.keyboard": {
+      "url": "https://github.com/HeliBorg/HeliBoard/releases/download/v4.2/HeliBoard_4.2-release.apk",
+      "maxBytes": 209715200
+    },
+    "com.dessalines.thumbkey": {
+      "url": "https://github.com/dessalines/thumb-key/releases/download/5.1.22/app-release.apk",
+      "maxBytes": 209715200
+    },
+    "org.fossify.notes": {
+      "url": "https://github.com/FossifyOrg/Notes/releases/download/1.7.0/notes-13-foss-release.apk",
+      "maxBytes": 209715200
+    },
+    "net.cozic.joplin": {
+      "url": "https://github.com/laurent22/joplin-android/releases/download/android-v3.7.12/joplin-v3.7.12.apk",
+      "maxBytes": 209715200
+    },
+    "net.gsantner.markor": {
+      "url": "https://github.com/gsantner/markor/releases/download/v2026.10.0/net.gsantner.markor-v164-2026.10.0-flavorDefault-release.apk",
+      "maxBytes": 209715200
+    },
+    "com.streetwriters.notesnook": {
+      "url": "https://github.com/streetwriters/notesnook/releases/download/3.4.17-android/notesnook-arm64-v8a.apk",
+      "maxBytes": 209715200
+    },
+    "com.orgzlyrevived": {
+      "url": "https://github.com/orgzly-revived/orgzly-android-revived/releases/download/v1.25.0/orgzly-revived-1.25.0.apk",
+      "maxBytes": 209715200
+    },
+    "com.standardnotes": {
+      "url": "https://github.com/standardnotes/app/releases/download/%40standardnotes/mobile%403.203.3/app-prod-release.apk",
+      "maxBytes": 209715200
+    },
+    "org.cryptomator": {
+      "url": "https://github.com/cryptomator/android/releases/download/3.0.0/Cryptomator-3.0.0_signed.apk",
+      "maxBytes": 209715200
+    },
+    "org.fossify.filemanager": {
+      "url": "https://github.com/FossifyOrg/File-Manager/releases/download/1.6.5/file-manager-17-foss-release.apk",
+      "maxBytes": 209715200
+    },
+    "org.localsend.localsend_app": {
+      "url": "https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0-android-arm64v8.apk",
+      "maxBytes": 209715200
+    },
+    "me.zhanghai.android.files": {
+      "url": "https://github.com/zhanghai/MaterialFiles/releases/download/v1.7.5/app-release-fdroid.apk",
+      "maxBytes": 209715200
+    },
+    "com.nextcloud.client": {
+      "url": "https://github.com/nextcloud/android/releases/download/35.1.0/nextcloud-files-generic-350010090.apk",
+      "maxBytes": 209715200
+    },
+    "com.github.catfriend1.syncthingfork": {
+      "url": "https://github.com/researchxxl/syncthing-android/releases/download/v2.1.7.1/com.github.catfriend1.syncthingfork_release_v2.1.7.1_arm64-v8a.apk",
+      "maxBytes": 209715200
+    },
+    "deckers.thibault.aves.libre": {
+      "url": "https://github.com/deckerst/aves/releases/download/v1.15.13/app-libre-arm64-v8a-release.apk",
+      "maxBytes": 209715200
+    },
+    "org.fossify.gallery": {
+      "url": "https://github.com/FossifyOrg/Gallery/releases/download/1.14.3/gallery-52-foss-arm64-v8a-release.apk",
+      "maxBytes": 209715200
+    },
+    "app.alextran.immich": {
+      "url": "https://github.com/immich-app/immich/releases/download/v3.4.2/app-arm64-v8a-release.apk",
+      "maxBytes": 209715200
+    },
+    "at.bitfire.davdroid": {
+      "url": "https://github.com/bitfireAT/davx5-ose/releases/download/v4.5.22-ose/davx5-405220004-4.5.22-ose-release.apk",
+      "maxBytes": 209715200
+    },
+    "org.fossify.calendar": {
+      "url": "https://github.com/FossifyOrg/Calendar/releases/download/1.12.2/calendar-25-foss-release.apk",
+      "maxBytes": 209715200
+    },
+    "org.fossify.contacts": {
+      "url": "https://github.com/FossifyOrg/Contacts/releases/download/1.6.0/contacts-13-foss-release.apk",
+      "maxBytes": 209715200
+    },
+    "at.techbee.jtx": {
+      "url": "https://github.com/TechbeeAT/jtxBoard/releases/download/v2.17.04/jtxBoard-v2.17.04.apk",
+      "maxBytes": 209715200
+    },
+    "de.mm20.launcher2.release": {
+      "url": "https://github.com/MM2-0/Kvaesitso/releases/download/v1.41.0/de.mm20.launcher2.release-v1.41.0.apk",
+      "maxBytes": 209715200
+    },
+    "app.olauncher": {
+      "url": "https://github.com/tanujnotes/Olauncher/releases/download/v6.9.17/Olauncher-v6.9.17.apk",
+      "maxBytes": 209715200
+    },
+    "com.cakewallet.cake_wallet": {
+      "url": "https://github.com/cake-tech/cake_wallet/releases/download/v6.5.4/Cake_Wallet_v6.5.4-arm64-v8a.apk",
+      "maxBytes": 209715200
+    },
+    "org.jellyfin.mobile": {
+      "url": "https://github.com/jellyfin/jellyfin-android/releases/download/v2.7.3/jellyfin-android-v2.7.3-libre-release.apk",
+      "maxBytes": 209715200
+    },
+    "is.xyz.mpv": {
+      "url": "https://github.com/mpv-android/mpv-android/releases/download/2026-09-17/app-default-arm64-v8a-release.apk",
+      "maxBytes": 209715200
+    },
+    "org.schabi.newpipe": {
+      "url": "https://github.com/TeamNewPipe/NewPipe/releases/download/v0.29.3/NewPipe_v0.29.3.apk",
+      "maxBytes": 209715200
+    },
+    "org.videolan.vlc": {
+      "url": "https://download.videolan.org/pub/videolan/vlc-android/3.7.2/VLC-Android-3.7.2-arm64-v8a.apk",
+      "maxBytes": 209715200
+    },
+    "org.oxycblt.auxio": {
+      "url": "https://github.com/OxygenCobalt/Auxio/releases/download/v4.1.5/Auxio_v4.1.5.apk",
+      "maxBytes": 209715200
+    },
+    "org.fossify.musicplayer": {
+      "url": "https://github.com/FossifyOrg/Music-Player/releases/download/1.8.6/musicplayer-19-foss-release.apk",
+      "maxBytes": 209715200
+    },
+    "com.nononsenseapps.feeder": {
+      "url": "https://github.com/spacecowboy/Feeder/releases/download/2.26.0/app-fdroid-release.apk",
+      "maxBytes": 209715200
+    },
+    "org.kiwix.kiwixmobile.standalone": {
+      "url": "https://github.com/kiwix/kiwix-android/releases/download/4.0.1/app-arm64-v8a-standalone.apk",
+      "maxBytes": 209715200
+    },
+    "com.ichi2.anki": {
+      "url": "https://github.com/ankidroid/Anki-Android/releases/download/v2.25.3/AnkiDroid-2.25.3-arm64-v8a.apk",
+      "maxBytes": 209715200
+    },
+    "de.markusfisch.android.binaryeye": {
+      "url": "https://github.com/markusfisch/BinaryEye/releases/download/1.76.1/app-release.apk",
+      "maxBytes": 209715200
+    },
+    "me.hackerchick.catima": {
+      "url": "https://github.com/CatimaLoyalty/Android/releases/download/v2.46.1/app-foss-release.apk",
+      "maxBytes": 209715200
+    },
+    "ru.tech.imageresizershrinker": {
+      "url": "https://github.com/T8RIN/ImageToolbox/releases/download/4.2.0/image-toolbox-4.2.0-foss-arm64-v8a.apk",
+      "maxBytes": 209715200
+    }
+  }
+}

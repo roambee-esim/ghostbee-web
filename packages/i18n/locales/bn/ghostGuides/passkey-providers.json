@@ -1,0 +1,300 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "GrapheneOS-এ পাসকি: Bitwarden, Proton Pass, KeePassDX",
+  "summary": "GrapheneOS-এ পাসকি রাখার কোনো বিল্ট-ইন জায়গা নেই। তিনটি প্রচলিত প্রোভাইডার অ্যাপ কীভাবে কাজ করে, আপনার পাসকি কোথায় রাখে, আর কার সঙ্গে যোগাযোগ করে।",
+  "lede": "শেষে আপনি একটি পাসকি প্রোভাইডার বেছে Android-এ সেট করবেন এবং একটি GhostBee পাসকি যোগ করবেন, অথবা জানবেন কেন সেটি দেখা যায় না।",
+  "keywords": "পাসকি, passkey, WebAuthn, FIDO, ক্রেডেনশিয়াল প্রোভাইডার, Credential Manager, পাসওয়ার্ড ম্যানেজার, Bitwarden, Proton Pass, KeePassDX, Digital Asset Links, assetlinks, ফ্রেজ ছাড়া সাইন ইন",
+  "sections": [
+    {
+      "id": "what-a-passkey-is",
+      "h2": "পাসকি কী, আর কেন ফ্রেজ থেকে যায়",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "পাসকি হলো এক জোড়া ক্রিপ্টোগ্রাফিক কী। GhostBee পাবলিক কী রাখে। প্রাইভেট কী থাকে আপনার দিকের একটি অ্যাপে, যাকে পাসকি প্রোভাইডার বলে, আর সেটি কখনো আমাদের কাছে পৌঁছায় না।",
+          "src": [
+            "fido-passkeys",
+            "android-cm"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "প্রতিটি পাসকি একটিমাত্র সাইটের। GhostBee পাসকি শুধু <code>ghostbee.io</code> আর GhostBee অ্যাপের জন্য কাজ করে, তাই কোনো নকল সাইট এটি ব্যবহার করতে পারে না। কিছু প্রোভাইডার পাসকি আপনার ডিভাইসগুলোর মধ্যে সিঙ্ক করে; কিছু একটি ডিভাইসেই রাখে।",
+          "src": [
+            "fido-passkeys",
+            "bitwarden-passkeys"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "পাসকি ঐচ্ছিক। আপনার হ্যান্ডেল আর রিকভারি ফ্রেজ কাজ করতে থাকে, তাই পাসকি যোগ করার পরও কাগজের কপি রাখুন।"
+        }
+      ]
+    },
+    {
+      "id": "set-a-provider",
+      "h2": "Android-এ প্রোভাইডার বেছে নেওয়া",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Android অ্যাপগুলোকে Credential Manager নামের একটি সিস্টেম পরিষেবার মাধ্যমে পাসকি ব্যবহার করতে দেয়। পাসকিগুলো নিজে থাকে কোনো প্রোভাইডার অ্যাপে। GrapheneOS-এ Google-এর অ্যাপ থাকে না, তাই আপনি একটি ইনস্টল না করা পর্যন্ত কোনো প্রোভাইডার নেই। Google-এর নিজস্ব ক্রেডেনশিয়াল পরিষেবা শুধু তখনই থাকে যখন আপনি স্যান্ডবক্সড Google Play ইনস্টল করেন।",
+          "src": [
+            "android-cm",
+            "gos-releases-credential"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "নিচের তিনটি প্রোভাইডার Android 14 থেকে পাসকি সমর্থন করে। এগুলো উদাহরণ, সুপারিশ নয়।",
+          "src": [
+            "bitwarden-passkeys",
+            "proton-passkeys",
+            "keepassdx-wiki"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "প্রোভাইডার অ্যাপটি ইনস্টল করে সেট আপ করুন।",
+            "<strong>Settings › Passwords, passkeys & accounts</strong> খুলুন।",
+            "পাসওয়ার্ড আর পাসকির জন্য প্রোভাইডারটিকে পছন্দের পরিষেবা হিসেবে বেছে নিন।"
+          ],
+          "src": [
+            "gos-releases-credential",
+            "keepassdx-wiki"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "passkey-provider-settings",
+          "caption": "GrapheneOS-এ Settings › Passwords, passkeys & accounts, একটি প্রোভাইডার অ্যাপ বেছে নেওয়া"
+        }
+      ]
+    },
+    {
+      "id": "bitwarden",
+      "h2": "Bitwarden",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bitwarden পাসকি রাখে আপনার Bitwarden ভল্টে। ভল্টটি এন্ড-টু-এন্ড এনক্রিপ্টেড এবং আপনার Bitwarden অ্যাকাউন্টের মাধ্যমে যেসব ডিভাইসে Bitwarden ব্যবহার করেন সবগুলোতে সিঙ্ক হয়।",
+          "src": [
+            "bitwarden-passkeys"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "সেট আপ করতে Bitwarden অ্যাপ খুলে <strong>Settings › Autofill › Passkey management</strong>-এ যান, তারপর লিংক ধরে Android সেটিংসে যান। Android-এ Bitwarden পাসকি মূল সাইন-ইন হিসেবে কাজ করে, আর GhostBee এভাবেই এগুলো ব্যবহার করে।",
+          "src": [
+            "bitwarden-passkeys"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "ব্রাউজারের বদলে কোনো অ্যাপ পাসকি চাইলে Bitwarden যাচাই করে অ্যাপটি সাইটের কি না। এটি Google-এর Digital Asset Links পরিষেবাকে জিজ্ঞাসা করে <code>ghostbee.io</code> GhostBee অ্যাপটিকে তালিকাভুক্ত করেছে কি না। এই জিজ্ঞাসা Bitwarden-এর কাজের ধরন; GhostBee অ্যাপ নিজে Google-এর সঙ্গে যোগাযোগ করে না।",
+          "src": [
+            "bitwarden-origin",
+            "dal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "proton-pass",
+      "h2": "Proton Pass",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Proton Pass পাসকি রাখে আপনার Proton Pass ভল্টে, যা আপনার Proton অ্যাকাউন্টের মাধ্যমে সিঙ্ক হয়। এর পাসকির জন্য Android 14 বা নতুন সংস্করণ লাগে।",
+          "src": [
+            "proton-passkeys"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Android সেটিংসে Proton Pass-কে পাসওয়ার্ড আর পাসকির ডিফল্ট অ্যাপ করুন। তারপর আর কিছু সেট আপ করতে হয় না। Proton Pass প্রোভাইডার হিসেবে না দেখালে Proton তাদের সাপোর্টে যোগাযোগ করতে বলে।",
+          "src": [
+            "proton-passkeys"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "keepassdx",
+      "h2": "KeePassDX",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "KeePassDX পাসকি রাখে ফোনে আপনার KeePass ডেটাবেস ফাইলে। এটি অক্টোবর 2025-এ প্রকাশিত সংস্করণ 4.2.0 থেকে পাসকি সমর্থন করে, এবং পুরোপুরি অফলাইনে কাজ করে। ফাইলটি অন্য ডিভাইসে সিঙ্ক করবেন কি না, তা আপনার ব্যাপার।",
+          "src": [
+            "keepassdx-420",
+            "keepassdx-wiki"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "KeePassDX-এ <strong>Settings › Form filling › Credential provider service</strong>-এ এটি চালু করুন, তারপর Android সেটিংসে বেছে নিন। পাসকির এন্ট্রিতে KeePassXC-এর মতোই ঘরের নাম ব্যবহার হয়।",
+          "src": [
+            "keepassdx-wiki"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "KeePassDX-এর ইন্টারনেট অ্যাক্সেস নেই, তাই কোন অ্যাপ কোন সাইটের তা এটি খুঁজে দেখতে পারে না। বদলে এটি অ্যাপের প্যাকেজ নাম আর সিগনেচার পাসকির এন্ট্রিতে সংরক্ষণ করে। প্রথমবার এটি দুটি মানসহ <strong>Signature missing</strong> ডায়ালগ দেখাতে পারে।",
+          "src": [
+            "keepassdx-wiki"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "OK চাপার আগে দেখে নিন প্যাকেজটি <code>io.ghostbee.app</code> কি না। সিগনেচারটি আমাদের <a href=\"/guide/download\">ডাউনলোড পাতায়</a> বা অ্যাপের <strong>সেটিংস › অ্যাপ সম্পর্কে</strong>-তে থাকা সার্টিফিকেটের সঙ্গে মিলতে হবে।"
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "h2": "পাশাপাশি তুলনা",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "",
+            "Bitwarden",
+            "Proton Pass",
+            "KeePassDX"
+          ],
+          "rows": [
+            [
+              "পাসকি কোথায় থাকে",
+              "Bitwarden ভল্ট, এন্ড-টু-এন্ড এনক্রিপ্টেড",
+              "Proton Pass ভল্ট",
+              "আপনার KeePass ডেটাবেস ফাইল"
+            ],
+            [
+              "ডিভাইসগুলোর মধ্যে সিঙ্ক",
+              "হ্যাঁ, আপনার Bitwarden অ্যাকাউন্টের মাধ্যমে",
+              "হ্যাঁ, আপনার Proton অ্যাকাউন্টের মাধ্যমে",
+              "শুধু আপনি ফাইলটি কপি বা সিঙ্ক করলে"
+            ],
+            [
+              "অ্যাপ কীভাবে যাচাই করে",
+              "Google-এর Digital Asset Links পরিষেবাকে জিজ্ঞাসা করে",
+              "এর পাসকি গাইডে বলা নেই",
+              "সংরক্ষিত প্যাকেজ নাম ও সিগনেচার, কোনো জিজ্ঞাসা নয়"
+            ],
+            [
+              "Android সংস্করণ",
+              "14 বা নতুন",
+              "14 বা নতুন",
+              "14 বা নতুন"
+            ]
+          ],
+          "src": [
+            "bitwarden-passkeys",
+            "bitwarden-origin",
+            "proton-passkeys",
+            "keepassdx-wiki"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "add-and-remove",
+      "h2": "GhostBee পাসকি যোগ করা ও সরানো",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "GhostBee অ্যাপে <strong>অ্যাকাউন্ট</strong> খুলে <strong>পাসকি</strong>-র নিচে <strong>পাসকি যোগ করুন</strong>-এ ট্যাপ করুন।",
+            "আপনার শেষ সাইন-ইন 10 মিনিটের বেশি পুরোনো হলে অ্যাপ আগে রিকভারি ফ্রেজ চায়।",
+            "আপনার প্রোভাইডার খোলে। নিশ্চিত করুন যে এটি পাসকিটি সংরক্ষণ করবে।",
+            "অ্যাপ দেখায় \"পাসকি যোগ হয়েছে।\" এবং <strong>পাসকি</strong>-র তালিকায় রাখে।"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "আপনার সর্বোচ্চ 10টি পাসকি থাকতে পারে। একটি সরাতে পাশের <strong>সরান</strong>-এ ট্যাপ করুন। এর জন্যও সাম্প্রতিক সাইন-ইন লাগে। GhostBee-তে সরালে প্রোভাইডার থেকে মোছে না, তাই সেখানেও মুছে ফেলুন।"
+        },
+        {
+          "type": "note",
+          "text": "নতুন রিকভারি ফ্রেজ সব পাসকি সরিয়ে দেয়। পরে আপনারটি আবার যোগ করুন।"
+        },
+        {
+          "type": "shot",
+          "shot": "app-passkey",
+          "caption": "পাসকি যোগ করছে GhostBee অ্যাপ, প্রোভাইডারের নিশ্চিতকরণ জানালাসহ"
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "h2": "পাসকি দেখা না গেলে",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>\"পাসকির জন্য Android 14 বা নতুন সংস্করণ লাগে।\"</strong> আপনার Android সংস্করণ থার্ড-পার্টি প্রোভাইডারের জন্য খুব পুরোনো। হ্যান্ডেল আর ফ্রেজ ব্যবহার করুন।",
+            "<strong>কোনো প্রোভাইডার খোলে না।</strong> দেখে নিন প্রোভাইডারটি <strong>Settings › Passwords, passkeys & accounts</strong>-এ বেছে নেওয়া আছে এবং আপনি তাতে সাইন ইন করা আছেন।",
+            "<strong>Bitwarden অ্যাপের জন্য ত্রুটি দেখায়।</strong> এর যাচাইয়ের জন্য Google-এর Digital Asset Links পরিষেবার সঙ্গে সংযোগ লাগে। চালু সংযোগে আবার চেষ্টা করুন।",
+            "<strong>KeePassDX \"Wrong signature\" দেখায়।</strong> সংরক্ষিত সিগনেচার অ্যাপের সঙ্গে মেলে না। দেখে নিন আপনার GhostBee অ্যাপ আমাদের ডাউনলোড পাতা থেকে এসেছে কি না।",
+            "<strong>\"GhostBee-এর কোনো পাসকি পাওয়া যায়নি।\"</strong> পাসকিটি অন্য প্রোভাইডারে থাকতে পারে, বা সরানো হয়েছে। হ্যান্ডেল আর ফ্রেজ দিয়ে সাইন ইন করে নতুন একটি যোগ করুন।"
+          ],
+          "src": [
+            "bitwarden-origin",
+            "keepassdx-wiki"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "fido-passkeys",
+      "title": "FIDO Alliance: পাসকি",
+      "url": "https://fidoalliance.org/passkeys/"
+    },
+    {
+      "id": "android-cm",
+      "title": "Android Developers: Credential Manager দিয়ে ব্যবহারকারীকে সাইন ইন করানো",
+      "url": "https://developer.android.com/identity/sign-in/credential-manager"
+    },
+    {
+      "id": "gos-releases-credential",
+      "title": "GrapheneOS রিলিজ: 2025020300 (ক্রেডেনশিয়াল পরিষেবার সেটিং, স্যান্ডবক্সড Google Play)",
+      "url": "https://grapheneos.org/releases#2025020300"
+    },
+    {
+      "id": "bitwarden-passkeys",
+      "title": "Bitwarden সহায়তা কেন্দ্র: পাসকি অটোফিল",
+      "url": "https://bitwarden.com/help/storing-passkeys/"
+    },
+    {
+      "id": "bitwarden-origin",
+      "title": "Bitwarden Android সোর্স কোড: OriginManagerImpl.kt, Digital Asset Links যাচাই",
+      "url": "https://github.com/bitwarden/android/blob/2461e3bc9b0f77778ff963bb011d83e59aff8f31/app/src/main/kotlin/com/x8bit/bitwarden/data/credentials/manager/OriginManagerImpl.kt#L37-L63"
+    },
+    {
+      "id": "dal",
+      "title": "Google Developers: Digital Asset Links, শুরু করা",
+      "url": "https://developers.google.com/digital-asset-links/v1/getting-started"
+    },
+    {
+      "id": "proton-passkeys",
+      "title": "Proton Pass সহায়তা: কীভাবে পাসকি ব্যবহার করবেন",
+      "url": "https://proton.me/support/pass-use-passkeys"
+    },
+    {
+      "id": "keepassdx-420",
+      "title": "KeePassDX 4.2.0 রিলিজ নোট",
+      "url": "https://github.com/Kunzisoft/KeePassDX/releases/tag/4.2.0"
+    },
+    {
+      "id": "keepassdx-wiki",
+      "title": "KeePassDX উইকি: পাসকি",
+      "url": "https://github.com/Kunzisoft/KeePassDX/wiki/Passkeys"
+    }
+  ]
+}

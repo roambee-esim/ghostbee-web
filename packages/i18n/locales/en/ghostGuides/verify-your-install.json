@@ -1,0 +1,216 @@
+{
+  "meta": {
+    "status": "published",
+    "level": "intermediate",
+    "factsChecked": "2026-11-29",
+    "related": ["install", "setup", "preinstalled-and-back-to-stock", "verify-an-apk"]
+  },
+  "title": "Checking that your phone runs genuine GrapheneOS",
+  "summary": "Verified boot, the boot key hash on the start-up screen, and Auditor with a second phone or the attestation service.",
+  "lede": "By the end, you have compared your boot key hash with the official list, run a first Auditor check, and know what both checks can't tell you.",
+  "keywords": "verified boot, boot key hash, yellow notice, alternate OS, Auditor, Auditee, attestation, attestation.app, remote verification, pairing, trust on first use, TOFU, genuine, tampering, integrity",
+  "sections": [
+    {
+      "id": "verified-boot",
+      "h2": "What verified boot protects, and what it doesn't",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Every time the phone starts, verified boot checks the firmware and the whole operating system before running them. The key that checks the firmware is burned into the chip at the factory.",
+          "src": ["gos-web-verify"]
+        },
+        {
+          "type": "p",
+          "text": "Installing GrapheneOS stores the GrapheneOS key in the phone's secure element. At each start, the last firmware stage uses that key to check the operating system. A rollback index, based on the security patch level, stops anyone from installing an older version.",
+          "src": ["gos-web-verify"]
+        },
+        {
+          "type": "p",
+          "text": "Verified boot needs a locked bootloader to do its full job. The key in the secure element can only be changed while the phone is unlocked. Unlocking wipes the secure element, like a factory reset.",
+          "src": ["gos-web-lock", "gos-web-hash"]
+        },
+        {
+          "type": "note",
+          "text": "Verified boot and Auditor check the operating system and firmware. They don't check the apps you install, and they can't tell you that an app is harmless."
+        }
+      ]
+    },
+    {
+      "id": "key-hash",
+      "h2": "The yellow start-up notice and the key hash",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Because GrapheneOS isn't the stock system, the phone shows a yellow notice for a moment when it starts. The notice includes an ID: a hash (SHA-256) of the verified boot key the phone is using.",
+          "src": ["gos-web-hash"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Restart the phone and watch the yellow notice. Take a photo of it if it goes by too fast.",
+            "Open the <a href=\"https://grapheneos.org/install/web#verified-boot-key-hash\">official list of verified boot key hashes</a> and find your model.",
+            "Compare the whole hash, character by character. It must match the official one for your exact model."
+          ],
+          "src": ["gos-web-hash"]
+        },
+        {
+          "type": "shot",
+          "shot": "boot-key-notice",
+          "caption": "The yellow start-up notice, with the ID of the verified boot key"
+        },
+        {
+          "type": "warn",
+          "text": "We don't copy the hashes onto this page. Always compare with the official list, so that a mistake on a third-party page can never mislead you."
+        },
+        {
+          "type": "p",
+          "text": "You don't have to check the hash for verified boot to work. The check is for you: it confirms after the install that the phone trusts the GrapheneOS key.",
+          "src": ["gos-web-hash"]
+        }
+      ]
+    },
+    {
+      "id": "auditor",
+      "h2": "Auditor: why the result shows on the other phone",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Auditor is the GrapheneOS app that verifies the hardware, firmware and operating system with hardware-based attestation. It comes with GrapheneOS.",
+          "src": ["gos-web-attestation", "attestation-tutorial"]
+        },
+        {
+          "type": "p",
+          "text": "The point of Auditor is to learn about a phone without trusting that phone to tell the truth. So the result never shows on the phone being checked. A second Android phone shows it, or the attestation service does.",
+          "src": ["gos-web-attestation"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "The phone you check is the <strong>Auditee</strong>. It must be a supported model.",
+            "The phone that checks it is the <strong>Auditor</strong>. Any Android 13 or later phone with a camera works. Auditor is also available from the Play Store for phones that don't run GrapheneOS."
+          ],
+          "src": ["attestation-tutorial"]
+        },
+        {
+          "type": "p",
+          "text": "Auditor verifies that the phone runs a verified operating system with a locked bootloader, and that nothing was tampered with. It also notices a downgrade to an older system, patch or app version.",
+          "src": ["attestation-about"]
+        },
+        {
+          "type": "shot",
+          "shot": "auditor",
+          "caption": "Auditor's start screen, with the choice between Auditor and Auditee"
+        }
+      ]
+    },
+    {
+      "id": "pairing",
+      "h2": "Pairing, and what the first check trusts",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "On the checking phone, open Auditor and choose <strong>Auditor</strong>. It shows a QR code.",
+            "On your GrapheneOS phone, open Auditor and choose <strong>Auditee</strong>. Scan the QR code on the checking phone.",
+            "Tap the QR code on the checking phone to go on. Then scan the QR code that the Auditee shows.",
+            "Read the result on the checking phone."
+          ],
+          "src": ["attestation-tutorial"]
+        },
+        {
+          "type": "shot",
+          "shot": "auditor-pairing",
+          "caption": "Two phones during an Auditor check: the Auditee scans the challenge from the Auditor"
+        },
+        {
+          "type": "p",
+          "text": "The first check creates a pairing. Auditor generates keys in the phone's secure hardware and remembers them. Later checks are compared against that pairing, which is a trust-on-first-use model.",
+          "src": ["gos-web-attestation", "attestation-about"]
+        },
+        {
+          "type": "p",
+          "text": "The first check itself relies on Android's attestation root certificates. GrapheneOS names its known limits. A leaked attestation key could fool that first check. So could relaying the check to another phone with the same model, OS and patch level. GrapheneOS plans to address the relaying case with optional serial number attestation.",
+          "src": ["gos-web-attestation"]
+        },
+        {
+          "type": "tip",
+          "text": "Do the first pairing soon after the install, while you know the phone hasn't left your hands. A successful paired result shows a fingerprint and the time of the first or last check.",
+          "src": ["attestation-tutorial"]
+        }
+      ]
+    },
+    {
+      "id": "remote",
+      "h2": "Scheduled checks with the attestation service",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Instead of a second phone, you can use the optional attestation service at attestation.app. It checks the phone on a schedule and can email you if the phone stops sending valid results in time.",
+          "src": ["gos-web-attestation", "attestation-tutorial"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "On another device, create an account on attestation.app.",
+            "On your phone, open Auditor and choose <strong>Enable remote verification</strong>.",
+            "Scan the account QR code shown on the website.",
+            "Set the email address for alerts, then reload the website to see the first result."
+          ],
+          "src": ["attestation-tutorial"]
+        },
+        {
+          "type": "note",
+          "text": "The service needs an account, and alerts need an email address. The local check with a second phone needs neither.",
+          "src": ["attestation-tutorial"]
+        }
+      ]
+    },
+    {
+      "id": "when-again",
+      "h2": "When to check again",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "After the phone has been out of your control, for example at a repair shop or a border check.",
+            "If the phone behaves oddly after a start, or the yellow notice looks different.",
+            "If you bought the phone with GrapheneOS already on it: see <a href=\"/guide/preinstalled-and-back-to-stock\">phones sold with GrapheneOS</a>.",
+            "From time to time, out of habit. A local check with the same Auditor phone is quick."
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-web-verify",
+      "title": "GrapheneOS web installer: Verifying installation",
+      "url": "https://grapheneos.org/install/web#verifying-installation"
+    },
+    {
+      "id": "gos-web-hash",
+      "title": "GrapheneOS web installer: Verified boot key hash",
+      "url": "https://grapheneos.org/install/web#verified-boot-key-hash"
+    },
+    {
+      "id": "gos-web-lock",
+      "title": "GrapheneOS web installer: Locking the bootloader",
+      "url": "https://grapheneos.org/install/web#locking-the-bootloader"
+    },
+    {
+      "id": "gos-web-attestation",
+      "title": "GrapheneOS web installer: Hardware-based attestation",
+      "url": "https://grapheneos.org/install/web#hardware-based-attestation"
+    },
+    {
+      "id": "attestation-tutorial",
+      "title": "attestation.app: Auditor tutorial",
+      "url": "https://attestation.app/tutorial"
+    },
+    {
+      "id": "attestation-about",
+      "title": "attestation.app: About the Auditor app",
+      "url": "https://attestation.app/about"
+    }
+  ]
+}

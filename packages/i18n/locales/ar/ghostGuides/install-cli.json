@@ -1,0 +1,294 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "التثبيت من سطر الأوامر",
+  "summary": "طريق الطرفية إلى GrapheneOS: إصدار حديث من fastboot، وفحص توقيع صور المصنع، ثم فتح القفل والتثبيت والقفل.",
+  "lede": "في النهاية، ستعرف ما تفعله كل مرحلة من التثبيت عبر سطر الأوامر، لتتبع الأوامر الرسمية وتلاحظ أي خطوة فشلت.",
+  "keywords": "CLI، سطر الأوامر، الطرفية، fastboot، platform-tools، adb، PATH، ssh-keygen، توقيع، allowed_signers، صور المصنع، factory images، flash-all، tmpfs، TMPDIR، udev، fwupd، avb",
+  "sections": [
+    {
+      "id": "cli-or-web",
+      "h2": "متى تختار سطر الأوامر",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "معظم الناس يناسبهم <a href=\"/guide/web-installer-explained\">المثبّت عبر الويب</a>. يعمل في المتصفح، حتى على هاتف Android آخر. أما التثبيت من سطر الأوامر فيحتاج إلى كمبيوتر يعمل بأحد أنظمة سطح المكتب المدعومة رسميًا.",
+          "src": [
+            "gos-cli-prereq"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "اختر سطر الأوامر إذا أردت أن ترى كل خطوة وتنفّذها بنفسك، أو إذا كان متصفحك لا يدعم WebUSB. المتطلبات هي نفسها كما في المثبّت عبر الويب: 2 GB من الذاكرة الحرة، و32 GB من مساحة التخزين الحرة، وكابل جيد، بلا موزّع USB وبلا جهاز افتراضي.",
+          "src": [
+            "gos-cli-prereq"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "يشرح هذا الدليل المراحل، ولا يسرد الأوامر. نفّذها من <a href=\"https://grapheneos.org/install/cli\">الدليل الرسمي لسطر الأوامر</a> في يوم التثبيت، لأن الأمر أو المفتاح المنسوخ قد يصبح قديمًا. GhostBee لا ترتبط بمشروع GrapheneOS."
+        }
+      ]
+    },
+    {
+      "id": "fastboot",
+      "h2": "الحصول على fastboot حديث",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "fastboot هو الأداة التي تتواصل مع الهاتف في وضع fastboot. يشترط الدليل الرسمي الإصدار 35.0.1 أو أحدث. ويجب أن يكون المجلد الذي يحتويه ضمن <code>PATH</code> لديك، حتى يجده سكربت التثبيت.",
+          "src": [
+            "gos-cli-fastboot"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "حزم النظام هي المشكلة غالبًا. يقول GrapheneOS إن معظم التوزيعات توفّر لقطات تطوير، وتغيّر أرقام الإصدارات، وتتأخر عن التحديث. لا توجد في Debian وUbuntu حزمة صالحة على الإطلاق. أما Arch Linux ففيه حزمة.",
+          "src": [
+            "gos-cli-fastboot"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "لمعظم الناس، التوصية الرسمية هي أدوات platform-tools المستقلة من Google. يوضح الدليل كيف تنزّلها، وتفحص التنزيل بمجموع التحقق SHA-256، وتفك ضغطها، وتضيفها إلى <code>PATH</code> في الطرفية الحالية.",
+          "src": [
+            "gos-cli-fastboot"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "ثم افحص الإصدار قبل أن تتابع:",
+          "src": [
+            "gos-cli-version"
+          ]
+        },
+        {
+          "type": "code",
+          "code": "fastboot --version",
+          "label": "افحص إصدار fastboot",
+          "command": true
+        },
+        {
+          "type": "p",
+          "text": "يبدأ السطر الأول من الناتج بعبارة <code>fastboot version</code> ثم رقم. يجب أن يكون 35.0.1 أو أعلى. ويعرض السطر الثاني مكان تثبيت fastboot هذا، لتتأكد أنه النسخة التي أضفتها للتو.",
+          "src": [
+            "gos-cli-version"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "استخدم نافذة الطرفية نفسها طوال التثبيت. تغيير <code>PATH</code> يسري على هذه النافذة فقط؛ وفي نافذة جديدة ستضطر إلى ضبطه من جديد.",
+          "src": [
+            "gos-cli-terminal",
+            "gos-cli-fastboot"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "على Windows، يستخدم الدليل نافذة PowerShell عادية، لا موجّه الأوامر القديم ولا PowerShell بصلاحيات المسؤول.",
+          "src": [
+            "gos-cli-terminal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "signature",
+      "h2": "فحص توقيع صور المصنع",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "يحمي HTTPS التنزيل أثناء النقل. أما فحص التوقيع فيذهب أبعد: يثبت أن ملف zip موقّع بمفتاح إصدارات GrapheneOS. ويستخدم <code>ssh-keygen -Y verify</code> من OpenSSH، الموجود أصلًا في macOS وWindows؛ وعلى Linux قد تحتاج إلى تثبيت عميل OpenSSH.",
+          "src": [
+            "gos-cli-openssh",
+            "gos-cli-images"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "تنزّل ملف المفتاح العام، <code>allowed_signers</code>، من خادم الإصدارات الرسمي. ويذكر الدليل أماكن رسمية أخرى تنشر المفتاح نفسه، لتقارن بينها.",
+            "تنزّل ملف zip لصور المصنع وملف <code>.sig</code> الخاص به لجهازك وإصدارك.",
+            "يفحص <code>ssh-keygen</code> ملف zip مقابل التوقيع والمفتاح، للموقّع <code>contact@grapheneos.org</code>."
+          ],
+          "src": [
+            "gos-cli-images"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "النتيجة الجيدة سطر واحد يبدأ هكذا. قارن السطر كاملًا، مع بصمة المفتاح، بالدليل الرسمي:",
+          "src": [
+            "gos-cli-images"
+          ]
+        },
+        {
+          "type": "code",
+          "code": "Good \"factory images\" signature for contact@grapheneos.org with ED25519 key SHA256:…",
+          "label": "شكل النتيجة الجيدة (البصمة مختصرة عمدًا)"
+        },
+        {
+          "type": "warn",
+          "text": "إذا أظهر الفحص أي شيء آخر، فتوقف. لا تثبّت ملفًا فشل في الفحص. نزّله من جديد من خادم الإصدارات الرسمي وأعد الفحص."
+        },
+        {
+          "type": "p",
+          "text": "عندما يستبدل GrapheneOS مفتاح التوقيع، يوقّع المفتاح الجديد بالمفتاح القديم.",
+          "src": [
+            "gos-cli-images"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unlock-flash-lock",
+      "h2": "فتح القفل، التثبيت، القفل: ما تفعله الأوامر",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "<strong>وضع Fastboot</strong>: اضغط مع الاستمرار على خفض الصوت أثناء تشغيل الهاتف، حتى يظهر المثلث الأحمر وعبارة \"Fastboot Mode\". صِل الكابل. على Linux، يجب تثبيت قواعد udev أولًا.",
+            "<strong>فتح القفل</strong>: يطلب أمر من fastboot من الهاتف فتح قفل محمّل الإقلاع. تؤكد ذلك على الهاتف بأزرار الصوت وزر التشغيل. يمسح هذا كل البيانات.",
+            "<strong>التثبيت</strong>: تفك ضغط ملف zip الذي فحصته وتشغّل سكربت <code>flash-all</code> الموجود فيه. يثبّت البرنامج الثابت، ثم يعيد التشغيل إلى محمّل الإقلاع، ثم يثبّت نظام التشغيل. لا تلمس الهاتف حتى ينتهي.",
+            "<strong>القفل</strong>: يقفل أمر من fastboot محمّل الإقلاع من جديد، وتؤكد ذلك على الهاتف. يمسح هذا البيانات مرة أخرى ويشغّل الإقلاع المُتحقَّق منه بالكامل."
+          ],
+          "src": [
+            "gos-cli-bootloader",
+            "gos-cli-nonroot",
+            "gos-cli-unlock",
+            "gos-cli-flash",
+            "gos-cli-lock"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "القفل مهم. عندما يكون محمّل الإقلاع مقفلًا، يكتشف الإقلاع المُتحقَّق منه أي تغيير في أقسام نظام التشغيل، ولا يعود fastboot قادرًا على الكتابة عليها أو تهيئتها أو مسحها.",
+          "src": [
+            "gos-cli-lock"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "h2": "حل المشكلات",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<strong>احتفظ بالناتج.</strong> نص عملية التثبيت الفاشلة يبيّن أين حدث الخطأ. أرفقه عندما تطلب المساعدة في دردشة GrapheneOS الرسمية.",
+            "<strong>مساحة غير كافية في /tmp على Linux.</strong> كثير من التوزيعات تضع <code>/tmp</code> في الذاكرة، وغالبًا بحد نصفها، وقد لا يكفي ذلك للتثبيت. يوضح الدليل كيف توجّه السكربت إلى مجلد مؤقت على القرص بدلًا من ذلك.",
+            "<strong>رسالة \"Device in use\" على Linux.</strong> ربما استحوذ fwupd على الهاتف. أوقف الخدمة حتى إعادة التشغيل التالية، كما يوضح الدليل.",
+            "<strong>fastboot غير موجود، أو إصداره قديم.</strong> افحص <code>PATH</code> في الطرفية نفسها، وأعد فحص الإصدار.",
+            "<strong>Windows لا يرى الهاتف.</strong> إصدارات Windows 10 و11 الحالية تتضمن برنامج تشغيل. ويمكن للإصدارات القديمة الحصول عليه من التحديثات الاختيارية في Windows Update."
+          ],
+          "src": [
+            "gos-cli-troubleshooting",
+            "gos-cli-fwupd",
+            "gos-cli-fastboot",
+            "gos-cli-connect"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "afterwards",
+      "h2": "بعد ذلك: الإقلاع المُتحقَّق منه وإيقاف فتح قفل OEM",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "شغّل الهاتف وخيار <strong>Start</strong> محدد على شاشة محمّل الإقلاع. في الشاشة الأخيرة من الإعداد الأول، اترك خيار فتح قفل OEM محددًا: فهو يوقف فتح قفل OEM، كما يوصي GrapheneOS.",
+          "src": [
+            "gos-cli-post"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "ثم تأكد أن الهاتف يعمل بنظام GrapheneOS أصلي. حتى لو كان الكمبيوتر الذي ثبّتّ منه مخترقًا، يستطيع الإقلاع المُتحقَّق منه والإثبات اكتشاف نظام مستبدل. يوضح <a href=\"/guide/verify-your-install\">دليل التحقق</a> الطريقة.",
+          "src": [
+            "gos-cli-post"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-cli-prereq",
+      "title": "تثبيت GrapheneOS من سطر الأوامر: المتطلبات",
+      "url": "https://grapheneos.org/install/cli#prerequisites"
+    },
+    {
+      "id": "gos-cli-terminal",
+      "title": "تثبيت GrapheneOS من سطر الأوامر: فتح الطرفية",
+      "url": "https://grapheneos.org/install/cli#opening-terminal"
+    },
+    {
+      "id": "gos-cli-fastboot",
+      "title": "تثبيت GrapheneOS من سطر الأوامر: الحصول على fastboot",
+      "url": "https://grapheneos.org/install/cli#obtaining-fastboot"
+    },
+    {
+      "id": "gos-cli-version",
+      "title": "تثبيت GrapheneOS من سطر الأوامر: فحص إصدار fastboot",
+      "url": "https://grapheneos.org/install/cli#checking-fastboot-version"
+    },
+    {
+      "id": "gos-cli-nonroot",
+      "title": "تثبيت GrapheneOS من سطر الأوامر: التثبيت دون صلاحيات root",
+      "url": "https://grapheneos.org/install/cli#flashing-as-non-root"
+    },
+    {
+      "id": "gos-cli-fwupd",
+      "title": "تثبيت GrapheneOS من سطر الأوامر: تفادي أخطاء fwupd على توزيعات Linux",
+      "url": "https://grapheneos.org/install/cli#working-around-fwupd-bugs-on-linux-distributions"
+    },
+    {
+      "id": "gos-cli-bootloader",
+      "title": "تثبيت GrapheneOS من سطر الأوامر: الإقلاع إلى واجهة محمّل الإقلاع",
+      "url": "https://grapheneos.org/install/cli#booting-into-the-bootloader-interface"
+    },
+    {
+      "id": "gos-cli-connect",
+      "title": "تثبيت GrapheneOS من سطر الأوامر: توصيل الجهاز",
+      "url": "https://grapheneos.org/install/cli#connecting-device"
+    },
+    {
+      "id": "gos-cli-unlock",
+      "title": "تثبيت GrapheneOS من سطر الأوامر: فتح قفل محمّل الإقلاع",
+      "url": "https://grapheneos.org/install/cli#unlocking-the-bootloader"
+    },
+    {
+      "id": "gos-cli-openssh",
+      "title": "تثبيت GrapheneOS من سطر الأوامر: الحصول على OpenSSH",
+      "url": "https://grapheneos.org/install/cli#obtaining-openssh"
+    },
+    {
+      "id": "gos-cli-images",
+      "title": "تثبيت GrapheneOS من سطر الأوامر: الحصول على صور المصنع",
+      "url": "https://grapheneos.org/install/cli#obtaining-factory-images"
+    },
+    {
+      "id": "gos-cli-flash",
+      "title": "تثبيت GrapheneOS من سطر الأوامر: تثبيت صور المصنع",
+      "url": "https://grapheneos.org/install/cli#flashing-factory-images"
+    },
+    {
+      "id": "gos-cli-troubleshooting",
+      "title": "تثبيت GrapheneOS من سطر الأوامر: حل المشكلات",
+      "url": "https://grapheneos.org/install/cli#troubleshooting"
+    },
+    {
+      "id": "gos-cli-lock",
+      "title": "تثبيت GrapheneOS من سطر الأوامر: قفل محمّل الإقلاع",
+      "url": "https://grapheneos.org/install/cli#locking-the-bootloader"
+    },
+    {
+      "id": "gos-cli-post",
+      "title": "تثبيت GrapheneOS من سطر الأوامر: ما بعد التثبيت",
+      "url": "https://grapheneos.org/install/cli#post-installation"
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Desactivar, borrar y cambiar de teléfono con tus eSIM",
+  "summary": "Desactivar o borrar, por qué borrar es definitivo, qué pasa en un teléfono nuevo y qué le hace un borrado a tus eSIM.",
+  "lede": "Al final, sabes cuándo desactivar o borrar una eSIM, y qué le hacen un restablecimiento, un borrado o una venta.",
+  "keywords": "desactivar eSIM, borrar eSIM, eliminar eSIM, quitar eSIM, teléfono nuevo, transferir eSIM, restablecer datos de fábrica, borrado duress, vender el teléfono, cambiar nombre eSIM, etiqueta",
+  "sections": [
+    {
+      "id": "off-or-delete",
+      "h2": "Desactivar o borrar",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "El chip eSIM tiene dos acciones distintas. Desactivar un perfil lo deja en el chip, listo para volver a activarlo. Borrar quita el perfil del chip.",
+          "src": [
+            "gsma-sgp22"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Abre <strong>Ajustes › Redes e Internet › SIM</strong> y toca la eSIM.",
+            "Para pausarla, desactiva <strong>Usar SIM</strong>. Vuelve a activarla cuando quieras.",
+            "Para quitarla para siempre, elige <strong>Borrar eSIM</strong> y confirma."
+          ],
+          "src": [
+            "pixel-dual"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "esim-turn-off",
+          "caption": "Los ajustes de una eSIM, con Usar SIM desactivado"
+        },
+        {
+          "type": "note",
+          "text": "Deja <strong>eSIM support</strong> activado mientras tengas eSIM. Desde marzo de 2026, GrapheneOS no te deja desactivar una eSIM mientras eSIM support esté desactivado. Desactivada así, la eSIM podía quedar bloqueada hasta que alguien lo deshiciera con herramientas de desarrollo.",
+          "src": [
+            "gos-releases"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "delete-when-done",
+      "h2": "Borra solo cuando ya no la necesites",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Borrar es definitivo. El código de activación funcionó una vez y no recupera el perfil. Si un perfil borrado puede volver a emitirse lo decide la empresa que lo emitió.",
+          "src": [
+            "gsma-sgp22"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Entre viajes, desactiva la eSIM en vez de borrarla.",
+            "Conserva una eSIM que quizá recargues. Cuando el plan lo permite, una recarga añade datos y días a la eSIM que ya tienes.",
+            "Bórrala cuando sus datos se hayan acabado o su tiempo haya terminado, y no vayas a recargarla."
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Con una eSIM de GhostBee, escríbenos desde la app antes de borrarla si algo no está claro. Lo que pueda recuperarse tras borrarla depende del proveedor, así que pregunta antes, no después."
+        },
+        {
+          "type": "shot",
+          "shot": "esim-erase-confirm",
+          "caption": "La confirmación antes de borrar una eSIM"
+        }
+      ]
+    },
+    {
+      "id": "offline-delete",
+      "h2": "Borrar sin conexión",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Tras algunas acciones, como un borrado, el chip crea un breve aviso para el servidor que entregó el perfil. El teléfono lo envía cuando vuelve a tener conexión.",
+          "src": [
+            "gsma-sgp22"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "La especificación trata este aviso como un “mejor esfuerzo”: la falta de conexión o un chip lleno pueden impedir que llegue. Entonces el servidor quizá no sepa que el perfil ya no está.",
+          "src": [
+            "gsma-sgp22"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Borra una eSIM con el teléfono conectado, por Wi-Fi o datos móviles."
+        }
+      ]
+    },
+    {
+      "id": "new-phone",
+      "h2": "Teléfono nuevo: normalmente, una eSIM nueva",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Durante la descarga, el perfil se cifra para un solo chip. No puedes copiarlo a otro teléfono como un archivo.",
+          "src": [
+            "gsma-sgp22"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Algunos operadores ofrecen pasar la eSIM entre teléfonos, pero es un servicio suyo. Con una eSIM de GhostBee, cuenta con una eSIM nueva para el teléfono nuevo, y escríbenos antes si tu plan actual aún tiene datos."
+        }
+      ]
+    },
+    {
+      "id": "reset-and-wipe",
+      "h2": "Restablecimiento de fábrica y borrado duress",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Un PIN o una contraseña duress en GrapheneOS borra el teléfono y todas las eSIM instaladas. El borrado no se puede interrumpir ni deshacer.",
+          "src": [
+            "gos-duress"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Un restablecimiento completo del chip eSIM borra todos sus perfiles, estén como estén.",
+          "src": [
+            "gsma-sgp22"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Cuando borres todos los datos en Ajustes, lee cada pantalla antes de confirmar y comprueba si también se borrarán las eSIM. <a href=\"/guide/duress-pin\">PIN y contraseña duress</a> explica qué pierdes con un borrado."
+        }
+      ]
+    },
+    {
+      "id": "selling",
+      "h2": "Vender o regalar el teléfono",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Borra todas las eSIM antes de entregar el teléfono, y hazlo con el teléfono conectado. Las eSIM están ligadas al chip, no a ti, así que si no, un comprador podría usar lo que quede en ellas."
+        },
+        {
+          "type": "p",
+          "text": "Después borra el teléfono. <a href=\"/guide/preinstalled-and-back-to-stock\">Volver al sistema original</a> trata el caso en que primero devuelves el teléfono al sistema de Google."
+        }
+      ]
+    },
+    {
+      "id": "labels",
+      "h2": "Poner nombre a tus eSIM",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Con varias eSIM, la lista se llena de nombres de redes. Ponle a cada una un nombre que reconozcas."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Abre <strong>Ajustes › Redes e Internet › SIM</strong> y toca la eSIM.",
+            "Toca el nombre de arriba, o el icono de editar, y escribe uno nuevo, por ejemplo «GhostBee Japón».",
+            "Guarda el nombre nuevo."
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "esim-rename",
+          "caption": "Cambiar el nombre de una eSIM en sus ajustes"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gsma-sgp22",
+      "title": "GSMA SGP.22, RSP Technical Specification, versión 2.6 (PDF)",
+      "url": "https://www.gsma.com/solutions-and-impact/technologies/esim/wp-content/uploads/2024/09/SGP.22-v2.6.pdf"
+    },
+    {
+      "id": "pixel-dual",
+      "title": "Ayuda de Pixel: cómo usar dos SIM en tu teléfono Google Pixel",
+      "url": "https://support.google.com/pixelphone/answer/9449293?hl=en"
+    },
+    {
+      "id": "gos-releases",
+      "title": "Notas de versión de GrapheneOS: 2026030100",
+      "url": "https://grapheneos.org/releases#2026030100"
+    },
+    {
+      "id": "gos-duress",
+      "title": "Funciones de GrapheneOS: PIN/contraseña duress",
+      "url": "https://grapheneos.org/features#duress"
+    }
+  ]
+}

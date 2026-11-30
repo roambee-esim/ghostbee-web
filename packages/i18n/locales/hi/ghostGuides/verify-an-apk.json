@@ -1,0 +1,245 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "इंस्टॉल करने से पहले APK की जाँच",
+  "summary": "फ़ाइल हैश और साइनिंग सर्टिफ़िकेट, दोनों को apksigner या AppVerifier से कैसे जाँचें, और पहला इंस्टॉल ही सबसे अहम क्यों है।",
+  "lede": "अंत तक आप कंप्यूटर या फ़ोन पर जाँच पाएँगे कि APK वही फ़ाइल है जो उसके प्रकाशक ने जारी की, और वह प्रकाशक की कुंजी से साइन है।",
+  "keywords": "APK, जाँच, चेकसम, SHA-256, हैश, sha256sum, shasum, certutil, apksigner, साइनिंग सर्टिफ़िकेट, फ़िंगरप्रिंट, AppVerifier, Obtainium, साइडलोड",
+  "sections": [
+    {
+      "id": "two-checks",
+      "h2": "दो जाँचें: फ़ाइल हैश और साइनिंग सर्टिफ़िकेट",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "प्रकाशक आमतौर पर एक APK के लिए दो मान देते हैं। वे अलग-अलग सवालों का जवाब देते हैं।"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>फ़ाइल का SHA-256 हैश।</strong> पूरी फ़ाइल का छोटा फ़िंगरप्रिंट। एक बाइट भी बदले, तो हैश बदल जाता है। मिल जाए, तो आपके पास ठीक वही फ़ाइल है जो प्रकाशक ने जारी की।",
+            "<strong>साइनिंग सर्टिफ़िकेट का SHA-256 फ़िंगरप्रिंट।</strong> उस कुंजी का फ़िंगरप्रिंट जिससे ऐप साइन हुआ। यह हर रिलीज़ में एक जैसा रहता है, इसलिए मिलान बताता है कि साइन किसने किया।"
+          ],
+          "src": [
+            "android-app-signing"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "मिलता हुआ हैश साबित करता है कि आपके पास प्रकाशक की जारी की हुई फ़ाइल है। यह साबित नहीं करता कि ऐप अच्छा है। वह प्रकाशक पर निर्भर है।"
+        }
+      ]
+    },
+    {
+      "id": "first-install",
+      "h2": "पहला इंस्टॉल ही सबसे अहम क्यों है",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "अपडेट इंस्टॉल करते समय Android नए APK के साइनिंग सर्टिफ़िकेट की तुलना इंस्टॉल ऐप के सर्टिफ़िकेट से करता है। मेल न खाएँ, तो Android अपडेट मना कर देता है।",
+          "src": [
+            "android-app-signing"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "पहले इंस्टॉल पर तुलना के लिए कुछ नहीं होता। APK जिस कुंजी के साथ आए, Android उसे मान लेता है। इसलिए पहले इंस्टॉल से पहले एक बार सर्टिफ़िकेट जाँच लें। उसके बाद हर अपडेट पर Android आपके लिए जाँचता है।"
+        },
+        {
+          "type": "warn",
+          "text": "रिलीज़ पेज से ऐप इंस्टॉल करने वाले टूल, जैसे Obtainium, भी वहीं से शुरू करते हैं जो पेज उन्हें देता है। वहाँ भी पहले इंस्टॉल पर सर्टिफ़िकेट जाँचें।",
+          "src": [
+            "obtainium"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-a-computer",
+      "h2": "कंप्यूटर पर: पहले हैश, फिर सर्टिफ़िकेट",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "APK वाले फ़ोल्डर में टर्मिनल खोलें। <code>app.apk</code> की जगह फ़ाइल का नाम लिखें। हर कमांड फ़ाइल का SHA-256 हैश दिखाता है।",
+          "src": [
+            "ms-certutil"
+          ]
+        },
+        {
+          "type": "code",
+          "code": "sha256sum app.apk",
+          "label": "Linux",
+          "command": true
+        },
+        {
+          "type": "code",
+          "code": "shasum -a 256 app.apk",
+          "label": "macOS",
+          "command": true
+        },
+        {
+          "type": "code",
+          "code": "certutil -hashfile app.apk SHA256",
+          "label": "Windows",
+          "command": true
+        },
+        {
+          "type": "p",
+          "text": "नतीजे की तुलना प्रकाशक के मान से करें, सभी 64 अक्षर। बड़े या छोटे अक्षरों से फ़र्क नहीं पड़ता।"
+        },
+        {
+          "type": "p",
+          "text": "सर्टिफ़िकेट के लिए <code>apksigner</code> इस्तेमाल करें। यह Android SDK Build Tools के साथ आता है।",
+          "src": [
+            "apksigner"
+          ]
+        },
+        {
+          "type": "code",
+          "code": "apksigner verify --print-certs app.apk",
+          "label": "Linux, macOS, Windows",
+          "command": true
+        },
+        {
+          "type": "code",
+          "code": "V3.0 Signer: certificate DN: CN=…\nV3.0 Signer: certificate SHA-256 digest: 0123…cdef\nV3.0 Signer: certificate SHA-1 digest: …\nV3.0 Signer: certificate MD5 digest: …",
+          "label": "उदाहरण आउटपुट (छोटा किया गया, असली मान नहीं)"
+        },
+        {
+          "type": "p",
+          "text": "<strong>SHA-256 digest</strong> वाली पंक्ति की तुलना प्रकाशक के सर्टिफ़िकेट फ़िंगरप्रिंट से करें। apksigner इसे छोटे अक्षरों में, बिना कोलन के दिखाता है; प्रकाशक अक्सर इसे बड़े अक्षरों में, कोलन के साथ लिखते हैं। अक्षर वही होते हैं। apksigner के वर्ज़न के हिसाब से पंक्ति सिग्नेचर स्कीम (जैसे <code>V3.0 Signer</code>) से या <code>Signer #1</code> से शुरू होती है।"
+        },
+        {
+          "type": "p",
+          "text": "अगर सिग्नेचर टूटा है, तो apksigner सर्टिफ़िकेट की जगह एरर दिखाता है। वह फ़ाइल इंस्टॉल न करें।",
+          "src": [
+            "apksigner"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-the-phone",
+      "h2": "फ़ोन पर: AppVerifier",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "AppVerifier किसी ऐप का पैकेज नाम और साइनिंग सर्टिफ़िकेट हैश दिखाता है। वह इनकी तुलना आपके पेस्ट किए मानों से या अपनी सूची से करता है। यह एक उदाहरण है, सिफ़ारिश नहीं।",
+          "src": [
+            "appverifier"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "प्रकाशक का पैकेज नाम और सर्टिफ़िकेट फ़िंगरप्रिंट कॉपी करें।",
+            "AppVerifier में वह ऐप खोलें जिसे जाँचना है, और मान पेस्ट करें।",
+            "आगे तभी बढ़ें जब AppVerifier मिलान दिखाए।"
+          ],
+          "src": [
+            "appverifier"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "appverifier-match",
+          "caption": "AppVerifier में पैकेज नाम और सर्टिफ़िकेट मेल खाते हुए"
+        },
+        {
+          "type": "warn",
+          "text": "AppVerifier का अपना दस्तावेज़ कहता है कि AppVerifier से ख़ुद AppVerifier की जाँच न करें। AppVerifier को कंप्यूटर पर apksigner से जाँचें, या उसे ऐसे स्रोत से लें जिस पर आप पहले से भरोसा करते हैं।",
+          "src": [
+            "appverifier"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "where-to-compare",
+      "h2": "किससे तुलना करें, और दो जगहें एक से बेहतर क्यों हैं",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "अपेक्षित मान प्रकाशक से लें, उस पेज से नहीं जिसने डाउनलोड दिया, अगर दोनों अलग हैं। अच्छी जगहें हैं प्रकाशक की अपनी वेबसाइट, उसकी सोर्स कोड रिपॉज़िटरी और उसके रिलीज़ नोट्स।"
+        },
+        {
+          "type": "p",
+          "text": "जब प्रकाशक की दो जगहें एक ही फ़िंगरप्रिंट दिखाती हैं, तो आपको धोखा देने के लिए किसी को दोनों बदलनी होंगी। यह एक बदलने से मुश्किल है।"
+        }
+      ]
+    },
+    {
+      "id": "ghostbee",
+      "h2": "उदाहरण: GhostBee APK",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "<a href=\"/guide/download\">डाउनलोड</a> पेज खोलें। यह APK का SHA-256 और हमारे साइनिंग सर्टिफ़िकेट का SHA-256 फ़िंगरप्रिंट दिखाता है, जो साइट बनते समय रिलीज़ से लिए जाते हैं।",
+            "APK डाउनलोड करें और अपने कंप्यूटर वाली हैश कमांड चलाएँ। नतीजे की तुलना पेज पर दिए APK SHA-256 से करें।",
+            "फ़ाइल पर <code>apksigner verify --print-certs</code> चलाएँ और SHA-256 digest की तुलना पेज पर दिए सर्टिफ़िकेट फ़िंगरप्रिंट से करें।",
+            "फ़ोन पर आप AppVerifier में पैकेज नाम <code>io.ghostbee.app</code> और वही फ़िंगरप्रिंट जाँच सकते हैं।",
+            "इंस्टॉल करें। बाद के अपडेट उसी कुंजी से साइन होने चाहिए, वरना Android उन्हें मना कर देगा।"
+          ],
+          "src": [
+            "apksigner",
+            "android-app-signing"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "हम ये मान इस गाइड में टाइप नहीं करते, ताकि यहाँ पुराने न पड़ें। ऐप की About स्क्रीन भी फ़िंगरप्रिंट दिखाती है, पर वह जाँच नहीं है: बदला हुआ ऐप कोई भी मान दिखा सकता है।"
+        }
+      ]
+    },
+    {
+      "id": "red-flags",
+      "h2": "ख़तरे के संकेत",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "हैश मेल नहीं खाता। प्रकाशक की अपनी साइट से फिर से डाउनलोड करें। फिर भी मेल न खाए, तो इंस्टॉल न करें।",
+            "सर्टिफ़िकेट प्रकाशक के फ़िंगरप्रिंट से मेल नहीं खाता, भले ही हैश डाउनलोड पेज के किसी मान से मेल खाए।",
+            "apksigner एरर दिखाता है, या फ़ाइल साइन नहीं है।",
+            "सिग्नेचर टकराव की वजह से अपडेट फ़ेल होता है। Android उस कुंजी को मना कर रहा है जो आपकी इंस्टॉल की हुई से अलग है। ज़बरदस्ती के लिए ऐप अनइंस्टॉल न करें।",
+            "डाउनलोड पेज पर कोई मान नहीं है, और प्रकाशक कहीं और भी नहीं देता।"
+          ],
+          "src": [
+            "apksigner",
+            "android-app-signing"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "android-app-signing",
+      "title": "Android Developers: Sign your app (साइनिंग से जुड़ी बातें)",
+      "url": "https://developer.android.com/studio/publish/app-signing"
+    },
+    {
+      "id": "apksigner",
+      "title": "Android Developers: apksigner",
+      "url": "https://developer.android.com/tools/apksigner"
+    },
+    {
+      "id": "ms-certutil",
+      "title": "Microsoft Learn: certutil",
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/certutil"
+    },
+    {
+      "id": "appverifier",
+      "title": "GitHub पर AppVerifier",
+      "url": "https://github.com/soupslurpr/AppVerifier"
+    },
+    {
+      "id": "obtainium",
+      "title": "GitHub पर Obtainium",
+      "url": "https://github.com/ImranR98/Obtainium"
+    }
+  ]
+}

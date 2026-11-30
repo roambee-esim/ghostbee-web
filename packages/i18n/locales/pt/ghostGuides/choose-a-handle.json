@@ -1,0 +1,161 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Escolher um apelido",
+  "summary": "As regras de um apelido do GhostBee e hábitos simples para que ele não leve até você.",
+  "metaTitle": "Escolher um apelido do GhostBee que não leve até você",
+  "metaDescription": "As regras de um apelido do GhostBee, os padrões a evitar e como criar um ao acaso, para que ele não leve ao seu nome nem às suas outras contas.",
+  "lede": "No final, você terá um apelido que segue as regras e não leva ao seu nome nem às suas outras contas.",
+  "keywords": "apelido, usuário, nome de usuário, nome de login, nome da conta, alcunha, reservado, em uso, mudar apelido, nome aleatório",
+  "sections": [
+    {
+      "id": "the-rules",
+      "h2": "As regras",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Seu apelido é o seu nome de login. O GhostBee não pede e-mail, telefone nem nome, então o apelido e a sua frase de recuperação são a conta inteira."
+        },
+        {
+          "type": "list",
+          "items": [
+            "De 3 a 24 caracteres.",
+            "Apenas letras minúsculas a–z, dígitos 0–9, o sublinhado (_) e o hífen (-).",
+            "Sem espaços, sem acentos e sem outros alfabetos.",
+            "Maiúsculas contam como minúsculas: <code>Night_Owl</code> e <code>night_owl</code> são o mesmo apelido."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "O app verifica as regras enquanto você digita e diz o que corrigir."
+        },
+        {
+          "type": "shot",
+          "shot": "app-handle",
+          "caption": "O app GhostBee: escolha do apelido, com as regras abaixo do campo"
+        }
+      ]
+    },
+    {
+      "id": "what-unlinkable-means",
+      "h2": "O que significa “não leva até você”",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Outros usuários nunca veem seu apelido. Nossa tela de pagamentos para a equipe também não mostra apelidos. Mesmo assim, o apelido fica salvo no nosso servidor junto com seus pedidos. Trate-o como um nome que você pode um dia ver no lugar errado."
+        },
+        {
+          "type": "p",
+          "text": "Um bom apelido não diz nada a quem lê. Se alguém o visse num vazamento, numa captura de tela ou por cima do seu ombro, não conseguiria pesquisá-lo e achar você."
+        },
+        {
+          "type": "p",
+          "text": "É a mesma ideia que os guias de privacidade dão para qualquer conta: mantenha separadas as identidades separadas. Um nome de usuário que você usa em outro lugar é uma das formas mais fáceis de ligar duas contas.",
+          "src": [
+            "eff-separate"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "O GrapheneOS pensa igual no telefone: ele sugere perfis de usuário separados quando você quer identidades que não estejam ligadas entre si.",
+          "src": [
+            "gos-identifiers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "patterns-to-avoid",
+      "h2": "O que evitar",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Seu nome, suas iniciais ou um apelido que seus amigos usam.",
+            "Números da sua vida: ano de nascimento, aniversário, número da casa ou dígitos de um telefone.",
+            "Um nome de usuário que você usa em outro lugar: fóruns, jogos, redes sociais ou a parte do seu e-mail antes do @.",
+            "Uma pequena variação deles, como acrescentar <code>_gb</code> ou um dígito no final.",
+            "Sua profissão, sua cidade, seu time ou seu carro.",
+            "Qualquer palavra da sua frase de recuperação. A frase é secreta, o apelido não."
+          ],
+          "src": [
+            "eff-separate"
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Não sabe se já usou um nome? Pesquise-o entre aspas. Se ele aparecer junto de algo seu, escolha outro."
+        }
+      ]
+    },
+    {
+      "id": "generate-one",
+      "h2": "Criar um ao acaso",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nomes que você inventa costumam levar um pouco de você. O acaso faz melhor."
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Abra um gerador de palavras, por exemplo o gerador de frases-senha de um gerenciador de senhas. São exemplos, não recomendações.",
+            "Pegue duas ou três palavras ao acaso e junte-as com <code>_</code> ou <code>-</code>, por exemplo <code>copper_lantern_okra</code>.",
+            "Se o apelido estiver em uso, acrescente alguns dígitos aleatórios em vez de um número que você conhece.",
+            "Anote o apelido no mesmo papel da sua frase de recuperação. Você precisa dos dois para entrar."
+          ]
+        },
+        {
+          "type": "note",
+          "text": "O exemplo acima é só um exemplo. Não use um apelido que você viu nesta página."
+        }
+      ]
+    },
+    {
+      "id": "reserved-and-taken",
+      "h2": "Apelidos reservados e em uso",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Alguns apelidos ninguém pode usar, para que nenhuma conta se passe pela equipe ou pelo sistema. Exemplos: <code>admin</code>, <code>support</code>, <code>ghostbee</code> e <code>grapheneos</code>. O app então mostra “Este apelido é reservado”."
+        },
+        {
+          "type": "p",
+          "text": "Se outra pessoa já tiver o apelido, o app diz “Este apelido não está disponível. Tente outro.” Sua frase de recuperação continua a mesma enquanto você tenta outro apelido."
+        }
+      ]
+    },
+    {
+      "id": "change-later",
+      "h2": "Posso mudar depois?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Não. Por enquanto um apelido não pode ser mudado. Pense nele por um minuto ao criar a conta."
+        },
+        {
+          "type": "p",
+          "text": "Para usar outro apelido, você cria uma conta nova. Crédito, pedidos e chaves de acesso não passam para a conta nova. Quando uma conta é excluída, o apelido dela fica livre de novo, e outra pessoa pode escolhê-lo."
+        },
+        {
+          "type": "p",
+          "text": "A exclusão da conta é explicada em <a href=\"/guide/delete-your-account\">Excluir sua conta GhostBee</a>."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "eff-separate",
+      "title": "EFF Surveillance Self-Defense: proteger-se nas redes sociais, manter perfis separados",
+      "url": "https://ssd.eff.org/module/protecting-yourself-social-networks#keep-separate-profiles-separate"
+    },
+    {
+      "id": "gos-identifiers",
+      "title": "FAQ do GrapheneOS: e os identificadores que não são de hardware?",
+      "url": "https://grapheneos.org/faq#non-hardware-identifiers"
+    }
+  ]
+}

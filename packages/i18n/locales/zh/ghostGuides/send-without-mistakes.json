@@ -1,0 +1,293 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "发送加密货币时避免损失",
+  "summary": "核对币种、网络和地址；在 TON 上加上备注；粘贴后检查完整地址；并知道出问题时该给我们发什么。",
+  "lede": "读完后，你能在发送前检查一笔加密货币付款，并知道哪些错误无法挽回。",
+  "keywords": "网络错误, 地址错误, 加密货币丢失, 发送加密货币, memo, 备注, 标签, tag, TON 备注, 剪贴板, clipper, 地址替换, 恶意软件, 粘贴, 检查地址, 交易所提现, 交易 ID, 交易哈希, TXID, 退款",
+  "sections": [
+    {
+      "id": "three-things",
+      "h2": "必须一致的三件事",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "发送前，把你的钱包与 GhostBee 付款页面对照。以下三项必须相同：",
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "<strong>币种</strong>：例如 USDT，而不是 USDC。",
+            "<strong>网络</strong>：例如 TRON，而不是 Ethereum 或 BNB Chain。",
+            "<strong>地址</strong>：每一个字符都与该订单显示的一致。"
+          ],
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "在 TON 上还有第四项：备注（memo）。金额也很重要，但金额错了可以补救，详见<a href=\"/guide/how-crypto-checkout-works\">GhostBee 加密货币付款如何进行</a>。",
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "区块链交易一经确认就无法撤销。只有收款方能把币退回，而且前提是他控制着收款地址。",
+          "src": [
+            "btc-wrong-address"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wrong-network",
+      "h2": "用错了网络",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "许多网络的地址看起来很像。Ethereum 以及按其方式运行的网络（EVM 网络，如 BNB Chain 或 Polygon）使用同一种地址格式。所以钱包可能接受一个地址，却在错误的网络上发送，而且没有任何提示。",
+          "src": [
+            "metamask-address"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "我们的系统只监控你的订单所显示的网络。在其他网络上或用其他币种付款，都到不了这个订单。交易所也描述过同样的问题：在不支持的网络上充值不会入账，也不是每一笔都能找回。",
+          "src": [
+            "terms-crypto",
+            "kraken-recovery"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "如果发生这种情况，请带上交易 ID 写信给我们。我们会人工检查这些币是否到达了我们控制的地址。有时能找到，但我们无法保证找回。",
+          "src": [
+            "terms-crypto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "memo-and-comment",
+      "h2": "备注、memo 和标签",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "有些服务在同一个地址上接收很多笔付款。它们靠每笔转账附带的一段短文本来区分，这段文本叫备注、memo 或标签（tag）。",
+          "src": [
+            "ton-deposits",
+            "kraken-recovery"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "在 GhostBee，只有 TON 付款需要备注。所有 TON 订单共用一个地址，我们靠备注把你的转账对应到你的订单。在其他所有网络上，你的订单都有自己的地址，不需要备注。",
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "在 TON 上，请务必按显示的内容准确填写备注。<strong>在钱包应用中打开</strong>会替你填好。没有备注，我们就无法自动匹配付款，它会被当作发到错误地址的付款处理。",
+          "src": [
+            "terms-crypto"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "TON 文档指出，有些钱包应用无法添加备注。如果你的钱包不行，请选择其他网络。",
+          "src": [
+            "ton-deposits"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check-the-address",
+      "h2": "检查完整地址，而不只是开头和结尾",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "大多数人只核对开头和结尾的几个字符。这还不够：Bitcoin.org 建议在发送前检查完整的收款地址。",
+          "src": [
+            "btc-wrong-address"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "替换地址的恶意软件正是利用了这个习惯。2026 年，Microsoft 描述了一种把复制的地址换成相似地址的恶意软件。对某些地址类型，假地址的前两个字符相同；对另一些，则是最后一个字符相同。",
+          "src": [
+            "ms-clipper"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "把地址粘贴到你的钱包中。",
+            "把它与 GhostBee 页面按每四个字符一组，从头到尾逐一对照。",
+            "再检查一次网络和金额，然后发送。"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "address-check",
+          "kind": "diagram",
+          "caption": "一个真实地址和一个开头、结尾字符都相同的相似地址：只有中间不同"
+        }
+      ]
+    },
+    {
+      "id": "clipboard-malware",
+      "h2": "替换剪贴板的恶意软件",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "clipper 是一种监视剪贴板的恶意软件。当你复制加密货币地址时，它会把地址换成攻击者的地址。ESET 在 2019 年于 Google Play 中发现过一个，伪装成钱包应用。",
+          "src": [
+            "eset-clipper"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Android 对此有所限制。从 Android 10 起，应用只有在屏幕上显示时，或者是默认键盘时，才能读取剪贴板。从 Android 12 起，当一个应用读取另一个应用复制的内容时，会出现一条简短提示。",
+          "src": [
+            "ms-android-clipboard"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "只从你信任的来源安装钱包应用和键盘。",
+            "如果出现了你意料之外的应用的剪贴板提示，就当剪贴板已被读取，并检查那个应用。",
+            "像上面说的那样，始终把粘贴的地址与 GhostBee 页面对照。"
+          ],
+          "src": [
+            "ms-android-clipboard"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "app-copy-address",
+          "caption": "付款页面，地址和金额旁有复制按钮"
+        }
+      ]
+    },
+    {
+      "id": "from-an-exchange",
+      "h2": "从交易所付款",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "从交易所提现时，你要在<em>交易所的</em>提现页面上选择网络。网络常以代币标准命名，例如 TRON 叫 TRC-20，Ethereum 叫 ERC-20。",
+          "src": [
+            "kraken-networks",
+            "tether-protocols"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "选择与 GhostBee 付款页面一致的网络。",
+            "粘贴地址并完整检查。",
+            "在 TON 上，把备注粘贴到交易所称为 memo、备注或标签的字段中。",
+            "确保到账金额能覆盖报价。如果交易所从你输入的金额中扣除手续费，请把手续费加上。"
+          ],
+          "src": [
+            "terms-crypto",
+            "kraken-recovery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "if-something-went-wrong",
+      "h2": "出问题时：要给我们发什么",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "写信到 <a href=\"mailto:{{supportEmail}}\">{{supportEmail}}</a>，并附上："
+        },
+        {
+          "type": "list",
+          "items": [
+            "应用中的订单号；",
+            "交易 ID（也叫交易哈希或 TXID）；",
+            "你发送时所用的币种和网络；",
+            "金额，以及你发送到的地址。"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "绝不要把你的恢复短语或钱包私钥发给任何人，包括我们。以“找回”付款为由索要它们的人，是想拿走你的资金。",
+          "src": [
+            "btc-scams"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "terms-crypto",
+      "title": "使用条款：用加密货币付款",
+      "url": "https://roambee.io/legal/terms#paying-with-crypto"
+    },
+    {
+      "id": "btc-wrong-address",
+      "title": "Bitcoin.org 常见问题：如果我把比特币发到错误的地址会怎样？",
+      "url": "https://bitcoin.org/en/faq#what-happens-if-i-send-bitcoins-to-the-wrong-address"
+    },
+    {
+      "id": "btc-scams",
+      "title": "Bitcoin.org 常见问题：如何防范诈骗？",
+      "url": "https://bitcoin.org/en/faq#how-do-i-protect-myself-from-scams"
+    },
+    {
+      "id": "kraken-recovery",
+      "title": "Kraken 支持：加密资产充值找回",
+      "url": "https://support.kraken.com/articles/crypto-assets-deposit-recovery"
+    },
+    {
+      "id": "kraken-networks",
+      "title": "Kraken 支持：充值和提现的多种网络与方式",
+      "url": "https://support.kraken.com/articles/multiple-networks-and-methods-on-kraken"
+    },
+    {
+      "id": "metamask-address",
+      "title": "MetaMask 帮助中心：Ethereum 地址格式及其重要性",
+      "url": "https://support.metamask.com/more-web3/learn/the-ethereum-address-format-and-why-it-matters-when-using-metamask/"
+    },
+    {
+      "id": "tether-protocols",
+      "title": "Tether：支持的协议与集成指南",
+      "url": "https://tether.to/en/supported-protocols/"
+    },
+    {
+      "id": "ton-deposits",
+      "title": "TON 文档：Gram 付款处理",
+      "url": "https://docs.ton.org/applications/payments/gram"
+    },
+    {
+      "id": "ms-clipper",
+      "title": "Microsoft Security Blog：利用 Tor 和蠕虫式传播的 Crypto Clipper（2026 年 6 月）",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/06/17/crypto-clipper-uses-tor-worm-like-propagation-for-persistence-control/"
+    },
+    {
+      "id": "ms-android-clipboard",
+      "title": "Microsoft Security Blog：保护 Android 剪贴板内容不被意外泄露",
+      "url": "https://www.microsoft.com/en-us/security/blog/2023/03/06/protecting-android-clipboard-content-from-unintended-exposure/"
+    },
+    {
+      "id": "eset-clipper",
+      "title": "ESET Research：首个在 Google Play 发现的 clipper 恶意软件",
+      "url": "https://www.welivesecurity.com/2019/02/08/first-clipper-malware-google-play/"
+    }
+  ]
+}

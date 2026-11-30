@@ -1,0 +1,208 @@
+{
+  "meta": { "status": "translated", "basedOn": "2026-11-29" },
+  "title": "Die Berechtigungen Network und Sensors",
+  "summary": "Schneide eine App vom Internet oder von den Bewegungssensoren ab, und erfahre, was die App dann sieht.",
+  "metaDescription": "Mit den GrapheneOS-Berechtigungen Network und Sensors trennst du eine App vom Internet oder den Bewegungssensoren: was die App sieht und was nicht.",
+  "lede": "Am Ende kannst du jede App vom Internet oder von den Bewegungssensoren fernhalten, und du weißt, was sich dadurch für die App ändert.",
+  "keywords": "Firewall, Internetzugriff, Internet sperren, App Internet blockieren, offline, mobile Daten, localhost, Beschleunigungssensor, Gyroskop, Kompass, Bewegungssensoren, Berechtigung, Netzwerkberechtigung",
+  "sections": [
+    {
+      "id": "what-network-blocks",
+      "h2": "Was die Berechtigung Network sperrt",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Unter Android braucht eine App die Berechtigung <code>INTERNET</code>, um das Netzwerk zu nutzen. Android erteilt sie bei der Installation der App, ohne dich zu fragen. GrapheneOS macht aus dieser versteckten Berechtigung einen Schalter, den du steuerst: <strong>Network</strong> (Netzwerk).",
+          "src": ["android-internet", "android-permissions", "gos-faq-firewall"]
+        },
+        {
+          "type": "p",
+          "text": "Ist Network aus, kann die App selbst keine Verbindungen öffnen. Sie kann auch nicht das System dazu bringen, Dinge für sie zu laden, zum Beispiel über den Download-Dienst von Android. Eine Firewall, die nur den Netzwerkverkehr filtert, würde das Erste verhindern, nicht das Zweite.",
+          "src": ["gos-faq-firewall"]
+        },
+        {
+          "type": "p",
+          "text": "Der Schalter gilt für jedes Netzwerk: mobile Daten, WLAN und das interne Netzwerk des Handys (localhost). Dass auch localhost gesperrt wird, ist wichtig, denn sonst könnten Apps in verschiedenen Nutzerprofilen darüber miteinander kommunizieren.",
+          "src": ["gos-features-network"]
+        },
+        {
+          "type": "p",
+          "text": "Jedes Nutzerprofil hat eine eigene Einstellung. Dieselbe App kann in einem Profil online und in einem anderen offline sein.",
+          "src": ["gos-features-network"]
+        }
+      ]
+    },
+    {
+      "id": "turn-it-off",
+      "h2": "Bei der Installation oder später ausschalten",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Network ist standardmäßig an, damit Apps so funktionieren, wie ihre Entwickler es erwarten. Du entscheidest für jede App einzeln.",
+          "src": ["gos-features-network"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Wenn du eine App installierst, zeigt der Bestätigungsbildschirm einen Schalter <strong>Network</strong>. Schalte ihn vor dem Bestätigen aus, wenn die App nie online gehen soll.",
+            "Bei einer App, die du schon hast, drück lange auf ihr Symbol und öffne <strong>App-Info › Berechtigungen</strong>.",
+            "Öffne <strong>Network</strong> und stell es auf nicht zugelassen."
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "install-network-toggle",
+          "caption": "Die Installationsbestätigung mit dem Schalter Network"
+        },
+        {
+          "type": "shot",
+          "shot": "network-permission",
+          "caption": "Die Berechtigungen einer App, mit Network und Sensors"
+        }
+      ]
+    },
+    {
+      "id": "what-the-app-sees",
+      "h2": "Was die App sieht: kein Netzwerk, kein Fehler",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GrapheneOS sagt der App nicht, dass ihr eine Berechtigung entzogen wurde. Es meldet, dass das Netzwerk nicht verfügbar ist. Die App bekommt dieselben Fehler wie in einem Tunnel oder im Flugmodus.",
+          "src": ["gos-features-network"]
+        },
+        {
+          "type": "p",
+          "text": "Das ist Absicht. Apps sind darauf ausgelegt, mit einer verlorenen Verbindung umzugehen, also stürzen sie nicht ab. Hintergrundaufgaben, die auf eine Verbindung warten, starten auch nicht, sodass die App es nicht ständig neu versucht und den Akku leert.",
+          "src": ["gos-features-network", "gos-faq-firewall"]
+        },
+        {
+          "type": "note",
+          "text": "Die App zeigt vielleicht eine eigene Meldung, etwa „Du bist offline“. Das ist zu erwarten: Aus Sicht der App hat das Handy keine Verbindung."
+        }
+      ]
+    },
+    {
+      "id": "sensors",
+      "h2": "Die Berechtigung Sensors",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Android fragt schon, bevor eine App die Kamera, das Mikrofon, Körpersensoren oder deine körperlichen Aktivitäten nutzen darf. Andere Sensoren haben in Standard-Android gar keine Berechtigung: der Beschleunigungssensor, das Gyroskop, der Kompass, das Barometer, das Thermometer und ähnliche. GrapheneOS fügt für alle zusammen einen Schalter hinzu: <strong>Sensors</strong> (Sensoren).",
+          "src": ["gos-features-sensors"]
+        },
+        {
+          "type": "p",
+          "text": "Ist Sensors aus, bekommt die App weiterhin eine Antwort, wenn sie fragt, aber jeder Wert ist null, und es kommen keine Sensor-Updates an.",
+          "src": ["gos-features-sensors"]
+        },
+        {
+          "type": "p",
+          "text": "Wenn eine gesperrte App versucht, einen Sensor zu lesen, zeigt GrapheneOS eine Benachrichtigung. So siehst du, dass die App Sensordaten wollte. Du kannst diese Benachrichtigungen ausschalten, wenn du sie nicht möchtest.",
+          "src": ["gos-features-sensors"]
+        },
+        {
+          "type": "shot",
+          "shot": "sensors-notification",
+          "caption": "Die Benachrichtigung, wenn eine gesperrte App versucht, einen Sensor zu lesen"
+        }
+      ]
+    },
+    {
+      "id": "sensors-off-by-default",
+      "h2": "Sensors standardmäßig ausschalten",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Wie Network ist auch Sensors standardmäßig an, aus Kompatibilitätsgründen. Du kannst die Voreinstellung für die Apps ändern, die du selbst installierst.",
+          "src": ["gos-features-sensors"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Öffne <strong>Einstellungen › Sicherheit & Datenschutz › Weitere Sicherheits- und Datenschutzeinstellungen</strong>.",
+            "Ändere die Voreinstellung für die Berechtigung Sensors, sodass Apps ohne sie starten.",
+            "Bei Apps, die du früher installiert hast, prüfe die Einstellung jeweils unter <strong>App-Info › Berechtigungen</strong>."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Manche Apps brauchen Sensoren für ihre Aufgabe: ein Kompass, eine Wasserwaage oder ein Spiel, das du durch Neigen des Handys steuerst. Wenn eine davon nicht mehr funktioniert, erlaube Sensors nur für diese App."
+        }
+      ]
+    },
+    {
+      "id": "good-candidates",
+      "h2": "Apps, die oft kein Internet brauchen",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Stell dir bei jeder App eine Frage: Tut sie online etwas für mich? Wenn nicht, schalte Network aus. Ein paar häufige Beispiele:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Eine Tastatur. Sie sieht alles, was du tippst, und Tippen funktioniert ohne Verbindung.",
+            "Eine Galerie oder ein Bildbearbeitungsprogramm, das nur mit Dateien auf dem Handy arbeitet.",
+            "Ein Taschenrechner, eine Notizen-App, ein Dateimanager oder ein PDF-Reader.",
+            "Eine Offline-Karten-App, nachdem du die Karten heruntergeladen hast, die du brauchst."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Eine App mit ausgeschaltetem Network kann auch keine mobilen Daten verbrauchen. Das hilft, wenn dein eSIM-Tarif eine feste Datenmenge hat."
+        },
+        {
+          "type": "warn",
+          "text": "Lass Network für die GhostBee-App an. Sie braucht das Internet, um Tarife anzuzeigen, Zahlungen anzunehmen und deine eSIM zu liefern."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "h2": "Was diese Schalter nicht tun",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Network verhindert auch, dass eine App andere Apps im selben Profil bittet, sich für sie zu verbinden, solange diese Apps die Berechtigung so prüfen, wie Android es vorsieht. Zwei Apps, die für die Zusammenarbeit gebaut sind und von denen eine nicht prüft, könnten trotzdem Daten untereinander austauschen, und die mit Netzwerkzugriff könnte sie nach außen senden. Wenn dich das bei einer bestimmten App beunruhigt, leg sie in ein eigenes Nutzerprofil.",
+          "src": ["gos-features-network"]
+        },
+        {
+          "type": "p",
+          "text": "Die Schalter steuern den Zugriff, mehr nicht. Sie zeigen nicht, was eine App sendet, während sie online sein darf, und sie ändern nicht, was die Server sehen können, mit denen sie spricht."
+        },
+        {
+          "type": "p",
+          "text": "Network und Sensors stehen neben den normalen Android-Berechtigungen. Kamera, Mikrofon und Standort haben weiterhin eigene Schalter unter <strong>App-Info › Berechtigungen</strong>.",
+          "src": ["android-permissions"]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gos-features-network",
+      "title": "GrapheneOS-Funktionen: Schalter für die Berechtigung Network",
+      "url": "https://grapheneos.org/features#network-permission-toggle"
+    },
+    {
+      "id": "gos-features-sensors",
+      "title": "GrapheneOS-Funktionen: Schalter für die Berechtigung Sensors",
+      "url": "https://grapheneos.org/features#sensors-permission-toggle"
+    },
+    {
+      "id": "gos-faq-firewall",
+      "title": "GrapheneOS FAQ: Bietet GrapheneOS eine Firewall?",
+      "url": "https://grapheneos.org/faq#firewall"
+    },
+    {
+      "id": "android-internet",
+      "title": "Android Developers: Manifest.permission, INTERNET",
+      "url": "https://developer.android.com/reference/android/Manifest.permission#INTERNET"
+    },
+    {
+      "id": "android-permissions",
+      "title": "Android Developers: Berechtigungen unter Android",
+      "url": "https://developer.android.com/guide/topics/permissions/overview"
+    }
+  ]
+}

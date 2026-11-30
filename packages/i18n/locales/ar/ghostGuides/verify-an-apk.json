@@ -1,0 +1,245 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "فحص ملف APK قبل تثبيته",
+  "summary": "بصمة الملف وشهادة التوقيع، وكيف تفحص الاثنين باستخدام apksigner أو AppVerifier، ولماذا التثبيت الأول هو الأهم.",
+  "lede": "في النهاية، تستطيع أن تتحقق على حاسوب أو على الهاتف من أن ملف APK هو الملف الذي أصدره ناشره، وأنه موقّع بمفتاح الناشر.",
+  "keywords": "APK, تحقق, مجموع اختباري, SHA-256, بصمة, sha256sum, shasum, certutil, apksigner, شهادة التوقيع, AppVerifier, Obtainium, تثبيت يدوي",
+  "sections": [
+    {
+      "id": "two-checks",
+      "h2": "الفحصان: بصمة الملف وشهادة التوقيع",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "يعطي الناشرون عادة قيمتين لملف APK. كل منهما تجيب عن سؤال مختلف."
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>بصمة SHA-256 للملف.</strong> بصمة قصيرة للملف كله. إذا تغيّر بايت واحد، تغيّرت البصمة. التطابق يعني أن لديك بالضبط الملف الذي أصدره الناشر.",
+            "<strong>بصمة SHA-256 لشهادة التوقيع.</strong> بصمة المفتاح الذي وقّع التطبيق. تبقى نفسها في كل إصدار، فالتطابق يخبرك بمن وقّع."
+          ],
+          "src": [
+            "android-app-signing"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "البصمة المتطابقة تثبت أنك حصلت على الملف الذي نشره الناشر. لا تثبت أن التطبيق جيد. ذلك يعتمد على الناشر."
+        }
+      ]
+    },
+    {
+      "id": "first-install",
+      "h2": "لماذا التثبيت الأول هو الأهم",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "عندما تثبّت تحديثًا، يقارن Android شهادة توقيع ملف APK الجديد بشهادة التطبيق المثبّت. إذا لم تتطابقا، يرفض Android التحديث.",
+          "src": [
+            "android-app-signing"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "في التثبيت الأول لا يوجد شيء للمقارنة. يقبل Android أي مفتاح يأتي مع ملف APK. لذا افحص الشهادة مرة واحدة، قبل التثبيت الأول. بعد ذلك يفحصها Android عنك في كل تحديث."
+        },
+        {
+          "type": "warn",
+          "text": "الأدوات التي تثبّت التطبيقات من صفحات الإصدارات، مثل Obtainium، تبدأ هي أيضًا مما تعطيه الصفحة. افحص الشهادة عند التثبيت الأول هناك أيضًا.",
+          "src": [
+            "obtainium"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-a-computer",
+      "h2": "على الحاسوب: البصمة أولًا، ثم الشهادة",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "افتح نافذة طرفية في المجلد الذي فيه ملف APK. استبدل <code>app.apk</code> باسم الملف. يطبع كل أمر بصمة SHA-256 للملف.",
+          "src": [
+            "ms-certutil"
+          ]
+        },
+        {
+          "type": "code",
+          "code": "sha256sum app.apk",
+          "label": "Linux",
+          "command": true
+        },
+        {
+          "type": "code",
+          "code": "shasum -a 256 app.apk",
+          "label": "macOS",
+          "command": true
+        },
+        {
+          "type": "code",
+          "code": "certutil -hashfile app.apk SHA256",
+          "label": "Windows",
+          "command": true
+        },
+        {
+          "type": "p",
+          "text": "قارن النتيجة بقيمة الناشر، بكل أحرفها الأربعة والستين. لا يهم إن كانت الأحرف كبيرة أو صغيرة."
+        },
+        {
+          "type": "p",
+          "text": "للشهادة، استخدم <code>apksigner</code>. يأتي مع Android SDK Build Tools.",
+          "src": [
+            "apksigner"
+          ]
+        },
+        {
+          "type": "code",
+          "code": "apksigner verify --print-certs app.apk",
+          "label": "Linux, macOS, Windows",
+          "command": true
+        },
+        {
+          "type": "code",
+          "code": "V3.0 Signer: certificate DN: CN=…\nV3.0 Signer: certificate SHA-256 digest: 0123…cdef\nV3.0 Signer: certificate SHA-1 digest: …\nV3.0 Signer: certificate MD5 digest: …",
+          "label": "مثال على المخرجات (مختصر، وليست قيمًا حقيقية)"
+        },
+        {
+          "type": "p",
+          "text": "قارن سطر <strong>SHA-256 digest</strong> ببصمة شهادة الناشر. يطبعها apksigner بأحرف صغيرة دون نقطتين؛ وكثيرًا ما يكتبها الناشرون بأحرف كبيرة مع نقطتين. الأحرف نفسها. بحسب إصدار apksigner، يبدأ السطر بمخطط التوقيع (مثل <code>V3.0 Signer</code>) أو بـ<code>Signer #1</code>."
+        },
+        {
+          "type": "p",
+          "text": "إذا كان التوقيع تالفًا، يطبع apksigner خطأً بدل الشهادة. لا تثبّت هذا الملف.",
+          "src": [
+            "apksigner"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-the-phone",
+      "h2": "على الهاتف: AppVerifier",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "يعرض AppVerifier اسم حزمة التطبيق وبصمة شهادة توقيعه. ويقارنهما بالقيم التي تلصقها، أو بقائمته الخاصة. هذا مثال، وليس توصية.",
+          "src": [
+            "appverifier"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "انسخ اسم الحزمة وبصمة الشهادة اللذين يعطيهما الناشر.",
+            "في AppVerifier، افتح التطبيق الذي تريد فحصه والصق القيم.",
+            "لا تتابع إلا إذا أظهر AppVerifier تطابقًا."
+          ],
+          "src": [
+            "appverifier"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "appverifier-match",
+          "caption": "AppVerifier يُظهر تطابق اسم الحزمة والشهادة"
+        },
+        {
+          "type": "warn",
+          "text": "تقول وثائق AppVerifier نفسها ألا تستخدم AppVerifier لفحص نفسه. افحص AppVerifier باستخدام apksigner على حاسوب، أو احصل عليه من مصدر تثق به من قبل.",
+          "src": [
+            "appverifier"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "where-to-compare",
+      "h2": "بماذا تقارن، ولماذا مكانان أفضل من مكان واحد",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "خذ القيم المتوقعة من الناشر، لا من الصفحة التي عرضت التنزيل، إذا كانتا مختلفتين. الأماكن الجيدة هي موقع الناشر نفسه، ومستودع شيفرته المصدرية، وملاحظات إصداراته."
+        },
+        {
+          "type": "p",
+          "text": "عندما يُظهر مكانان يديرهما الناشر البصمة نفسها، يجب على من يريد خداعك أن يغيّر الاثنين. وهذا أصعب من تغيير واحد."
+        }
+      ]
+    },
+    {
+      "id": "ghostbee",
+      "h2": "مثال عملي: ملف GhostBee APK",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "افتح صفحة <a href=\"/guide/download\">التنزيل</a>. تعرض بصمة SHA-256 لملف APK وبصمة SHA-256 لشهادة توقيعنا، مأخوذتين من الإصدار عند بناء الموقع.",
+            "نزّل ملف APK وشغّل أمر البصمة الخاص بحاسوبك. قارن النتيجة ببصمة APK SHA-256 على الصفحة.",
+            "شغّل <code>apksigner verify --print-certs</code> على الملف، وقارن SHA-256 digest ببصمة الشهادة على الصفحة.",
+            "على الهاتف، يمكنك فحص اسم الحزمة <code>io.ghostbee.app</code> والبصمة نفسها في AppVerifier.",
+            "ثبّت. يجب أن تكون التحديثات اللاحقة موقّعة بالمفتاح نفسه، وإلا يرفضها Android."
+          ],
+          "src": [
+            "apksigner",
+            "android-app-signing"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "لا نكتب القيم في هذا الدليل، حتى لا تصبح قديمة هنا. تعرض شاشة «حول» في التطبيق البصمة أيضًا، لكن هذا ليس فحصًا: يمكن لتطبيق معدَّل أن يعرض أي قيمة."
+        }
+      ]
+    },
+    {
+      "id": "red-flags",
+      "h2": "علامات تحذير",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "البصمة لا تتطابق. نزّل الملف مرة أخرى من موقع الناشر نفسه. إذا لم تتطابق بعد ذلك، فلا تثبّت.",
+            "الشهادة لا تطابق بصمة الناشر، حتى لو طابقت بصمة الملف قيمة على صفحة التنزيل.",
+            "يبلّغ apksigner عن خطأ، أو أن الملف غير موقّع.",
+            "يفشل تحديث بسبب تعارض في التوقيع. يرفض Android مفتاحًا يختلف عن الذي ثبّته. لا تُلغِ تثبيت التطبيق لفرض التحديث.",
+            "صفحة التنزيل لا تعرض أي قيم، ولا ينشرها الناشر في أي مكان آخر."
+          ],
+          "src": [
+            "apksigner",
+            "android-app-signing"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "android-app-signing",
+      "title": "Android Developers: Sign your app (اعتبارات التوقيع)",
+      "url": "https://developer.android.com/studio/publish/app-signing"
+    },
+    {
+      "id": "apksigner",
+      "title": "Android Developers: apksigner",
+      "url": "https://developer.android.com/tools/apksigner"
+    },
+    {
+      "id": "ms-certutil",
+      "title": "Microsoft Learn: certutil",
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/certutil"
+    },
+    {
+      "id": "appverifier",
+      "title": "AppVerifier على GitHub",
+      "url": "https://github.com/soupslurpr/AppVerifier"
+    },
+    {
+      "id": "obtainium",
+      "title": "Obtainium على GitHub",
+      "url": "https://github.com/ImranR98/Obtainium"
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "meta": {
+    "status": "translated",
+    "basedOn": "2026-11-29"
+  },
+  "title": "Deine Nummer behalten und Notrufe",
+  "summary": "Wie du eine Telefonnummer für Banken und Familie behältst, ohne sie überall dabeizuhaben, und was eine reine Daten-eSIM für Notrufe bedeutet.",
+  "lede": "Am Ende weißt du, welche Konten deine Nummer brauchen, wo du sie aufbewahrst, wie du sie schützt und wie du einen Notruf machst.",
+  "keywords": "Telefonnummer, Nummer behalten, Heimat-SIM, Zweithandy, Dual-SIM, Nummernrecycling, SIM-PIN, SIM-Sperre, PUK, Rufnummernmitnahme, Portierung, SIM-Swap, Kontosperre, Notruf, 112, 999, 911, ohne SIM, nur Daten, Backup Calling, Cross-SIM-Anrufe",
+  "sections": [
+    {
+      "id": "inventory",
+      "h2": "Brauchst du die Nummer überhaupt? Eine Bestandsaufnahme",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Eine GhostBee eSIM ist nur für Daten und hat keine Telefonnummer. Bevor du entscheidest, wo deine alte Nummer bleibt, schreib auf, was noch von ihr abhängt.",
+          "src": [
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Banken und Zahlungs-Apps, die SMS-Codes senden oder dich anrufen, um Zahlungen zu bestätigen.",
+            "Konten, die die Nummer für die Zwei-Faktor-Anmeldung oder die Kontowiederherstellung nutzen.",
+            "Messenger, die mit der Nummer registriert sind, zum Beispiel Signal.",
+            "Menschen und Dienste, die dich anrufen oder dir schreiben: Familie, Ärzte, Arbeit, Lieferdienste."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Stell zuerst um, was du umstellen kannst. <a href=\"/guide/two-factor-without-sms\">Zwei-Faktor-Anmeldung ohne SMS</a> erklärt die Seite der Anmeldung. Was übrig bleibt, entscheidet, welche Option unten zu dir passt."
+        }
+      ]
+    },
+    {
+      "id": "home-sim-same-phone",
+      "h2": "Option A: die Heimat-SIM im selben Telefon",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Dein Pixel kann deine Heimat-SIM und die GhostBee eSIM gleichzeitig nutzen. Deine Nummer funktioniert weiter für Anrufe und SMS, und GhostBee übernimmt die Daten. <a href=\"/guide/dual-sim\">Dual-SIM</a> zeigt, wie du das einrichtest.",
+          "src": [
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Im Ausland kann GrapheneOS Anrufe über deine Heimat-SIM auch über die Daten der anderen SIM führen, ähnlich wie WLAN-Anrufe. Das heißt Backup Calling (Cross-SIM-Anrufe). Dafür muss <strong>Automatischer Datenwechsel</strong> in <strong>Einstellungen › Netzwerk & Internet › SIMs</strong> eingeschaltet sein, und dein Anbieter muss es unterstützen.",
+          "src": [
+            "gos-cross-sim",
+            "gos-carrier"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Mit der Heimat-SIM im Telefon sieht dein Heimatanbieter dieses Telefon weiter in seinem Netz, wie bisher. Wenn die Nummer nicht im Telefon sein soll, sieh dir Option B an."
+        }
+      ]
+    },
+    {
+      "id": "second-device",
+      "h2": "Option B: die Nummer in einem günstigen Tarif auf einem zweiten Gerät",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Verlege die Nummer in einen günstigen Tarif und steck diese SIM in ein einfaches Zweithandy, das zu Hause bleibt. Du schaust nach, wenn eine Bank einen Code schickt, und hast nur das GrapheneOS-Telefon mit GhostBee-Daten dabei."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Halte den Tarif aktiv. Frag deinen Anbieter, wie lange eine Nummer ungenutzt bleiben darf, bevor sie abgeschaltet wird.",
+            "Richte auch auf diesem Telefon eine SIM-PIN ein (siehe unten).",
+            "Sag den Menschen, die dir wichtig sind, wie sie dich unterwegs erreichen, zum Beispiel über einen Messenger aus <a href=\"/guide/messengers-without-numbers\">dieser Anleitung</a>."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "number-recycling",
+      "h2": "Nummernrecycling: warum es riskant ist, eine Nummer verfallen zu lassen",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Wenn du eine Nummer aufgibst, kann der Anbieter sie später an einen neuen Kunden vergeben. Der neue Inhaber bekommt dann die SMS und Anrufe, die für dich gedacht sind, auch Anmeldecodes.",
+          "src": [
+            "princeton-recycling"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Forschende in Princeton haben das 2021 in den USA untersucht. Von 259 Nummern, die 2 große Anbieter neuen Kunden anboten, waren 171 noch mit Konten bei bekannten Websites verknüpft. Ein neuer Inhaber hätte diese Konten übernehmen können.",
+          "src": [
+            "princeton-recycling"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Bevor du eine Nummer aufgibst, entferne sie deshalb aus jedem Konto, das sie nutzt, und stell diese Konten vorher auf eine andere Anmeldemethode um. Auch Signal rät, die Nummer zu behalten, mit der du dich registriert hast.",
+          "src": [
+            "princeton-recycling",
+            "signal-protect"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sim-pin-and-port-out",
+      "h2": "SIM-PIN und Schutz vor Rufnummernmitnahme",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Eine SIM-PIN verhindert, dass jemand, der deine SIM nimmt, deine Nummer in einem anderen Telefon nutzt. Das Telefon fragt bei jedem Start danach und immer dann, wenn die SIM in ein anderes Telefon kommt.",
+          "src": [
+            "google-theft"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Öffne <strong>Einstellungen › Sicherheit & Datenschutz › Weitere Sicherheits- und Datenschutzeinstellungen</strong>.",
+            "Öffne <strong>SIM lock</strong> und schalte <strong>Lock SIM</strong> ein.",
+            "Gib die aktuelle PIN von deinem Anbieter ein und ändere sie dann in eine, die nur du kennst."
+          ],
+          "src": [
+            "google-theft"
+          ]
+        },
+        {
+          "type": "shot",
+          "shot": "sim-pin-setting",
+          "caption": "Die Einstellungen für SIM lock, mit eingeschaltetem Lock SIM"
+        },
+        {
+          "type": "warn",
+          "text": "Wenn du eine SIM-PIN vergisst, brauchst du den PUK der SIM von deinem Anbieter, um wieder hineinzukommen. Such den PUK heraus, bevor du die PIN änderst. Wenn du eine eSIM mit einer PIN sperrst, rät GrapheneOS, die eSIM-Unterstützung eingeschaltet zu lassen. Dann kannst du diese eSIM weiter über den Sperrbildschirm ausschalten.",
+          "src": [
+            "gos-esim"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Eine SIM-PIN hindert niemanden daran, deinen Anbieter zu überreden, deine Nummer auf seine SIM oder zu einem anderen Anbieter zu übertragen. Bitte deinen Anbieter um eine Kunden-PIN und eine Sperre für SIM-Wechsel und Rufnummernmitnahmen (Port-outs).",
+          "src": [
+            "fcc-sim-swap"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "In den USA hat die FCC dazu im November 2023 Regeln beschlossen. Anbieter müssen eine kostenlose Sperre gegen SIM-Wechsel und Port-outs anbieten und Kunden über solche Anfragen informieren. Anderswo frag deinen Anbieter, was er anbietet.",
+          "src": [
+            "fcc-sim-swap"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emergency-calls",
+      "h2": "Notrufe",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GhostBee ist nur für Daten. Es ist kein Tarif für Telefonie, und wir sagen nicht, dass damit Notrufe möglich sind.",
+          "src": [
+            "ghostbee-home"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "In der EU ist die 112 kostenlos und funktioniert in jedem Mitgliedstaat vom Festnetz und vom Handy aus.",
+            "Im Vereinigten Königreich sagt Ofcom: Anrufe bei 999 und 112 sind kostenlos, funktionieren ohne Guthaben und laufen über ein anderes Netz, wenn deins ausfällt.",
+            "In vielen Ländern erreicht ein Telefon Notrufnummern auch ohne funktionierende SIM. Das hängt von Land und Netz ab und ist nicht garantiert."
+          ],
+          "src": [
+            "eu-112",
+            "ofcom-emergency"
+          ]
+        },
+        {
+          "type": "warn",
+          "text": "Wo es darauf ankommt, hab eine Möglichkeit für einen normalen Anruf dabei: deine Heimat-SIM im Telefon (Option A), eine lokale SIM oder ein zweites Telefon. Verlass dich im Notfall nicht auf eine reine Daten-eSIM oder auf Anrufe in einer App."
+        }
+      ]
+    },
+    {
+      "id": "calls-over-internet",
+      "h2": "Anrufe und Nachrichten über das Internet",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Für alltägliche Anrufe und Nachrichten funktionieren Apps über deine GhostBee-Daten. <a href=\"/guide/messengers-without-numbers\">Nachrichten und Anrufe, ohne eine Nummer herauszugeben</a> vergleicht, was jede App bei der Anmeldung braucht und was sie anderen zeigt."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ghostbee-home",
+      "title": "GhostBee: was GhostBee ist (nur Daten, keine Telefonnummer)",
+      "url": "https://ghostbee.io/"
+    },
+    {
+      "id": "gos-cross-sim",
+      "title": "GrapheneOS-Anleitung: Cross-SIM-Anrufe",
+      "url": "https://grapheneos.org/usage#cross-sim-calling"
+    },
+    {
+      "id": "gos-carrier",
+      "title": "GrapheneOS-Anleitung: Funktionen des Mobilfunkanbieters",
+      "url": "https://grapheneos.org/usage#carrier-functionality"
+    },
+    {
+      "id": "princeton-recycling",
+      "title": "Lee und Narayanan, \"Security and Privacy Risks of Number Recycling at Mobile Carriers in the United States\", eCrime 2021",
+      "url": "https://recyclednumbers.cs.princeton.edu/"
+    },
+    {
+      "id": "signal-protect",
+      "title": "Signal-Support: So schützt du dich auf Signal",
+      "url": "https://support.signal.org/hc/en-us/articles/9932632052378-How-to-protect-yourself-on-Signal"
+    },
+    {
+      "id": "google-theft",
+      "title": "Pixel-Hilfe: Persönliche Daten vor Diebstahl schützen (SIM-PIN)",
+      "url": "https://support.google.com/pixelphone/answer/15146908"
+    },
+    {
+      "id": "gos-esim",
+      "title": "GrapheneOS-Anleitung: eSIM support",
+      "url": "https://grapheneos.org/usage#esim-support"
+    },
+    {
+      "id": "fcc-sim-swap",
+      "title": "FCC: Schutz von Verbrauchern vor SIM-Swap- und Port-out-Betrug, Report and Order FCC-23-95 (November 2023)",
+      "url": "https://www.fcc.gov/document/fcc-adopts-rules-protect-consumers-cell-phone-accounts-0"
+    },
+    {
+      "id": "eu-112",
+      "title": "Europäische Kommission: 112, die europäische Notrufnummer",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/112"
+    },
+    {
+      "id": "ofcom-emergency",
+      "title": "Ofcom: Bei Unwetter erreichbar bleiben (999 und 112 anrufen)",
+      "url": "https://www.ofcom.org.uk/phones-and-broadband/vulnerable-customers/stay-connected-in-severe-weather"
+    }
+  ]
+}
